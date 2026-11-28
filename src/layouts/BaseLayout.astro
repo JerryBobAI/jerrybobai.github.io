@@ -47,6 +47,8 @@ const alternateUrl = alternates?.[otherLocale];
       <link rel="alternate" hreflang={HTML_LANG[altLocale as Locale]} href={new URL(path, Astro.site)} />
     ))}
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    {/* GoatCounter 访问统计（无 cookie） */}
+    <script is:inline data-goatcounter="https://jerrybob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body class="min-h-screen bg-white text-slate-900 antialiased">
     <SiteNav locale={lang} alternateUrl={alternateUrl} />
@@ -54,5 +56,22 @@ const alternateUrl = alternates?.[otherLocale];
       <slot />
     </main>
     <SiteFooter locale={lang} />
+    {/* 出口监听：站外链接与子站入口点击 → GoatCounter 事件（无脚本子站的唯一数据来源） */}
+    <script is:inline>
+      (function () {
+        var SUBS = ['die-daily', 'piano', 'yinshi', 'paper-plane', 'otherworld-ride', 'docs', 'courses'];
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || !window.goatcounter) return;
+          var url = new URL(a.href, location.href);
+          var label = (a.textContent || '').trim().slice(0, 100);
+          if (url.hostname !== location.hostname) {
+            window.goatcounter.count({ path: 'ext-' + url.hostname.replace(/^www\./, ''), event: true, title: label });
+          } else if (SUBS.indexOf(url.pathname.split('/')[1]) !== -1) {
+            window.goatcounter.count({ path: 'sub-' + url.pathname.split('/')[1], event: true, title: label });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
