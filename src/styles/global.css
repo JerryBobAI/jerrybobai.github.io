@@ -6,3 +6,25 @@ a {
   text-underline-offset: 4px;
 }
 
+/* 术语篇词条卡片：每个词条的四件套段落包进圆角描边框（markdown 里 <div class="term-card"> 手工包裹） */
+.prose .term-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 0.5rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.prose .term-card p {
+  margin: 0.9em 0;
+}
+.prose .term-card p:first-child {
+  margin-top: 0.5em;
+}
+.prose .term-card p:last-child {
+  margin-bottom: 0.5em;
+}
+.prose .term-card ul {
+  margin: 0.9em 0;
+  padding-left: 1.5em;
+}
+
