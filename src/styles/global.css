@@ -28,3 +28,25 @@ a {
   padding-left: 1.5em;
 }
 
+/* 图注：SVG 下方说明文字，小一号淡灰，与图保持呼吸间距（markdown 里 <p class="fig-note"> 手工包裹） */
+.prose .fig-note {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 六层体检总表：表头淡底，「还差的」列 amber 缺口语（markdown 里 <table class="check-table"> 手工包裹） */
+.prose .check-table thead th {
+  background: #f1f5f9;
+  color: #334155;
+}
+.prose .check-table tbody td:first-child {
+  font-weight: 600;
+  color: #334155;
+}
+.prose .check-table tbody td:last-child {
+  background: #fffbeb;
+  color: #b45309;
+}
+
