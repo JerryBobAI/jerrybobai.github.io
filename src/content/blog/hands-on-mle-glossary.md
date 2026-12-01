@@ -21,31 +21,31 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
     </marker>
   </defs>
   <!-- 第一站 -->
-  <rect x="40" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="130" y="78" font-size="15" font-weight="600" fill="#334155" text-anchor="middle">第一站 · 30M</text>
+  <rect x="40" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="130" y="78" font-size="15" font-weight="600" fill="#44403c" text-anchor="middle">第一站 · 30M</text>
   <text x="130" y="98" font-size="11" fill="#d97706" text-anchor="middle">概念层：训的是什么</text>
-  <text x="130" y="122" font-size="11" fill="#64748b" text-anchor="middle">预训练 / 先验 / SFT</text>
-  <text x="130" y="140" font-size="11" fill="#64748b" text-anchor="middle">LoRA / DPO / margin</text>
-  <text x="130" y="172" font-size="11" fill="#94a3b8" text-anchor="middle">从零训个会说话的模型</text>
+  <text x="130" y="122" font-size="11" fill="#78716c" text-anchor="middle">预训练 / 先验 / SFT</text>
+  <text x="130" y="140" font-size="11" fill="#78716c" text-anchor="middle">LoRA / DPO / margin</text>
+  <text x="130" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">从零训个会说话的模型</text>
   <!-- 第二站 -->
-  <rect x="270" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="360" y="78" font-size="15" font-weight="600" fill="#334155" text-anchor="middle">第二站 · 0.6B</text>
+  <rect x="270" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="360" y="78" font-size="15" font-weight="600" fill="#44403c" text-anchor="middle">第二站 · 0.6B</text>
   <text x="360" y="98" font-size="11" fill="#d97706" text-anchor="middle">流程层：配套工程</text>
-  <text x="360" y="122" font-size="11" fill="#64748b" text-anchor="middle">judge / flat / ICA</text>
-  <text x="360" y="140" font-size="11" fill="#64748b" text-anchor="middle">编排器 / fuse / 量化</text>
-  <text x="360" y="172" font-size="11" fill="#94a3b8" text-anchor="middle">评测先行，多 LoRA 协作</text>
+  <text x="360" y="122" font-size="11" fill="#78716c" text-anchor="middle">judge / flat / ICA</text>
+  <text x="360" y="140" font-size="11" fill="#78716c" text-anchor="middle">编排器 / fuse / 量化</text>
+  <text x="360" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">评测先行，多 LoRA 协作</text>
   <!-- 第三站 -->
   <rect x="500" y="50" width="180" height="150" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="590" y="78" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">第三站 · 4B</text>
   <text x="590" y="98" font-size="11" fill="#d97706" text-anchor="middle">判断层：怎么比较</text>
-  <text x="590" y="122" font-size="11" fill="#64748b" text-anchor="middle">RAG / BM25 / embedding</text>
-  <text x="590" y="140" font-size="11" fill="#64748b" text-anchor="middle">FAISS / RRF / hybrid</text>
-  <text x="590" y="172" font-size="11" fill="#94a3b8" text-anchor="middle">变量拆开，一张矩阵定论</text>
+  <text x="590" y="122" font-size="11" fill="#78716c" text-anchor="middle">RAG / BM25 / embedding</text>
+  <text x="590" y="140" font-size="11" fill="#78716c" text-anchor="middle">FAISS / RRF / hybrid</text>
+  <text x="590" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">变量拆开，一张矩阵定论</text>
   <!-- 串联箭头 -->
   <line x1="220" y1="125" x2="262" y2="125" stroke="#d97706" stroke-width="2" marker-end="url(#gm1)"/>
   <line x1="450" y1="125" x2="492" y2="125" stroke="#d97706" stroke-width="2" marker-end="url(#gm1)"/>
   <!-- 底注 -->
-  <text x="360" y="232" font-size="12" fill="#64748b" text-anchor="middle">模型在长大，问题在换层：概念 → 流程 → 判断</text>
+  <text x="360" y="232" font-size="12" fill="#78716c" text-anchor="middle">模型在长大，问题在换层：概念 → 流程 → 判断</text>
 </svg>
 
 ## 第一站：30M 的世界——概念层
@@ -81,27 +81,27 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="阶段与手段正交：纵轴 SFT 与对齐，横轴全参数与 LoRA，四格填我们的四个实验">
   <rect width="100%" height="100%" fill="#faf9f6"/>
   <!-- 轴标签 -->
-  <text x="90" y="40" font-size="13" font-weight="600" fill="#334155">阶段（练什么）</text>
-  <text x="360" y="284" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">手段（动多少参数）</text>
+  <text x="90" y="40" font-size="13" font-weight="600" fill="#44403c">阶段（练什么）</text>
+  <text x="360" y="284" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">手段（动多少参数）</text>
   <!-- 列标签 -->
-  <text x="240" y="64" font-size="12" fill="#64748b" text-anchor="middle">全参数微调</text>
-  <text x="480" y="64" font-size="12" fill="#64748b" text-anchor="middle">LoRA</text>
+  <text x="240" y="64" font-size="12" fill="#78716c" text-anchor="middle">全参数微调</text>
+  <text x="480" y="64" font-size="12" fill="#78716c" text-anchor="middle">LoRA</text>
   <!-- 行标签 -->
-  <text x="130" y="112" font-size="12" fill="#64748b" text-anchor="middle">SFT</text>
-  <text x="108" y="212" font-size="12" fill="#64748b" text-anchor="middle">对齐（DPO）</text>
+  <text x="130" y="112" font-size="12" fill="#78716c" text-anchor="middle">SFT</text>
+  <text x="108" y="212" font-size="12" fill="#78716c" text-anchor="middle">对齐（DPO）</text>
   <!-- 四格 -->
-  <rect x="160" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="270" y="104" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">30M 全参 SFT</text>
-  <text x="270" y="126" font-size="11" fill="#64748b" text-anchor="middle">模型小，无底子可保，全动</text>
-  <text x="270" y="146" font-size="11" fill="#94a3b8" text-anchor="middle">篇 1 · 三连败的反衬</text>
-  <rect x="400" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="510" y="104" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">4B 政策 LoRA</text>
-  <text x="510" y="126" font-size="11" fill="#64748b" text-anchor="middle">防遗忘 + 便签按需挂载</text>
-  <text x="510" y="146" font-size="11" fill="#94a3b8" text-anchor="middle">篇 3 · 0.63 起点</text>
-  <rect x="160" y="176" width="220" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <text x="270" y="204" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="middle">30M 全参 DPO</text>
-  <text x="270" y="226" font-size="11" fill="#94a3b8" text-anchor="middle">三档学习率全灭（标本）</text>
-  <text x="270" y="246" font-size="11" fill="#cbd5e1" text-anchor="middle">篇 1 · 失败保留</text>
+  <rect x="160" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="270" y="104" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">30M 全参 SFT</text>
+  <text x="270" y="126" font-size="11" fill="#78716c" text-anchor="middle">模型小，无底子可保，全动</text>
+  <text x="270" y="146" font-size="11" fill="#a8a29e" text-anchor="middle">篇 1 · 三连败的反衬</text>
+  <rect x="400" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="510" y="104" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">4B 政策 LoRA</text>
+  <text x="510" y="126" font-size="11" fill="#78716c" text-anchor="middle">防遗忘 + 便签按需挂载</text>
+  <text x="510" y="146" font-size="11" fill="#a8a29e" text-anchor="middle">篇 3 · 0.63 起点</text>
+  <rect x="160" y="176" width="220" height="86" rx="8" fill="#ffffff" stroke="#d6d3cd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="270" y="204" font-size="13" font-weight="600" fill="#a8a29e" text-anchor="middle">30M 全参 DPO</text>
+  <text x="270" y="226" font-size="11" fill="#a8a29e" text-anchor="middle">三档学习率全灭（标本）</text>
+  <text x="270" y="246" font-size="11" fill="#d6d3cd" text-anchor="middle">篇 1 · 失败保留</text>
   <rect x="400" y="176" width="220" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="510" y="204" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">4B LoRA DPO</text>
   <text x="510" y="226" font-size="11" fill="#92400e" text-anchor="middle">90% → 100%，啃最后硬骨头</text>
@@ -123,22 +123,22 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="LoRA 旁路结构：问题进来后兵分两路，主路经过冻结的原权重，旁路经过 LoRA A、窄通道 rank、LoRA B，两路相加得到答案">
   <defs>
-    <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker>
+    <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm7a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
   <rect width="100%" height="100%" fill="#faf9f6"/>
-  <path d="M 108 150 L 130 150" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm7)"/>
-  <path d="M 130 150 L 130 95 L 180 95" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm7)"/>
+  <path d="M 108 150 L 130 150" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
+  <path d="M 130 150 L 130 95 L 180 95" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
   <path d="M 130 150 L 130 220 L 180 220" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm7a)"/>
   <path d="M 270 220 L 330 220" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm7a)"/>
-  <path d="M 420 95 L 470 95 L 470 134" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm7)"/>
+  <path d="M 420 95 L 470 95 L 470 134" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
   <path d="M 420 220 L 470 220 L 470 166" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm7a)"/>
-  <path d="M 486 150 L 520 150" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm7)"/>
-  <rect x="28" y="126" width="80" height="48" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="68" y="155" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">问题进来</text>
-  <rect x="180" y="55" width="240" height="80" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-  <text x="300" y="88" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">原权重 W（整本书）</text>
-  <text x="300" y="112" font-size="11" fill="#64748b" text-anchor="middle">冻结：一个字节不动</text>
+  <path d="M 486 150 L 520 150" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
+  <rect x="28" y="126" width="80" height="48" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="68" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">问题进来</text>
+  <rect x="180" y="55" width="240" height="80" rx="8" fill="#f5f5f4" stroke="#44403c" stroke-width="2"/>
+  <text x="300" y="88" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">原权重 W（整本书）</text>
+  <text x="300" y="112" font-size="11" fill="#78716c" text-anchor="middle">冻结：一个字节不动</text>
   <rect x="180" y="190" width="90" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="225" y="216" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">LoRA A</text>
   <text x="225" y="236" font-size="11" fill="#92400e" text-anchor="middle">便签上半张</text>
@@ -146,10 +146,10 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="375" y="216" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">LoRA B</text>
   <text x="375" y="236" font-size="11" fill="#92400e" text-anchor="middle">便签下半张</text>
   <text x="300" y="206" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">rank</text>
-  <circle cx="470" cy="150" r="16" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="470" y="156" font-size="16" font-weight="600" fill="#334155" text-anchor="middle">+</text>
-  <rect x="520" y="126" width="160" height="48" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="600" y="155" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">答案出去</text>
+  <circle cx="470" cy="150" r="16" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="470" y="156" font-size="16" font-weight="600" fill="#44403c" text-anchor="middle">+</text>
+  <rect x="520" y="126" width="160" height="48" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="600" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">答案出去</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">训练只学便签上那点字（rank = 中间窄通道的宽度），原书一个字不改——挂载、卸载都是抽便签的事</text>
 </svg>
 
@@ -193,33 +193,33 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
   <rect width="100%" height="100%" fill="#faf9f6"/>
-  <text x="210" y="56" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">训练前 · margin +150</text>
-  <line x1="210" y1="110" x2="210" y2="160" stroke="#334155" stroke-width="2"/>
-  <line x1="160" y1="160" x2="260" y2="160" stroke="#334155" stroke-width="3"/>
+  <text x="210" y="56" font-size="13" font-weight="600" fill="#78716c" text-anchor="middle">训练前 · margin +150</text>
+  <line x1="210" y1="110" x2="210" y2="160" stroke="#44403c" stroke-width="2"/>
+  <line x1="160" y1="160" x2="260" y2="160" stroke="#44403c" stroke-width="3"/>
   <g transform="rotate(-8 210 110)">
-    <line x1="120" y1="110" x2="300" y2="110" stroke="#334155" stroke-width="2.5"/>
-    <line x1="120" y1="110" x2="120" y2="122" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="300" y1="110" x2="300" y2="122" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="120" y1="110" x2="300" y2="110" stroke="#44403c" stroke-width="2.5"/>
+    <line x1="120" y1="110" x2="120" y2="122" stroke="#78716c" stroke-width="1.5"/>
+    <line x1="300" y1="110" x2="300" y2="122" stroke="#78716c" stroke-width="1.5"/>
     <circle cx="120" cy="130" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <circle cx="300" cy="130" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="300" cy="130" r="10" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   </g>
   <text x="100" y="190" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">好答案</text>
-  <text x="300" y="158" font-size="11" fill="#64748b" text-anchor="middle">坏答案</text>
-  <text x="210" y="185" font-size="11" fill="#94a3b8" text-anchor="middle">轻微偏心</text>
+  <text x="300" y="158" font-size="11" fill="#78716c" text-anchor="middle">坏答案</text>
+  <text x="210" y="185" font-size="11" fill="#a8a29e" text-anchor="middle">轻微偏心</text>
   <path d="M 330 120 L 400 120" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm8)"/>
   <text x="365" y="108" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">DPO 训练</text>
   <text x="510" y="56" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">训练后 · margin +310</text>
-  <line x1="510" y1="110" x2="510" y2="160" stroke="#334155" stroke-width="2"/>
-  <line x1="460" y1="160" x2="560" y2="160" stroke="#334155" stroke-width="3"/>
+  <line x1="510" y1="110" x2="510" y2="160" stroke="#44403c" stroke-width="2"/>
+  <line x1="460" y1="160" x2="560" y2="160" stroke="#44403c" stroke-width="3"/>
   <g transform="rotate(-20 510 110)">
-    <line x1="420" y1="110" x2="600" y2="110" stroke="#334155" stroke-width="2.5"/>
-    <line x1="420" y1="110" x2="420" y2="122" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="600" y1="110" x2="600" y2="122" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="420" y1="110" x2="600" y2="110" stroke="#44403c" stroke-width="2.5"/>
+    <line x1="420" y1="110" x2="420" y2="122" stroke="#78716c" stroke-width="1.5"/>
+    <line x1="600" y1="110" x2="600" y2="122" stroke="#78716c" stroke-width="1.5"/>
     <circle cx="420" cy="130" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <circle cx="600" cy="130" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="600" cy="130" r="10" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   </g>
   <text x="400" y="190" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">好答案</text>
-  <text x="600" y="158" font-size="11" fill="#64748b" text-anchor="middle">坏答案</text>
+  <text x="600" y="158" font-size="11" fill="#78716c" text-anchor="middle">坏答案</text>
   <text x="510" y="196" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">坚决偏心</text>
   <text x="360" y="238" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">对数刻度不封顶：+310 ≈ 2×+150——读符号、读倍数，不读「满分」</text>
 </svg>
@@ -276,21 +276,21 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <path d="M 300 132 L 300 160 L 130 160 L 130 196" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
   <path d="M 360 132 L 360 196" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
   <path d="M 420 132 L 420 160 L 590 160 L 590 196" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
-  <rect x="300" y="16" width="120" height="36" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="360" y="39" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">用户问题</text>
+  <rect x="300" y="16" width="120" height="36" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="360" y="39" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">用户问题</text>
   <rect x="270" y="80" width="180" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="360" y="101" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">规则路由器</text>
   <text x="360" y="120" font-size="11" fill="#92400e" text-anchor="middle">看问题属于哪一类</text>
   <text x="372" y="172" font-size="11" font-weight="600" fill="#d97706">按需挂载</text>
-  <rect x="40" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="130" y="222" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">政策 LoRA</text>
-  <text x="130" y="244" font-size="11" fill="#94a3b8" text-anchor="middle">「退不了货怎么办？」</text>
-  <rect x="270" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="360" y="222" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">安抚 LoRA</text>
-  <text x="360" y="244" font-size="11" fill="#94a3b8" text-anchor="middle">「你们搞什么鬼？」</text>
-  <rect x="500" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="590" y="222" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">护栏 LoRA</text>
-  <text x="590" y="244" font-size="11" fill="#94a3b8" text-anchor="middle">「加微信私聊？」</text>
+  <rect x="40" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="130" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">政策 LoRA</text>
+  <text x="130" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">「退不了货怎么办？」</text>
+  <rect x="270" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="360" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">安抚 LoRA</text>
+  <text x="360" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">「你们搞什么鬼？」</text>
+  <rect x="500" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="590" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">护栏 LoRA</text>
+  <text x="590" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">「加微信私聊？」</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">前台管分类，后台按需挂载——小模型靠分工，不靠一个万能大模型</text>
 </svg>
 
@@ -326,27 +326,27 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="同一道题的两条路：闭卷 flat 走权重记忆直接作答，开卷 RAG 走检索器、知识库、塞进提示词照着答">
   <defs>
-    <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker>
+    <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm3a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
   <rect width="100%" height="100%" fill="#faf9f6"/>
   <!-- 箭头（先画，压在框后面） -->
-  <path d="M 136 150 L 176 150 L 176 82 L 210 82" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm3)"/>
+  <path d="M 136 150 L 176 150 L 176 82 L 210 82" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm3)"/>
   <path d="M 176 150 L 176 210 L 210 210" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm3a)"/>
-  <path d="M 380 82 L 470 82" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm3)"/>
+  <path d="M 380 82 L 470 82" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm3)"/>
   <path d="M 340 210 L 368 210" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm3a)"/>
   <path d="M 498 210 L 526 210" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm3a)"/>
   <!-- 题目起点 -->
-  <rect x="16" y="122" width="120" height="56" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="76" y="156" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">同一道题</text>
+  <rect x="16" y="122" width="120" height="56" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="76" y="156" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">同一道题</text>
   <!-- 闭卷路 -->
-  <text x="210" y="42" font-size="12" font-weight="600" fill="#64748b">闭卷 · flat</text>
-  <rect x="210" y="52" width="170" height="60" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="295" y="77" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">权重里的记忆</text>
-  <text x="295" y="97" font-size="11" fill="#94a3b8" text-anchor="middle">泛化能打，细节会编</text>
-  <rect x="470" y="52" width="150" height="60" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="545" y="77" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">直接作答</text>
-  <text x="545" y="97" font-size="11" fill="#94a3b8" text-anchor="middle">答案全看出厂底子</text>
+  <text x="210" y="42" font-size="12" font-weight="600" fill="#78716c">闭卷 · flat</text>
+  <rect x="210" y="52" width="170" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="295" y="77" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">权重里的记忆</text>
+  <text x="295" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">泛化能打，细节会编</text>
+  <rect x="470" y="52" width="150" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="545" y="77" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">直接作答</text>
+  <text x="545" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">答案全看出厂底子</text>
   <!-- 开卷路 -->
   <text x="210" y="170" font-size="12" font-weight="600" fill="#92400e">开卷 · RAG</text>
   <rect x="210" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
@@ -378,16 +378,16 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="命中率与 RAG 得分联动：BM25 top2 30%、BM25 top4 47%、向量 top4 73%、hybrid top4 83%，RAG 得分 0.63 到 1.27 同步爬升">
   <rect width="100%" height="100%" fill="#faf9f6"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">命中率</text>
-  <text x="640" y="28" font-size="12" font-weight="600" fill="#334155" text-anchor="end">RAG 得分</text>
-  <line x1="90" y1="40" x2="90" y2="250" stroke="#cbd5e1" stroke-width="1"/>
-  <line x1="640" y1="40" x2="640" y2="250" stroke="#cbd5e1" stroke-width="1"/>
-  <line x1="90" y1="250" x2="640" y2="250" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="82" y="254" font-size="10" fill="#94a3b8" text-anchor="end">0%</text>
-  <text x="82" y="149" font-size="10" fill="#94a3b8" text-anchor="end">50%</text>
-  <text x="82" y="44" font-size="10" fill="#94a3b8" text-anchor="end">100%</text>
-  <text x="648" y="254" font-size="10" fill="#94a3b8">0</text>
-  <text x="648" y="149" font-size="10" fill="#94a3b8">0.65</text>
-  <text x="648" y="44" font-size="10" fill="#94a3b8">1.3</text>
+  <text x="640" y="28" font-size="12" font-weight="600" fill="#44403c" text-anchor="end">RAG 得分</text>
+  <line x1="90" y1="40" x2="90" y2="250" stroke="#d6d3cd" stroke-width="1"/>
+  <line x1="640" y1="40" x2="640" y2="250" stroke="#d6d3cd" stroke-width="1"/>
+  <line x1="90" y1="250" x2="640" y2="250" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="82" y="254" font-size="10" fill="#a8a29e" text-anchor="end">0%</text>
+  <text x="82" y="149" font-size="10" fill="#a8a29e" text-anchor="end">50%</text>
+  <text x="82" y="44" font-size="10" fill="#a8a29e" text-anchor="end">100%</text>
+  <text x="648" y="254" font-size="10" fill="#a8a29e">0</text>
+  <text x="648" y="149" font-size="10" fill="#a8a29e">0.65</text>
+  <text x="648" y="44" font-size="10" fill="#a8a29e">1.3</text>
   <rect x="130" y="187" width="70" height="63" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <rect x="260" y="151" width="70" height="99" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <rect x="390" y="97" width="70" height="153" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
@@ -396,27 +396,27 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="295" y="141" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">47%</text>
   <text x="425" y="87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">73%</text>
   <text x="555" y="66" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">83%</text>
-  <polyline points="165,148 295,110 425,72 555,45" fill="none" stroke="#334155" stroke-width="2"/>
-  <circle cx="165" cy="148" r="4" fill="#334155"/>
-  <circle cx="295" cy="110" r="4" fill="#334155"/>
-  <circle cx="425" cy="72" r="4" fill="#334155"/>
-  <circle cx="555" cy="45" r="4" fill="#334155"/>
-  <text x="165" y="136" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">0.63</text>
-  <text x="295" y="98" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">0.87</text>
-  <text x="425" y="60" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">1.10</text>
-  <text x="578" y="58" font-size="11" font-weight="600" fill="#334155">1.27</text>
+  <polyline points="165,148 295,110 425,72 555,45" fill="none" stroke="#44403c" stroke-width="2"/>
+  <circle cx="165" cy="148" r="4" fill="#44403c"/>
+  <circle cx="295" cy="110" r="4" fill="#44403c"/>
+  <circle cx="425" cy="72" r="4" fill="#44403c"/>
+  <circle cx="555" cy="45" r="4" fill="#44403c"/>
+  <text x="165" y="136" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">0.63</text>
+  <text x="295" y="98" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">0.87</text>
+  <text x="425" y="60" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">1.10</text>
+  <text x="578" y="58" font-size="11" font-weight="600" fill="#44403c">1.27</text>
   <text x="165" y="230" font-size="11" fill="#92400e" text-anchor="middle">RAG 0.63</text>
   <text x="295" y="230" font-size="11" fill="#92400e" text-anchor="middle">RAG 0.87</text>
   <text x="425" y="230" font-size="11" fill="#92400e" text-anchor="middle">RAG 1.10</text>
   <text x="555" y="230" font-size="11" fill="#92400e" text-anchor="middle">RAG 1.27</text>
-  <text x="165" y="270" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">BM25 top2</text>
-  <text x="295" y="270" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">BM25 top4</text>
-  <text x="425" y="270" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">向量 top4</text>
-  <text x="555" y="270" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">hybrid top4</text>
-  <text x="165" y="288" font-size="11" fill="#94a3b8" text-anchor="middle">30 题里命中 9 题</text>
-  <text x="295" y="288" font-size="11" fill="#94a3b8" text-anchor="middle">命中 14 题</text>
-  <text x="425" y="288" font-size="11" fill="#94a3b8" text-anchor="middle">命中 22 题</text>
-  <text x="555" y="288" font-size="11" fill="#94a3b8" text-anchor="middle">命中 25 题</text>
+  <text x="165" y="270" font-size="12" font-weight="600" fill="#78716c" text-anchor="middle">BM25 top2</text>
+  <text x="295" y="270" font-size="12" font-weight="600" fill="#78716c" text-anchor="middle">BM25 top4</text>
+  <text x="425" y="270" font-size="12" font-weight="600" fill="#78716c" text-anchor="middle">向量 top4</text>
+  <text x="555" y="270" font-size="12" font-weight="600" fill="#78716c" text-anchor="middle">hybrid top4</text>
+  <text x="165" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">30 题里命中 9 题</text>
+  <text x="295" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">命中 14 题</text>
+  <text x="425" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">命中 22 题</text>
+  <text x="555" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">命中 25 题</text>
   <text x="360" y="312" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">检索越准，开卷分越高：柱和线同步爬；闭卷 flat 恒定 0.60，卡在 rank8 的容量天花板</text>
 </svg>
 
@@ -436,21 +436,21 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="embedding 翻译官：问题被 bge 翻译成一串坐标，落进语义空间；意思近的文档坐标也近，检索就是找近邻">
   <defs>
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
-    <marker id="gm5b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker>
+    <marker id="gm5b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
   </defs>
   <rect width="100%" height="100%" fill="#faf9f6"/>
-  <path d="M 113 80 L 113 114" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm5b)"/>
-  <path d="M 113 162 L 113 196" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#gm5b)"/>
+  <path d="M 113 80 L 113 114" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm5b)"/>
+  <path d="M 113 162 L 113 196" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm5b)"/>
   <path d="M 198 216 L 240 216" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm5)"/>
-  <rect x="28" y="36" width="170" height="44" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="113" y="63" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">「行李额度怎么算？」</text>
+  <rect x="28" y="36" width="170" height="44" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="113" y="63" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">「行李额度怎么算？」</text>
   <rect x="28" y="114" width="170" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="113" y="134" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">翻译官 bge</text>
   <text x="113" y="152" font-size="11" fill="#92400e" text-anchor="middle">文字 → 坐标</text>
-  <rect x="28" y="196" width="170" height="40" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="113" y="221" font-size="12" fill="#64748b" text-anchor="middle">[0.12, -0.98, …]</text>
-  <rect x="240" y="24" width="452" height="208" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="256" y="46" font-size="12" font-weight="600" fill="#64748b">语义坐标空间（示意）</text>
+  <rect x="28" y="196" width="170" height="40" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <text x="113" y="221" font-size="12" fill="#78716c" text-anchor="middle">[0.12, -0.98, …]</text>
+  <rect x="240" y="24" width="452" height="208" rx="10" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="256" y="46" font-size="12" font-weight="600" fill="#78716c">语义坐标空间（示意）</text>
   <ellipse cx="470" cy="142" rx="120" ry="70" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.55"/>
   <text x="470" y="64" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">近邻 = 检索的候选</text>
   <circle cx="543" cy="108" r="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
@@ -459,10 +459,10 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="492" y="203" font-size="11" fill="#92400e" text-anchor="middle">超重怎么收费</text>
   <circle cx="420" cy="142" r="6" fill="#d97706"/>
   <text x="420" y="163" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">行李额度</text>
-  <circle cx="315" cy="196" r="6" fill="#94a3b8"/>
-  <text x="315" y="213" font-size="11" fill="#64748b" text-anchor="middle">退款政策</text>
-  <circle cx="635" cy="208" r="6" fill="#94a3b8"/>
-  <text x="635" y="225" font-size="11" fill="#64748b" text-anchor="middle">怎么煮红烧肉</text>
+  <circle cx="315" cy="196" r="6" fill="#a8a29e"/>
+  <text x="315" y="213" font-size="11" fill="#78716c" text-anchor="middle">退款政策</text>
+  <circle cx="635" cy="208" r="6" fill="#a8a29e"/>
+  <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">怎么煮红烧肉</text>
   <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">意思越近，坐标越近——检索就是在这个空间里找离问题最近的几篇文档</text>
 </svg>
 
@@ -500,25 +500,25 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <path d="M 240 95 L 340 95 L 340 130 L 440 130" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm6)"/>
   <path d="M 240 239 L 340 239 L 340 190 L 440 190" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm6)"/>
   <text x="340" y="165" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">1/(60+名次)，相加后重排</text>
-  <rect x="60" y="36" width="180" height="118" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="150" y="60" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">BM25 榜</text>
-  <text x="150" y="86" font-size="12" fill="#64748b" text-anchor="middle">1. 文章 A</text>
+  <rect x="60" y="36" width="180" height="118" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="150" y="60" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">BM25 榜</text>
+  <text x="150" y="86" font-size="12" fill="#78716c" text-anchor="middle">1. 文章 A</text>
   <text x="150" y="110" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">2. 文章 C</text>
-  <text x="150" y="134" font-size="12" fill="#64748b" text-anchor="middle">3. 文章 B</text>
-  <rect x="60" y="180" width="180" height="118" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="150" y="204" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">向量榜</text>
-  <text x="150" y="230" font-size="12" fill="#64748b" text-anchor="middle">1. 文章 B</text>
+  <text x="150" y="134" font-size="12" fill="#78716c" text-anchor="middle">3. 文章 B</text>
+  <rect x="60" y="180" width="180" height="118" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="150" y="204" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">向量榜</text>
+  <text x="150" y="230" font-size="12" fill="#78716c" text-anchor="middle">1. 文章 B</text>
   <text x="150" y="254" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">2. 文章 C</text>
-  <text x="150" y="278" font-size="12" fill="#64748b" text-anchor="middle">3. 文章 D</text>
-  <rect x="440" y="95" width="220" height="130" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="550" y="119" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">RRF 融合榜</text>
+  <text x="150" y="278" font-size="12" fill="#78716c" text-anchor="middle">3. 文章 D</text>
+  <rect x="440" y="95" width="220" height="130" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="550" y="119" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">RRF 融合榜</text>
   <rect x="448" y="131" width="204" height="24" rx="4" fill="#fef3c7"/>
   <text x="458" y="147" font-size="12" font-weight="600" fill="#92400e">1. 文章 C</text>
   <text x="644" y="147" font-size="12" font-weight="600" fill="#92400e" text-anchor="end">0.0323</text>
-  <text x="458" y="173" font-size="12" fill="#64748b">2. 文章 A</text>
-  <text x="644" y="173" font-size="12" fill="#64748b" text-anchor="end">0.0164</text>
-  <text x="458" y="199" font-size="12" fill="#64748b">2. 文章 B</text>
-  <text x="644" y="199" font-size="12" fill="#64748b" text-anchor="end">0.0164</text>
+  <text x="458" y="173" font-size="12" fill="#78716c">2. 文章 A</text>
+  <text x="644" y="173" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
+  <text x="458" y="199" font-size="12" fill="#78716c">2. 文章 B</text>
+  <text x="644" y="199" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
   <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">两个「第二名」合起来打败所有「第一名」——RRF 奖励两路都点头，全程不用调权重</text>
 </svg>
 
@@ -550,8 +550,17 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 
 三篇正传 + 这张地图，系列正式收官。如果你刚从这篇进来：术语只是路标，真正让它们长出实感的是正传里的失败——30M 学不会知识、DPO 三连败、平手假象、恒定 0.6 的虚线。**术语可以速查，理解没有捷径**，每一个词背后都是一次踩坑。
 
-番外的定位是「正传的路标合集」，建议按正传顺序阅读后再回来当手册用。三篇入口：
+番外的定位是「正传的路标合集」，建议按正传顺序阅读后再回来当手册用。
 
-- [《上手 MLE（一）：从零训个 30M 的小模型》](/blog/hands-on-mle-01/)
-- [《上手 MLE（二）：换上真模型，把客服能力训齐》](/blog/hands-on-mle-02/)
-- [《上手 MLE（三）：给微调与检索的争论算笔总账》](/blog/hands-on-mle-03/)
+<div class="series-list">
+
+| 篇 | 主题 | 一句话 |
+|---|---|---|
+| 一 | [30M 概念层](/blog/hands-on-mle-01/) | 预训练、SFT、DPO 是什么，撞墙实录 |
+| 二 | [0.6B 流程层](/blog/hands-on-mle-02/) | 三 LoRA + 编排器，客服能力训齐 |
+| 三 | [4B 判断层](/blog/hands-on-mle-03/) | 微调 vs 检索算总账：是乘积，不是二选一 |
+| 番外 | [术语路标](/blog/hands-on-mle-glossary/) | 14 个词条一次说透，当手册用 |
+| 四 | [生产层](/blog/hands-on-mle-04/) | 上线还差六层，每层一张体检单 |
+| 五 | [深水区层](/blog/hands-on-mle-05/) | 四道深水区的巡检，一副带出处的骨架 |
+
+</div>

@@ -64,31 +64,31 @@ summary: 同一张考卷，五组实验——把「模型规模」和「检索�
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="检索命中率与答题分的单调曲线：RAG 随命中率爬升，flat 恒定不动">
   <rect width="100%" height="100%" fill="#faf9f6"/>
   <!-- 坐标轴 -->
-  <line x1="90" y1="250" x2="660" y2="250" stroke="#334155" stroke-width="1.5"/>
-  <line x1="90" y1="250" x2="90" y2="40" stroke="#334155" stroke-width="1.5"/>
+  <line x1="90" y1="250" x2="660" y2="250" stroke="#44403c" stroke-width="1.5"/>
+  <line x1="90" y1="250" x2="90" y2="40" stroke="#44403c" stroke-width="1.5"/>
   <!-- y 轴刻度 -->
-  <g font-size="11" fill="#64748b">
+  <g font-size="11" fill="#78716c">
     <text x="82" y="254" text-anchor="end">0</text>
     <text x="82" y="184" text-anchor="end">0.5</text>
     <text x="82" y="114" text-anchor="end">1.0</text>
     <text x="82" y="44" text-anchor="end">1.5</text>
   </g>
-  <g stroke="#e2e8f0" stroke-width="1">
+  <g stroke="#e7e5e4" stroke-width="1">
     <line x1="90" y1="180" x2="660" y2="180"/>
     <line x1="90" y1="110" x2="660" y2="110"/>
     <line x1="90" y1="40" x2="660" y2="40"/>
   </g>
   <!-- x 轴标签：四组命中率 -->
-  <g font-size="11" fill="#64748b" text-anchor="middle">
+  <g font-size="11" fill="#78716c" text-anchor="middle">
     <text x="150" y="270">30%</text>
     <text x="270" y="270">47%</text>
     <text x="390" y="270">73%</text>
     <text x="510" y="270">83%</text>
   </g>
-  <text x="375" y="298" font-size="12" fill="#64748b" text-anchor="middle">检索命中率（30% → 47% → 73% → 83%）</text>
+  <text x="375" y="298" font-size="12" fill="#78716c" text-anchor="middle">检索命中率（30% → 47% → 73% → 83%）</text>
   <!-- flat 恒定线 -->
-  <line x1="150" y1="166" x2="510" y2="166" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
-  <g font-size="12" fill="#94a3b8">
+  <line x1="150" y1="166" x2="510" y2="166" stroke="#a8a29e" stroke-width="2" stroke-dasharray="5,4"/>
+  <g font-size="12" fill="#a8a29e">
     <text x="525" y="162">flat</text>
     <text x="525" y="178">恒定 ~0.6</text>
   </g>
@@ -137,25 +137,25 @@ summary: 同一张考卷，五组实验——把「模型规模」和「检索�
   <rect width="100%" height="100%" fill="#faf9f6"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
     <marker id="arr4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
     </marker>
   </defs>
   <!-- 左：向量检索 -->
-  <rect x="50" y="40" width="200" height="86" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="150" y="66" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">向量检索</text>
-  <text x="150" y="88" font-size="12" fill="#64748b" text-anchor="middle">按「意思」找 · 语义配对</text>
+  <rect x="50" y="40" width="200" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="150" y="66" font-size="14" font-weight="600" fill="#44403c" text-anchor="middle">向量检索</text>
+  <text x="150" y="88" font-size="12" fill="#78716c" text-anchor="middle">按「意思」找 · 语义配对</text>
   <text x="150" y="110" font-size="11" fill="#d97706" text-anchor="middle">接得住：孩子闹脾气 → 儿童情绪</text>
   <!-- 右：BM25 -->
-  <rect x="470" y="40" width="200" height="86" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="570" y="66" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">BM25</text>
-  <text x="570" y="88" font-size="12" fill="#64748b" text-anchor="middle">按「字面」找 · 精确匹配</text>
+  <rect x="470" y="40" width="200" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
+  <text x="570" y="66" font-size="14" font-weight="600" fill="#44403c" text-anchor="middle">BM25</text>
+  <text x="570" y="88" font-size="12" fill="#78716c" text-anchor="middle">按「字面」找 · 精确匹配</text>
   <text x="570" y="110" font-size="11" fill="#d97706" text-anchor="middle">接得住：注销 → 注销流程</text>
   <!-- 汇入箭头：折线插入 RRF 框顶，两个接入点分开落位 -->
-  <path d="M 150 126 L 150 158 L 330 158 L 330 172" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr3)"/>
-  <path d="M 570 126 L 570 158 L 390 158 L 390 172" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <path d="M 150 126 L 150 158 L 330 158 L 330 172" fill="none" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <path d="M 570 126 L 570 158 L 390 158 L 390 172" fill="none" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr3)"/>
   <!-- RRF 融合框 -->
   <rect x="270" y="172" width="180" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="360" y="196" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle">RRF 融合</text>
@@ -163,9 +163,9 @@ summary: 同一张考卷，五组实验——把「模型规模」和「检索�
   <!-- 输出箭头 -->
   <line x1="360" y1="228" x2="360" y2="248" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr4)"/>
   <!-- 输出 -->
-  <text x="360" y="272" font-size="12" fill="#334155" text-anchor="middle">融合榜单 top4 —— 命中率 73% → 83%，无需调任何参数</text>
+  <text x="360" y="272" font-size="12" fill="#44403c" text-anchor="middle">融合榜单 top4 —— 命中率 73% → 83%，无需调任何参数</text>
   <!-- 侧注 -->
-  <text x="360" y="30" font-size="11" fill="#94a3b8" text-anchor="middle">两个图书员：一个懂你想要什么，一个记得书名在哪一排</text>
+  <text x="360" y="30" font-size="11" fill="#a8a29e" text-anchor="middle">两个图书员：一个懂你想要什么，一个记得书名在哪一排</text>
 </svg>
 
 融合用的是 RRF（Reciprocal Rank Fusion），听起来玄，做法土：让向量检索和 BM25 各自出一份排名榜单，然后按「倒数排名」给分——在某一路排第 1 的文档得 1/61 分，排第 2 得 1/62，两份榜单的得分相加重新排序。**两路都排前的文档稳居头部，只在一路上榜的也有机会留在名单里**。整个过程没有一个需要手调的权重——这也是它比「给两路打分加权平均」更受欢迎的原因，白捡的性能不欠调参的债。
@@ -200,3 +200,16 @@ summary: 同一张考卷，五组实验——把「模型规模」和「检索�
 按惯例交代投入与分工：所有实验都在这台 MacBook 上跑完，没花一分钱 GPU 账单——4B 量化包 2.26GB，训练最长的一段 25 分钟，评测就是那张 30 题考卷反复重考。代码、调试、排坑依旧全程是 AI 闭环完成的，我的工作还是那三样：立项时把问题问对、跑完时看懂报告、复盘时把关键转折追问一遍——外加把这个系列写给你看。三篇写完，最诚实的总结是：**我没有变成能从零实现 DPO 的人，但变成了能验收 DPO 项目的人**。在 AI 把「打字」的成本打到趋近于零的今天，后者可能才是多数人该练的位置。
 
 系列到这里告一段落。下一站还没想好——可能是把这些模型接进真实产品里折腾，也可能换个题目继续陪跑。想看什么，来信或者评论区说。
+
+<div class="series-list">
+
+| 篇 | 主题 | 一句话 |
+|---|---|---|
+| 一 | [30M 概念层](/blog/hands-on-mle-01/) | 预训练、SFT、DPO 是什么，撞墙实录 |
+| 二 | [0.6B 流程层](/blog/hands-on-mle-02/) | 三 LoRA + 编排器，客服能力训齐 |
+| 三 | [4B 判断层](/blog/hands-on-mle-03/) | 微调 vs 检索算总账：是乘积，不是二选一 |
+| 番外 | [术语路标](/blog/hands-on-mle-glossary/) | 14 个词条一次说透，当手册用 |
+| 四 | [生产层](/blog/hands-on-mle-04/) | 上线还差六层，每层一张体检单 |
+| 五 | [深水区层](/blog/hands-on-mle-05/) | 四道深水区的巡检，一副带出处的骨架 |
+
+</div>

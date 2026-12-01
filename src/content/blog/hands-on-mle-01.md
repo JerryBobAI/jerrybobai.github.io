@@ -26,27 +26,27 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
   <rect width="680" height="300" fill="#faf9f6"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
   </defs>
-  <text x="340" y="52" text-anchor="middle" font-family="serif" font-size="20" fill="#334155">训练循环：GPT 的全部秘密</text>
+  <text x="340" y="52" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">训练循环：GPT 的全部秘密</text>
   <!-- 四节点顺时针：上=语料 右=猜下一词 下=算loss 左=更新参数 -->
   <g font-family="sans-serif">
-    <rect x="255" y="80" width="170" height="44" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="340" y="107" text-anchor="middle" font-size="15" fill="#334155">① 一批语料文本</text>
-    <rect x="470" y="150" width="180" height="44" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="560" y="177" text-anchor="middle" font-size="15" fill="#334155">② 猜下一个词</text>
-    <rect x="255" y="222" width="170" height="44" rx="8" fill="#f0f9f1" stroke="#334155" stroke-width="1.2"/>
-    <text x="340" y="249" text-anchor="middle" font-size="15" fill="#334155">③ 对照答案，算 loss</text>
+    <rect x="255" y="80" width="170" height="44" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="340" y="107" text-anchor="middle" font-size="15" fill="#44403c">① 一批语料文本</text>
+    <rect x="470" y="150" width="180" height="44" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="560" y="177" text-anchor="middle" font-size="15" fill="#44403c">② 猜下一个词</text>
+    <rect x="255" y="222" width="170" height="44" rx="8" fill="#f0f9f1" stroke="#44403c" stroke-width="1.2"/>
+    <text x="340" y="249" text-anchor="middle" font-size="15" fill="#44403c">③ 对照答案，算 loss</text>
     <rect x="16" y="150" width="208" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
     <text x="120" y="177" text-anchor="middle" font-size="14" fill="#92400e" font-weight="bold">④ 把参数往对的方向挪一点</text>
     <!-- 箭头 顺时针 -->
-    <path d="M 425 102 L 558 148" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <path d="M 558 196 L 427 242" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <path d="M 253 242 L 122 196" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <path d="M 122 148 L 253 102" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <text x="340" y="150" text-anchor="middle" font-size="12" fill="#64748b">循环转几十万圈</text>
-    <text x="340" y="170" text-anchor="middle" font-size="12" fill="#64748b">= 训练</text>
+    <path d="M 425 102 L 558 148" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <path d="M 558 196 L 427 242" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <path d="M 253 242 L 122 196" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <path d="M 122 148 L 253 102" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <text x="340" y="150" text-anchor="middle" font-size="12" fill="#78716c">循环转几十万圈</text>
+    <text x="340" y="170" text-anchor="middle" font-size="12" fill="#78716c">= 训练</text>
   </g>
 </svg>
 </div>
@@ -85,19 +85,19 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
   <rect width="680" height="270" fill="#faf9f6"/>
   <defs>
     <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
   </defs>
   <g font-family="sans-serif">
     <!-- 左：冻结的大书 -->
-    <rect x="70" y="60" width="150" height="120" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
-    <rect x="82" y="60" width="10" height="120" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
-    <line x1="110" y1="85" x2="200" y2="85" stroke="#94a3b8" stroke-width="1"/>
-    <line x1="110" y1="105" x2="200" y2="105" stroke="#94a3b8" stroke-width="1"/>
-    <line x1="110" y1="125" x2="200" y2="125" stroke="#94a3b8" stroke-width="1"/>
-    <line x1="110" y1="145" x2="200" y2="145" stroke="#94a3b8" stroke-width="1"/>
-    <text x="145" y="170" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">原模型（冻结）</text>
-    <text x="145" y="205" text-anchor="middle" font-size="12" fill="#64748b">30M 参数，一个都不动 ❄</text>
+    <rect x="70" y="60" width="150" height="120" rx="6" fill="#e7e5e4" stroke="#44403c" stroke-width="1.4"/>
+    <rect x="82" y="60" width="10" height="120" fill="#d6d3cd" stroke="#44403c" stroke-width="1"/>
+    <line x1="110" y1="85" x2="200" y2="85" stroke="#a8a29e" stroke-width="1"/>
+    <line x1="110" y1="105" x2="200" y2="105" stroke="#a8a29e" stroke-width="1"/>
+    <line x1="110" y1="125" x2="200" y2="125" stroke="#a8a29e" stroke-width="1"/>
+    <line x1="110" y1="145" x2="200" y2="145" stroke="#a8a29e" stroke-width="1"/>
+    <text x="145" y="170" text-anchor="middle" font-size="13" fill="#44403c" font-weight="bold">原模型（冻结）</text>
+    <text x="145" y="205" text-anchor="middle" font-size="12" fill="#78716c">30M 参数，一个都不动 ❄</text>
     <!-- 右：便签 -->
     <g transform="rotate(-4 480 90)">
       <rect x="410" y="62" width="150" height="72" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
@@ -105,13 +105,13 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
     </g>
     <text x="485" y="100" text-anchor="middle" font-size="14" fill="#92400e" font-weight="bold">LoRA 补丁</text>
     <text x="485" y="122" text-anchor="middle" font-size="12" fill="#92400e">只训练这一小块</text>
-    <text x="485" y="158" text-anchor="middle" font-size="12" fill="#64748b">参数量约为原模型的百分之几</text>
+    <text x="485" y="158" text-anchor="middle" font-size="12" fill="#78716c">参数量约为原模型的百分之几</text>
     <!-- 下方：叠加生效 -->
-    <path d="M 70 150 L 40 150 L 40 232 L 465 232" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr2)"/>
-    <path d="M 485 166 L 485 232 L 500 232" fill="none" stroke="#64748b" stroke-width="1.3"/>
-    <rect x="505" y="212" width="150" height="40" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="580" y="237" text-anchor="middle" font-size="13" fill="#334155">推理时叠加生效</text>
-    <text x="340" y="34" text-anchor="middle" font-family="serif" font-size="20" fill="#334155">LoRA：印刷好的教材不能改版，但可以贴便签</text>
+    <path d="M 70 150 L 40 150 L 40 232 L 465 232" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr2)"/>
+    <path d="M 485 166 L 485 232 L 500 232" fill="none" stroke="#78716c" stroke-width="1.3"/>
+    <rect x="505" y="212" width="150" height="40" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="580" y="237" text-anchor="middle" font-size="13" fill="#44403c">推理时叠加生效</text>
+    <text x="340" y="34" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">LoRA：印刷好的教材不能改版，但可以贴便签</text>
   </g>
 </svg>
 </div>
@@ -186,3 +186,16 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
 ## 下一篇
 
 30M 的价值是把坑踩完、把概念拆清。但它是练手用的「想法验证机」，真正能干活的模型得换真家伙——下一篇的主角是 Qwen3（阿里巴巴开源的真预训练模型，先验充足），我们给它贴便签：客服政策、情绪安抚、安全护栏三个 LoRA 一次训齐，再把 DPO 那场「53% 到 97%」的翻仗打完整，顺便回答篇 1 留下的问题：**训完之后，怎么客观地知道模型到底学会了没有？**
+
+<div class="series-list">
+
+| 篇 | 主题 | 一句话 |
+|---|---|---|
+| 一 | [30M 概念层](/blog/hands-on-mle-01/) | 预训练、SFT、DPO 是什么，撞墙实录 |
+| 二 | [0.6B 流程层](/blog/hands-on-mle-02/) | 三 LoRA + 编排器，客服能力训齐 |
+| 三 | [4B 判断层](/blog/hands-on-mle-03/) | 微调 vs 检索算总账：是乘积，不是二选一 |
+| 番外 | [术语路标](/blog/hands-on-mle-glossary/) | 14 个词条一次说透，当手册用 |
+| 四 | [生产层](/blog/hands-on-mle-04/) | 上线还差六层，每层一张体检单 |
+| 五 | [深水区层](/blog/hands-on-mle-05/) | 四道深水区的巡检，一副带出处的骨架 |
+
+</div>
