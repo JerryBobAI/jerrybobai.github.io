@@ -2,37 +2,19 @@
   "logs": [
     {
       "id": "001",
-      "window": "2026-11-24 ~ 11-30",
-      "pubDate": "2026-12-01",
-      "anchor": "llm-training-lab 检索收官：hybrid RRF 融合命中率 83%/87%，rag 1.27 全线新高",
-      "commit": "0499928",
-      "pillars": [
-        {
-          "name": "模型边界",
-          "points": [
-            "llm-training-lab：hybrid 检索 RRF 融合收官（83%/87%，rag 1.27 全线新高）",
-            "术语页 19 组卡 21 张 SVG 图像化收官；面试演练页上线（25 题 6 组 + AI 批改）"
-          ],
-          "link": "/blog/hands-on-mle-01/"
-        },
-        {
-          "name": "身体（已出货）",
-          "points": [
-            "die-daily：CrazyGames 提交包 v611 打包送审（预期审 1~2 周）；官网出口链接已切 CG",
-            "死亡卡/通关卡 X 分享按钮上线；开局 JUMP 彩蛋教学；难度螺旋重排三处"
-          ],
-          "link": "/blog/die-daily/"
-        },
-        {
-          "name": "工作流",
-          "points": [
-            "官网三篇长文上线：《上手 MLE》一/二、《我给女儿建了一座声音美术馆》；GoatCounter 统计接入",
-            "本周共 17 个仓库有提交"
-          ],
-          "link": "/blog/voice-gallery/"
-        }
+      "tags": ["die-daily", "官网"],
+      "window": "2026-11-23 ~ 2026-11-29",
+      "date": "2026-12-01",
+      "highlight": "[die-daily](/blog/die-daily/) 走完 CrazyGames 送审：提交包 v611、预览视频横竖两版、商店材料全部备齐送出（预期审 1~2 周）",
+      "shipped": [
+        "[die-daily](/blog/die-daily/)：官网出口链接切到 CrazyGames；补了死亡卡/通关卡 X 分享按钮、开局 JUMP 彩蛋教学、难度螺旋重排三处；verify.sh 单一入口回归检查器",
+        "官网：吟诗、三角钢琴、照片纸飞机三个项目的介绍文章与站内集成上线；文章详情页改宽容器+内嵌目录栏；标签页支持就地过滤和分页；[GoatCounter](https://jerrybob.goatcounter.com/) 统计接入"
       ],
-      "note": "断更判定自这张卡起算：连续两周无运行证据即回炉重议产能假设。"
+      "stats": {
+        "text": "deep-life 收录的 35 个作品里，8 个有实质提交（明细为各仓提交数；另有 5 个只有零星小改）",
+        "items": ["pov-ride-world · 151", "image-studio · 54", "voice-gallery · 49", "jerrybobai.github.io · 29", "xiaozhi · 28", "die-daily · 16", "deep-life · 13", "still-alive · 6"]
+      },
+      "note": "这张卡从今天开始记，先补上周——连续两周拿不出运行证据，就说明这套节奏不成立，得重新想。"
     }
   ]
 }
