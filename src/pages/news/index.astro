@@ -1,0 +1,141 @@
+---
+import { newsItems } from '../../data/news';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
+import { SITE } from '../../config/site';
+
+const categories = [...new Set(newsItems.map((i) => i.category))];
+const domainOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+---
+<BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="精选资讯源：核心重要的站点与内容源，持续补充。">
+  <BackLink href="/" label="返回首页" />
+  <h1 class="mt-4 text-3xl font-bold">资讯</h1>
+  <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>
+
+  {/* 分类过滤 + 排序 */}
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    <div id="cat-filter" class="flex flex-wrap gap-2">
+      <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
+      {categories.map((c) => (
+        <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{c}</button>
+      ))}
+    </div>
+    <label class="ml-auto flex items-center gap-2 text-sm text-slate-500">
+      排序
+      <select id="sort-select" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900">
+        <option value="added-desc">添加时间 新→旧</option>
+        <option value="added-asc">添加时间 旧→新</option>
+        <option value="name-asc">名称 A→Z</option>
+        <option value="cat-asc">按分类</option>
+      </select>
+    </label>
+  </div>
+
+  <ul id="news-list" class="mt-8 grid gap-6 md:grid-cols-2">
+    {newsItems.map((item) => (
+      <li data-cat={item.category} data-name={item.title} data-added={item.addedAt}>
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener"
+          class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70"
+        >
+          {item.cover ? (
+            <div class="overflow-hidden border-b border-slate-200">
+              <img
+                src={item.cover}
+                alt={`${item.title} 站点首屏`}
+                class="aspect-[3/2] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                width={900}
+                height={600}
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-[3/2] flex-col items-center justify-center gap-2 border-b border-slate-200 bg-slate-50">
+              <span class="text-5xl font-bold text-slate-300">{item.title.charAt(0)}</span>
+              <span class="font-mono text-xs text-slate-400">{domainOf(item.url)}</span>
+            </div>
+          )}
+          <div class="flex flex-1 flex-col p-6">
+            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+              {item.addedAt} · {item.category}
+            </p>
+            <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+            <span class="ml-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
+              访问
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p id="news-empty" class="mt-8 hidden text-slate-500">该分类下暂无站点。</p>
+</BaseLayout>
+
+<script>
+  // 分类过滤 + 排序：直接重排 DOM（appendChild 按序移动），显隐由分类过滤决定
+  const list = document.getElementById('news-list')!;
+  const items = [...list.children] as HTMLElement[];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('#cat-filter [data-cat]')];
+  const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
+  const empty = document.getElementById('news-empty')!;
+
+  const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const idleCls = ['border-slate-200', 'text-slate-600', 'hover:border-slate-400', 'hover:text-slate-900'];
+
+  let activeCat = '';
+  let sortKey = 'added-desc';
+
+  // 数组序 = 录入顺序（早→晚），作添加时间的次级键：同天条目按录入先后分方向
+  const entryOrder = new Map(items.map((li, i) => [li, i] as const));
+  const byName = (a: HTMLElement, b: HTMLElement) =>
+    (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'zh');
+  const byAdded = (a: HTMLElement, b: HTMLElement) =>
+    (a.dataset.added ?? '').localeCompare(b.dataset.added ?? '');
+  const comparators: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    'added-desc': (a, b) => byAdded(b, a) || (entryOrder.get(b) ?? 0) - (entryOrder.get(a) ?? 0),
+    'added-asc': (a, b) => byAdded(a, b) || (entryOrder.get(a) ?? 0) - (entryOrder.get(b) ?? 0),
+    'name-asc': byName,
+    'cat-asc': (a, b) =>
+      (a.dataset.cat ?? '').localeCompare(b.dataset.cat ?? '', 'zh') || byName(a, b),
+  };
+
+  function apply() {
+    const visible = items.filter((li) => !activeCat || li.dataset.cat === activeCat);
+    visible.sort(comparators[sortKey]);
+    visible.forEach((li) => list.appendChild(li)); // 按新顺序移动，未选分类的沉底
+    items.forEach((li) => {
+      li.style.display = activeCat && li.dataset.cat !== activeCat ? 'none' : '';
+    });
+    empty.classList.toggle('hidden', visible.length > 0);
+    chips.forEach((chip) => {
+      const active = chip.dataset.cat === activeCat;
+      chip.classList.remove(...activeCls, ...idleCls);
+      chip.classList.add(...(active ? activeCls : idleCls));
+    });
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      activeCat = chip.dataset.cat ?? '';
+      apply();
+    }),
+  );
+  sortSelect.addEventListener('change', () => {
+    sortKey = sortSelect.value;
+    apply();
+  });
+
+  apply();
+</script>
