@@ -294,7 +294,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
   <text x="182" y="155" font-size="11" fill="#44403c">hybrid 检索＋rerank 必选；新鲜度三指标（lag / 命中过期率 / 覆盖缺口）</text>
   <rect x="40" y="178" width="118" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="99" y="201" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">③ 评测双轨</text>
-  <rect x="166" y="178" width="512" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <rect x="166" y="178" width="512" height="36" rx="6" fill="#ffffff" stroke="#d97706"/>
   <text x="182" y="201" font-size="11" fill="#92400e">二元窄 judge＋校准到 P/R 超阈值；模拟用户同样要校准（高频刀口）</text>
   <rect x="40" y="224" width="118" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="99" y="247" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">④ 安全兜底</text>
