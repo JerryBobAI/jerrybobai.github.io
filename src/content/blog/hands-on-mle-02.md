@@ -28,23 +28,23 @@ summary: 评测先行——先造一张 30 题考卷和一个 AI 判卷人，再
   <rect width="680" height="280" fill="#faf9f6"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
   </defs>
-  <text x="340" y="46" text-anchor="middle" font-family="serif" font-size="20" fill="#334155">评测循环：考卷 + AI 判卷</text>
+  <text x="340" y="46" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">评测循环：考卷 + AI 判卷</text>
   <g font-family="sans-serif">
-    <rect x="30" y="90" width="150" height="70" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="105" y="118" text-anchor="middle" font-size="14" fill="#334155">① 30 道真实考题</text>
-    <text x="105" y="140" text-anchor="middle" font-size="12" fill="#64748b">官方口径标准答案</text>
-    <rect x="265" y="90" width="150" height="70" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="340" y="118" text-anchor="middle" font-size="14" fill="#334155">② 模型作答</text>
-    <text x="340" y="140" text-anchor="middle" font-size="12" fill="#64748b">同一份考卷反复考</text>
+    <rect x="30" y="90" width="150" height="70" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="105" y="118" text-anchor="middle" font-size="14" fill="#44403c">① 30 道真实考题</text>
+    <text x="105" y="140" text-anchor="middle" font-size="12" fill="#78716c">官方口径标准答案</text>
+    <rect x="265" y="90" width="150" height="70" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="340" y="118" text-anchor="middle" font-size="14" fill="#44403c">② 模型作答</text>
+    <text x="340" y="140" text-anchor="middle" font-size="12" fill="#78716c">同一份考卷反复考</text>
     <rect x="500" y="90" width="150" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
     <text x="575" y="118" text-anchor="middle" font-size="14" fill="#92400e" font-weight="bold">③ judge 打分 0/1/2</text>
     <text x="575" y="140" text-anchor="middle" font-size="12" fill="#92400e">对照官方答案判卷</text>
-    <path d="M 180 125 L 263 125" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <path d="M 415 125 L 498 125" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-    <text x="340" y="205" text-anchor="middle" font-size="12" fill="#64748b">分数表：改了配方 → 重考一遍 → 分数变化说明一切</text>
+    <path d="M 180 125 L 263 125" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <path d="M 415 125 L 498 125" fill="none" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <text x="340" y="205" text-anchor="middle" font-size="12" fill="#78716c">分数表：改了配方 → 重考一遍 → 分数变化说明一切</text>
   </g>
 </svg>
 </div>
@@ -130,26 +130,26 @@ def dpo_loss(question, good, bad):
 <div style="margin:2rem 0">
 <svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 天平示意：左盘 delta_good 推高，右盘 delta_bad 倒扣，margin 为差值，loss 随偏心程度下降">
   <rect width="680" height="320" fill="#faf9f6"/>
-  <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#334155">DPO 的一笔账：一架天平</text>
+  <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO 的一笔账：一架天平</text>
   <g font-family="sans-serif">
     <!-- 支点与横梁 -->
-    <polygon points="340,108 324,136 356,136" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
-    <rect x="168" y="98" width="344" height="6" rx="3" fill="#334155"/>
+    <polygon points="340,108 324,136 356,136" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+    <rect x="168" y="98" width="344" height="6" rx="3" fill="#44403c"/>
     <!-- 左盘：delta_good -->
-    <line x1="180" y1="104" x2="180" y2="142" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="180" y1="104" x2="180" y2="142" stroke="#78716c" stroke-width="1.3"/>
     <rect x="120" y="142" width="120" height="58" rx="8" fill="#f0f9f1" stroke="#d97706" stroke-width="1.4"/>
     <text x="180" y="166" text-anchor="middle" font-size="15" fill="#92400e" font-weight="bold">Δgood</text>
     <text x="180" y="188" text-anchor="middle" font-size="12" fill="#92400e">好答案更受认可 ↑</text>
     <!-- 右盘：delta_bad -->
-    <line x1="500" y1="104" x2="500" y2="142" stroke="#64748b" stroke-width="1.3"/>
-    <rect x="440" y="142" width="120" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="500" y="166" text-anchor="middle" font-size="15" fill="#334155" font-weight="bold">Δbad</text>
-    <text x="500" y="188" text-anchor="middle" font-size="12" fill="#64748b">坏答案更不受待见 ↓</text>
+    <line x1="500" y1="104" x2="500" y2="142" stroke="#78716c" stroke-width="1.3"/>
+    <rect x="440" y="142" width="120" height="58" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="500" y="166" text-anchor="middle" font-size="15" fill="#44403c" font-weight="bold">Δbad</text>
+    <text x="500" y="188" text-anchor="middle" font-size="12" fill="#78716c">坏答案更不受待见 ↓</text>
     <!-- 中央与底部说明 -->
-    <text x="340" y="176" text-anchor="middle" font-size="14" fill="#334155">margin = Δgood − Δbad</text>
+    <text x="340" y="176" text-anchor="middle" font-size="14" fill="#44403c">margin = Δgood − Δbad</text>
     <text x="340" y="232" text-anchor="middle" font-size="13" fill="#92400e" font-weight="bold">训练目标：把天平往左边压</text>
-    <text x="340" y="258" text-anchor="middle" font-size="12" fill="#64748b">loss = −log σ(margin)：偏心越坚决，loss 越接近 0</text>
-    <text x="340" y="284" text-anchor="middle" font-size="12" fill="#64748b">两个 Δ 都相对 ref（训练前的冻结副本）计量，防止「自己跟自己比」的自欺</text>
+    <text x="340" y="258" text-anchor="middle" font-size="12" fill="#78716c">loss = −log σ(margin)：偏心越坚决，loss 越接近 0</text>
+    <text x="340" y="284" text-anchor="middle" font-size="12" fill="#78716c">两个 Δ 都相对 ref（训练前的冻结副本）计量，防止「自己跟自己比」的自欺</text>
   </g>
 </svg>
 </div>
@@ -178,38 +178,38 @@ def dpo_loss(question, good, bad):
   <rect width="680" height="300" fill="#faf9f6"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
   </defs>
-  <text x="340" y="40" text-anchor="middle" font-family="serif" font-size="20" fill="#334155">DPO：在会说话的脑子里，把答案掰向对的一边</text>
-  <text x="340" y="66" text-anchor="middle" font-size="12" fill="#64748b">同一个问题，模型能生成的三种回答</text>
+  <text x="340" y="40" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO：在会说话的脑子里，把答案掰向对的一边</text>
+  <text x="340" y="66" text-anchor="middle" font-size="12" fill="#78716c">同一个问题，模型能生成的三种回答</text>
   <g font-family="sans-serif">
     <!-- 候选一：chosen -->
-    <rect x="40" y="90" width="180" height="64" rx="8" fill="#f0f9f1" stroke="#334155" stroke-width="1.2"/>
-    <text x="130" y="114" text-anchor="middle" font-size="13" fill="#334155" font-weight="bold">官方口径</text>
-    <text x="130" y="136" text-anchor="middle" font-size="11" fill="#64748b">信息完整、政策准确</text>
+    <rect x="40" y="90" width="180" height="64" rx="8" fill="#f0f9f1" stroke="#44403c" stroke-width="1.2"/>
+    <text x="130" y="114" text-anchor="middle" font-size="13" fill="#44403c" font-weight="bold">官方口径</text>
+    <text x="130" y="136" text-anchor="middle" font-size="11" fill="#78716c">信息完整、政策准确</text>
     <!-- 候选二 -->
-    <rect x="250" y="90" width="180" height="64" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="340" y="114" text-anchor="middle" font-size="13" fill="#334155">打太极腔</text>
-    <text x="340" y="136" text-anchor="middle" font-size="11" fill="#64748b">礼貌但零信息量</text>
+    <rect x="250" y="90" width="180" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="340" y="114" text-anchor="middle" font-size="13" fill="#44403c">打太极腔</text>
+    <text x="340" y="136" text-anchor="middle" font-size="11" fill="#78716c">礼貌但零信息量</text>
     <!-- 候选三 -->
-    <rect x="460" y="90" width="180" height="64" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-    <text x="550" y="114" text-anchor="middle" font-size="13" fill="#334155">幻觉细节</text>
-    <text x="550" y="136" text-anchor="middle" font-size="11" fill="#64748b">一本正经编政策</text>
+    <rect x="460" y="90" width="180" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+    <text x="550" y="114" text-anchor="middle" font-size="13" fill="#44403c">幻觉细节</text>
+    <text x="550" y="136" text-anchor="middle" font-size="11" fill="#78716c">一本正经编政策</text>
     <!-- 柱状：训前（灰）vs 训后（amber），底部对齐 y=222 -->
-    <line x1="40" y1="222" x2="640" y2="222" stroke="#e2e8f0" stroke-width="1"/>
-    <rect x="100" y="192" width="28" height="30" fill="#cbd5e1"/>
+    <line x1="40" y1="222" x2="640" y2="222" stroke="#e7e5e4" stroke-width="1"/>
+    <rect x="100" y="192" width="28" height="30" fill="#d6d3cd"/>
     <rect x="132" y="167" width="28" height="55" fill="#fbbf24"/>
-    <rect x="310" y="182" width="28" height="40" fill="#cbd5e1"/>
+    <rect x="310" y="182" width="28" height="40" fill="#d6d3cd"/>
     <rect x="342" y="204" width="28" height="18" fill="#fbbf24"/>
-    <rect x="520" y="177" width="28" height="45" fill="#cbd5e1"/>
+    <rect x="520" y="177" width="28" height="45" fill="#d6d3cd"/>
     <rect x="552" y="207" width="28" height="15" fill="#fbbf24"/>
     <!-- 图例 -->
-    <rect x="40" y="248" width="12" height="12" fill="#cbd5e1"/>
-    <text x="58" y="258" font-size="12" fill="#64748b">训练前</text>
+    <rect x="40" y="248" width="12" height="12" fill="#d6d3cd"/>
+    <text x="58" y="258" font-size="12" fill="#78716c">训练前</text>
     <rect x="120" y="248" width="12" height="12" fill="#fbbf24"/>
-    <text x="138" y="258" font-size="12" fill="#64748b">训练后</text>
-    <text x="662" y="258" text-anchor="end" font-size="11" fill="#94a3b8">柱高≈模型选中它的倾向</text>
+    <text x="138" y="258" font-size="12" fill="#78716c">训练后</text>
+    <text x="662" y="258" text-anchor="end" font-size="11" fill="#a8a29e">柱高≈模型选中它的倾向</text>
   </g>
 </svg>
 </div>
@@ -225,3 +225,16 @@ DPO 改的是什么？把 DPO 前后的答案放一起看：复读的尾巴消�
 回顾这一篇：先造考卷（30 题 + AI 判卷人），让「学会了没」变成一个可复查的数字；再换上 Qwen3-0.6B，把政策（0.43 分，方向对精度不够）、安抚（510 段真实对话，飞轮第一圈）、护栏（120 对，零样本拦截）三个能力一次训齐，加编排层串成完整客服流；最后手写 DPO 训练循环，把偏好准确率从 53% 推到 97%——**翻盘靠换底座，不换算法**。
 
 但考卷同时暴露了天花板：在这 30 题上，我又给同一个模型配了一套检索系统（RAG，开卷答题）做对照——开卷 0.43 分，闭卷微调也是 0.43 分，**平手**。微调派和检索派谁更强，在 0.6B 这个尺寸上分不出胜负，因为两边都够不着「可用」线。下一篇把底座换成 Qwen3-4B 重跑同一张考卷，再用一张四行矩阵把「模型规模」和「检索质量」两个变量彻底拆开——你会看到一条漂亮的单调曲线，和微调 vs 检索这场争论的定量答案。
+
+<div class="series-list">
+
+| 篇 | 主题 | 一句话 |
+|---|---|---|
+| 一 | [30M 概念层](/blog/hands-on-mle-01/) | 预训练、SFT、DPO 是什么，撞墙实录 |
+| 二 | [0.6B 流程层](/blog/hands-on-mle-02/) | 三 LoRA + 编排器，客服能力训齐 |
+| 三 | [4B 判断层](/blog/hands-on-mle-03/) | 微调 vs 检索算总账：是乘积，不是二选一 |
+| 番外 | [术语路标](/blog/hands-on-mle-glossary/) | 14 个词条一次说透，当手册用 |
+| 四 | [生产层](/blog/hands-on-mle-04/) | 上线还差六层，每层一张体检单 |
+| 五 | [深水区层](/blog/hands-on-mle-05/) | 四道深水区的巡检，一副带出处的骨架 |
+
+</div>

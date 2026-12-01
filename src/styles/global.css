@@ -103,10 +103,10 @@ a {
   margin-bottom: 0.2em;
 }
 
-/* 带走卡：每站收尾一句话结论，淡 amber 实线细边 + 手绘不规则圆角，书签 icon 前缀（markdown 里 <div class="takeaway"> 手工包裹） */
+/* 带走卡：每站收尾一句话结论，淡 amber 实线细边 + 规整圆角，书签 icon 前缀（markdown 里 <div class="takeaway"> 手工包裹） */
 .prose .takeaway {
   border: 1.5px solid #eedcb5;
-  border-radius: 4px 10px 5px 11px / 10px 4px 11px 5px;
+  border-radius: 12px;
   background: #fffbeb;
   padding: 0.55rem 1rem 0.55rem 0.95rem;
   margin: 1.1rem 0;
