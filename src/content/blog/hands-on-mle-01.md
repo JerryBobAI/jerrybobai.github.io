@@ -1,6 +1,6 @@
 ---
 title: 上手 MLE（一）：从零训个 30M 的小模型
-pubDate: 2026-11-30
+pubDate: 2026-11-30T09:00:00
 cover: /covers/blog-hands-on-mle-01.jpg
 figure: turntable
 tags: [MLE, 预训练, LoRA, NanoGPT, 实战]
@@ -199,7 +199,7 @@ LoRA 是微调，不是注入：语气是低维统计模式，小便签推得动
 
 **三、系统性问题，别在错误的层面调参。** 这条是拿四个小时换来的。另一条实验线（用 nanoGPT 框架从零练一个读诗续写的模型）训练到中段，loss 总会突然爬升直到 nan（数值溢出）。我先怀疑学习率，改了；又怀疑 batch 大小，改了；dropout、模型大小、预热步数……五轮全无效。真相是 nanoGPT 在 Apple 芯片上的适配路径走 bf16 精度格式，而这套硬件栈的 bf16 数值实现有 bug——换 fp32 一跑，稳稳收敛，速度只慢 30%。（有趣的是 30M 主线用 fp16 直通反而跑通了：fp16 坏在配套组件，bf16 坏在数值实现，同一块芯片上各埋一个坑。）
 
-<div style="margin:1.5rem 0; padding:1rem 1.25rem; background:#fef3c7; border-left:4px solid #d97706; border-radius:6px; font-size:0.95em">
+<div style="margin:1.5rem 0; padding:1rem 1.25rem; background:#fffbeb; border-left:3px solid #d97706; border-radius:12px; font-size:0.95em">
 <strong>踩坑卡 · loss 中段爬升到 nan</strong><br>
 症状：warmup 结束后 250–500 步，loss 单调爬升、不可逆。<br>
 弯路：lr / batch / dropout / 模型大小 / 预热长度连改五轮，全部无效——因为全在坏掉的精度格式上调。<br>
