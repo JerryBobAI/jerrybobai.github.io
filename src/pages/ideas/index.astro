@@ -1,47 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import BackLink from '../../components/BackLink.astro';
-import { SITE } from '../../config/site';
-import { notDraft, byDateDesc, formatDate } from '../../lib/content';
-
-const entries = (await getCollection('ideas', notDraft)).sort(byDateDesc);
-const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
+// 点子页已并入项目页（「点子」视图开关）；本页仅作旧地址重定向并透传 query
+const fallback = '/projects/?view=ideas';
 ---
-<BaseLayout width="wide" title={`点子 · ${SITE.name}`} description="创业点子库：从种子到验证的全程记录。">
-  {/* 内容 + 右栏 hairline 同容器（同文章详情页模型），右栏收窄正文列宽 */}
-  <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-    <div>
-      <BackLink href="/" label="返回首页" />
-      <h1 class="mt-4 text-3xl font-bold">创业点子</h1>
-      {entries.length === 0 && <p class="mt-6 text-slate-500">点子库整理中，好东西攒够一轮就发。</p>}
-      {STATUS_ORDER.map((status) => {
-        const group = entries.filter((e) => e.data.status === status);
-        if (group.length === 0) return null;
-        return (
-          <section class="mt-8">
-            <h2 class="text-xl font-bold">{status}</h2>
-            <ul class="mt-3 space-y-3">
-              {group.map((e) => (
-                <li>
-                  <span class="font-medium">{e.data.title}</span>
-                  <span class="ml-2 text-sm text-slate-400">{formatDate(e.data.pubDate)}</span>
-                  <p class="mt-1 text-sm text-slate-500">{e.data.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-    </div>
-    <div class="hidden self-start lg:sticky lg:top-28 lg:block">
-      <div id="ideas-figure" aria-hidden="true" class="w-full"></div>
-    </div>
-  </div>
-</BaseLayout>
-
-<script>
-  import { exploded } from '@lucasmarkes/hairline';
-  const el = document.getElementById('ideas-figure');
-  if (el) exploded(el as HTMLElement, { play: true });
-</script>
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>已移动 · 点子</title>
+    <script is:inline>
+      // 同步脚本先于下方 meta refresh 执行；/ideas/?xx=yy → /projects/?xx=yy&view=ideas
+      const p = new URLSearchParams(window.location.search);
+      p.set('view', 'ideas');
+      window.location.replace('/projects/?' + p.toString());
+    </script>
+    <meta http-equiv="refresh" content={`2; url=${fallback}`} />
+  </head>
+  <body>
+    <p style="font-family: system-ui, sans-serif; padding: 2rem">
+      点子视图已并入项目页，<a href={fallback}>点此继续</a>。
+    </p>
+  </body>
+</html>

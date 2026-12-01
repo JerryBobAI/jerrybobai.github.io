@@ -1,0 +1,24 @@
+---
+interface Props {
+  /** 视图键与显示名，第一个为默认视图；选中态类名由各页脚本按 aria-pressed 驱动 */
+  options: { key: string; label: string }[];
+}
+const { options } = Astro.props;
+---
+<div id="view-switch" class="flex shrink-0 rounded-full border border-slate-200 p-0.5 text-sm" role="group" aria-label="视图切换">
+  {options.map((o, i) => (
+    <button
+      type="button"
+      data-view={o.key}
+      aria-pressed={i === 0 ? 'true' : 'false'}
+      class:list={[
+        'rounded-full border px-3 py-1 transition-colors',
+        i === 0
+          ? 'border-slate-900 bg-slate-900 text-white'
+          : 'border-transparent text-slate-600 hover:text-slate-900',
+      ]}
+    >
+      {o.label}
+    </button>
+  ))}
+</div>
