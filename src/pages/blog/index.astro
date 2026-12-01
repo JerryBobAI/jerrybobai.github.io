@@ -2,84 +2,230 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
+import ViewSwitch from '../../components/ViewSwitch.astro';
 import { SITE } from '../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../lib/content';
 
 const posts = (await getCollection('blog', notDraft)).sort(byDateDesc);
+const tagCount = new Map<string, number>();
+for (const post of posts) {
+  for (const t of post.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+}
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 ---
 <BaseLayout width="wide" title={`文章 · ${SITE.name}`} description="观点文章：原创为主，转载注明来源。" alternates={{ zh: '/blog/', en: '/en/blog/' }}>
-  <BackLink href="/" label="返回首页" />
-  <h1 class="mt-4 text-3xl font-bold">文章</h1>
-  {posts.length === 0 && <p class="mt-6 text-slate-500">写作中，敬请期待。</p>}
-  <div id="tag-filter-notice" class="mt-4 hidden items-center gap-2 text-sm text-slate-500">
-    <span>筛选：<strong id="tag-filter-name" class="font-medium text-slate-900"></strong></span>
-    <a href="/blog/" class="rounded-full border border-slate-200 px-2 py-0.5 text-xs hover:border-slate-400 hover:text-slate-900">清除</a>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <BackLink href="/" label="返回首页" />
+    <ViewSwitch options={[{ key: 'posts', label: '文章' }, { key: 'tags', label: '标签' }]} />
   </div>
-  <ul class="mt-8 grid gap-6 md:grid-cols-2">
-    {posts.map((post) => (
-      <li data-tags={post.data.tags.join(' ')}>
-        <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
-          <a href={`/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
-            <span class="sr-only">{post.data.title}</span>
-          </a>
-          {post.data.cover && (
-            <div class="pointer-events-none overflow-hidden border-b border-slate-200">
-              <img
-                src={post.data.cover}
-                alt={`${post.data.title} 封面插图`}
-                class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                loading="lazy"
-                width={900}
-                height={600}
-              />
-            </div>
-          )}
-          <div class="flex flex-1 flex-col p-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
-              {formatDate(post.data.pubDate)} · {post.data.origin}
-            </p>
-            <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
-              {post.data.title}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
-            <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
-              {post.data.tags.map((t) => (
-                <a
-                  href={`/tags/${encodeURIComponent(t)}/`}
-                  class="relative z-10 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900"
-                >#{t}</a>
-              ))}
-              <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
-                阅读
-                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </span>
+  <h1 id="page-title" class="mt-4 text-3xl font-bold">文章</h1>
+
+  {/* —— 文章卡片视图（默认） —— */}
+  <div id="view-posts">
+    {posts.length === 0 && <p class="mt-6 text-slate-500">写作中，敬请期待。</p>}
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {posts.map((post) => (
+        <li data-tags={post.data.tags.join(' ')}>
+          <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+            <a href={`/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
+              <span class="sr-only">{post.data.title}</span>
+            </a>
+            {post.data.cover && (
+              <div class="pointer-events-none overflow-hidden border-b border-slate-200">
+                <img
+                  src={post.data.cover}
+                  alt={`${post.data.title} 封面插图`}
+                  class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  width={900}
+                  height={600}
+                />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col p-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+                {formatDate(post.data.pubDate)} · {post.data.origin}
+              </p>
+              <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
+                {post.data.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
+                {post.data.tags.map((t) => (
+                  <a
+                    href={`/blog/?view=tags&tag=${encodeURIComponent(t)}`}
+                    class="relative z-10 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900"
+                  >#{t}</a>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
+                  阅读
+                  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </div>
             </div>
           </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* —— 标签视图（开关打开；自原标签页并入） —— */}
+  <div id="view-tags" class="hidden">
+    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div>
+        <p id="tag-hint" class="mt-6 text-sm text-slate-500" data-total={posts.length} data-tag-count={tags.length}></p>
+        <div id="tag-cloud" class="mt-6 flex flex-wrap gap-2">
+          <button
+            data-tag=""
+            class="rounded-full border px-3 py-1 text-sm transition-colors"
+          >
+            全部 <span class="text-slate-400">{posts.length}</span>
+          </button>
+          {tags.map(([t, n]) => (
+            <button
+              data-tag={t}
+              class="rounded-full border px-3 py-1 text-sm transition-colors"
+            >
+              #{t} <span class="text-slate-400">{n}</span>
+            </button>
+          ))}
         </div>
-      </li>
-    ))}
-  </ul>
+        <ul id="post-list" class="mt-8 space-y-6">
+          {posts.map((post) => (
+            <li class="border-b pb-6" data-tags={post.data.tags.join('\t')}>
+              <a href={`/blog/${post.id}/`} class="text-xl font-medium hover:underline">{post.data.title}</a>
+              <p class="mt-2 text-sm text-slate-500">
+                {formatDate(post.data.pubDate)}
+                <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs">{post.data.origin}</span>
+                {post.data.tags.map((t) => (
+                  <span class="ml-1 text-xs text-slate-400">#{t}</span>
+                ))}
+              </p>
+              <p class="mt-2 text-slate-600">{post.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <nav id="pager" aria-label="分页" class="mt-8 hidden items-center justify-between text-sm">
+          <button id="pager-prev" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-slate-900">← 上一页</button>
+          <span id="pager-info" class="text-slate-500"></span>
+          <button id="pager-next" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-slate-900">下一页 →</button>
+        </nav>
+      </div>
+      <div class="hidden self-start lg:sticky lg:top-28 lg:block">
+        <div id="tags-figure" aria-hidden="true" class="w-full"></div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
 <script>
-  // 支持 /blog/?tag=xx 客户端过滤（文章页关键词链入）
-  const tag = new URLSearchParams(location.search).get('tag');
-  if (tag) {
-    const items = document.querySelectorAll<HTMLLIElement>('li[data-tags]');
-    let shown = 0;
-    items.forEach((li) => {
-      const hit = (li.dataset.tags ?? '').split(' ').includes(tag);
-      li.style.display = hit ? '' : 'none';
-      if (hit) shown++;
+  import { hub } from '@lucasmarkes/hairline';
+
+  // —— 视图开关：文章卡片 ↔ 标签视图（URL 记态，/blog/?view=tags&tag=xx&page=N） ——
+  const viewPosts = document.getElementById('view-posts')!;
+  const viewTags = document.getElementById('view-tags')!;
+  const switchBtns = [...document.querySelectorAll<HTMLButtonElement>('#view-switch [data-view]')];
+  const titleEl = document.getElementById('page-title')!;
+  const TITLES: Record<string, string> = { posts: '文章', tags: '标签' };
+
+  const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-slate-900'];
+
+  // —— 标签视图：标签云就地过滤 + 前端分页（全量列表已由服务端渲染，这里只做显隐切片） ——
+  const PAGE_SIZE = 10;
+  const list = document.getElementById('post-list')!;
+  const items = [...list.children] as HTMLElement[];
+  const hint = document.getElementById('tag-hint')!;
+  const cloud = document.getElementById('tag-cloud')!;
+  const chips = [...cloud.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+  const pager = document.getElementById('pager')!;
+  const prevBtn = document.getElementById('pager-prev')!;
+  const nextBtn = document.getElementById('pager-next')!;
+  const info = document.getElementById('pager-info')!;
+
+  const chipActiveCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const chipIdleCls = ['border-slate-200', 'text-slate-600', 'hover:border-slate-400', 'hover:text-slate-900'];
+
+  let activeTag = '';
+  let page = 1;
+  let tagsFigureInit = false;
+
+  // URL 初始化（?view=tags 或 ?tag=xx 落地即为标签视图），从文章页标签链接进来即过滤态
+  const params = new URLSearchParams(window.location.search);
+  const urlTag = params.get('tag') ?? '';
+  if (urlTag && chips.some((c) => c.dataset.tag === urlTag)) activeTag = urlTag;
+  page = Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1);
+
+  function apply() {
+    const filtered = items.filter(
+      (li) => !activeTag || (li.dataset.tags ?? '').split('\t').includes(activeTag),
+    );
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    page = Math.min(Math.max(1, page), totalPages);
+
+    items.forEach((li) => (li.style.display = 'none'));
+    filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach((li) => (li.style.display = ''));
+
+    hint.textContent = activeTag
+      ? `#${activeTag} · ${filtered.length} 篇文章（点击「全部」返回所有文章）`
+      : `共 ${hint.dataset.total} 篇文章 · ${hint.dataset.tagCount} 个标签`;
+
+    chips.forEach((chip) => {
+      const active = chip.dataset.tag === activeTag;
+      chip.classList.remove(...chipActiveCls, ...chipIdleCls);
+      chip.classList.add(...(active ? chipActiveCls : chipIdleCls));
     });
-    document.getElementById('tag-filter-name').textContent = `#${tag}`;
-    const notice = document.getElementById('tag-filter-notice');
-    notice.classList.remove('hidden');
-    notice.classList.add('flex');
-    if (shown === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'mt-6 text-slate-500';
-      empty.textContent = `没有标签为 #${tag} 的文章。`;
-      notice.after(empty);
+
+    pager.classList.toggle('hidden', totalPages <= 1);
+    pager.classList.toggle('flex', totalPages > 1);
+    info.textContent = `第 ${page} / ${totalPages} 页`;
+    (prevBtn as HTMLButtonElement).disabled = page <= 1;
+    (nextBtn as HTMLButtonElement).disabled = page >= totalPages;
+
+    const qs = new URLSearchParams();
+    qs.set('view', 'tags');
+    if (activeTag) qs.set('tag', activeTag);
+    if (page > 1) qs.set('page', String(page));
+    history.replaceState(null, '', `/blog/?${qs}`);
+  }
+
+  function setView(view: 'posts' | 'tags', writeUrl: boolean) {
+    const tagsView = view === 'tags';
+    viewPosts.classList.toggle('hidden', tagsView);
+    viewTags.classList.toggle('hidden', !tagsView);
+    titleEl.textContent = TITLES[view];
+    switchBtns.forEach((b) => {
+      const on = b.dataset.view === view;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.remove(...activeCls, ...idleCls);
+      b.classList.add(...(on ? activeCls : idleCls));
+    });
+    if (tagsView) {
+      // hairline 在 display:none 容器里拿不到尺寸，首次切入标签视图才初始化
+      if (!tagsFigureInit) {
+        tagsFigureInit = true;
+        const el = document.getElementById('tags-figure');
+        if (el) hub(el as HTMLElement, { play: true });
+      }
+      if (writeUrl) apply();
+    } else if (writeUrl) {
+      history.replaceState(null, '', '/blog/');
     }
   }
+
+  switchBtns.forEach((b) =>
+    b.addEventListener('click', () => setView(b.dataset.view as 'posts' | 'tags', true)),
+  );
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag ?? '';
+      activeTag = activeTag === tag ? '' : tag; // 再点同一标签取消过滤
+      page = 1;
+      apply();
+    }),
+  );
+  prevBtn.addEventListener('click', () => { page -= 1; apply(); });
+  nextBtn.addEventListener('click', () => { page += 1; apply(); });
+
+  if (params.get('view') === 'tags' || activeTag) setView('tags', true);
 </script>
