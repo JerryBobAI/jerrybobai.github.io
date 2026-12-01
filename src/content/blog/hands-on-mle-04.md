@@ -4,7 +4,7 @@ pubDate: 2026-12-01
 cover: /covers/blog-hands-on-mle-04.jpg
 figure: stack
 tags: [MLE, 生产化, 系统设计, RAG, 实战]
-summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明天推给真实用户，从会话、知识、评测、安全、延迟到数据飞轮，逐层盘点已有什么、还差什么——这也是 ML system design 的答题骨架。
+summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明天推给真实用户，从会话、知识、评测、安全、延迟到数据飞轮，逐层盘点已有什么、还差什么——这也是 ML System Design 的答题骨架。
 ---
 
 
@@ -15,7 +15,7 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 这篇就认真回答这个问题。方法是把视角整个掉个头：前三篇是从模型往外看（怎么把它变强），这篇从生产往里看——**假设明天就把这个 bot 推给真实用户，它会在哪漏水**。我把「实验室考卷」和「线上真实用户」之间的差距拆成六层，每层做一次体检：我的实验里已经有什么、生产还缺什么。六层是：**会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮**。
 
 <svg viewBox="0 0 720 396" role="img" aria-label="六层体检总览：一条用户请求从上往下依次经过会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮六层，前四层实验已搭出骨架，延迟层是本篇新实测，飞轮层已转过半圈，第六层的产出经右侧回流箭头回到第一层">
-  <rect width="720" height="396" fill="#faf9f6"/>
+  <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4d1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
@@ -89,7 +89,7 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 
 
 <svg viewBox="0 0 720 210" role="img" aria-label="同一句追问在两种视角下的命运：单轮视角没有历史，路由失败；会话视角先拼接历史改写成自包含问题，路由正常">
-  <rect width="720" height="210" fill="#faf9f6"/>
+  <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4a1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
@@ -177,7 +177,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <svg viewBox="0 0 720 232" role="img" aria-label="离在线校准散点图：左图七个点沿对角线上扬说明校准成立，右下离群点离线涨在线反而跌，说明考卷出偏；右侧卡片列出改考卷的四个手法">
-  <rect width="720" height="232" fill="#faf9f6"/>
+  <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="70" y="20" font-size="12" fill="#64748b">在线 deflection 变化（百分点）</text>
   <line x1="70" y1="190" x2="390" y2="190" stroke="#94a3b8"/>
   <line x1="70" y1="30" x2="70" y2="190" stroke="#94a3b8"/>
@@ -230,7 +230,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <svg viewBox="0 0 720 216" role="img" aria-label="幻觉审核分层漏斗：全量回答先过机器全审逐断言溯源，约百分之二被标红进入人工终审；左侧虚线表示人工定期抽核机器判定，考核机器审核员本身的准确率">
-  <rect width="720" height="216" fill="#faf9f6"/>
+  <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4b1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
@@ -291,7 +291,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <svg viewBox="0 0 720 186" role="img" aria-label="一条 RAG 请求 2.4 秒的延迟分解堆叠条：检索 320 毫秒、首 token 199 毫秒、生成 1.9 秒，总长落在 3 秒预算线内，生成段占约百分之七十八">
-  <rect width="720" height="186" fill="#faf9f6"/>
+  <rect width="720" height="186" rx="10" fill="#faf9f6"/>
   <text x="70" y="24" font-size="12" fill="#334155">一条 RAG 请求的 2.4 秒（M5 Pro 实测）</text>
   <line x1="70" y1="56" x2="670" y2="56" stroke="#e2e8f0"/>
   <text x="70" y="50" font-size="10" fill="#94a3b8" text-anchor="middle">0</text>
@@ -367,7 +367,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <svg viewBox="0 0 720 168" role="img" aria-label="数据飞轮循环：线上回答产生的标红与转人工对话经人工修订变成训练数据，DPO 训练新 adapter，fuse 合并后灰度上线，回到线上回答，循环往复">
-  <rect width="720" height="168" fill="#faf9f6"/>
+  <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4c1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
@@ -422,7 +422,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   </tbody>
 </table>
 
-写到这里可以坦白这篇真正的用意了。这六层表格，横着看是体检报告，**竖着看就是一道面试题的标准答题顺序**——「设计一个客服 AI 系统」怎么答：先路由（会话怎么管）、再知识（检索层怎么建）、然后评测（怎么证明它好）、安全（出错了怎么办）、延迟成本（资源账怎么算），最后数据飞轮（它怎么越变越好）。市面上 system design 八股的通病是每层都在背概念，而这六层每一层背后都挂着实测数字：路由 0.002ms、BM25 全扫 329ms、生成 90 tok/s、judge 重考 0.60/0.60、DPO 90%→100%。**有数字的架构图，和背出来的架构图，面试官一问就分出来了。**
+写到这里可以坦白这篇真正的用意了。这六层表格，横着看是体检报告，**竖着看就是一道面试题的标准答题顺序**——「设计一个客服 AI 系统」怎么答：先路由（会话怎么管）、再知识（检索层怎么建）、然后评测（怎么证明它好）、安全（出错了怎么办）、延迟成本（资源账怎么算），最后数据飞轮（它怎么越变越好）。市面上 System Design 八股的通病是每层都在背概念，而这六层每一层背后都挂着实测数字：路由 0.002ms、BM25 全扫 329ms、生成 90 tok/s、judge 重考 0.60/0.60、DPO 90%→100%。**有数字的架构图，和背出来的架构图，面试官一问就分出来了。**
 
 篇 3 结尾说过「系列最后一篇」，这话只对了一半——模型能力的故事确实在那篇收了尾，但模型之外还有一个更大的世界。番外把前三篇的术语钉成了路标，这篇把目光从「把模型做对」挪到「把系统做稳」，算是给这个系列补上了最后一个维度。
 
