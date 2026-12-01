@@ -8,7 +8,7 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 ---
 
 
-系列前三篇干的是同一件事：把一个能用的客服模型做出来。篇 1 从零训 30M 撞墙，篇 2 换 0.6B 把三件技能训齐、编排器跑通，篇 3 换 4B 把检索质量抬上去，最终同一张 30 题考卷从 0.43 考到 1.27 分。
+系列前三篇干的是同一件事：把一个能用的客服模型做出来。篇 1 从零训 30M 撞墙，篇 2 换 0.6B 把三件技能训齐、编排器跑通，篇 3 换 4B 把检索质量抬上去，最终同一张 30 题考卷<span class="hl-data">从 0.43 考到 1.27 分</span>。
 
 考到这个分数，很自然会有一个念头：**是不是可以上线了？**
 
@@ -18,41 +18,41 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
   <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4d1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
     <marker id="f4d2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="360" y="24" font-size="12" fill="#64748b" text-anchor="middle">一条用户请求，从上往下过六层体检</text>
-  <rect x="70" y="40" width="580" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="86" y="63" font-size="12" font-weight="600" fill="#334155">① 会话与路由</text>
-  <text x="210" y="63" font-size="11" fill="#64748b">多轮追问怎么分诊？</text>
-  <text x="634" y="63" font-size="11" fill="#94a3b8" text-anchor="end">骨架已有</text>
-  <line x1="360" y1="78" x2="360" y2="96" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4d1)"/>
-  <rect x="70" y="102" width="580" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="86" y="125" font-size="12" font-weight="600" fill="#334155">② 知识运营</text>
-  <text x="210" y="125" font-size="11" fill="#64748b">政策改了怎么办？</text>
-  <text x="634" y="125" font-size="11" fill="#94a3b8" text-anchor="end">骨架已有</text>
-  <line x1="360" y1="140" x2="360" y2="158" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4d1)"/>
-  <rect x="70" y="164" width="580" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="86" y="187" font-size="12" font-weight="600" fill="#334155">③ 评测双轨</text>
-  <text x="210" y="187" font-size="11" fill="#64748b">离线涨了，用户买账吗？</text>
-  <text x="634" y="187" font-size="11" fill="#94a3b8" text-anchor="end">骨架已有</text>
-  <line x1="360" y1="202" x2="360" y2="220" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4d1)"/>
-  <rect x="70" y="226" width="580" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="86" y="249" font-size="12" font-weight="600" fill="#334155">④ 安全兜底</text>
-  <text x="210" y="249" font-size="11" fill="#64748b">答出来的内容可信吗？</text>
-  <text x="634" y="249" font-size="11" fill="#94a3b8" text-anchor="end">骨架已有</text>
-  <line x1="360" y1="264" x2="360" y2="282" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4d1)"/>
+  <text x="360" y="24" font-size="12" fill="#78716c" text-anchor="middle">一条用户请求，从上往下过六层体检</text>
+  <rect x="70" y="40" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="86" y="63" font-size="12" font-weight="600" fill="#44403c">① 会话与路由</text>
+  <text x="210" y="63" font-size="11" fill="#78716c">多轮追问怎么分诊？</text>
+  <text x="634" y="63" font-size="11" fill="#a8a29e" text-anchor="end">骨架已有</text>
+  <line x1="360" y1="78" x2="360" y2="96" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
+  <rect x="70" y="102" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="86" y="125" font-size="12" font-weight="600" fill="#44403c">② 知识运营</text>
+  <text x="210" y="125" font-size="11" fill="#78716c">政策改了怎么办？</text>
+  <text x="634" y="125" font-size="11" fill="#a8a29e" text-anchor="end">骨架已有</text>
+  <line x1="360" y1="140" x2="360" y2="158" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
+  <rect x="70" y="164" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="86" y="187" font-size="12" font-weight="600" fill="#44403c">③ 评测双轨</text>
+  <text x="210" y="187" font-size="11" fill="#78716c">离线涨了，用户买账吗？</text>
+  <text x="634" y="187" font-size="11" fill="#a8a29e" text-anchor="end">骨架已有</text>
+  <line x1="360" y1="202" x2="360" y2="220" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
+  <rect x="70" y="226" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="86" y="249" font-size="12" font-weight="600" fill="#44403c">④ 安全兜底</text>
+  <text x="210" y="249" font-size="11" fill="#78716c">答出来的内容可信吗？</text>
+  <text x="634" y="249" font-size="11" fill="#a8a29e" text-anchor="end">骨架已有</text>
+  <line x1="360" y1="264" x2="360" y2="282" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
   <rect x="70" y="288" width="580" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="86" y="311" font-size="12" font-weight="600" fill="#334155">⑤ 延迟与成本</text>
-  <text x="210" y="311" font-size="11" fill="#64748b">用户肯等几秒？—— 实测 2.4s</text>
+  <text x="86" y="311" font-size="12" font-weight="600" fill="#44403c">⑤ 延迟与成本</text>
+  <text x="210" y="311" font-size="11" fill="#78716c">用户肯等几秒？—— 实测 2.4s</text>
   <text x="634" y="311" font-size="11" fill="#92400e" text-anchor="end">本篇新实测</text>
-  <line x1="360" y1="326" x2="360" y2="344" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4d1)"/>
+  <line x1="360" y1="326" x2="360" y2="344" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
   <rect x="70" y="350" width="580" height="36" rx="6" fill="#ffffff" stroke="#d97706" stroke-dasharray="4,3"/>
-  <text x="86" y="373" font-size="12" font-weight="600" fill="#334155">⑥ 数据飞轮</text>
-  <text x="210" y="373" font-size="11" fill="#64748b">系统怎么越用越强？</text>
+  <text x="86" y="373" font-size="12" font-weight="600" fill="#44403c">⑥ 数据飞轮</text>
+  <text x="210" y="373" font-size="11" fill="#78716c">系统怎么越用越强？</text>
   <text x="634" y="373" font-size="11" fill="#92400e" text-anchor="end">半圈已转</text>
   <path d="M 650 368 L 686 368 L 686 58 L 656 58" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4d2)"/>
   <text x="656" y="30" font-size="11" fill="#92400e" text-anchor="end">新能力上线</text>
@@ -69,7 +69,7 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 
 篇 2 的编排器是这么工作的：每条用户输入进来，先过正则路由器分诊（guardrail 词命中走守卫、情绪词命中走安抚、其余走政策），再把对应的 LoRA 挂载到基座上作答。三条路线全部正确命中，当时很得意。
 
-这次做延迟实测，顺带把路由器的耗时也量了一下：**单次分类 0.002 毫秒**，比任何模型都快几个数量级。但快不等于对——上线第一天它就会栽在一个特别日常的场景上：
+这次做延迟实测，顺带把路由器的耗时也量了一下：<strong><span class="hl-data">单次分类 0.002 毫秒</span></strong>，比任何模型都快几个数量级。但<span class="u-sketch">快不等于对</span>——上线第一天它就会栽在一个特别日常的场景上：
 
 > 用户：入住后想退出，押金怎么退？
 > bot：（正确回答了退出政策）
@@ -87,38 +87,44 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 
 体检结论：**单轮骨架有了，多轮状态管理整层缺失**。这是六层里实验离生产最远的一层——好在补的方向明确：会话状态 + query 改写，都是确定性工程，不是研究问题。
 
+<div class="takeaway">
+
+单轮路由再快也看不见上一轮——会话状态 + query 改写，多轮对话的第一步是确定性工程，不是研究问题。
+
+</div>
+
 
 <svg viewBox="0 0 720 210" role="img" aria-label="同一句追问在两种视角下的命运：单轮视角没有历史，路由失败；会话视角先拼接历史改写成自包含问题，路由正常">
   <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4a1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
     <marker id="f4a2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="60" y="26" font-size="13" font-weight="600" fill="#334155">单轮视角（实验现状）</text>
-  <text x="406" y="26" font-size="13" font-weight="600" fill="#334155">会话视角（生产需要）</text>
-  <line x1="360" y1="40" x2="360" y2="190" stroke="#e2e8f0" stroke-dasharray="4,4"/>
-  <rect x="60" y="40" width="170" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="100" y="57" font-size="12" fill="#334155">那加拿大呢？</text>
-  <line x1="145" y1="66" x2="145" y2="82" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4a1)"/>
-  <text x="156" y="78" font-size="11" fill="#94a3b8">没有上一轮可看</text>
-  <rect x="85" y="84" width="120" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="111" y="101" font-size="12" fill="#334155">正则路由器</text>
-  <line x1="145" y1="110" x2="145" y2="126" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4a1)"/>
+  <text x="60" y="26" font-size="13" font-weight="600" fill="#44403c">单轮视角（实验现状）</text>
+  <text x="406" y="26" font-size="13" font-weight="600" fill="#44403c">会话视角（生产需要）</text>
+  <line x1="360" y1="40" x2="360" y2="190" stroke="#e7e5e4" stroke-dasharray="4,4"/>
+  <rect x="60" y="40" width="170" height="26" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="100" y="57" font-size="12" fill="#44403c">那加拿大呢？</text>
+  <line x1="145" y1="66" x2="145" y2="82" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
+  <text x="156" y="78" font-size="11" fill="#a8a29e">没有上一轮可看</text>
+  <rect x="85" y="84" width="120" height="26" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>
+  <text x="111" y="101" font-size="12" fill="#44403c">正则路由器</text>
+  <line x1="145" y1="110" x2="145" y2="126" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
   <rect x="75" y="128" width="140" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="121" y="145" font-size="12" fill="#92400e">路由失败</text>
-  <text x="75" y="172" font-size="11" fill="#94a3b8">模型也答不出「那」指什么</text>
-  <rect x="406" y="40" width="170" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="446" y="57" font-size="12" fill="#334155">那加拿大呢？</text>
-  <line x1="491" y1="66" x2="491" y2="82" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4a1)"/>
-  <rect x="421" y="84" width="140" height="24" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3"/>
-  <text x="463" y="100" font-size="12" fill="#334155">＋ 对话历史</text>
-  <line x1="491" y1="108" x2="491" y2="122" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4a1)"/>
+  <text x="75" y="172" font-size="11" fill="#a8a29e">模型也答不出「那」指什么</text>
+  <rect x="406" y="40" width="170" height="26" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="446" y="57" font-size="12" fill="#44403c">那加拿大呢？</text>
+  <line x1="491" y1="66" x2="491" y2="82" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
+  <rect x="421" y="84" width="140" height="24" rx="6" fill="#f5f5f4" stroke="#a8a29e" stroke-dasharray="4,3"/>
+  <text x="463" y="100" font-size="12" fill="#44403c">＋ 对话历史</text>
+  <line x1="491" y1="108" x2="491" y2="122" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
   <rect x="431" y="124" width="120" height="26" rx="6" fill="#ffffff" stroke="#d97706"/>
-  <text x="457" y="141" font-size="12" fill="#334155">query 改写</text>
+  <text x="457" y="141" font-size="12" fill="#44403c">query 改写</text>
   <line x1="491" y1="150" x2="491" y2="164" stroke="#d97706" stroke-width="1.2" marker-end="url(#f4a2)"/>
   <rect x="406" y="166" width="190" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="419" y="183" font-size="12" fill="#92400e">加拿大用户想退出，押金怎么退？</text>
@@ -143,17 +149,23 @@ summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明�
 
 </div>
 
-第二个问题更隐蔽：**知识库过期了，怎么知道**？过期不会报警，只会让回答慢慢变错。监控分两层：
+第二个问题更隐蔽：**知识库过期了，怎么知道**？<span class="u-sketch">过期不会报警，只会让回答慢慢变错</span>。监控分两层：
 
 - **库存层**——定期扫描每篇文档的更新时间，统计「本周检索命中的文档里，多少是一年前的旧政策」。比例在涨，说明产品在迭代而知识库没跟上。
 - **缺口层**——把检索分数普遍很低、甚至没命中的线上问题聚成堆。这批「用户老在问、但库里没有」的问题清单，就是知识库该补什么的直接答案。
 
-体检结论：**索引的骨架有了（977 篇、嵌入缓存、双路检索），但「知识是流动的」这层运维意识整段缺失**。实验里它是一潭静水，生产里它是一条要定期清淤的河。
+体检结论：**索引的骨架有了（977 篇、嵌入缓存、双路检索），但「知识是流动的」这层运维意识整段缺失**。实验里它是一潭静水，<span class="u-sketch">生产里它是一条要定期清淤的河</span>。
+
+<div class="takeaway">
+
+知识库是活的：增量重建管「改了就更新」，新鲜度监控管「过期要知道」——缺一件都在给用户喂旧政策。
+
+</div>
 
 
 ## 三、评测双轨：考卷是回归测试，不是用户心声
 
-先说这层实验里最值钱的遗产：30 题考卷 + judge 判分。篇 3 验证过它的复现性——同一份答案独立判两轮，0.60 和 0.60 分毫不差。这意味着它是个**可重复的测量仪器**，而这恰好对应软件工程里的一个成熟概念：**回归测试**。
+先说这层实验里最值钱的遗产：30 题考卷 + judge 判分。篇 3 验证过它的复现性——同一份答案独立判两轮，<span class="hl-data">0.60 和 0.60 分毫不差</span>。这意味着它是个**可重复的测量仪器**，而这恰好对应软件工程里的一个成熟概念：<strong><mark>回归测试</mark></strong>。
 
 以后不管换 adapter、重建索引还是升级基座，跑一遍考卷就知道有没有把原来的能力改坏。生产上这就是 eval CI：每次变更自动触发，分数掉了就拦住不许上线。这一点，实验已经够格了。
 
@@ -173,41 +185,41 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 </div>
 
-而把这俩世界连起来的动作，叫**离在线校准**：每次更新（换 adapter、动索引），同时记录离线分变化和在线指标变化，攒几轮看它们是否同步。
+而把这俩世界连起来的动作，叫<strong><mark>离在线校准</mark></strong>：每次更新（换 adapter、动索引），同时记录离线分变化和在线指标变化，攒几轮看它们是否同步。
 
 
 <svg viewBox="0 0 720 232" role="img" aria-label="离在线校准散点图：左图七个点沿对角线上扬说明校准成立，右下离群点离线涨在线反而跌，说明考卷出偏；右侧卡片列出改考卷的四个手法">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
-  <text x="70" y="20" font-size="12" fill="#64748b">在线 deflection 变化（百分点）</text>
-  <line x1="70" y1="190" x2="390" y2="190" stroke="#94a3b8"/>
-  <line x1="70" y1="30" x2="70" y2="190" stroke="#94a3b8"/>
-  <line x1="70" y1="140" x2="390" y2="140" stroke="#cbd5e1" stroke-dasharray="3,4"/>
-  <text x="62" y="144" font-size="10" fill="#94a3b8" text-anchor="end">0</text>
-  <text x="66" y="204" font-size="10" fill="#94a3b8" text-anchor="end">0</text>
-  <text x="150" y="210" font-size="12" fill="#64748b">离线考卷分变化</text>
-  <line x1="78" y1="122" x2="330" y2="44" stroke="#cbd5e1" stroke-dasharray="5,4"/>
-  <circle cx="110" cy="116" r="3.5" fill="#64748b"/>
-  <circle cx="130" cy="110" r="3.5" fill="#64748b"/>
-  <circle cx="170" cy="95" r="3.5" fill="#64748b"/>
-  <circle cx="190" cy="89" r="3.5" fill="#64748b"/>
-  <circle cx="230" cy="74" r="3.5" fill="#64748b"/>
-  <circle cx="270" cy="56" r="3.5" fill="#64748b"/>
-  <circle cx="310" cy="42" r="3.5" fill="#64748b"/>
+  <text x="70" y="20" font-size="12" fill="#78716c">在线 deflection 变化（百分点）</text>
+  <line x1="70" y1="190" x2="390" y2="190" stroke="#a8a29e"/>
+  <line x1="70" y1="30" x2="70" y2="190" stroke="#a8a29e"/>
+  <line x1="70" y1="140" x2="390" y2="140" stroke="#d6d3cd" stroke-dasharray="3,4"/>
+  <text x="62" y="144" font-size="10" fill="#a8a29e" text-anchor="end">0</text>
+  <text x="66" y="204" font-size="10" fill="#a8a29e" text-anchor="end">0</text>
+  <text x="150" y="210" font-size="12" fill="#78716c">离线考卷分变化</text>
+  <line x1="78" y1="122" x2="330" y2="44" stroke="#d6d3cd" stroke-dasharray="5,4"/>
+  <circle cx="110" cy="116" r="3.5" fill="#78716c"/>
+  <circle cx="130" cy="110" r="3.5" fill="#78716c"/>
+  <circle cx="170" cy="95" r="3.5" fill="#78716c"/>
+  <circle cx="190" cy="89" r="3.5" fill="#78716c"/>
+  <circle cx="230" cy="74" r="3.5" fill="#78716c"/>
+  <circle cx="270" cy="56" r="3.5" fill="#78716c"/>
+  <circle cx="310" cy="42" r="3.5" fill="#78716c"/>
   <circle cx="372" cy="176" r="4.5" fill="#d97706"/>
   <text x="240" y="158" font-size="11" fill="#92400e">离群点：离线涨，</text>
   <text x="240" y="172" font-size="11" fill="#92400e">在线反而跌</text>
   <text x="80" y="60" font-size="11" fill="#15803d">同步上扬 = 校准成立，</text>
   <text x="80" y="74" font-size="11" fill="#15803d">敢只看离线分快速迭代</text>
-  <rect x="415" y="30" width="290" height="192" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="430" y="56" font-size="13" font-weight="600" fill="#334155">校准失败 → 考卷出偏，改卷四手法</text>
-  <text x="430" y="80" font-size="12" font-weight="600" fill="#334155">① 分布对齐</text>
-  <text x="444" y="96" font-size="11" fill="#64748b">按线上真实问题的主题占比配考题</text>
-  <text x="430" y="118" font-size="12" font-weight="600" fill="#334155">② 真题入库</text>
-  <text x="444" y="134" font-size="11" fill="#64748b">每月从线上问题里筛一批脱敏进卷</text>
-  <text x="430" y="156" font-size="12" font-weight="600" fill="#334155">③ 加难度梯度</text>
-  <text x="444" y="172" font-size="11" fill="#64748b">混入含糊问法、错别字、多轮追问</text>
-  <text x="430" y="194" font-size="12" font-weight="600" fill="#334155">④ 留锚点题</text>
-  <text x="444" y="210" font-size="11" fill="#64748b">一部分旧题永不改，新卷才纵向可比</text>
+  <rect x="415" y="30" width="290" height="192" rx="8" fill="#ffffff" stroke="#e7e5e4"/>
+  <text x="430" y="56" font-size="13" font-weight="600" fill="#44403c">校准失败 → 考卷出偏，改卷四手法</text>
+  <text x="430" y="80" font-size="12" font-weight="600" fill="#44403c">① 分布对齐</text>
+  <text x="444" y="96" font-size="11" fill="#78716c">按线上真实问题的主题占比配考题</text>
+  <text x="430" y="118" font-size="12" font-weight="600" fill="#44403c">② 真题入库</text>
+  <text x="444" y="134" font-size="11" fill="#78716c">每月从线上问题里筛一批脱敏进卷</text>
+  <text x="430" y="156" font-size="12" font-weight="600" fill="#44403c">③ 加难度梯度</text>
+  <text x="444" y="172" font-size="11" fill="#78716c">混入含糊问法、错别字、多轮追问</text>
+  <text x="430" y="194" font-size="12" font-weight="600" fill="#44403c">④ 留锚点题</text>
+  <text x="444" y="210" font-size="11" fill="#78716c">一部分旧题永不改，新卷才纵向可比</text>
 </svg>
 
 <p class="fig-note">图：离在线校准。多数更新里两个分数同步上扬，校准成立后敢只跑离线考卷快速迭代；一旦出现离群点（离线涨、在线跌），说明考卷出偏了，按右侧四手法改卷——改卷时留一部分锚点题不动，新旧版本才可比。</p>
@@ -219,11 +231,17 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 体检结论：**离线这半轨已经齐装（考卷 + judge + 复现性验证），在线那半轨和两轨之间的校准循环整段缺失**。缺的原因很简单：没有线上用户就没有在线指标——这层只能等真上线后补，但它的设计可以先想清楚。
 
+<div class="takeaway">
+
+考卷是回归测试，不是用户心声——离在线校准对上了表，离线分数才有预测力。
+
+</div>
+
 ## 四、安全兜底：敢答与不敢答之间
 
 篇 2 的 guardrail LoRA 管住了「不该答的」：隐私索取引导报警、威胁不承诺、站外交易拒绝核实，三类越界全部正确拦截。但上线后马上会遇到另一个方向的问题：**该答的里面，哪些是它其实答不了的？**
 
-篇 3 收官时已经碰到过这个问题的雏形：向量 top4 检索后，30 题里还剩 4 题零分，逐题排查后判定是「知识不在 KB / 题目歧义」的**硬缺**——检索修复到此为止。这其实就是生产策略的原型：**检索置信度低于阈值的请求，不硬答，转人工**。检索分数本身就够当置信度信号用，工程上就是一行 `if`。
+篇 3 收官时已经碰到过这个问题的雏形：向量 top4 检索后，30 题里还剩 4 题零分，逐题排查后判定是「知识不在 KB / 题目歧义」的<strong><mark>硬缺</mark></strong>——检索修复到此为止。这其实就是生产策略的原型：**检索置信度低于阈值的请求，不硬答，转人工**。检索分数本身就够当置信度信号用，工程上就是一行 `if`。
 
 但「敢不敢答」管住了入口，「答出来的内容可不可信」还得有人管——这就是幻觉审核。困难在于规模：上线后每天几千条回答，人工一条条对 KB 原文根本审不过来。生产标准方案是**人机分层**：
 
@@ -233,28 +251,28 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4b1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
     <marker id="f4b3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/>
     </marker>
   </defs>
-  <rect x="90" y="34" width="540" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="250" y="53" font-size="12" fill="#334155">全量线上回答（示意：每天 3000 条）</text>
-  <line x1="360" y1="64" x2="360" y2="80" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4b1)"/>
-  <rect x="90" y="82" width="540" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="170" y="101" font-size="12" fill="#334155">① 机器全审：逐断言溯源 ＋ 检索分低 / 用户点踩信号</text>
-  <text x="618" y="101" font-size="11" fill="#64748b" text-anchor="end">100%，每条几厘钱</text>
-  <line x1="360" y1="112" x2="360" y2="128" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4b1)"/>
+  <rect x="90" y="34" width="540" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="250" y="53" font-size="12" fill="#44403c">全量线上回答（示意：每天 3000 条）</text>
+  <line x1="360" y1="64" x2="360" y2="80" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4b1)"/>
+  <rect x="90" y="82" width="540" height="30" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>
+  <text x="170" y="101" font-size="12" fill="#44403c">① 机器全审：逐断言溯源 ＋ 检索分低 / 用户点踩信号</text>
+  <text x="618" y="101" font-size="11" fill="#78716c" text-anchor="end">100%，每条几厘钱</text>
+  <line x1="360" y1="112" x2="360" y2="128" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4b1)"/>
   <text x="372" y="124" font-size="11" fill="#92400e">标红约 2%</text>
   <rect x="210" y="130" width="300" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="292" y="149" font-size="12" fill="#92400e">② 机器标红（约 60 条 / 天）</text>
   <line x1="360" y1="160" x2="360" y2="176" stroke="#d97706" stroke-width="1.2" marker-end="url(#f4b1)"/>
   <rect x="240" y="178" width="240" height="30" rx="6" fill="#fde68a" stroke="#d97706"/>
   <text x="304" y="197" font-size="12" fill="#92400e">③ 人工终审（每天几十条）</text>
-  <path d="M 240 193 L 150 193 L 150 114" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4b3)"/>
-  <text x="36" y="140" font-size="11" fill="#64748b">人工抽核</text>
-  <text x="36" y="154" font-size="11" fill="#64748b">机器判定</text>
+  <path d="M 240 193 L 150 193 L 150 114" fill="none" stroke="#a8a29e" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4b3)"/>
+  <text x="36" y="140" font-size="11" fill="#78716c">人工抽核</text>
+  <text x="36" y="154" font-size="11" fill="#78716c">机器判定</text>
 </svg>
 
 <p class="fig-note">图：幻觉审核漏斗。机器全审当过滤器，人工只看标红样本；虚线回路是「审核的审核」——人工定期抽核机器判定，漏判率计入质量红线，超标就调审核 prompt 或换更强模型。</p>
@@ -277,6 +295,12 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 体检结论：**「不该答的」这半个安全层已经训出来了（guardrail LoRA），「答不了就交人」的策略原型也有了（4 题硬缺判定），缺的是规模化幻觉审核流水线**——好在它全是工程活，方案如上，没有研究风险。
 
+<div class="takeaway">
+
+机器全审当过滤器、人工只看标红样本——别忘了机器审核员自己也要被考核。
+
+</div>
+
 ## 五、延迟与成本：给 2.4 秒记一笔账
 
 前三篇从来没量过速度——考试不在乎你答多快，生产在乎：用户盯着输入框，肯等的时间是有限的。所以这次专门给整条 RAG 链路跑了延迟实测（M5 Pro、4B 4bit、hybrid top4、977 篇 KB），每个环节单独计时：
@@ -292,25 +316,25 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 <svg viewBox="0 0 720 186" role="img" aria-label="一条 RAG 请求 2.4 秒的延迟分解堆叠条：检索 320 毫秒、首 token 199 毫秒、生成 1.9 秒，总长落在 3 秒预算线内，生成段占约百分之七十八">
   <rect width="720" height="186" rx="10" fill="#faf9f6"/>
-  <text x="70" y="24" font-size="12" fill="#334155">一条 RAG 请求的 2.4 秒（M5 Pro 实测）</text>
-  <line x1="70" y1="56" x2="670" y2="56" stroke="#e2e8f0"/>
-  <text x="70" y="50" font-size="10" fill="#94a3b8" text-anchor="middle">0</text>
-  <text x="270" y="50" font-size="10" fill="#94a3b8" text-anchor="middle">1s</text>
-  <text x="470" y="50" font-size="10" fill="#94a3b8" text-anchor="middle">2s</text>
-  <text x="670" y="50" font-size="10" fill="#94a3b8" text-anchor="middle">3s</text>
-  <rect x="70" y="60" width="64" height="30" fill="#94a3b8"/>
-  <rect x="134" y="60" width="40" height="30" fill="#cbd5e1"/>
+  <text x="70" y="24" font-size="12" fill="#44403c">一条 RAG 请求的 2.4 秒（M5 Pro 实测）</text>
+  <line x1="70" y1="56" x2="670" y2="56" stroke="#e7e5e4"/>
+  <text x="70" y="50" font-size="10" fill="#a8a29e" text-anchor="middle">0</text>
+  <text x="270" y="50" font-size="10" fill="#a8a29e" text-anchor="middle">1s</text>
+  <text x="470" y="50" font-size="10" fill="#a8a29e" text-anchor="middle">2s</text>
+  <text x="670" y="50" font-size="10" fill="#a8a29e" text-anchor="middle">3s</text>
+  <rect x="70" y="60" width="64" height="30" fill="#a8a29e"/>
+  <rect x="134" y="60" width="40" height="30" fill="#d6d3cd"/>
   <rect x="174" y="60" width="383" height="30" fill="#fef3c7" stroke="#d97706"/>
-  <rect x="557" y="60" width="113" height="30" fill="none" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <rect x="557" y="60" width="113" height="30" fill="none" stroke="#d6d3cd" stroke-dasharray="4,3"/>
   <text x="200" y="79" font-size="11" fill="#92400e">生成 173 tok @ 90 tok/s ≈ 1.9s</text>
-  <line x1="102" y1="60" x2="102" y2="42" stroke="#64748b"/>
-  <text x="98" y="38" font-size="11" fill="#64748b" text-anchor="end">检索 320ms</text>
-  <line x1="154" y1="60" x2="154" y2="42" stroke="#64748b"/>
-  <text x="158" y="38" font-size="11" fill="#64748b">首 token 199ms</text>
-  <text x="613" y="79" font-size="11" fill="#94a3b8" text-anchor="middle">余量</text>
-  <text x="70" y="128" font-size="12" fill="#334155">生成占 <tspan font-weight="600">78%</tspan>、检索占 13% —— 想快就得动生成端，优化检索上限只有 0.3 秒</text>
-  <text x="70" y="152" font-size="11" fill="#64748b">BM25 全扫 977 篇要 329ms（教学实现线性扫描）；工程级倒排索引毫秒级，差的只是数据结构</text>
-  <text x="70" y="172" font-size="11" fill="#64748b">2.4s 能进 3s 预算线，但余量只够吸收一次「检索抖动」——所以缓存和流式输出不是优化项，是必需品</text>
+  <line x1="102" y1="60" x2="102" y2="42" stroke="#78716c"/>
+  <text x="98" y="38" font-size="11" fill="#78716c" text-anchor="end">检索 320ms</text>
+  <line x1="154" y1="60" x2="154" y2="42" stroke="#78716c"/>
+  <text x="158" y="38" font-size="11" fill="#78716c">首 token 199ms</text>
+  <text x="613" y="79" font-size="11" fill="#a8a29e" text-anchor="middle">余量</text>
+  <text x="70" y="128" font-size="12" fill="#44403c">生成占 <tspan font-weight="600">78%</tspan>、检索占 13% —— 想快就得动生成端，优化检索上限只有 0.3 秒</text>
+  <text x="70" y="152" font-size="11" fill="#78716c">BM25 全扫 977 篇要 329ms（教学实现线性扫描）；工程级倒排索引毫秒级，差的只是数据结构</text>
+  <text x="70" y="172" font-size="11" fill="#78716c">2.4s 能进 3s 预算线，但余量只够吸收一次「检索抖动」——所以缓存和流式输出不是优化项，是必需品</text>
 </svg>
 
 <p class="fig-note">图：实测延迟账本。2.4 秒落在 3 秒预算线内，但生成占 78%——优化优先级由账本决定，不由直觉决定。</p>
@@ -318,9 +342,9 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 这张账本一画出来，两个故事自己跳出来了。
 
-**第一个故事：BM25 拖了整个检索层的后腿。** hybrid 检索里向量那半只要 2 毫秒，BM25 那半要 329 毫秒——慢 160 倍。原因不神秘：我的 BM25 是教学级实现，每次查询把 977 篇文档**全部线性扫一遍**；工程级的全文检索（Lucene 这类）靠倒排索引，先按词定位到候选文档再算分，毫秒级就能完事。这是「demo 能跑」和「工程能上线」的经典差距——功能一样，性能差一个数量级，差的只是数据结构。
+**第一个故事：BM25 拖了整个检索层的后腿。** hybrid 检索里向量那半只要 2 毫秒，BM25 那半要 329 毫秒——慢 160 倍。原因不神秘：我的 BM25 是教学级实现，每次查询把 977 篇文档**全部线性扫一遍**；工程级的全文检索（Lucene 这类）靠倒排索引，先按词定位到候选文档再算分，毫秒级就能完事。这是「demo 能跑」和「工程能上线」的经典差距——<span class="u-sketch">功能一样，性能差一个数量级，差的只是数据结构</span>。
 
-**第二个故事：优化火力该对准谁，账本说了算。** 生成占整条链路 78%，检索占 13%——就算把检索优化到零，总延迟也只降 0.3 秒；想快，得在生成端下功夫：流式输出（首 token 199ms 后字就开始往外蹦，用户体感快得多）、更小的模型、更高的量化档位。**没有这张账本，凭直觉很容易去优化那个容易优化的，而不是那个真正占大头的。**
+**第二个故事：优化火力该对准谁，账本说了算。** <span class="hl-data">生成占整条链路 78%，检索占 13%</span>——就算把检索优化到零，总延迟也只降 0.3 秒；想快，得在生成端下功夫：流式输出（首 token 199ms 后字就开始往外蹦，用户体感快得多）、更小的模型、更高的量化档位。**没有这张账本，凭直觉很容易去优化那个容易优化的，而不是那个真正占大头的。**
 
 <div class="term-card">
 
@@ -330,10 +354,10 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 </div>
 
-最后一个不得不提的 trade-off：**最准的检索恰好是最慢的**。hybrid（向量+BM25 融合）命中率 83% 全场最高，但被 BM25 拖到 320ms；纯向量 2ms 飞快，命中率低 10 个点。生产上这就是一道选择题：换成工程级 BM25 实现后这个矛盾自然消解；在那之前，延迟敏感的场景可以先走纯向量、牺牲一点命中率的兜底方案。
+最后一个不得不提的 trade-off：**最准的检索恰好是最慢的**。hybrid（向量+BM25 融合）<span class="hl-data">命中率 83% 全场最高</span>，但被 BM25 拖到 320ms；纯向量 2ms 飞快，命中率低 10 个点。生产上这就是一道选择题：换成工程级 BM25 实现后这个矛盾自然消解；在那之前，延迟敏感的场景可以先走纯向量、牺牲一点命中率的兜底方案。
 
 
-生成端之外，还有一招能同时省时间和钱的：**别算第二遍**。客服问题的高度重复是出了名的——「怎么退款」一天可能被问几千次，每次都跑一遍检索+生成纯属浪费。缓存从浅到深三层：
+生成端之外，还有一招能同时省时间和钱的：<strong><mark>别算第二遍</mark></strong>。客服问题的高度重复是出了名的——「怎么退款」一天可能被问几千次，每次都跑一遍检索+生成纯属浪费。缓存从浅到深三层：
 
 | 层 | 做法 | 省掉什么 |
 |---|---|---|
@@ -349,16 +373,22 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 </div>
 
-但缓存有个生产上最致命的暗坑：**失效**。政策改版的第二天，缓存里的旧答案还在给用户背——答错比答慢严重得多。工程解法是给每条缓存打上「依据哪篇文档哪个版本」的标签，文档一更新，相关缓存全部作废。这也是第二节「增量重建」的镜像问题：知识是活的，一切依赖它的中间产物都得跟着活。
+但缓存有个生产上最致命的暗坑：**失效**。政策改版的第二天，缓存里的旧答案还在给用户背——<span class="u-sketch">答错比答慢严重得多</span>。工程解法是给每条缓存打上「依据哪篇文档哪个版本」的标签，文档一更新，相关缓存全部作废。这也是第二节「增量重建」的镜像问题：知识是活的，一切依赖它的中间产物都得跟着活。
 
 体检结论：**延迟数字第一次实测就够到 3 秒预算线的边缘，余量不宽裕；好在优化路径清晰——生成端流式输出、检索换工程实现、高频问题走缓存**。这层和前三层不同：它不缺方案，缺的只是把 demo 实现换成工程实现的工作量。
+
+<div class="takeaway">
+
+优化优先级由账本决定，不由直觉决定——生成占 78%，先动生成端，再谈检索。
+
+</div>
 
 ## 六、数据飞轮：转人工的对话是最贵的资产
 
 
 最后一层最有意思，因为它证明了一件事：**飞轮不是上线之后才启动的，前三篇里它已经转过半圈了。**
 
-回头看安抚 LoRA 是怎么来的：它不是凭空设计的，训练数据是 @AirbnbHelp 的 510 段真实对话——官方账号每天回复咆哮的客户，这些回复本身就是「人工修订信号」。这正是爱彼迎 Agent-in-the-Loop 论文的核心思想：**客服专家日常工作中顺手产生的修订，就是最好的训练数据**，不需要额外标注团队。安抚 LoRA 的泛化效果（英文咆哮 → DM 话术 + 共情开场）证明这条飞轮路线能转。
+回头看安抚 LoRA 是怎么来的：它不是凭空设计的，训练数据是 @AirbnbHelp 的 510 段真实对话——官方账号每天回复咆哮的客户，这些回复本身就是「人工修订信号」。这正是爱彼迎 <mark>Agent-in-the-Loop</mark> 论文的核心思想：**客服专家日常工作中顺手产生的修订，就是最好的训练数据**，不需要额外标注团队。安抚 LoRA 的泛化效果（英文咆哮 → DM 话术 + 共情开场）证明这条飞轮路线能转。
 
 上线之后，这个飞轮会多两个燃料来源，而且都是现在系统性浪费掉的：
 
@@ -370,29 +400,29 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4c1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+      <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
     </marker>
     <marker id="f4c2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
     </marker>
   </defs>
-  <rect x="60" y="40" width="170" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="98" y="59" font-size="12" fill="#334155">① 线上回答</text>
+  <rect x="60" y="40" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="98" y="59" font-size="12" fill="#44403c">① 线上回答</text>
   <rect x="280" y="40" width="190" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="298" y="59" font-size="12" fill="#92400e">② 标红 / 转人工对话</text>
-  <rect x="510" y="40" width="170" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="530" y="59" font-size="12" fill="#334155">③ 人工修订</text>
-  <rect x="510" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="532" y="123" font-size="12" fill="#334155">④ 训练数据（DPO 对）</text>
-  <rect x="280" y="104" width="190" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="296" y="123" font-size="12" fill="#334155">⑤ DPO 训练 90%→100%</text>
-  <rect x="60" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="82" y="123" font-size="12" fill="#334155">⑥ fuse ＋ 灰度上线</text>
-  <line x1="230" y1="55" x2="278" y2="55" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4c1)"/>
-  <line x1="470" y1="55" x2="508" y2="55" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4c1)"/>
-  <line x1="595" y1="70" x2="595" y2="102" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4c1)"/>
-  <line x1="510" y1="119" x2="472" y2="119" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4c1)"/>
-  <line x1="280" y1="119" x2="232" y2="119" stroke="#64748b" stroke-width="1.2" marker-end="url(#f4c1)"/>
+  <rect x="510" y="40" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="530" y="59" font-size="12" fill="#44403c">③ 人工修订</text>
+  <rect x="510" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="532" y="123" font-size="12" fill="#44403c">④ 训练数据（DPO 对）</text>
+  <rect x="280" y="104" width="190" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="296" y="123" font-size="12" fill="#44403c">⑤ DPO 训练 90%→100%</text>
+  <rect x="60" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
+  <text x="82" y="123" font-size="12" fill="#44403c">⑥ fuse ＋ 灰度上线</text>
+  <line x1="230" y1="55" x2="278" y2="55" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4c1)"/>
+  <line x1="470" y1="55" x2="508" y2="55" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4c1)"/>
+  <line x1="595" y1="70" x2="595" y2="102" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4c1)"/>
+  <line x1="510" y1="119" x2="472" y2="119" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4c1)"/>
+  <line x1="280" y1="119" x2="232" y2="119" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4c1)"/>
   <line x1="145" y1="104" x2="145" y2="74" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4c2)"/>
   <text x="158" y="94" font-size="11" fill="#92400e">下一版能力</text>
   <text x="280" y="92" font-size="11" fill="#92400e">全系统最贵的负样本，比合成数据值钱</text>
@@ -401,9 +431,15 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 <p class="fig-note">图：数据飞轮。② 的转人工对话和审核标红是上线后才有的新燃料；③→⑥ 的半圈（修订→数据→DPO→fuse）前三篇已经打通。</p>
 
 
-而「数据 → 能力」那半圈，篇 2、篇 3 也已经打通了：DPO 管线在 4B 上把偏好准确率从 90% 抬到 100%（margin +232.6 → +422.7），fuse 一条命令把 adapter 烧进底座。**数据有了出口，闭环就只差工程上的管线串联**。
+而「数据 → 能力」那半圈，篇 2、篇 3 也已经打通了：DPO 管线在 4B 上把偏好准确率<span class="hl-data">从 90% 抬到 100%</span>（margin +232.6 → +422.7），fuse 一条命令把 adapter 烧进底座。**数据有了出口，闭环就只差工程上的管线串联**。
 
 体检结论：**六层里唯一「实验已经跑通全环」的一层**——数据从哪来（真实对话/修订信号）、怎么用（DPO）、怎么合并回系统（fuse）都有实证。缺的只是线上一环：等真实转人工对话流进来，飞轮就有了自己的燃料。
+
+<div class="takeaway">
+
+转人工的对话是最贵的训练资产——飞轮的燃料，从上线那天才开始充足。
+
+</div>
 
 
 ## 六层体检总表
@@ -428,10 +464,14 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 四篇正传加一篇番外，至此全部交卷：
 
+<div class="series-list">
+
 | 篇 | 主题 | 一句话 |
 |---|---|---|
-| 一 | 30M 概念层 | 预训练、SFT、DPO 是什么，撞墙实录 |
-| 二 | 0.6B 流程层 | 三 LoRA + 编排器，客服能力训齐 |
-| 三 | 4B 判断层 | 微调 vs 检索算总账：是乘积，不是二选一 |
-| 番外 | 术语路标 | 14 个词条一次说透，当手册用 |
-| 四 | 生产层 | 上线还差六层，每层一张体检单 |
+| 一 | [30M 概念层](/blog/hands-on-mle-01/) | 预训练、SFT、DPO 是什么，撞墙实录 |
+| 二 | [0.6B 流程层](/blog/hands-on-mle-02/) | 三 LoRA + 编排器，客服能力训齐 |
+| 三 | [4B 判断层](/blog/hands-on-mle-03/) | 微调 vs 检索算总账：是乘积，不是二选一 |
+| 番外 | [术语路标](/blog/hands-on-mle-glossary/) | 14 个词条一次说透，当手册用 |
+| 四 | [生产层](/blog/hands-on-mle-04/) | 上线还差六层，每层一张体检单 |
+
+</div>
