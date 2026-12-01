@@ -121,7 +121,7 @@ summary: 篇 5 借了别人的地图，这篇全动手——judge 双盲校准�
 
 ## 实验四：失败 case 不是垃圾，是矿
 
-前三组实验都在「测」，最后一组把评测变成闭环：把 v1 全量报告里四道 0 分题，同模式换锚点改写成 4 道变体题（参考答案全部单源摘自真实 KB 文档），重跑。读数：变体均分 <span class="hl-data">1.50</span> vs 源题 <span class="hl-data">0.25</span>——但 1.50 内部是两种完全不同的故事：
+前三组实验都在「测」，最后一组把评测变成闭环：把 v1 全量报告里四道 0 分题，同模式换锚点改写成 4 道变体题（编号 v2a–d，参考答案全部单源摘自真实 KB 文档），重跑。读数：变体均分 <span class="hl-data">1.50</span> vs 源题 <span class="hl-data">0.25</span>——但 1.50 内部是两种完全不同的故事：
 
 <svg viewBox="0 0 720 250" role="img" aria-label="失败 trace 飞轮：v1 失败 case 改写变体题，重跑后分流为可修失败（检索措辞敏感，0 到 2）与结构性失败（KB 硬缺，复现），新样本回流进回归集 v2">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
@@ -137,15 +137,15 @@ summary: 篇 5 借了别人的地图，这篇全动手——judge 双盲校准�
   <text x="590" y="98" font-size="10" fill="#78716c" text-anchor="middle">失败是模式级还是偶然</text>
   <rect x="110" y="140" width="240" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
   <text x="230" y="164" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">可修：检索措辞敏感</text>
-  <text x="230" y="182" font-size="10" fill="#92400e" text-anchor="middle">v2b / v2d 从 0 → 2</text>
+  <text x="230" y="182" font-size="10" fill="#92400e" text-anchor="middle">2 道换措辞后 0 → 2，1 道 0 → 1</text>
   <rect x="390" y="140" width="240" height="56" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="510" y="164" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">结构性：KB 硬缺</text>
-  <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">v2c 复现，只能补知识</text>
+  <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">1 道命中文档仍答错，只能补知识</text>
   <text x="360" y="226" font-size="10.5" fill="#78716c" text-anchor="middle">变体题连来源追踪链进回归集 v2（34 题）——守住每一条失败线</text>
 </svg>
 
-- **v2b 和 v2d 从 0 → 2**：换措辞后检索命中了正确文档，答案立刻满分——源题的失败定性为「<mark>检索措辞敏感</mark>」，可修：知识在 KB，只是 v1 的问法把它带偏了。
-- **v2c 结构性复现失败**：命中了月租政策文档、模型甚至引用了正确的规则文本，但结论组合成「剩余天数房费」（规则是更改后 30 天）——「<mark>KB 硬缺型</mark>」失败在变体上怎么问都失败，只能补知识。
+- **两道换措辞后 0 → 2**（v2b、v2d）：换措辞后检索命中了正确文档，答案立刻满分——源题的失败定性为「<mark>检索措辞敏感</mark>」，可修：知识在 KB，只是 v1 的问法把它带偏了。
+- **一道结构性复现**（v2c）：命中了月租政策文档、模型甚至引用了正确的规则文本，但结论组合成「剩余天数房费」（规则是更改后 30 天）——「<mark>KB 硬缺型</mark>」失败在变体上怎么问都失败，只能补知识。
 
 飞轮的真正产出是一条**失败分类学**：可修的失败（检索层）与结构性失败（KB 层）——变体集是区分二者的最低成本探针。4 道变体题连同来源追踪链进了回归集 v2（34 题）：v1 测出失败 → 失败 case 改写变体 → 变体守住这条失败线，未来任何「检索改进」如果让 v2c 从 1 变 2，要么 KB 补了文档，要么模型在编造——变体题提供了哨兵。
 
