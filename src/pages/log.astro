@@ -5,41 +5,121 @@ import { SITE } from '../config/site';
 import logs from '../data/weekly-logs.json';
 
 // 造物志：公司运行日志，独立于博客文章流/标签/RSS——只有本页可见。
-// 每周一张卡（数据在 src/data/weekly-logs.json，日志卡脚本 v1 只追加此文件）。
+// 每周一张卡：固定骨架=本周主打/本周交付/数字，其余条目按需（extras）。
+// 数据在 src/data/weekly-logs.json，日志卡脚本 v1 只追加此文件。
+// 右栏=hairline 图 + 时间索引（对齐 tags/[tag].astro 的双栏模型）；卡面 tags 支持页内过滤。
 const entries = logs.logs;
+const allTags = [...new Set(entries.flatMap((log) => log.tags ?? []))];
+
+// 卡面文本支持 markdown 内联链接 [文本](路径)；先转义 HTML 再替换，数据源是站内 JSON
+function renderInline(text: string): string {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline decoration-slate-300 underline-offset-2 hover:text-slate-900">$1</a>');
+}
 ---
 
-<BaseLayout width="wide" title={`造物志 · ${SITE.name}`} description={`我用代码造一切——公司运行日志。每周一张卡：模型边界、已出货、工作流。只交运行证据，不发观点填充。共 ${entries.length} 张。`}>
-  <div>
-    <BackLink href="/" label="返回首页" />
-    <h1 class="mt-4 text-3xl font-bold">造物志</h1>
-    <p class="mt-2 text-sm text-slate-500">
-      我用代码造一切——公司运行日志。每周一张卡：模型边界 / 已出货 / 工作流，只交运行证据，不发观点填充。共 {entries.length} 张。
-    </p>
+<BaseLayout width="wide" title={`造物志 · ${SITE.name}`} description={`我用代码造一切——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 ${entries.length} 张。`}>
+  <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div>
+      <BackLink href="/" label="返回首页" />
+      <h1 class="mt-4 text-3xl font-bold">造物志</h1>
+      <p class="mt-2 text-sm text-slate-500">
+        我用代码造一切。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 {entries.length} 张。
+      </p>
 
-    <ul class="mt-8 space-y-10">
-      {entries.map((log) => (
-        <li>
-          <div class="flex items-baseline gap-3">
-            <h2 class="text-xl font-medium">#{log.id}</h2>
-            <span class="text-sm text-slate-500">{log.window}</span>
-            <span class="ml-auto text-xs text-slate-400">{log.pubDate}</span>
-          </div>
-          <div class="mt-3 rounded-md border-l-2 border-slate-300 bg-slate-50 px-5 py-4 text-[0.95em] leading-relaxed">
-            <p><strong>锚点</strong> · {log.anchor}</p>
-            <p class="mt-1 text-xs text-slate-500">receipt commit <code>{log.commit}</code></p>
-            {log.pillars.map((p) => (
-              <p class="mt-3">
-                <strong>{p.name}</strong>：{p.points.map((line, i) => (
-                  <>{i > 0 && <br />}{line}</>
-                ))}
-                {p.link && <a href={p.link} class="ml-2 whitespace-nowrap text-xs text-slate-500 underline decoration-slate-300 hover:text-slate-900">详见 →</a>}
-              </p>
+      {allTags.length > 0 && (
+        <div id="log-tags" class="mt-5 flex flex-wrap gap-2">
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              data-tagchip={tag}
+              class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 data-[active]:border-slate-900 data-[active]:bg-slate-900 data-[active]:text-white"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <ul id="log-list" class="mt-8 space-y-10">
+        {entries.map((log) => (
+          <li id={`log-${log.id}`} data-logcard data-logtags={(log.tags ?? []).join(',')}>
+            <div class="flex items-baseline gap-3">
+              <h2 class="text-xl font-medium">#{log.id}</h2>
+              <span class="text-sm text-slate-500">{log.window}</span>
+              <span class="ml-auto text-xs text-slate-400">{log.date}</span>
+            </div>
+            <div class="mt-3 rounded-md border-l-2 border-slate-300 bg-slate-50 px-5 py-4 text-[0.95em] leading-relaxed">
+              <p><strong>主打</strong> · <span set:html={renderInline(log.highlight)} /></p>
+              {log.shipped && log.shipped.length > 0 && (
+                <div class="mt-4">
+                  <p class="font-medium">交付</p>
+                  <ul class="mt-1 space-y-1">
+                    {log.shipped.map((item) => (
+                      <li class="text-slate-700"><Fragment set:html={renderInline(item)} /></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {log.extras && log.extras.length > 0 && (
+                <div class="mt-4">
+                  {log.extras.map((e) => <p><strong>{e.label}</strong> · <span set:html={renderInline(e.text)} /></p>)}
+                </div>
+              )}
+              {log.stats && (
+                <div class="mt-4">
+                  <p><strong>数字</strong> · {log.stats.text}</p>
+                  {log.stats.items && <p class="mt-1 text-xs text-slate-500">{log.stats.items.join(" · ")}</p>}
+                </div>
+              )}
+              {log.note && <p class="mt-3 text-xs text-slate-500">{log.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="hidden self-start lg:sticky lg:top-28 lg:block">
+      <div id="log-figure" aria-hidden="true" class="w-full"></div>
+      {entries.length > 1 && (
+        <nav class="mt-6 border-t border-slate-200 pt-4">
+          <p class="text-xs font-medium text-slate-400">索引</p>
+          <ul class="mt-2 space-y-1.5">
+            {entries.map((log) => (
+              <li>
+                <a href={`#log-${log.id}`} class="text-sm text-slate-500 hover:text-slate-900">
+                  #{log.id} <span class="ml-1 text-xs text-slate-400">{log.date}</span>
+                </a>
+              </li>
             ))}
-            {log.note && <p class="mt-3 text-xs text-slate-500">{log.note}</p>}
-          </div>
-        </li>
-      ))}
-    </ul>
+          </ul>
+        </nav>
+      )}
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  import { stack } from '@lucasmarkes/hairline';
+
+  const fig = document.getElementById('log-figure');
+  if (fig) stack(fig as HTMLElement, { play: true });
+
+  // 标签过滤：点 chip 只显示含该标签的卡，再点取消；与右栏索引无关
+  const chips = Array.from(document.querySelectorAll<HTMLElement>('[data-tagchip]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-logcard]'));
+  let active: string | null = null;
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      active = active === chip.dataset.tagchip ? null : (chip.dataset.tagchip ?? null);
+      for (const c of chips) {
+        const on = c.dataset.tagchip === active;
+        if (on) c.setAttribute('data-active', ''); else c.removeAttribute('data-active');
+      }
+      for (const card of cards) {
+        const tags = (card.dataset.logtags ?? '').split(',');
+        card.hidden = active !== null && !tags.includes(active);
+      }
+    });
+  }
+</script>
