@@ -8,9 +8,9 @@ a {
 
 /* 术语篇词条卡片：每个词条的四件套段落包进圆角描边框（markdown 里 <div class="term-card"> 手工包裹） */
 .prose .term-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e5e4;
   border-radius: 12px;
-  background: #ffffff;
+  background: #faf9f6;
   padding: 0.5rem 1.25rem;
   margin: 1.25rem 0;
 }
@@ -31,22 +31,156 @@ a {
 /* 图注：SVG 下方说明文字，小一号淡灰，与图保持呼吸间距（markdown 里 <p class="fig-note"> 手工包裹） */
 .prose .fig-note {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: #78716c;
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
-/* 六层体检总表：表头淡底，「还差的」列 amber 缺口语（markdown 里 <table class="check-table"> 手工包裹） */
+/* 六层体检总表：表头淡 stone 底，「还差的」列 amber 缺口语（markdown 里 <table class="check-table"> 手工包裹） */
 .prose .check-table thead th {
-  background: #f1f5f9;
-  color: #334155;
+  background: #f5f5f4;
+  color: #44403c;
 }
 .prose .check-table tbody td:first-child {
   font-weight: 600;
-  color: #334155;
+  color: #44403c;
 }
 .prose .check-table tbody td:last-child {
   background: #fffbeb;
   color: #b45309;
+}
+
+/* 荧光笔高亮（借 looseleaf 手法：半透明黄 + 不规则圆角 + 换行 clone；markdown 里 <mark> 直接包裹关键词） */
+.prose mark {
+  background: color-mix(in srgb, #f8dc4c 55%, transparent);
+  color: inherit;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  border-radius: 3px 8px 4px 9px / 8px 3px 9px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 数据荧光：专标「公司+数字」组合的淡橘底，语义上呼应 SVG 图的 amber 数据行（markdown 里 <span class="hl-data"> 手工包裹） */
+.prose .hl-data {
+  background: color-mix(in srgb, #df6b3c 20%, transparent);
+  color: inherit;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  border-radius: 8px 4px 9px 3px / 3px 9px 4px 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 手绘划线关键句：amber 铅笔线平铺文字底部，波浪抖动模拟手绘（markdown 里 <span class="u-sketch"> 手工包裹） */
+.prose .u-sketch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23d97706' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: auto 0.32em;
+  padding-bottom: 0.18em;
+}
+
+/* 对话块：去中文伪斜体与伪引号，纸底卡片+铅笔框，说话人更醒目（文章里 > 引用块即对话） */
+.prose blockquote {
+  font-style: normal;
+  font-weight: 400;
+  color: #44403c;
+  border-left: 3px solid #d6d3cd;
+  border-radius: 0 8px 8px 0;
+  background: #f5f5f4;
+  padding: 0.55rem 1rem;
+  margin: 1rem 0;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+.prose blockquote p:first-child {
+  margin-top: 0.2em;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0.2em;
+}
+
+/* 带走卡：每站收尾一句话结论，淡 amber 实线细边 + 手绘不规则圆角，书签 icon 前缀（markdown 里 <div class="takeaway"> 手工包裹） */
+.prose .takeaway {
+  border: 1.5px solid #eedcb5;
+  border-radius: 4px 10px 5px 11px / 10px 4px 11px 5px;
+  background: #fffbeb;
+  padding: 0.55rem 1rem 0.55rem 0.95rem;
+  margin: 1.1rem 0;
+  font-size: 0.9375rem;
+  color: #44403c;
+}
+.prose .takeaway p:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.45em;
+  vertical-align: -0.14em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.prose .takeaway p {
+  margin: 0;
+}
+
+/* 出处列表：文末参考链接，小半号退灰、下划线弱化，hover 恢复（markdown 里 <div class="ref-list"> 手工包裹） */
+.prose .ref-list {
+  font-size: 0.875rem;
+  color: #78716c;
+}
+.prose .ref-list a {
+  color: #78716c;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #d6d3cd;
+  text-underline-offset: 3px;
+}
+.prose .ref-list a:hover {
+  color: #44403c;
+  text-decoration-color: #a8a29e;
+}
+
+/* 系列坐标：文末五篇导航纸卡，暖纸底+铅笔边+圆润大圆角，内嵌三列表格（markdown 里 <div class="series-list"> 手工包裹） */
+.prose .series-list {
+  border: 1.5px solid #e7e5e4;
+  border-radius: 12px;
+  background: #faf9f6;
+  padding: 0.35rem 1rem;
+  margin: 1.1rem 0;
+}
+.prose .series-list table {
+  margin: 0;
+  font-size: 0.9375rem;
+  width: 100%;
+}
+.prose .series-list th,
+.prose .series-list td {
+  padding: 0.45rem 0.75rem 0.45rem 0;
+}
+.prose .series-list thead th {
+  color: #78716c;
+  border-bottom: 1.5px solid #e7e5e4;
+}
+.prose .series-list tbody td {
+  border-bottom: 1px solid #f0eeea;
+  color: #57534e;
+}
+.prose .series-list tbody tr:last-child td {
+  border-bottom: none;
+}
+.prose .series-list td:first-child {
+  color: #78716c;
+  white-space: nowrap;
+}
+.prose .series-list a {
+  color: #44403c;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #d6d3cd;
+  text-underline-offset: 3px;
+}
+.prose .series-list a:hover {
+  color: #d97706;
 }
 
