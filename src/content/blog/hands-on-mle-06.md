@@ -1,6 +1,6 @@
 ---
 title: 上手 MLE（六）：把别人的数字，变成自己的数字
-pubDate: 2026-12-01T21:00:00
+pubDate: 2026-12-02T09:00:00
 cover: /covers/blog-hands-on-mle-06.jpg
 figure: cabinet
 tags: [MLE, 生产化, 评测, RAG, 实战]
