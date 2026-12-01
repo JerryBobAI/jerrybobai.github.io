@@ -14,7 +14,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 番外补这个缺口。还是按三站顺序走（概念 → 流程 → 判断），但这次每个术语给足四样东西：**白话一句话、它在三篇里的登场故事、一个好记的类比、一个常见误解**。当回顾地图用，也可以当速查手册用。
 
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="三站路线图：30M 概念层、0.6B 流程层、4B 判断层">
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="gm1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
@@ -79,7 +79,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 </div>
 
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="阶段与手段正交：纵轴 SFT 与对齐，横轴全参数与 LoRA，四格填我们的四个实验">
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 轴标签 -->
   <text x="90" y="40" font-size="13" font-weight="600" fill="#44403c">阶段（练什么）</text>
   <text x="360" y="284" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">手段（动多少参数）</text>
@@ -126,7 +126,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
     <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm7a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <path d="M 108 150 L 130 150" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
   <path d="M 130 150 L 130 95 L 180 95" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm7)"/>
   <path d="M 130 150 L 130 220 L 180 220" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm7a)"/>
@@ -192,7 +192,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <defs>
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="210" y="56" font-size="13" font-weight="600" fill="#78716c" text-anchor="middle">训练前 · margin +150</text>
   <line x1="210" y1="110" x2="210" y2="160" stroke="#44403c" stroke-width="2"/>
   <line x1="160" y1="160" x2="260" y2="160" stroke="#44403c" stroke-width="3"/>
@@ -277,7 +277,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <defs>
     <marker id="gm4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <path d="M 360 52 L 360 80" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
   <path d="M 300 132 L 300 160 L 130 160 L 130 196" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
   <path d="M 360 132 L 360 196" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm4)"/>
@@ -341,7 +341,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
     <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm3a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 箭头（先画，压在框后面） -->
   <path d="M 136 150 L 176 150 L 176 82 L 210 82" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm3)"/>
   <path d="M 176 150 L 176 210 L 210 210" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm3a)"/>
@@ -388,7 +388,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 </div>
 
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="命中率与 RAG 得分联动：BM25 top2 30%、BM25 top4 47%、向量 top4 73%、hybrid top4 83%，RAG 得分 0.63 到 1.27 同步爬升">
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">命中率</text>
   <text x="640" y="28" font-size="12" font-weight="600" fill="#44403c" text-anchor="end">RAG 得分</text>
   <line x1="90" y1="40" x2="90" y2="250" stroke="#d6d3cd" stroke-width="1"/>
@@ -450,7 +450,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
     <marker id="gm5b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <path d="M 113 80 L 113 114" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm5b)"/>
   <path d="M 113 162 L 113 196" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm5b)"/>
   <path d="M 198 216 L 240 216" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm5)"/>
@@ -508,7 +508,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <defs>
     <marker id="gm6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
-  <rect width="100%" height="100%" fill="#faf9f6"/>
+  <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <path d="M 240 95 L 340 95 L 340 130 L 440 130" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm6)"/>
   <path d="M 240 239 L 340 239 L 340 190 L 440 190" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm6)"/>
   <text x="340" y="165" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">1/(60+名次)，相加后重排</text>
