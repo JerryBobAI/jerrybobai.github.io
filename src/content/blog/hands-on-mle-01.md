@@ -112,7 +112,7 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
     <text x="145" y="205" text-anchor="middle" font-size="12" fill="#78716c">30M 参数，一个都不动 ❄</text>
     <!-- 右：便签 -->
     <g transform="rotate(-4 480 90)">
-      <rect x="410" y="62" width="150" height="72" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="410" y="62" width="150" height="72" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
       <path d="M 540 62 L 560 42 L 560 82 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
     </g>
     <text x="485" y="100" text-anchor="middle" font-size="14" fill="#92400e" font-weight="bold">LoRA 补丁</text>

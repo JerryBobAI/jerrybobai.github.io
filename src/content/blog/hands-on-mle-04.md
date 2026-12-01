@@ -324,8 +324,8 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <text x="670" y="50" font-size="10" fill="#a8a29e" text-anchor="middle">3s</text>
   <rect x="70" y="60" width="64" height="30" fill="#a8a29e"/>
   <rect x="134" y="60" width="40" height="30" fill="#d6d3cd"/>
-  <rect x="174" y="60" width="383" height="30" fill="#fef3c7" stroke="#d97706"/>
-  <rect x="557" y="60" width="113" height="30" fill="none" stroke="#d6d3cd" stroke-dasharray="4,3"/>
+  <rect x="174" y="60" width="383" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <rect x="557" y="60" width="113" height="30" rx="4" fill="none" stroke="#d6d3cd" stroke-dasharray="4,3"/>
   <text x="200" y="79" font-size="11" fill="#92400e">生成 173 tok @ 90 tok/s ≈ 1.9s</text>
   <line x1="102" y1="60" x2="102" y2="42" stroke="#78716c"/>
   <text x="98" y="38" font-size="11" fill="#78716c" text-anchor="end">检索 320ms</text>
