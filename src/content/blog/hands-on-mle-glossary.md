@@ -524,7 +524,7 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="150" y="278" font-size="12" fill="#78716c" text-anchor="middle">3. 文章 D</text>
   <rect x="440" y="95" width="220" height="130" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="550" y="119" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">RRF 融合榜</text>
-  <rect x="448" y="131" width="204" height="24" rx="4" fill="#fef3c7"/>
+  <rect x="448" y="131" width="204" height="24" rx="8" fill="#fef3c7"/>
   <text x="458" y="147" font-size="12" font-weight="600" fill="#92400e">1. 文章 C</text>
   <text x="644" y="147" font-size="12" font-weight="600" fill="#92400e" text-anchor="end">0.0323</text>
   <text x="458" y="173" font-size="12" fill="#78716c">2. 文章 A</text>
