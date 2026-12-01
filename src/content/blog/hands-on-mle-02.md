@@ -1,6 +1,6 @@
 ---
 title: 上手 MLE（二）：换上真模型，把客服能力训齐
-pubDate: 2026-11-30
+pubDate: 2026-11-30T09:01:00
 cover: /covers/blog-hands-on-mle-02.jpg
 figure: hub
 tags: [MLE, LoRA, DPO, 评测, 实战]

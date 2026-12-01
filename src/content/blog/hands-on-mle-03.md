@@ -1,6 +1,6 @@
 ---
 title: 上手 MLE（三）：给微调与检索的争论算笔总账
-pubDate: 2026-11-30
+pubDate: 2026-11-30T09:02:00
 cover: /covers/blog-hands-on-mle-03.jpg
 figure: cabinet
 tags: [MLE, RAG, 检索, LoRA, 实战]

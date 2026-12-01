@@ -1,6 +1,6 @@
 ---
 title: 上手 MLE（番外）：三篇里的术语，一次说透
-pubDate: 2026-11-30
+pubDate: 2026-11-30T08:00:00
 cover: /covers/blog-hands-on-mle-glossary.jpg
 figure: cabinet
 tags: [MLE, 术语, LoRA, RAG, 实战]
