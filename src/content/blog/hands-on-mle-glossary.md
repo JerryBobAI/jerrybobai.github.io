@@ -224,6 +224,12 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="360" y="238" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">对数刻度不封顶：+310 ≈ 2×+150——读符号、读倍数，不读「满分」</text>
 </svg>
 
+<div class="takeaway">
+
+概念层四个旋钮各管一层：预训练给先验、SFT 教听话、LoRA 控容量、DPO 调偏心——先认清旋钮，再谈拧法。
+
+</div>
+
 ## 第二站：0.6B 的流水线——流程层
 
 这一站的术语回答「训练之外还需要哪些配套工程」。
@@ -304,6 +310,12 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 **类比**：fuse 是把便签内容誊进书里（之后不用再夹着便签）；量化是把精装本压成口袋本——便携，但字迹略糊（精度损失换体积）。
 
 **常见误解**：以为量化后的模型「变笨很多」。4bit 对小模型的损伤在实践中可控——我们整条 4B 实验线都在量化模型上跑，该翻盘照样翻盘。
+
+</div>
+
+<div class="takeaway">
+
+流程层全是配套工程：评测先行、护栏最小锋利、编排按需挂载——训练只是流水线的一段。
 
 </div>
 
@@ -522,6 +534,12 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
   <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">两个「第二名」合起来打败所有「第一名」——RRF 奖励两路都点头，全程不用调权重</text>
 </svg>
 
+<div class="takeaway">
+
+判断层先拆变量再下结论：先看检索命中率，再谈微调还是检索——一张矩阵胜过十句争论。
+
+</div>
+
 ## 全系列速查表
 
 按三站顺序，一表流。记不住定义时，先记类比锚，再回正传看故事。
@@ -551,6 +569,15 @@ summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按�
 三篇正传 + 这张地图，系列正式收官。如果你刚从这篇进来：术语只是路标，真正让它们长出实感的是正传里的失败——30M 学不会知识、DPO 三连败、平手假象、恒定 0.6 的虚线。**术语可以速查，理解没有捷径**，每一个词背后都是一次踩坑。
 
 番外的定位是「正传的路标合集」，建议按正传顺序阅读后再回来当手册用。
+
+<div class="ref-list">
+
+- [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) · [jingyaogong/minimind](https://github.com/jingyaogong/minimind) — 篇 1 的从零训练底座
+- [ml-explore/mlx](https://github.com/ml-explore/mlx) · [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) — 篇 2/3 的训练框架与开源底座
+- [BAAI/bge-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) · [facebookresearch/faiss](https://github.com/facebookresearch/faiss) — 篇 3 的嵌入模型与查找加速器
+- Edward J. Hu et al. — [*LoRA*](https://arxiv.org/abs/2106.09685)（2021）· Rafael Rafailov et al. — [*Direct Preference Optimization*](https://arxiv.org/abs/2305.18290)（NeurIPS 2023）
+
+</div>
 
 <div class="series-list">
 
