@@ -1,0 +1,38 @@
+{
+  "logs": [
+    {
+      "id": "001",
+      "window": "2026-11-24 ~ 11-30",
+      "pubDate": "2026-12-01",
+      "anchor": "llm-training-lab 检索收官：hybrid RRF 融合命中率 83%/87%，rag 1.27 全线新高",
+      "commit": "0499928",
+      "pillars": [
+        {
+          "name": "模型边界",
+          "points": [
+            "llm-training-lab：hybrid 检索 RRF 融合收官（83%/87%，rag 1.27 全线新高）",
+            "术语页 19 组卡 21 张 SVG 图像化收官；面试演练页上线（25 题 6 组 + AI 批改）"
+          ],
+          "link": "/blog/hands-on-mle-01/"
+        },
+        {
+          "name": "身体（已出货）",
+          "points": [
+            "die-daily：CrazyGames 提交包 v611 打包送审（预期审 1~2 周）；官网出口链接已切 CG",
+            "死亡卡/通关卡 X 分享按钮上线；开局 JUMP 彩蛋教学；难度螺旋重排三处"
+          ],
+          "link": "/blog/die-daily/"
+        },
+        {
+          "name": "工作流",
+          "points": [
+            "官网三篇长文上线：《上手 MLE》一/二、《我给女儿建了一座声音美术馆》；GoatCounter 统计接入",
+            "本周共 17 个仓库有提交"
+          ],
+          "link": "/blog/voice-gallery/"
+        }
+      ],
+      "note": "断更判定自这张卡起算：连续两周无运行证据即回炉重议产能假设。"
+    }
+  ]
+}

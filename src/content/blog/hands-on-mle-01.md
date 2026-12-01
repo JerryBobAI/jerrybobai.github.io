@@ -23,7 +23,7 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
 
 <div style="margin:2rem 0">
 <svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="训练循环示意：语料、猜下一词、算 loss、更新参数四个节点顺时针循环">
-  <rect width="680" height="300" fill="#faf9f6"/>
+  <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
@@ -94,7 +94,7 @@ summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说
 
 <div style="margin:2rem 0">
 <svg viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA 示意：冻结的大书旁贴便签，推理时叠加生效">
-  <rect width="680" height="270" fill="#faf9f6"/>
+  <rect width="680" height="270" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#78716c"/>
