@@ -1,0 +1,284 @@
+{
+  "id": "002",
+  "window": "2026-11-30 ~ 2026-12-01",
+  "generatedAt": "2026-12-01T14:34:58.359Z",
+  "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
+  "stats": {
+    "text": "收录的作品里，10 个本周有实质提交（≥3 commits；另有 15 个零星小改）",
+    "items": [
+      "dsh-jerry · 67",
+      "jerrybobai.github.io · 37",
+      "llm-training-lab · 36",
+      "voice-gallery · 27",
+      "pov-ride-world · 20",
+      "courses · 6",
+      "xiaozhi-esp32 · 5",
+      "deep-life · 4"
+    ]
+  },
+  "shipEvents": [
+    {
+      "repo": "llm-training-lab",
+      "hash": "8b0e3e4",
+      "date": "2026-12-01",
+      "keyword": "发布",
+      "subject": "docs(lab): 篇 5/篇 6 发布登记——含 pubDate UTC 时区坑"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "daed647",
+      "date": "2026-12-01",
+      "keyword": "发布",
+      "subject": "fix(blog): 踩坑卡降艳对齐 MLE5 规则 + MLE 系列同日发布按篇号倒序"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "ea0a465",
+      "date": "2026-12-01",
+      "keyword": "送审",
+      "subject": "📝 docs(blog): 公司运行日志 #1——检索收官/die-daily 送审 CG/三篇长文上线"
+    }
+  ],
+  "commitsByRepo": [
+    {
+      "repo": "dsh-jerry",
+      "count": 67,
+      "subjects": [
+        "feat(chat): 对话 tab 双栏+经典对话体验三件",
+        "feat(links): 深读落盘缓存+并发合流,chat 允许空消息开线程",
+        "fix(ui): loading spinner 换 SVG 圆环——border-radius:50% 在宿主环境不生效",
+        "fix(links): 重消化成功清同 URL 旧记录+MdModal 加载态与重试",
+        "feat(links): 手动贴 URL 当场消化,队列改为纯 radar",
+        "feat(links): 链接消化自动收料+深读预览+对话 tab 三件套",
+        "fix(ui): section 自铺画布底色,修首帧 header 灰白闪烁",
+        "feat(links): 链接消化栏目——晨报素材预处理最小闭环",
+        "feat(tutor): Agent Tutor 半步——commit message rubric 自评",
+        "feat(panel): 内嵌预览改全屏层——弹窗内 420px 小窗没法用"
+      ]
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "count": 37,
+      "subjects": [
+        "docs(blog): 篇 7 局外人视角修订——修读数分母+加单篇速览",
+        "docs(blog): 篇 7 收尾补系列合拢段",
+        "fix(blog): 篇 7 补齐文章格式体系——行内标注 10 处+takeaway 4 张+SVG 圆角对齐",
+        "fix(rss): 封面图缺失时跳过 enclosure,不再炸构建",
+        "feat(news): 新增资讯页——卡片布局+分类过滤+三路排序",
+        "feat(nav): 标签/点子并入文章/项目页做视图开关,导航重组",
+        "docs(blog): 上手 MLE 篇 7——六跑结账+三道深水区实验",
+        "docs(blog): 篇 6 增详实修订——补推导链/例题表/口径与篇 7 钩子",
+        "fix(blog): 篇 6 飞轮图去内部编号改自解释——v2a-d 首现补说明",
+        "fix(blog): 篇 6 两处 H2 前补空行(未渲染成标题)+h 层改 H 层"
+      ]
+    },
+    {
+      "repo": "llm-training-lab",
+      "count": 36,
+      "subjects": [
+        "docs(lora): 登记篇 7 三次修订 commit，纠正幽灵引用总数 242→208",
+        "docs: README 重写为 llm-training-lab 实验仓库定位——去上游原版内容，补三路线/代表实验/相关项目备注",
+        "docs(lab): 篇 5/篇 6 发布登记——含 pubDate UTC 时区坑",
+        "docs(lab): 登记失败trace飞轮——变体集区分可修失败与结构性失败",
+        "docs(lab): 登记知识新鲜度衰减实验——过期注入让失败模式质变",
+        "docs(lab): 登记评测集分层+exit criteria——四层基线与闸门自验",
+        "docs(lab): 登记 judge 校准实验——60 份双盲复判 kappa 0.766",
+        "docs(lora): 补记《上手 MLE》系列写作线与面试题 KTO 追问",
+        "docs(lora): hybrid 检索收官——RRF 融合命中率 83%/87%，rag 1.27 全线新高",
+        "chore: 项目更名 llm-training-lab——目录与脚本内硬编码路径同步替换"
+      ]
+    },
+    {
+      "repo": "voice-gallery",
+      "count": 27,
+      "subjects": [
+        "chore(brand): 项目目录随品牌更名 read-along → voice-gallery（serve.py 注释）",
+        "chore(brand): 项目更名「声音美术馆 · Voice Gallery」——title+顶栏品牌层",
+        "fix(frame): S2 从轮询白名单移除——重判 10s 踢回常展，设计应停 10 分钟",
+        "chore(frame): 睡觉门 21→22 点（2026-11-30 用户裁决，留晚间真实测试窗）",
+        "fix(frame): 趴框水獭 hover 不闪（transform 分层）+ 自主动作（张望/下潜）",
+        "fix(frame): S5 布局让位字幕+趴框水獭可发现性提示（用户目检反馈）",
+        "feat(frame): S5 交互态——她点画框水獭才探头（画框不出声红线）",
+        "feat(frame+tts): 画框状态机一轮目检打磨+点读卡中文化",
+        "feat(cn): 点读字典 123→435 条——全书词表兜底",
+        "feat(frame): replay/preview 出复数 items——S1 昨日逐句连播接口层"
+      ]
+    },
+    {
+      "repo": "pov-ride-world",
+      "count": 20,
+      "subjects": [
+        "fix: v707 渲染循环停摆自愈(帧心跳监护两级重启+contextlost 自动刷新)",
+        "fix: v706 引导无操作常驻(删 7.5s 超时退场,退场只留操作沿)",
+        "fix: v705 双击缩放第二时点拦截(touchstart 判定前直接断,只圈 jumpBtn)",
+        "fix: v704 双击缩放锁死补刀(全域 manipulation+jumpBtn 摘出 touchend 放行)",
+        "fix: v703 引导卡避让按钮+底板加深(zBreathe 谷值带走底板实锤)",
+        "fix: v702 引导 toast 底板+jumpBtn 左移翻倍(行中注释吞 CSS 三犯实锤)",
+        "fix: v701 引导对比度加强+en 钮文案+滞空实证(扎不改滞空差 1ms)",
+        "fix: v700 待发门三修(引导 hold 常驻+标题避让胶囊+主标26/副标14字号平衡)",
+        "chore: v699 CG 包更新(v684→v699 替换+pack 脚本 ENOBUFS 修复)",
+        "fix: v699 双击缩放三保险(jumpBtn touch-action none+touchend 二连兜底,pointerdown preventDefault 防不了 zoom 实锤)"
+      ]
+    },
+    {
+      "repo": "courses",
+      "count": 6,
+      "subjects": [
+        "style(portal): 排序条并入标题行右侧,不再独占一行",
+        "feat(portal): 排序改四模式(名称/时间×正倒序),去无意义的默认序;时间同日回退按名称防漂移",
+        "fix(llm-training-lab): 讲义段落解除 72ch 限宽,与表格/代码块同宽",
+        "feat(portal): 课程索引加排序——默认/按名称/按添加时间",
+        "docs(courses): 新增 LLM Training Lab 课程站——9 训练阶段全管线精读",
+        "docs(cme295): 批改联动 SRS 重建产物——miss/part 自动排复习+回看讲解按钮"
+      ]
+    },
+    {
+      "repo": "xiaozhi-esp32",
+      "count": 5,
+      "subjects": [
+        "fix(cyber-vocat): 深度审查三处修复——兜底防误杀、灭屏语义闭环、点屏两段式",
+        "feat(cyber-vocat): speaking 卡死兜底——60s 无 TTS 活动强制回待机",
+        "fix(cyber-vocat): 启动态点屏仅未配网时进配网",
+        "feat(cyber-vocat): idle 闲置灭屏——屏幕常亮是耗电大头（拔电 5h 耗光实锤）",
+        "feat(cyber-vocat): idle 态 WS 自动重连——断线免喊词，后台下发全天可达"
+      ]
+    },
+    {
+      "repo": "deep-life",
+      "count": 4,
+      "subjects": [
+        "chore(registry): 清理 4 个已删项目死条目 + 补 giggle-mon/voice-gallery serveDir",
+        "chore(registry): read-along 条目随品牌更名 voice-gallery（声音美术馆）",
+        "docs(registry): pink-london 换雪夜伦敦漫游实现，更新名称/描述/封面",
+        "feat(registry): 登记 pink-london 粉色威斯敏斯特（8462）"
+      ]
+    },
+    {
+      "repo": "image-studio",
+      "count": 4,
+      "subjects": [
+        "feat(ui): tab/菜单统一改名——精修/卡通/风格/立体",
+        "feat(lp): 实况照片换脸（facefusion 保留原动态）+ 伪装 HEIC 兼容",
+        "feat: 实况 tab 全量——LTX 微动渲染+Live Photo 配对导入照片、刷新恢复跟踪卡、原声响度归一",
+        "chore: 生成占位卡异常埋点——submit 2s 后卡不在墙上时 console.warn 收现场"
+      ]
+    },
+    {
+      "repo": "pink-london",
+      "count": 3,
+      "subjects": [
+        "chore: 删 serve.mjs/shots/tools——端口由 deep-life serve-all 托管，均不再需要",
+        "feat: 换用雪夜伦敦单文件实现，删多文件旧实现与 vendor",
+        "init: 粉色威斯敏斯特——three.js 程序化粉色雪景伦敦街景"
+      ]
+    },
+    {
+      "repo": "voxcpm",
+      "count": 2,
+      "subjects": [
+        "chore: untrack speak_daemon.log (runtime log, gitignored)",
+        "chore(voices): remove sample voice files and add daemon log"
+      ]
+    },
+    {
+      "repo": "xiaozhi-esp32-server",
+      "count": 2,
+      "subjects": [
+        "fix(internal): 下发前清 client_abort——打断标志残留致后续下发全部无声",
+        "fix(connection): 保活待机连接——WS心跳+idle_close_time+状态TTL缓存"
+      ]
+    },
+    {
+      "repo": "3d-hub",
+      "count": 1,
+      "subjects": [
+        "feat(demo): add grand piano 3D assembly demo with STL parts"
+      ]
+    },
+    {
+      "repo": "ComfyUI",
+      "count": 1,
+      "subjects": [
+        "feat: 增加 Wan2.2-Animate 下载/合并与 GUI 转 API 工具链"
+      ]
+    },
+    {
+      "repo": "MOSS-TTS-Nano",
+      "count": 1,
+      "subjects": [
+        "feat(tts): add MOSS Nano ONNX models and OpenAI-compatible daemon"
+      ]
+    },
+    {
+      "repo": "Unlimited-SVG",
+      "count": 1,
+      "subjects": [
+        "Update README.md"
+      ]
+    },
+    {
+      "repo": "YuE",
+      "count": 1,
+      "subjects": [
+        "chore(deps): add uv.lock"
+      ]
+    },
+    {
+      "repo": "awesome-claude-design",
+      "count": 1,
+      "subjects": [
+        "docs(design-systems): add design analysis docs for 68 brands"
+      ]
+    },
+    {
+      "repo": "facefusion",
+      "count": 1,
+      "subjects": [
+        "chore(config): enable hyperswap face swapper with coreml and add test outputs"
+      ]
+    },
+    {
+      "repo": "machine-skill",
+      "count": 1,
+      "subjects": [
+        "feat(watch): add mechanical watch movement page with escapement"
+      ]
+    },
+    {
+      "repo": "nvzhuang",
+      "count": 1,
+      "subjects": [
+        "docs(web): 更新下载目录注释为 ~/Workspace/Multimedia/Image/image-combo"
+      ]
+    },
+    {
+      "repo": "pdoom-video",
+      "count": 1,
+      "subjects": [
+        "feat: add jimihua project with new scenes and timelines"
+      ]
+    },
+    {
+      "repo": "popup-books",
+      "count": 1,
+      "subjects": [
+        "feat(纸船和风筝): 新增纸船和风筝立体书"
+      ]
+    },
+    {
+      "repo": "rea-video",
+      "count": 1,
+      "subjects": [
+        "docs(rea-video): 更新视频项目目录为 ~/Workspace/Multimedia/Video/video-rea"
+      ]
+    },
+    {
+      "repo": "study-materials-fork",
+      "count": 1,
+      "subjects": [
+        "chore: 添加 crates.io 国内镜像加速配置"
+      ]
+    }
+  ],
+  "statusChanges": []
+}
