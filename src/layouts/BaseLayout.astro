@@ -42,6 +42,7 @@ const alternateUrl = alternates?.[otherLocale];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="google-site-verification" content="YR92JoT6P-trCrY7jUwy5AgQiza-WpEQFYiFj1Xgu8I" />
     <BaseHead title={title} description={description} image={image} ogType={ogType} pubDate={pubDate} locale={lang} />
     {alternates && Object.entries(alternates).map(([altLocale, path]) => (
       <link rel="alternate" hreflang={HTML_LANG[altLocale as Locale]} href={new URL(path, Astro.site)} />
