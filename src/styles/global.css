@@ -46,8 +46,8 @@ a {
   color: #44403c;
 }
 .prose .check-table tbody td:last-child {
-  background: #fffbeb;
-  color: #b45309;
+  background: #f4eee1;
+  color: #a15c42;
 }
 
 /* 荧光笔高亮（借 looseleaf 手法：半透明黄 + 不规则圆角 + 换行 clone；markdown 里 <mark> 直接包裹关键词） */
@@ -63,7 +63,7 @@ a {
 
 /* 数据荧光：专标「公司+数字」组合的淡橘底，语义上呼应 SVG 图的 amber 数据行（markdown 里 <span class="hl-data"> 手工包裹） */
 .prose .hl-data {
-  background: color-mix(in srgb, #df6b3c 20%, transparent);
+  background: color-mix(in srgb, #c26d4f 20%, transparent);
   color: inherit;
   padding-inline: 0.12em;
   margin-inline: -0.12em;
@@ -74,7 +74,7 @@ a {
 
 /* 手绘划线关键句：amber 铅笔线平铺文字底部，波浪抖动模拟手绘（markdown 里 <span class="u-sketch"> 手工包裹） */
 .prose .u-sketch {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23d97706' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: auto 0.32em;
@@ -105,9 +105,9 @@ a {
 
 /* 带走卡：每站收尾一句话结论，淡 amber 实线细边 + 规整圆角，书签 icon 前缀（markdown 里 <div class="takeaway"> 手工包裹） */
 .prose .takeaway {
-  border: 1.5px solid #eedcb5;
+  border: 1.5px solid #d9caad;
   border-radius: 12px;
-  background: #fffbeb;
+  background: #f4eee1;
   padding: 0.55rem 1rem 0.55rem 0.95rem;
   margin: 1.1rem 0;
   font-size: 0.9375rem;
@@ -120,7 +120,7 @@ a {
   height: 1em;
   margin-right: 0.45em;
   vertical-align: -0.14em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c26d4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 .prose .takeaway p {
   margin: 0;
