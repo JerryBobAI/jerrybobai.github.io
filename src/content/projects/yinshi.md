@@ -6,7 +6,7 @@ summary: 一张宣纸一首诗，字上带拼音——72 首小学必背古诗�
 kind: 实战项目
 status: 已上线
 cover: /covers/yinshi.jpg
-link: /yinshi/
+link: https://onemac.fun/games/yinshi/
 stats: [72 首课本诗, 3 种版式, 飞花令·接龙, 诗人足迹地图]
 cta: 打开吟诗
 ---
