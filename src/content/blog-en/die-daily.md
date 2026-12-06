@@ -8,7 +8,7 @@ cover: /covers/blog-die-daily.jpg
 translatedFrom: /blog/die-daily/
 ---
 
-DieDaily is a black-and-white physics motorcycle platformer. Two controls — throttle and brake — a ragdoll stick figure, and spikes that kill on contact. When you die, you don't retry: the death goes straight onto your score. The game is live on [CrazyGames](https://www.crazygames.com/game/diedaily), or you can [play it right here](/die-daily/) (Chinese UI). It's the first thing I've ever shipped end to end, and it took eight days from first commit to launch. This essay is about the design core and the bugs worth remembering.
+DieDaily is a black-and-white physics motorcycle platformer. Two controls — throttle and brake — a ragdoll stick figure, and spikes that kill on contact. When you die, you don't retry: the death goes straight onto your score. The game is live on [CrazyGames](https://www.crazygames.com/game/diedaily), or you can [play it right here](https://onemac.fun/games/die-daily/) (Chinese UI). It's the first thing I've ever shipped end to end, and it took eight days from first commit to launch. This essay is about the design core and the bugs worth remembering.
 
 ### Why deaths are the score
 

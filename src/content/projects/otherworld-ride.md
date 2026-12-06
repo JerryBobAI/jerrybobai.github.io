@@ -6,7 +6,7 @@ summary: 40+ 浮空世界的 POV 无尽摩托骑行：金币串连击、宠物�
 kind: 实战项目
 status: 已上线
 cover: /covers/otherworld-ride.png
-link: /otherworld-ride/
+link: https://onemac.fun/games/otherworld-ride/
 stats: [40+ 世界, 4 种模式, 宠物组合技, 单文件 636KB]
 cta: 进入游戏
 ---
