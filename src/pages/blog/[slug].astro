@@ -101,13 +101,22 @@ const jsonLd = [
       </p>
     )}
     {post.data.cover && !post.data.hideHero && (
-      <img
-        src={post.data.cover}
-        alt={`${post.data.title} 封面插图`}
-        class="mt-8 w-full rounded-2xl border border-slate-200"
-        width={900}
-        height={600}
-      />
+      // LCP 图：优先给 WebP，另加 fetchpriority=high（构建脚本会为每张 cover 生成同名 .webp）
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${post.data.cover.replace(/\.(jpe?g|png)$/, '-480.webp')} 480w, ${post.data.cover.replace(/\.(jpe?g|png)$/, '.webp')} 900w`}
+          sizes="(min-width: 820px) 768px, 100vw"
+        />
+        <img
+          src={post.data.cover}
+          alt={`${post.data.title} 封面插图`}
+          class="mt-8 w-full rounded-2xl border border-slate-200"
+          width={900}
+          height={600}
+          fetchpriority="high"
+        />
+      </picture>
     )}
     <div class="prose prose-slate mt-8 max-w-none">
       <Content />
@@ -143,6 +152,7 @@ const jsonLd = [
         alt="Jerry 的卡通头像"
         width={56}
         height={56}
+        loading="lazy"
         class="h-14 w-14 flex-none rounded-full object-cover"
       />
       <div>
