@@ -18,8 +18,23 @@ for (const post of posts) {
   for (const t of post.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
 }
 const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: '文章',
+  url: `${SITE.url}/blog/`,
+  description: '观点文章：原创为主，转载注明来源。',
+  inLanguage: 'zh-CN',
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(`/blog/${p.id}/`, SITE.url).href,
+    datePublished: p.data.pubDate.toISOString(),
+  })),
+}];
 ---
-<BaseLayout width="wide" title={`文章 · ${SITE.name}`} description="观点文章：原创为主，转载注明来源。" alternates={{ zh: '/blog/', en: '/en/blog/' }}>
+<BaseLayout width="wide" title={`文章 · ${SITE.name}`} description="观点文章：原创为主，转载注明来源。" jsonLd={jsonLd} alternates={{ zh: '/blog/', en: '/en/blog/' }}>
   <div class="flex flex-wrap items-center justify-between gap-3">
     <BackLink href="/" label="返回首页" />
     <ViewSwitch options={[{ key: 'posts', label: '文章' }, { key: 'collections', label: '合集' }, { key: 'tags', label: '标签' }]} />

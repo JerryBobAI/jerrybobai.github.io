@@ -3,14 +3,31 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BackLink from '../../../components/BackLink.astro';
 import { notDraft, byDateDesc, formatDate } from '../../../lib/content';
+import { SITE } from '../../../config/site';
 
 const posts = (await getCollection('blogEn', notDraft)).sort(byDateDesc);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog — Jerry\'s Workshop',
+  url: `${SITE.url}/en/blog/`,
+  description: 'Essays and build deep-dives from Jerry\'s workshop, in English.',
+  inLanguage: 'en',
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(`/en/blog/${p.id}/`, SITE.url).href,
+    datePublished: p.data.pubDate.toISOString(),
+  })),
+}];
 ---
 <BaseLayout
   lang="en"
   width="wide"
   title="Blog — Jerry's Workshop"
   description="Essays and build deep-dives from Jerry's workshop, in English."
+  jsonLd={jsonLd}
   alternates={{ zh: '/blog/', en: '/en/blog/' }}
 >
   <BackLink href="/en/" label="Back to home" />

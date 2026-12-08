@@ -1,8 +1,9 @@
 ---
-title: "DieDaily: A 30-Level Motorcycle Gauntlet Where Deaths Are Your Score"
+title: "DieDaily: Where Dying Is the Score"
 pubDate: 2026-11-22
 tags: [games, indie dev]
 summary: "My first game launch: a black-and-white physics motorcycle platformer where dying is scoring. Eight days from first commit to launch, and 30 handmade levels with a sawtooth difficulty curve held up by hand-placed coordinates and machine-checked solvability."
+seoDescription: "How a motorcycle platformer where dying is the score got designed: death cards, a sawtooth 30-level curve, and eight days from commit to launch."
 figure: rail
 cover: /covers/blog-die-daily.jpg
 translatedFrom: /blog/die-daily/

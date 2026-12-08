@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify:archive": "node scripts/check-archive-urls.mjs"
+    "verify:archive": "node scripts/check-archive-urls.mjs",
+    "postbuild": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

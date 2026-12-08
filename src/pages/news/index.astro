@@ -4,6 +4,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import { SITE } from '../../config/site';
 
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '资讯',
+  url: `${SITE.url}/news/`,
+  description: '精选资讯源：核心重要的站点与内容源，持续补充。',
+  inLanguage: 'zh-CN',
+  hasPart: newsItems.map((i) => ({ '@type': 'WebSite', name: i.title, url: i.url })),
+}];
+
 const categories = [...new Set(newsItems.map((i) => i.category))];
 const domainOf = (url: string) => {
   try {
@@ -13,7 +23,7 @@ const domainOf = (url: string) => {
   }
 };
 ---
-<BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="精选资讯源：核心重要的站点与内容源，持续补充。">
+<BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="精选资讯源：核心重要的站点与内容源，持续补充。" jsonLd={jsonLd}>
   <BackLink href="/" label="返回首页" />
   <h1 class="mt-4 text-3xl font-bold">资讯</h1>
   <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>

@@ -30,7 +30,7 @@ const jsonLd = [
 <BaseLayout
   lang="en"
   title={`${post.data.title} · Jerry's Workshop`}
-  description={post.data.summary}
+  description={post.data.seoDescription ?? post.data.summary}
   jsonLd={jsonLd}
   image={post.data.cover}
   width="article"
