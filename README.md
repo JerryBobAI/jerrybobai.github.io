@@ -1,17 +1,17 @@
 # JerryBob 个人网站
 
-个人品牌站「Jerry 的造物间」：我用代码造一切——文章、点子、实战项目、在线产品与工具。
+个人站「[Jerry 的一人公司](https://jerrybob.com)」：判断、方法与踩坑——一个人加一支 AI 团队，把想法造成能用的东西。
 
-**线上地址**：[https://jerrybobai.github.io](https://jerrybobai.github.io)
+**线上地址**：[jerrybob.com](https://jerrybob.com)（本仓库部署于 GitHub Pages：jerrybobai.github.io）
+
+造物（游戏、教育、3D 世界与在线小测）都在造物站 [One Mac · 造物间](https://onemac.fun)。
 
 ## 网站栏目
 
 - **文章**：观点文章，原创为主（支持标签筛选与 `?tag=` 链入过滤）
-- **标签**：全站标签索引
-- **点子**：想法与灵感碎片
-- **项目**：实战项目与在线产品，卡片直达（含 [Courses 学习中心](https://jerrybobai.github.io/courses/)、[DieDaily](https://jerrybobai.github.io/die-daily/) 等）
-- **工具**：在线小工具
+- **造物档案**：作品卡片，全部外链[造物站](https://onemac.fun)对应档案页（DieDaily、Word Beat、吟诗等 50+ 件）
 - **关于**：个人介绍
+- 标签索引、资讯与工具收在页脚
 
 ## 技术栈
 
