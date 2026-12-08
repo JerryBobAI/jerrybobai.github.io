@@ -8,10 +8,26 @@ import { notDraft, byDateDesc, formatDate } from '../../lib/content';
 
 const entries = (await getCollection('projects', notDraft)).sort(byDateDesc);
 const ideas = (await getCollection('ideas', notDraft)).sort(byDateDesc);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '造物档案',
+  url: `${SITE.url}/projects/`,
+  description: '实战项目与在线产品的索引，卡片直接外链到 One Mac · 造物间，点开就能玩。',
+  inLanguage: 'zh-CN',
+  hasPart: entries.map((e) => ({
+    '@type': 'CreativeWork',
+    name: e.data.title,
+    ...(e.data.link
+      ? { url: e.data.link.startsWith('http') ? e.data.link : new URL(e.data.link, SITE.url).href }
+      : {}),
+  })),
+}];
+
 const KINDS = ['实战项目', '在线产品'] as const;
 const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
 ---
-<BaseLayout width="wide" title={`造物档案 · ${SITE.name}`} description="实战项目与在线产品的索引，卡片直接外链到 One Mac · 造物间，点开就能玩。">
+<BaseLayout width="wide" title={`造物档案 · ${SITE.name}`} description="实战项目与在线产品的索引，卡片直接外链到 One Mac · 造物间，点开就能玩。" jsonLd={jsonLd}>
   <div class="flex flex-wrap items-center justify-between gap-3">
     <BackLink href="/" label="返回首页" />
     <ViewSwitch options={[{ key: 'projects', label: '造物' }, { key: 'ideas', label: '点子' }]} />

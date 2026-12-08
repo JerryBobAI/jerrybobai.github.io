@@ -13,16 +13,28 @@ interface Props {
 
 const { title, description, image = '/covers/about-workshop.jpg', ogType = 'website', pubDate, locale = DEFAULT_LOCALE } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
+
+/**
+ * 搜索/社交摘要统一限长：超过 158 字符按标点收尾后加省略号。
+ * 页面正文的 summary 不受影响，只有 meta/og 摘要被截断——防止新文章摘要越来越长。
+ */
+const metaDescription = (() => {
+  if (description.length <= 158) return description;
+  const cut = description.slice(0, 158);
+  const lastStop = Math.max(...['。', '！', '？', '；', '，', '. ', '; ', ' '].map((s) => cut.lastIndexOf(s)));
+  const body = lastStop > 100 ? cut.slice(0, lastStop) : cut;
+  return `${body.replace(/[，,；;：:\s]+$/, '')}…`;
+})();
 ---
 <title>{title}</title>
-<meta name="description" content={description} />
+<meta name="description" content={metaDescription} />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title={SITE.name} href={new URL('/rss.xml', SITE.url).href} />
 <meta property="og:locale" content={OG_LOCALE[locale]} />
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={new URL(image, SITE.url).href} />
 <meta property="og:image:alt" content={title} />

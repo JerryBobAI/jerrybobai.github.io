@@ -1,8 +1,9 @@
 ---
-title: "Tesla's VP of AI on End-to-End Driving: Inside the FSD Foundation Model and Its World Simulator (ICCV 2025)"
+title: "Tesla's FSD: End-to-End Model and Simulator"
 pubDate: 2026-11-22
 tags: [AI, autonomous driving, world models]
 summary: "Tesla's first public teardown of its end-to-end foundation model stack: camera pixels straight in, control actions straight out — two billion tokens in, two out. The hardest part is evaluation, and the fix is elegantly cheap: flip the state-action pairs, and every mile of driving data trains an interactive world simulator for free."
+seoDescription: "Tesla's first teardown of its end-to-end FSD stack: pixels in, controls out — and how flipping state-action pairs turns driving logs into a free simulator."
 figure: hub
 cover: /covers/blog-tesla-fsd-world-simulator.jpg
 translatedFrom: /blog/tesla-fsd-world-simulator/
