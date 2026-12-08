@@ -11,7 +11,7 @@ interface Props {
   locale?: Locale;
 }
 
-const { title, description, image = '/covers/about-brand.jpg', ogType = 'website', pubDate, locale = DEFAULT_LOCALE } = Astro.props;
+const { title, description, image = '/covers/about-workshop.jpg', ogType = 'website', pubDate, locale = DEFAULT_LOCALE } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 ---
 <title>{title}</title>
