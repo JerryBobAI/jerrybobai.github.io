@@ -3,7 +3,9 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import { SITE } from '../../config/site';
-import { notDraft, formatDate } from '../../lib/content';
+import { notDraft, byDateDesc, formatDate } from '../../lib/content';
+import { COLLECTIONS } from '../../config/collections';
+import { postsFor } from '../../lib/collections';
 
 export async function getStaticPaths() {
   const [posts, enPosts] = await Promise.all([
@@ -24,6 +26,27 @@ if (post.data.origin !== '原创' && !post.data.source) {
 const { Content, headings } = await render(post);
 // 目录数据源：正文小节标题；排除「凝练自」溯源区块的 h2
 const tocItems = headings.filter((h) => h.depth <= 3 && !h.text.startsWith('本文凝练自'));
+
+// 相关阅读：按标签重合度排序，重合相同时取更新的；只收有交集的，最多 3 篇
+const allPosts = (await getCollection('blog', notDraft)).sort(byDateDesc);
+const tagSet = new Set(post.data.tags);
+const related = allPosts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: p.data.tags.filter((t) => tagSet.has(t)).length }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || byDateDesc(a.p, b.p))
+  .slice(0, 3)
+  .map((x) => x.p);
+
+// 层级：文章属于哪个合集（多重收录时取配置里靠前的），用于面包屑式回链
+const collection = COLLECTIONS.map((def) => ({ def, list: postsFor(def, allPosts) })).find(
+  ({ list }) => list.some((p) => p.id === post.id),
+);
+
+// 分享一律用线上正式地址，本地预览复制出去的也是 jerrybob.com
+const shareUrl = new URL(Astro.url.pathname, SITE.url).href;
+const xShare = `https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(shareUrl)}`;
+const weiboShare = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(post.data.title)}`;
 
 const jsonLd = [
   {
@@ -68,6 +91,15 @@ const jsonLd = [
         ))}
       </div>
     )}
+    {collection && (
+      <p class="mt-3 text-sm text-slate-500">
+        收录于合集：
+        <a
+          href={`/blog/collection/${collection.def.slug}/`}
+          class="underline hover:text-slate-900"
+        >{collection.def.title}</a>
+      </p>
+    )}
     {post.data.cover && !post.data.hideHero && (
       <img
         src={post.data.cover}
@@ -80,6 +112,72 @@ const jsonLd = [
     <div class="prose prose-slate mt-8 max-w-none">
       <Content />
     </div>
+
+    {/* 分享：复制的是正式域名；X / 微博走官方 share intent */}
+    <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6 text-sm">
+      <span class="text-slate-500">觉得有用？</span>
+      <button
+        id="share-copy"
+        data-url={shareUrl}
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-slate-900"
+      >复制链接</button>
+      <a
+        href={xShare}
+        target="_blank"
+        rel="noopener"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-slate-900"
+      >分享到 X</a>
+      <a
+        href={weiboShare}
+        target="_blank"
+        rel="noopener"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-slate-900"
+      >微博</a>
+      <a href="/rss.xml" class="text-slate-500 underline hover:text-slate-900">RSS 订阅</a>
+    </div>
+
+    {/* 作者卡：人站的身份锚点，顺手把人导去造物档案 */}
+    <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-start">
+      <img
+        src="/covers/avatar-jerry.png"
+        alt="Jerry 的卡通头像"
+        width={56}
+        height={56}
+        class="h-14 w-14 flex-none rounded-full object-cover"
+      />
+      <div>
+        <p class="font-bold"><a href="/about/" class="hover:underline">Jerry 的一人公司</a></p>
+        <p class="mt-1 text-sm leading-relaxed text-slate-600">
+          一个人，一支 AI 团队，把想法造成能用的东西。文章写判断和方法，造物都在
+          <a href={SITE.works} class="underline hover:text-slate-900">One Mac · 造物间</a>。
+        </p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+          <a href={SITE.works} class="hover:text-slate-900">造物档案</a>
+          <a href={SITE.github} rel="me" class="hover:text-slate-900">GitHub</a>
+          <a href="https://x.com/JerryBobAI" rel="me" class="hover:text-slate-900">X</a>
+          <a href="/rss.xml" class="hover:text-slate-900">RSS</a>
+        </p>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-10 border-t border-slate-200 pt-8" aria-label="相关文章">
+        <h2 class="text-xl font-bold">接着读</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+          {related.map((r) => (
+            <li>
+              <a
+                href={`/blog/${r.id}/`}
+                class="flex h-full flex-col rounded-xl border border-slate-200 p-4 transition-colors hover:border-slate-400"
+              >
+                <span class="font-medium leading-snug">{r.data.title}</span>
+                <span class="mt-1 line-clamp-2 text-sm text-slate-500">{r.data.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </article>
   {/* 右栏：hairline 图与目录同位叠放（grid-area 1/1），互斥显隐由 IntersectionObserver 切换 opacity */}
   <div class="hidden self-start xl:sticky xl:top-28 xl:grid">
@@ -238,5 +336,27 @@ const jsonLd = [
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+  }
+
+  // 分享：复制线上链接，按钮就地反馈（clipboard 不可用时用 execCommand 兜底）
+  const copyBtn = document.getElementById('share-copy') as HTMLButtonElement | null;
+  if (copyBtn) {
+    const label = copyBtn.textContent ?? '复制链接';
+    const done = (ok: boolean) => {
+      copyBtn.textContent = ok ? '已复制' : '复制失败';
+      setTimeout(() => { copyBtn.textContent = label; }, 1600);
+    };
+    copyBtn.addEventListener('click', async () => {
+      const url = copyBtn.dataset.url ?? location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        done(true);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        done(document.execCommand('copy')); ta.remove();
+      }
+    });
   }
 </script>

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BackLink from '../../../components/BackLink.astro';
+import { SITE } from '../../../config/site';
+import { COLLECTIONS } from '../../../config/collections';
+import { postsFor } from '../../../lib/collections';
+import { notDraft, formatDate } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('blog', notDraft);
+  return COLLECTIONS.map((def) => ({ params: { slug: def.slug }, props: { def, posts: postsFor(def, all) } }))
+    .filter((x) => x.props.posts.length > 0);
+}
+
+const { def, posts } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const numbered = def.order === 'asc';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: def.title,
+  url: pageUrl,
+  description: def.summary,
+  inLanguage: 'zh-CN',
+  hasPart: posts.map((p) => ({
+    '@type': 'Article',
+    name: p.data.title,
+    url: new URL(`/blog/${p.id}/`, SITE.url).href,
+    datePublished: p.data.pubDate.toISOString(),
+  })),
+}];
+---
+<BaseLayout width="wide" title={`${def.title} · 合集 · ${SITE.name}`} description={def.summary} jsonLd={jsonLd}>
+  <BackLink href="/blog/?view=collections" label="返回合集" />
+  <h1 class="mt-4 text-3xl font-bold">{def.title}</h1>
+  <p class="mt-3 max-w-2xl text-pretty leading-relaxed text-slate-600">{def.summary}</p>
+  <p class="mt-2 font-mono text-xs uppercase tracking-widest text-slate-400">
+    合集 · {posts.length} 篇{numbered ? ' · 按顺序读' : ''}
+  </p>
+
+  <ul class="mt-8 grid gap-6 md:grid-cols-2">
+    {posts.map((post, i) => (
+      <li>
+        <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+          <a href={`/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
+            <span class="sr-only">{post.data.title}</span>
+          </a>
+          {post.data.cover && (
+            <div class="pointer-events-none overflow-hidden border-b border-slate-200">
+              <img
+                src={post.data.cover}
+                alt={`${post.data.title} 封面插图`}
+                class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                width={900}
+                height={600}
+              />
+            </div>
+          )}
+          <div class="flex flex-1 flex-col p-6">
+            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+              {numbered && <span class="mr-2 text-slate-500">{String(i + 1).padStart(2, '0')}</span>}
+              {formatDate(post.data.pubDate)} · {post.data.origin}
+            </p>
+            <h2 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
+              {post.data.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
+            <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
+              阅读
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

@@ -1,0 +1,51 @@
+/**
+ * 文章合集：比标签多一层策展——有标题、简介、封面和阅读顺序。
+ * 成员按标签自动收（tag），或手动列 id；两者都给时以 ids 为准。
+ */
+export interface CollectionDef {
+  slug: string;
+  title: string;
+  summary: string;
+  /** 卡片封面；缺省取组内第一篇的封面 */
+  cover?: string;
+  /** 按标签收文章 */
+  tag?: string;
+  /** 手动指定文章 id（对应 src/content/blog 下的文件名） */
+  ids?: readonly string[];
+  /** 时间排序；有编号的系列用 asc，让第一篇排最前 */
+  order?: 'asc' | 'desc';
+}
+
+export const COLLECTIONS: readonly CollectionDef[] = [
+  {
+    slug: 'mle',
+    title: '上手 MLE：从零到生产',
+    summary: '九篇连载：从 30M 小模型起步，微调、检索、评测、上线，最后把挂着的账一笔笔结掉。',
+    tag: 'MLE',
+    order: 'asc',
+  },
+  {
+    slug: 'builds',
+    title: '造物记：自己动手造东西',
+    summary: '七件造物，从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
+    tag: '独立开发',
+  },
+  {
+    slug: 'ai-era',
+    title: 'AI 时代怎么站队',
+    summary: '智能变便宜之后，个人还剩什么筹码？判断系统、能动性，以及新的分工方式。',
+    ids: ['ai-survival', 'personal-os', 'repeat-or-iterate', 'prompts-to-agents'],
+  },
+  {
+    slug: 'thinking',
+    title: '思维与自我',
+    summary: '怀疑第一反应，重装学习系统，再和工作、财富、沟通各谈一遍。',
+    ids: ['first-reaction', 'learning-system', 'work-essence', 'wealth-growth-fundamentals', 'language-communication'],
+  },
+  {
+    slug: 'teardown',
+    title: '前沿拆解',
+    summary: '演讲、论文、发布会——把前沿技术一份份拆开讲清楚。',
+    ids: ['tesla-fsd-world-simulator'],
+  },
+];
