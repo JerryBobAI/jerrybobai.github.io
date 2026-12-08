@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+# AI 爬虫显式放行（GEO：让 AI 能引用这里的文章）
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://jerrybob.com/sitemap-index.xml

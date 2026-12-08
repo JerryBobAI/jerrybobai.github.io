@@ -1,27 +1,45 @@
+import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
+import { COLLECTIONS } from '../config/collections';
+import { postsFor } from '../lib/collections';
 import { notDraft, byDateDesc } from '../lib/content';
 
-export async function GET() {
+/**
+ * llms.txt：给 AI 引擎的站点目录（llmstxt.org 规范）。
+ * 构建时按当前内容生成，新文章/合集自动进入，不用手工维护。
+ */
+export const GET: APIRoute = async () => {
   const posts = (await getCollection('blog', notDraft)).sort(byDateDesc);
-  const lines = [
+
+  const lines: string[] = [
     `# ${SITE.name}`,
     '',
     `> ${SITE.description}`,
     '',
-    '## 栏目',
-    `- [资讯](${SITE.url}/news/): 精选核心站点与内容源`,
-    `- [项目](${SITE.url}/projects/): 实战项目与在线产品`,
-    `- [点子](${SITE.url}/projects/?view=ideas): 创业点子库（项目页点子视图）`,
-    `- [文章](${SITE.url}/blog/): 观点文章，原创为主，转载注明来源`,
-    `- [工具](${SITE.url}/tools/): 自制小工具`,
-    `- [关于](${SITE.url}/about/): 品牌介绍`,
-    `- [文章归档](${SITE.url}/docs/timeline/): 368 篇历史文章`,
+    `- 作者：Jerry（${SITE.github}）`,
+    `- 造物间（全部作品可在线玩）：${SITE.works}`,
+    `- 文章索引：${SITE.url}/blog/`,
     '',
     '## 文章',
-    ...posts.map((p) => `- [${p.data.title}](${SITE.url}/blog/${p.id}/): ${p.data.summary}`),
+    '',
   ];
-  return new Response(lines.join('\n') + '\n', {
+
+  for (const post of posts) {
+    lines.push(`- [${post.data.title}](${SITE.url}/blog/${post.id}/): ${post.data.summary}`);
+  }
+
+  lines.push('', '## 合集', '');
+  for (const def of COLLECTIONS) {
+    const members = postsFor(def, posts);
+    if (members.length === 0) continue;
+    lines.push(
+      `- [${def.title}](${SITE.url}/blog/collection/${def.slug}/): ${def.summary}（${members.length} 篇）`,
+    );
+  }
+
+  lines.push('');
+  return new Response(lines.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
-}
+};
