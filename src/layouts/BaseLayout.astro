@@ -19,6 +19,8 @@ interface Props {
   lang?: Locale;
   /** 本页其他语言版本的路径表，如 { en: '/en/' }，用于输出 hreflang */
   alternates?: Partial<Record<Locale, string>>;
+  /** 不进索引的页面（如已被 /blog/?view=tags 取代的独立标签页） */
+  noindex?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   pubDate,
   lang = DEFAULT_LOCALE,
   alternates,
+  noindex = false,
 } = Astro.props;
 const containerMax = width === 'wide' ? 'max-w-6xl' : 'max-w-3xl';
 const otherLocale: Locale = lang === 'zh' ? 'en' : 'zh';
@@ -43,7 +46,7 @@ const alternateUrl = alternates?.[otherLocale];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="google-site-verification" content="YR92JoT6P-trCrY7jUwy5AgQiza-WpEQFYiFj1Xgu8I" />
-    <BaseHead title={title} description={description} image={image} ogType={ogType} pubDate={pubDate} locale={lang} />
+    <BaseHead title={title} description={description} image={image} ogType={ogType} pubDate={pubDate} locale={lang} noindex={noindex} />
     {alternates && Object.entries(alternates).map(([altLocale, path]) => (
       <link rel="alternate" hreflang={HTML_LANG[altLocale as Locale]} href={new URL(path, Astro.site)} />
     ))}

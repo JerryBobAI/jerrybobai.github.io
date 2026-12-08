@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout width="wide" title={`#${tag} · ${SITE.name}`} description={`标签 #${tag} 下的全部文章，共 ${posts.length} 篇。`}>
+<BaseLayout width="wide" noindex title={`#${tag} · ${SITE.name}`} description={`标签 #${tag} 下的全部文章，共 ${posts.length} 篇。`}>
   {/* 内容 + 右栏 hairline 同容器（同文章详情页模型），右栏收窄正文列宽 */}
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
