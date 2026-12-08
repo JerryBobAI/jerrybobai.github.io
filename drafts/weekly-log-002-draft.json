@@ -1,19 +1,19 @@
 {
   "id": "002",
-  "window": "2026-11-30 ~ 2026-12-01",
-  "generatedAt": "2026-12-01T14:34:58.359Z",
+  "window": "2026-11-30 ~ 2026-12-06",
+  "generatedAt": "2026-12-08T07:41:14.618Z",
   "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
   "stats": {
-    "text": "收录的作品里，10 个本周有实质提交（≥3 commits；另有 15 个零星小改）",
+    "text": "收录的作品里，14 个本周有实质提交（≥3 commits；另有 19 个零星小改）",
     "items": [
-      "dsh-jerry · 67",
-      "jerrybobai.github.io · 37",
-      "llm-training-lab · 36",
-      "voice-gallery · 27",
-      "pov-ride-world · 20",
-      "courses · 6",
-      "xiaozhi-esp32 · 5",
-      "deep-life · 4"
+      "dsh-jerry · 82",
+      "word-beat · 76",
+      "word-beat-l4l7 · 76",
+      "one-mac · 65",
+      "voice-gallery · 51",
+      "jerrybobai.github.io · 47",
+      "deep-life · 37",
+      "llm-training-lab · 36"
     ]
   },
   "shipEvents": [
@@ -23,6 +23,90 @@
       "date": "2026-12-01",
       "keyword": "发布",
       "subject": "docs(lab): 篇 5/篇 6 发布登记——含 pubDate UTC 时区坑"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "59fd4ad",
+      "date": "2026-12-06",
+      "keyword": "上线",
+      "subject": "fix(overview): 置顶双站发布段亮「已上线」绿徽章，替代灰「—」占位"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "b866a1e",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "fix(overview): 造物间本体发布段占位「—」——与个人站同口径"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "317425b",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "fix(overview): GEO/SEO 语义双修正 + 已发布分组按 onemac 实时状态"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "c92897e",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(overview): 总览 tab——创作流水线仪表盘（demo→项目→文章→发布→GEO/SEO）"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "bfe6b78",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "fix(registry): yinshi serveDir app→site——发布源改指部署产物目录"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "32d0e88",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(manage): 个人站/onemac 发布入口分流 + 发布前清单弹窗"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "009f93b",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(manage): 独立发布通道底层——distDiff 文件级差异 + publish-site 个人站 push"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "442e8f9",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(manage): 发布文案表单（预填草稿+用户修改，发布一站完成）"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "2fb595c",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(manage): 面板发布徽章感知 onemac 侧真实发布状态"
+    },
+    {
+      "repo": "deep-life",
+      "hash": "ccf386b",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(registry): works frontmatter 新增 onemac 发布字段"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "cf530ac",
+      "date": "2026-12-06",
+      "keyword": "deploy",
+      "subject": "chore(deploy): 摘除站内成品页——六件作品已迁造物站 onemac.fun，双源收口"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "f64a8e1",
+      "date": "2026-12-03",
+      "keyword": "deploy",
+      "subject": "chore(deploy): 绑定自定义域名 jerrybob.com"
     },
     {
       "repo": "jerrybobai.github.io",
@@ -37,39 +121,161 @@
       "date": "2026-12-01",
       "keyword": "送审",
       "subject": "📝 docs(blog): 公司运行日志 #1——检索收官/die-daily 送审 CG/三篇长文上线"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "430aa35",
+      "date": "2026-12-06",
+      "keyword": "上线",
+      "subject": "feat(worker): /yinshi/audio/* 代理 R2——吟诗朗读音频零膨胀上线"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "6d79f8a",
+      "date": "2026-12-06",
+      "keyword": "上线",
+      "subject": "feat(yinshi): 同步上游 app/ 改动——儿童版/成人版二分上线"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "2d4fa32",
+      "date": "2026-12-06",
+      "keyword": "上线",
+      "subject": "feat(assets): bead-string v0.8 成品迁入——穿珠手链 3D 游戏上线 /games/bead-string/"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "1c1d405",
+      "date": "2026-12-06",
+      "keyword": "发布",
+      "subject": "feat(assets): 个人站已发布 6 件成品迁入——die-daily/otherworld-ride/paper-plane/piano/yinshi/courses + 5 张新封面"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "fb3bff6",
+      "date": "2026-12-03",
+      "keyword": "deploy",
+      "subject": "chore(deploy): 添加 wrangler 配置（Workers 静态资产部署）"
+    },
+    {
+      "repo": "yinshi",
+      "hash": "b0bef4e",
+      "date": "2026-12-06",
+      "keyword": "上线",
+      "subject": "feat(deploy): app/ 手工同步 site/——儿童版/成人版等 11-01 后改动上线"
     }
   ],
   "commitsByRepo": [
     {
       "repo": "dsh-jerry",
-      "count": 67,
+      "count": 82,
       "subjects": [
-        "feat(chat): 对话 tab 双栏+经典对话体验三件",
-        "feat(links): 深读落盘缓存+并发合流,chat 允许空消息开线程",
-        "fix(ui): loading spinner 换 SVG 圆环——border-radius:50% 在宿主环境不生效",
-        "fix(links): 重消化成功清同 URL 旧记录+MdModal 加载态与重试",
-        "feat(links): 手动贴 URL 当场消化,队列改为纯 radar",
-        "feat(links): 链接消化自动收料+深读预览+对话 tab 三件套",
-        "fix(ui): section 自铺画布底色,修首帧 header 灰白闪烁",
-        "feat(links): 链接消化栏目——晨报素材预处理最小闭环",
-        "feat(tutor): Agent Tutor 半步——commit message rubric 自评",
-        "feat(panel): 内嵌预览改全屏层——弹窗内 420px 小窗没法用"
+        "fix(deepread): max tokens 4000->8000,digest 对齐模板 4000 撞顶(finish: max-tokens 实锤)",
+        "feat(deepread): 深读笔记完全对齐 /digest 精读模板",
+        "fix(links): web_reader 返回 text 是双重 JSON 编码,剥两层才见页面对象",
+        "feat(links): bigmodel web_reader MCP 作为墙页兜底消化通道",
+        "fix(client): 前端 URL 预检改用 indexOf,避开正则字面量毒雷",
+        "feat(chat): 贴整段分享文案自动抽取 URL",
+        "feat(digest): 小红书链接走 TikHub share_text 解析消化(尽力而为)",
+        "fix(digest): 小红书域名前置拦截,失败文案说人话(登录墙,免白跑 fetch)",
+        "fix(digest): <title> 主路补 HTML 实体解码(X 页 &quot; 直入标题)",
+        "feat(tutor): 批改记录落账+错题本回流生成 prompt(经验回流第一步)"
+      ]
+    },
+    {
+      "repo": "word-beat",
+      "count": 76,
+      "subjects": [
+        "feat(book): 摘要加总词数+段控摘 要重排+hover 效果+按钮常态底色",
+        "fix(book): 滚动顶部裁切+全档摘要前缀+按钮按压反馈",
+        "feat(voice): 651 词 voice 包全量重生成——5678 clips 零失败",
+        "feat(book): 词卡册 v1.1——全档/本档视图切换 + 保存/分享相册图 + 设置面板入口",
+        "feat(book): 词卡册收集页——四态卡 + 救援乌云 + 家长摘要行",
+        "feat(words): 批 6 全绿 + 400 词并入——words.json 251→651",
+        "feat(words): 补提交批 3a/3b/4 词条与 AI 图标 food/people 组",
+        "feat(words): 批 5 词条 50 词全绿——350/400",
+        "feat(icons): 400 词图标全量接入——lucide 148 + AI 直出 133 合并进 icons.json",
+        "feat(L1): number & color badges for the 400-word deck + icons.json shape fix"
+      ]
+    },
+    {
+      "repo": "word-beat-l4l7",
+      "count": 76,
+      "subjects": [
+        "feat(book): 摘要加总词数+段控摘 要重排+hover 效果+按钮常态底色",
+        "fix(book): 滚动顶部裁切+全档摘要前缀+按钮按压反馈",
+        "feat(voice): 651 词 voice 包全量重生成——5678 clips 零失败",
+        "feat(book): 词卡册 v1.1——全档/本档视图切换 + 保存/分享相册图 + 设置面板入口",
+        "feat(book): 词卡册收集页——四态卡 + 救援乌云 + 家长摘要行",
+        "feat(words): 批 6 全绿 + 400 词并入——words.json 251→651",
+        "feat(words): 补提交批 3a/3b/4 词条与 AI 图标 food/people 组",
+        "feat(words): 批 5 词条 50 词全绿——350/400",
+        "feat(icons): 400 词图标全量接入——lucide 148 + AI 直出 133 合并进 icons.json",
+        "feat(L1): number & color badges for the 400-word deck + icons.json shape fix"
+      ]
+    },
+    {
+      "repo": "one-mac",
+      "count": 65,
+      "subjects": [
+        "feat(seo): 全站 OG 拼贴卡——站点门面图 1200x630",
+        "feat(seo): 首页补 og:image——featured 首位封面 + og:image:alt",
+        "fix(workshop): 输入框与果冻四向对齐，留言墙独立分区",
+        "feat(workshop): 留言输入框改回 hose-input 钢笔样式，横向自适应拉伸",
+        "feat(workshop): 留言入口收敛首页——原生输入框+留言墙，详情页转纯档案页",
+        "chore(word-beat): 同步词卡册 hover/重排/总词数",
+        "feat(worker): word-beat voice 与 otherworld-ride assets 迁 R2——仓库零膨胀",
+        "refactor(notes): 留言入口收敛首页——详情页只读留言墙；输入框加长+果冻视觉对齐",
+        "chore(word-beat): 同步词卡册滚动裁切/按压反馈修复",
+        "feat(notes): 首页工单接真 API + 两页统一果冻动效反馈 + 底对齐"
+      ]
+    },
+    {
+      "repo": "voice-gallery",
+      "count": 51,
+      "subjects": [
+        "feat(gal): 美术馆当月卡加「⟳ 重导出」+导出空态反馈",
+        "fix(frame): 徽章/票根回 emoji+高度锁死统一",
+        "feat(frame): demo 导出归档到 2099-12 演示专档，全链可在美术馆感受",
+        "fix(画框): demo 导出不再覆盖真实归档（demo 不落盘补漏）",
+        "fix(画框): 海报角贴纸换像素风 SVG+加大拉开（用户反馈 emoji 太小贴字）",
+        "feat(画框): 导演寄语——她自由录的一句话，月底剪进电影片尾",
+        "feat(美术馆): 声纹花——每句收录朗读生成独一无二的声纹雏菊",
+        "docs(spec): 演进四件实现计划（声纹花/导演寄语/馆长精选/年检大片）",
+        "fix(gal): 电影卡删钮红色统一——gvdel 漏挂 .gdel 配色",
+        "feat(gal): 美术馆统一宫格——电影卡点开预览+二次确认删除"
       ]
     },
     {
       "repo": "jerrybobai.github.io",
+      "count": 47,
+      "subjects": [
+        "chore(seo): GSC meta 验证标记（jerrybob.com 资源）",
+        "fix(links): 造物站成品路径上移顶层——projects/博文/跳转页全部去掉 /games/ 段",
+        "fix(seo): 旧成品 URL 放 meta refresh 跳转页——已收录链接不丢流量，canonical 指向造物站",
+        "chore(deploy): 摘除站内成品页——六件作品已迁造物站 onemac.fun，双源收口",
+        "refactor(projects): 作品外链统一切造物站——projects 六件 link + 博文直玩链接改 onemac.fun",
+        "docs(blog): 新文章《第一反应，最值得怀疑》——12 本思维方法书单重组为病历卡",
+        "style: 卡片高亮换 Claude 陶土色系,SVG 外框对齐+细线防毛糙",
+        "post: 重复了十年,还是迭代了十年——学习循环×高能动性",
+        "chore(deploy): 绑定自定义域名 jerrybob.com",
+        "feat(log): 周日志卡素材采集脚本 v1"
+      ]
+    },
+    {
+      "repo": "deep-life",
       "count": 37,
       "subjects": [
-        "docs(blog): 篇 7 局外人视角修订——修读数分母+加单篇速览",
-        "docs(blog): 篇 7 收尾补系列合拢段",
-        "fix(blog): 篇 7 补齐文章格式体系——行内标注 10 处+takeaway 4 张+SVG 圆角对齐",
-        "fix(rss): 封面图缺失时跳过 enclosure,不再炸构建",
-        "feat(news): 新增资讯页——卡片布局+分类过滤+三路排序",
-        "feat(nav): 标签/点子并入文章/项目页做视图开关,导航重组",
-        "docs(blog): 上手 MLE 篇 7——六跑结账+三道深水区实验",
-        "docs(blog): 篇 6 增详实修订——补推导链/例题表/口径与篇 7 钩子",
-        "fix(blog): 篇 6 飞轮图去内部编号改自解释——v2a-d 首现补说明",
-        "fix(blog): 篇 6 两处 H2 前补空行(未渲染成标题)+h 层改 H 层"
+        "fix(gsc): 下拉建议不渲染时等 45s 冷却重试一次（会话级降级恢复）",
+        "chore: gitignore 补 daemon 运行日志（serve.log + gsc-request.log）",
+        "fix(gsc): 状态写回按条合并——单查模式不再全量覆盖既有 15 条",
+        "feat(gsc): 看板 GSC 收录区——状态徽章 + 请求编入索引 + 登记后自动补采",
+        "fix(overview): 表头数据列标题居中对齐徽章 + 组头与横线拉开间距",
+        "fix(overview): 置顶双站发布段亮「已上线」绿徽章，替代灰「—」占位",
+        "style(works): 三件作品名统一「id 中文名」格式",
+        "fix(overview): 造物间本体发布段占位「—」——与个人站同口径",
+        "feat(seo): GSC 收录监控——headless 请求编入索引 + 全量收录状态采集",
+        "fix(overview): GEO/SEO 语义双修正 + 已发布分组按 onemac 实时状态"
       ]
     },
     {
@@ -89,22 +295,6 @@
       ]
     },
     {
-      "repo": "voice-gallery",
-      "count": 27,
-      "subjects": [
-        "chore(brand): 项目目录随品牌更名 read-along → voice-gallery（serve.py 注释）",
-        "chore(brand): 项目更名「声音美术馆 · Voice Gallery」——title+顶栏品牌层",
-        "fix(frame): S2 从轮询白名单移除——重判 10s 踢回常展，设计应停 10 分钟",
-        "chore(frame): 睡觉门 21→22 点（2026-11-30 用户裁决，留晚间真实测试窗）",
-        "fix(frame): 趴框水獭 hover 不闪（transform 分层）+ 自主动作（张望/下潜）",
-        "fix(frame): S5 布局让位字幕+趴框水獭可发现性提示（用户目检反馈）",
-        "feat(frame): S5 交互态——她点画框水獭才探头（画框不出声红线）",
-        "feat(frame+tts): 画框状态机一轮目检打磨+点读卡中文化",
-        "feat(cn): 点读字典 123→435 条——全书词表兜底",
-        "feat(frame): replay/preview 出复数 items——S1 昨日逐句连播接口层"
-      ]
-    },
-    {
       "repo": "pov-ride-world",
       "count": 20,
       "subjects": [
@@ -118,6 +308,22 @@
         "fix: v700 待发门三修(引导 hold 常驻+标题避让胶囊+主标26/副标14字号平衡)",
         "chore: v699 CG 包更新(v684→v699 替换+pack 脚本 ENOBUFS 修复)",
         "fix: v699 双击缩放三保险(jumpBtn touch-action none+touchend 二连兜底,pointerdown preventDefault 防不了 zoom 实锤)"
+      ]
+    },
+    {
+      "repo": "image-studio",
+      "count": 11,
+      "subjects": [
+        "fix(gen): 参考图反泄漏条款全路径收口——组图版式仅取排版，风格源/换脸/锚脸补范围禁令",
+        "fix(cartoon): 组图素材照改走站内选图器——chips+搜索+Cmd多选带回，Finder 退居浮层首格",
+        "feat(restyle): 影调迁移可选换脸——库内人脸点选/自定义上传，face 恒图2 风格图顺延图3",
+        "feat(cartoon): 可选换脸——库内人脸点选/自定义上传，prompt 覆盖锚点面部条款",
+        "chore(cartoon): 风格预览图 28 张入库（同参考照统一生成）",
+        "feat(cartoon): 风格选择缩略图宫格——点选切换、再点同格看全尺寸大图",
+        "fix: 下载目录/产物墙识别原生 HEIC——白名单收 .heic/.heif，配对与连带删除同步补全",
+        "feat(ui): tab/菜单统一改名——精修/卡通/风格/立体",
+        "feat(lp): 实况照片换脸（facefusion 保留原动态）+ 伪装 HEIC 兼容",
+        "feat: 实况 tab 全量——LTX 微动渲染+Live Photo 配对导入照片、刷新恢复跟踪卡、原声响度归一"
       ]
     },
     {
@@ -144,23 +350,14 @@
       ]
     },
     {
-      "repo": "deep-life",
-      "count": 4,
+      "repo": "cat-chores",
+      "count": 5,
       "subjects": [
-        "chore(registry): 清理 4 个已删项目死条目 + 补 giggle-mon/voice-gallery serveDir",
-        "chore(registry): read-along 条目随品牌更名 voice-gallery（声音美术馆）",
-        "docs(registry): pink-london 换雪夜伦敦漫游实现，更新名称/描述/封面",
-        "feat(registry): 登记 pink-london 粉色威斯敏斯特（8462）"
-      ]
-    },
-    {
-      "repo": "image-studio",
-      "count": 4,
-      "subjects": [
-        "feat(ui): tab/菜单统一改名——精修/卡通/风格/立体",
-        "feat(lp): 实况照片换脸（facefusion 保留原动态）+ 伪装 HEIC 兼容",
-        "feat: 实况 tab 全量——LTX 微动渲染+Live Photo 配对导入照片、刷新恢复跟踪卡、原声响度归一",
-        "chore: 生成占位卡异常埋点——submit 2s 后卡不在墙上时 console.warn 收现场"
+        "test(wb19): shot=9 成品结算卡 390/810 补验脚本",
+        "test(wb19): 结算页小屏适配+内容对账+voice 命中验证脚本",
+        "test(wb19): cz 三口径量化+41 句目标块补全脚本(双断言替换+复测)",
+        "test(wb19): 虚拟键盘最近键判定+相机/词类矢量 icon 验证与截图脚本",
+        "test(wb19): 洗牌/粒子帧间隔/result 闸三修复的 headless 验证脚本"
       ]
     },
     {
@@ -186,6 +383,14 @@
       "subjects": [
         "fix(internal): 下发前清 client_abort——打断标志残留致后续下发全部无声",
         "fix(connection): 保活待机连接——WS心跳+idle_close_time+状态TTL缓存"
+      ]
+    },
+    {
+      "repo": "kids-learn-hub",
+      "count": 2,
+      "subjects": [
+        "feat(parent): 家长角全景面板——今日对话提示 + 近 7 天摘要",
+        "feat: 二年级学习台 v0.1——六区块门户与每日集星"
       ]
     },
     {
@@ -273,12 +478,35 @@
       ]
     },
     {
+      "repo": "rubber-hose-ui",
+      "count": 1,
+      "subjects": [
+        "feat(toast): 宿主同步 up attribute——外部 CSS 可感知出场态"
+      ]
+    },
+    {
       "repo": "study-materials-fork",
       "count": 1,
       "subjects": [
         "chore: 添加 crates.io 国内镜像加速配置"
       ]
+    },
+    {
+      "repo": "bead-string",
+      "count": 1,
+      "subjects": [
+        "docs: PROJECT_STATUS 补上架 onemac.fun 记录"
+      ]
+    },
+    {
+      "repo": "yinshi",
+      "count": 1,
+      "subjects": [
+        "feat(deploy): app/ 手工同步 site/——儿童版/成人版等 11-01 后改动上线"
+      ]
     }
   ],
-  "statusChanges": []
+  "statusChanges": [
+    "| voice-gallery | 声音美术馆（Voice Gallery，曾名 read-along）——儿童英语跟读 MVP(生图场景+抠图主体+深度视差+点哪读哪+收录馆+考卡+画框状态机,免构建) | 活跃 | localhost:8903 / :8904(HTTPS) | 未发布 | 无 |"
+  ]
 }
