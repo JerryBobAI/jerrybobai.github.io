@@ -27,28 +27,34 @@ const { Content, headings } = await render(post);
 // 目录数据源：正文小节标题；排除「凝练自」溯源区块的 h2
 const tocItems = headings.filter((h) => h.depth <= 3 && !h.text.startsWith('本文凝练自'));
 
-// 相关阅读：按标签重合度排序，重合相同时取更新的；只收有交集的，最多 3 篇
-const allPosts = (await getCollection('blog', notDraft)).sort(byDateDesc);
-const tagSet = new Set(post.data.tags);
-const related = allPosts
-  .filter((p) => p.id !== post.id)
-  .map((p) => ({ p, score: p.data.tags.filter((t) => tagSet.has(t)).length }))
-  .filter((x) => x.score > 0)
-  .sort((a, b) => b.score - a.score || byDateDesc(a.p, b.p))
-  .slice(0, 3)
-  .map((x) => x.p);
-
 // 层级：文章属于哪个合集（多重收录时取配置里靠前的），用于面包屑式回链
+const allPosts = (await getCollection('blog', notDraft)).sort(byDateDesc);
 const collection = COLLECTIONS.map((def) => ({ def, list: postsFor(def, allPosts) })).find(
   ({ list }) => list.some((p) => p.id === post.id),
 );
-// 系列内前后篇：合集成员已按配置排序（编号系列 asc），顺着读就是下一篇
+// 系列内位置：合集成员已按配置排序（编号系列 asc），顺着读就是下一篇
 const seriesIdx = collection ? collection.list.findIndex((p) => p.id === post.id) : -1;
 const seriesPrev = collection && seriesIdx > 0 ? collection.list[seriesIdx - 1] : undefined;
 const seriesNext =
   collection && seriesIdx >= 0 && seriesIdx < collection.list.length - 1
     ? collection.list[seriesIdx + 1]
     : undefined;
+
+// 相关阅读：同系列只取当前篇之后的，按阅读顺序排；其余按标签重合度，重合相同时取更新的
+const tagSet = new Set(post.data.tags);
+const seriesPos = (id: string) =>
+  collection ? collection.list.findIndex((p) => p.id === id) : -1;
+const related = allPosts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: p.data.tags.filter((t) => tagSet.has(t)).length, pos: seriesPos(p.id) }))
+  .filter((x) => x.score > 0 && (x.pos < 0 || x.pos > seriesIdx))
+  .sort((a, b) => {
+    if (a.pos >= 0 && b.pos >= 0) return a.pos - b.pos;
+    if ((a.pos >= 0) !== (b.pos >= 0)) return a.pos >= 0 ? -1 : 1;
+    return b.score - a.score || byDateDesc(a.p, b.p);
+  })
+  .slice(0, 3)
+  .map((x) => x.p);
 
 // 分享一律用线上正式地址，本地预览复制出去的也是 jerrybob.com
 const shareUrl = new URL(Astro.url.pathname, SITE.url).href;
@@ -152,29 +158,27 @@ const jsonLd = [
       <a href="/rss.xml" class="text-slate-500 underline hover:text-slate-900">RSS 订阅</a>
     </div>
 
-    {/* 系列导航：连载按顺序读，读完一篇直接接上下篇，不用回合集页翻 */}
+    {/* 系列导航：连载按顺序读，读完一篇直接接上下篇（合集入口在文章顶部，这里不重复链接） */}
     {collection && collection.list.length > 1 && (seriesPrev || seriesNext) && (
       <nav aria-label="系列导航" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
         <p class="text-sm text-slate-500">
-          《<a href={`/blog/collection/${collection.def.slug}/`} class="underline hover:text-slate-900">{collection.def.title}</a>》
-          第 {seriesIdx + 1} / {collection.list.length} 篇
+          {collection.def.title} · 第 {seriesIdx + 1} / {collection.list.length} 篇
         </p>
-        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-between">
-          {seriesPrev ? (
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {seriesPrev && (
             <a
               href={`/blog/${seriesPrev.id}/`}
               class="rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400"
             >← 上一篇：{seriesPrev.data.title}</a>
-          ) : (
-            <span class="hidden sm:block"></span>
           )}
-          {seriesNext ? (
+          {seriesNext && (
             <a
               href={`/blog/${seriesNext.id}/`}
-              class="rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400 sm:max-w-[48%] sm:text-right"
+              class:list={[
+                'rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400',
+                seriesPrev && 'sm:col-start-2 sm:text-right',
+              ]}
             >下一篇：{seriesNext.data.title} →</a>
-          ) : (
-            <span class="hidden sm:block"></span>
           )}
         </div>
       </nav>
