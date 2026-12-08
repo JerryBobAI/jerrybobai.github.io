@@ -8,7 +8,7 @@ cover: /covers/blog-die-daily.jpg
 figure: rail
 ---
 
-DieDaily 是一款黑白物理摩托闯关游戏：油门刹车两个键，ragdoll 火柴人，碰到尖刺就摔毙——摔完不重试，死亡数直接计入成绩。它已经上线 [CrazyGames](https://www.crazygames.com/game/diedaily)，也可以直接[在站内玩](/die-daily/)。这是我第一款真正上线的完整作品，从首个 commit 到上线用了 8 个自然日。这篇文章记录它的设计核心和技术踩坑。
+DieDaily 是一款黑白物理摩托闯关游戏：油门刹车两个键，ragdoll 火柴人，碰到尖刺就摔毙——摔完不重试，死亡数直接计入成绩。它已经上线 [CrazyGames](https://www.crazygames.com/game/diedaily)，也可以直接[在造物间玩](https://onemac.fun/die-daily/)。这是我第一款真正上线的完整作品，从首个 commit 到上线用了 8 个自然日。这篇文章记录它的设计核心和技术踩坑。
 
 ### 为什么把死亡数当分数
 

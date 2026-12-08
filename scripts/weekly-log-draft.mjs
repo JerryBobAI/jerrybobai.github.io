@@ -45,12 +45,20 @@ function git(repoPath, args) {
 }
 function listRepos() {
   const repos = [];
+  const seenCommon = new Set();
   for (const root of ROOTS) {
     if (!existsSync(root)) continue;
     for (const name of readdirSync(root)) {
       if (name.startsWith('.') || name === 'refs') continue;
       const dir = join(root, name);
-      if (existsSync(join(dir, '.git'))) repos.push({ name, dir });
+      if (!existsSync(join(dir, '.git'))) continue;
+      // worktree 与主仓是同一仓库（worktree 的 .git 是指回主仓的文件）：按 git-common-dir 去重，提交只数一次
+      const common = git(dir, ['rev-parse', '--git-common-dir']).trim();
+      if (!common) continue;
+      const key = common.startsWith('/') ? common : join(dir, common);
+      if (seenCommon.has(key)) continue;
+      seenCommon.add(key);
+      repos.push({ name, dir });
     }
   }
   return repos;
