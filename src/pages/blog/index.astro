@@ -5,8 +5,14 @@ import BackLink from '../../components/BackLink.astro';
 import ViewSwitch from '../../components/ViewSwitch.astro';
 import { SITE } from '../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../lib/content';
+import { COLLECTIONS } from '../../config/collections';
+import { postsFor, collectionCover } from '../../lib/collections';
 
 const posts = (await getCollection('blog', notDraft)).sort(byDateDesc);
+// 合集：按配置收成员，空合集不上架
+const collections = COLLECTIONS.map((def) => ({ def, posts: postsFor(def, posts) })).filter(
+  (c) => c.posts.length > 0,
+);
 const tagCount = new Map<string, number>();
 for (const post of posts) {
   for (const t of post.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
@@ -16,7 +22,7 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 <BaseLayout width="wide" title={`文章 · ${SITE.name}`} description="观点文章：原创为主，转载注明来源。" alternates={{ zh: '/blog/', en: '/en/blog/' }}>
   <div class="flex flex-wrap items-center justify-between gap-3">
     <BackLink href="/" label="返回首页" />
-    <ViewSwitch options={[{ key: 'posts', label: '文章' }, { key: 'tags', label: '标签' }]} />
+    <ViewSwitch options={[{ key: 'posts', label: '文章' }, { key: 'collections', label: '合集' }, { key: 'tags', label: '标签' }]} />
   </div>
   <h1 id="page-title" class="mt-4 text-3xl font-bold">文章</h1>
 
@@ -66,6 +72,50 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
           </div>
         </li>
       ))}
+    </ul>
+  </div>
+
+  {/* —— 合集视图：成组的文章先收成册，点卡片进合集页 —— */}
+  <div id="view-collections" class="hidden">
+    <p class="mt-6 text-sm text-slate-500">把成组的文章收成册：有编号的按顺序读，没编号的按时间读。</p>
+    <ul class="mt-6 grid gap-6 md:grid-cols-2">
+      {collections.map(({ def, posts: members }) => {
+        const cover = collectionCover(def, members);
+        return (
+          <li>
+            <a
+              href={`/blog/collection/${def.slug}/`}
+              class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70"
+            >
+              {cover && (
+                <div class="overflow-hidden border-b border-slate-200">
+                  <img
+                    src={cover}
+                    alt={`${def.title} 合集封面`}
+                    class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    width={900}
+                    height={600}
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-6">
+                <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+                  合集 · {members.length} 篇
+                </p>
+                <h3 class="mt-2 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
+                  {def.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-2">{def.summary}</p>
+                <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
+                  进入合集
+                  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </div>
 
@@ -121,12 +171,13 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 <script>
   import { hub } from '@lucasmarkes/hairline';
 
-  // —— 视图开关：文章卡片 ↔ 标签视图（URL 记态，/blog/?view=tags&tag=xx&page=N） ——
+  // —— 视图开关：文章卡片 ↔ 合集 ↔ 标签（URL 记态，/blog/?view=tags&tag=xx&page=N） ——
   const viewPosts = document.getElementById('view-posts')!;
+  const viewCollections = document.getElementById('view-collections')!;
   const viewTags = document.getElementById('view-tags')!;
   const switchBtns = [...document.querySelectorAll<HTMLButtonElement>('#view-switch [data-view]')];
   const titleEl = document.getElementById('page-title')!;
-  const TITLES: Record<string, string> = { posts: '文章', tags: '标签' };
+  const TITLES: Record<string, string> = { posts: '文章', collections: '合集', tags: '标签' };
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-slate-900'];
@@ -189,9 +240,11 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
     history.replaceState(null, '', `/blog/?${qs}`);
   }
 
-  function setView(view: 'posts' | 'tags', writeUrl: boolean) {
+  function setView(view: 'posts' | 'collections' | 'tags', writeUrl: boolean) {
     const tagsView = view === 'tags';
-    viewPosts.classList.toggle('hidden', tagsView);
+    const collectionsView = view === 'collections';
+    viewPosts.classList.toggle('hidden', view !== 'posts');
+    viewCollections.classList.toggle('hidden', !collectionsView);
     viewTags.classList.toggle('hidden', !tagsView);
     titleEl.textContent = TITLES[view];
     switchBtns.forEach((b) => {
@@ -208,13 +261,15 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
         if (el) hub(el as HTMLElement, { play: true });
       }
       if (writeUrl) apply();
+    } else if (collectionsView && writeUrl) {
+      history.replaceState(null, '', '/blog/?view=collections');
     } else if (writeUrl) {
       history.replaceState(null, '', '/blog/');
     }
   }
 
   switchBtns.forEach((b) =>
-    b.addEventListener('click', () => setView(b.dataset.view as 'posts' | 'tags', true)),
+    b.addEventListener('click', () => setView(b.dataset.view as 'posts' | 'collections' | 'tags', true)),
   );
   chips.forEach((chip) =>
     chip.addEventListener('click', () => {
@@ -227,5 +282,36 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
   prevBtn.addEventListener('click', () => { page -= 1; apply(); });
   nextBtn.addEventListener('click', () => { page += 1; apply(); });
 
-  if (params.get('view') === 'tags' || activeTag) setView('tags', true);
+  if (params.get('view') === 'collections') setView('collections', true);
+  else if (params.get('view') === 'tags' || activeTag) setView('tags', true);
+
+  // —— 滚动位置记忆：点合集卡进合集页时记下位置，返回 /blog/?view=collections 时还原 ——
+  // 不能只靠浏览器原生恢复：返回时页面初始是「文章」视图，JS 切回合集后高度才对，
+  // 原生恢复发生在切换之前，位置会算错。
+  const SCROLL_KEY = 'blog:return-scroll';
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('#view-collections a[href^="/blog/collection/"]')
+    .forEach((a) => {
+      a.addEventListener('click', () => {
+        sessionStorage.setItem(
+          SCROLL_KEY,
+          JSON.stringify({ url: '/blog/?view=collections', y: window.scrollY }),
+        );
+      });
+    });
+
+  const raw = sessionStorage.getItem(SCROLL_KEY);
+  if (raw) {
+    try {
+      const saved = JSON.parse(raw) as { url: string; y: number };
+      if (saved.url === location.pathname + location.search) {
+        sessionStorage.removeItem(SCROLL_KEY);
+        // 等视图切换后的布局稳定再滚，避免按旧高度落点
+        requestAnimationFrame(() => window.scrollTo(0, saved.y));
+      }
+    } catch {
+      sessionStorage.removeItem(SCROLL_KEY);
+    }
+  }
 </script>
