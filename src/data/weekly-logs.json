@@ -5,6 +5,7 @@
       "tags": ["die-daily", "官网"],
       "window": "2026-11-23 ~ 2026-11-29",
       "date": "2026-12-01",
+      "summary": "die-daily 走完 CrazyGames 送审；吟诗/钢琴/纸飞机三篇介绍文章上线，官网接入统计与目录体系。",
       "highlight": "[die-daily](/blog/die-daily/) 走完 CrazyGames 送审：提交包 v611、预览视频横竖两版、商店材料全部备齐送出（预期审 1~2 周）",
       "shipped": [
         "[die-daily](/blog/die-daily/)：官网出口链接切到 CrazyGames；补了死亡卡/通关卡 X 分享按钮、开局 JUMP 彩蛋教学、难度螺旋重排三处；verify.sh 单一入口回归检查器",
@@ -15,6 +16,25 @@
         "items": ["pov-ride-world · 151", "image-studio · 54", "voice-gallery · 49", "jerrybobai.github.io · 29", "xiaozhi · 28", "die-daily · 16", "deep-life · 13", "still-alive · 6"]
       },
       "note": "这张卡从今天开始记，先补上周——连续两周拿不出运行证据，就说明这套节奏不成立，得重新想。"
+    },
+    {
+      "id": "002",
+      "tags": ["官网", "one-mac", "deep-life"],
+      "window": "2026-11-30 ~ 2026-12-06",
+      "date": "2026-12-08",
+      "summary": "六件成品迁入造物站 onemac.fun，双站体系收口；词卡册、声音美术馆、创作流水线仪表盘全线推进。",
+      "highlight": "双站体系落地：个人站绑定自有域名 [jerrybob.com](/)，六件成品（die-daily/otherworld-ride/paper-plane/piano/yinshi/courses）迁入造物站 [onemac.fun](https://onemac.fun)——站内摘除成品页、旧 URL 挂 meta refresh 保收录、外链统一切造物站，双源收口",
+      "shipped": [
+        "[one-mac](https://onemac.fun) 造物站：Workers 部署上线；穿珠手链 3D 游戏 `/games/bead-string/`、吟诗儿童版/成人版二分 + 朗读音频 R2 代理；全站 OG 拼贴卡",
+        "deep-life：创作流水线总览仪表盘（demo→项目→文章→发布→GEO/SEO）；GSC 收录监控 + 请求编入索引；独立发布通道——distDiff 文件级差异、发布文案表单、发布前清单弹窗",
+        "官网：两篇新文章（《第一反应，最值得怀疑》书单病历卡、《重复了十年，还是迭代了十年》）；MLE 系列篇 5/6/7 发布与修订；周日志卡素材采集脚本 v1（本卡的来源）",
+        "其他：word-beat 词卡册 v1.1——词表 251→651、voice 包 5678 clips 零失败；voice-gallery 声纹花 + 导演寄语；pov-ride-world v699~v707 引导与缩放九连修；image-studio 三处可选换脸"
+      ],
+      "stats": {
+        "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 19 个零星小改）",
+        "items": ["word-beat · 152", "dsh-jerry · 82", "one-mac · 65", "voice-gallery · 51", "jerrybobai.github.io · 47", "deep-life · 37", "llm-training-lab · 36", "pov-ride-world · 20"]
+      },
+      "note": "家搬成了两处：jerrybob.com 记思考，onemac.fun 放成品——地址分开了，动线接上了。"
     }
   ]
 }
