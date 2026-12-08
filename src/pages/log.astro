@@ -5,24 +5,33 @@ import { SITE } from '../config/site';
 import logs from '../data/weekly-logs.json';
 
 // 造物志：公司运行日志，独立于博客文章流/标签/RSS——只有本页可见。
-// 每周一张卡：固定骨架=本周主打/本周交付/数字，其余条目按需（extras）。
+// 每周一张卡：固定骨架=本周主打/本周交付/数字。
 // 数据在 src/data/weekly-logs.json，日志卡脚本 v1 只追加此文件。
 // 右栏=hairline 图 + 时间索引（对齐 tags/[tag].astro 的双栏模型）；卡面 tags 支持页内过滤。
 // 渲染倒序——新的卡在前；数据源保持追加序（脚本按 id 追加）
+const entries = [...logs.logs].reverse();
+
+// 造物志一句话口径：meta description / JSON-LD / 页面导语共用，改口径只动这里
+const LOG_TAGLINE = '一个人，一支 AI 团队——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。';
+
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: '造物志',
   url: `${SITE.url}/log/`,
-  description: '一个人，一支 AI 团队——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。',
+  description: LOG_TAGLINE,
   inLanguage: 'zh-CN',
+  hasPart: entries.map((log) => ({
+    '@type': 'CreativeWork',
+    name: `造物志 #${log.id}`,
+    url: `${SITE.url}/log/#log-${log.id}`,
+    datePublished: log.date,
+  })),
 }];
 
-const entries = [...logs.logs].reverse();
-
 // 日期展示格式：YYYY.MM.DD（数据源保持 YYYY-MM-DD，脚本追加序不受影响）
-const fmtDate = (d) => d.replaceAll('-', '.');
-const fmtWindow = (w) => w.split('~').map((s) => s.trim().replaceAll('-', '.')).join(' - ');
+const fmtDate = (d: string) => d.replaceAll('-', '.');
+const fmtWindow = (w: string) => w.split('~').map((s: string) => s.trim().replaceAll('-', '.')).join(' - ');
 const allTags = [...new Set(entries.flatMap((log) => log.tags ?? []))];
 
 // 卡面文本支持 markdown 内联链接 [文本](路径)；先转义 HTML 再替换，数据源是站内 JSON
@@ -32,13 +41,13 @@ function renderInline(text: string): string {
 }
 ---
 
-<BaseLayout width="wide" jsonLd={jsonLd} title={`造物志 · ${SITE.name}`} description={`一个人，一支 AI 团队——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 ${entries.length} 张。`}>
+<BaseLayout width="wide" jsonLd={jsonLd} title={`造物志 · ${SITE.name}`} description={`${LOG_TAGLINE}只记事实，不硬凑。共 ${entries.length} 张。`}>
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
       <BackLink href="/" label="返回首页" />
       <h1 class="mt-4 text-3xl font-bold">造物志</h1>
       <p class="mt-2 text-sm text-slate-500">
-        一个人，一支 AI 团队。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 {entries.length} 张。
+        {LOG_TAGLINE}只记事实，不硬凑。共 {entries.length} 张。
       </p>
 
       {allTags.length > 0 && (
@@ -64,7 +73,7 @@ function renderInline(text: string): string {
                 <span class="text-sm text-slate-500">{fmtWindow(log.window)}</span>
                 <span class="ml-auto text-xs text-slate-400">{fmtDate(log.date)}</span>
               </div>
-              {log.summary && <p class="mt-3 text-[0.95em] font-medium">{log.summary}</p>}
+              {log.summary && <p class="mt-3 text-[0.95em] font-medium" set:html={renderInline(log.summary)} />}
               <div class="mt-4 text-[0.95em] leading-relaxed">
                 <p><strong>主打</strong> · <span set:html={renderInline(log.highlight)} /></p>
                 {log.shipped && log.shipped.length > 0 && (
@@ -75,11 +84,6 @@ function renderInline(text: string): string {
                         <li class="text-slate-700"><Fragment set:html={renderInline(item)} /></li>
                       ))}
                     </ul>
-                  </div>
-                )}
-                {log.extras && log.extras.length > 0 && (
-                  <div class="mt-4">
-                    {log.extras.map((e) => <p><strong>{e.label}</strong> · <span set:html={renderInline(e.text)} /></p>)}
                   </div>
                 )}
                 {log.stats && (

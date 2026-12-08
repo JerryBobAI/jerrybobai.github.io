@@ -4,11 +4,10 @@
   "generatedAt": "2026-12-08T07:41:14.618Z",
   "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
   "stats": {
-    "text": "收录的作品里，14 个本周有实质提交（≥3 commits；另有 19 个零星小改）",
+    "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 19 个零星小改）",
     "items": [
       "dsh-jerry · 82",
       "word-beat · 76",
-      "word-beat-l4l7 · 76",
       "one-mac · 65",
       "voice-gallery · 51",
       "jerrybobai.github.io · 47",
@@ -184,22 +183,6 @@
     },
     {
       "repo": "word-beat",
-      "count": 76,
-      "subjects": [
-        "feat(book): 摘要加总词数+段控摘 要重排+hover 效果+按钮常态底色",
-        "fix(book): 滚动顶部裁切+全档摘要前缀+按钮按压反馈",
-        "feat(voice): 651 词 voice 包全量重生成——5678 clips 零失败",
-        "feat(book): 词卡册 v1.1——全档/本档视图切换 + 保存/分享相册图 + 设置面板入口",
-        "feat(book): 词卡册收集页——四态卡 + 救援乌云 + 家长摘要行",
-        "feat(words): 批 6 全绿 + 400 词并入——words.json 251→651",
-        "feat(words): 补提交批 3a/3b/4 词条与 AI 图标 food/people 组",
-        "feat(words): 批 5 词条 50 词全绿——350/400",
-        "feat(icons): 400 词图标全量接入——lucide 148 + AI 直出 133 合并进 icons.json",
-        "feat(L1): number & color badges for the 400-word deck + icons.json shape fix"
-      ]
-    },
-    {
-      "repo": "word-beat-l4l7",
       "count": 76,
       "subjects": [
         "feat(book): 摘要加总词数+段控摘 要重排+hover 效果+按钮常态底色",
