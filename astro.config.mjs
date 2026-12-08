@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://jerrybobai.github.io',
+  site: 'https://jerrybob.com',
   integrations: [sitemap()],
   i18n: {
     defaultLocale: 'zh',
