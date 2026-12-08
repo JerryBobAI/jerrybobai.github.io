@@ -18,13 +18,13 @@ function renderInline(text: string): string {
 }
 ---
 
-<BaseLayout width="wide" title={`造物志 · ${SITE.name}`} description={`我用代码造一切——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 ${entries.length} 张。`}>
+<BaseLayout width="wide" title={`造物志 · ${SITE.name}`} description={`一个人，一支 AI 团队——公司运行日志。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 ${entries.length} 张。`}>
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
       <BackLink href="/" label="返回首页" />
       <h1 class="mt-4 text-3xl font-bold">造物志</h1>
       <p class="mt-2 text-sm text-slate-500">
-        我用代码造一切。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 {entries.length} 张。
+        一个人，一支 AI 团队。每周一张卡：主打的一件事、交付了什么、几个数字。只记事实，不硬凑。共 {entries.length} 张。
       </p>
 
       {allTags.length > 0 && (

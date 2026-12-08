@@ -6,15 +6,15 @@ import { notDraft, byDateDesc, formatDate } from '../../lib/content';
 
 const posts = (await getCollection('blogEn', notDraft)).sort(byDateDesc).slice(0, 3);
 
-const title = "Jerry's Workshop — I build everything with code";
+const title = "Jerry's One-Person Company — one person, a team of AI";
 const description =
-  'Jerry builds things with code and AI: browser games, small tools, and the content pipeline that ships them. Full site in Chinese; English line is on its way.';
+  'Jerry runs a one-person company with a team of AI coworkers. This site is the person: judgment, methods, and lessons from shipping ideas into working things. The things themselves live at onemac.fun. Full site in Chinese; English line is on its way.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: "Jerry's Workshop",
+    name: "Jerry's One-Person Company",
     url: `${SITE.url}/en/`,
     inLanguage: 'en',
   },
@@ -23,13 +23,14 @@ const jsonLd = [
 <BaseLayout lang="en" title={title} description={description} jsonLd={jsonLd} width="wide" alternates={{ zh: '/', en: '/en/' }}>
   <section class="grid items-center gap-6 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8">
     <div>
-      <h1 class="text-4xl font-bold tracking-tight lg:text-5xl">Jerry's Workshop</h1>
+      <h1 class="text-4xl font-bold tracking-tight lg:text-5xl">Ideas in, Products out.</h1>
       <p class="mt-4 text-lg leading-relaxed text-slate-600">
-        I build everything with code — tools, games, products, and the content pipeline that ships them.
+        One person, a team of AI.
       </p>
+      <p class="mt-2 text-sm text-slate-500">This site is the person. The things live at <a class="underline hover:text-slate-900" href={SITE.works}>One Mac</a>.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/en/blog/" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700">Browse the blog</a>
-        <a href={SITE.github} class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium transition-colors hover:border-slate-900">GitHub</a>
+        <a href="/en/blog/" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700">Read the blog</a>
+        <a href={SITE.works} class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium transition-colors hover:border-slate-900">See what I build →</a>
       </div>
     </div>
     <div id="hero-figure" aria-hidden="true" class="mx-auto w-full max-w-[240px] sm:max-w-xs lg:max-w-lg"></div>
@@ -42,8 +43,8 @@ const jsonLd = [
   </style>
 
   <p class="leading-relaxed text-slate-700">
-    Hi, I'm Jerry, a builder. Everything in this workshop is made with code and AI, solo, from idea to launch.
-    The full site speaks Chinese — English essays are on the roadmap.
+    Hi, I'm Jerry. I run a one-person company: one human makes the calls, a team of AI coworkers does the making, and
+    everything ships from idea to launch. The full site speaks Chinese — English essays are on the roadmap.
   </p>
 
   <section aria-label="Featured work" class="mt-6 grid items-start gap-6 sm:grid-cols-2">
@@ -69,8 +70,8 @@ const jsonLd = [
           <p class="mt-1 line-clamp-2 text-sm text-slate-500">A black-and-white physics motorcycle game where your death count is your score.</p>
         </li>
         <li>
-          <a href="/en/about/" class="font-medium hover:underline">About the workshop</a>
-          <p class="mt-1 line-clamp-2 text-sm text-slate-500">What gets built here, and how a human-AI workshop runs.</p>
+          <a href="/en/about/" class="font-medium hover:underline">About the company</a>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-500">How a one-person company runs on a team of AI.</p>
         </li>
         <li>
           <a href={SITE.github} class="font-medium hover:underline" rel="me">GitHub</a>

@@ -9,7 +9,7 @@ const jsonLd = [
     '@type': 'Person',
     name: SITE.author,
     url: SITE.url,
-    sameAs: [SITE.github],
+    sameAs: [SITE.github, 'https://x.com/JerryBobAI', 'https://www.youtube.com/@JerryBobsWorkshop'],
     description: SITE.description,
   },
 ];
@@ -20,56 +20,79 @@ const jsonLd = [
     <div>
       <BackLink href="/" label="返回首页" />
       <h1 class="mt-4 text-3xl font-bold">关于</h1>
+
+      {/* 个人卡：人站的身份锚点，链接顺序沿用旧页尾口径（造物 → GitHub → X → YouTube） */}
+      <div class="mt-6 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center">
+        <img
+          src="/covers/avatar-jerry.png"
+          alt="Jerry 的卡通头像"
+          width={72}
+          height={72}
+          class="h-[72px] w-[72px] flex-none rounded-full object-cover"
+        />
+        <div>
+          <p class="text-lg font-bold">Jerry 的一人公司</p>
+          <p class="mt-1 text-sm leading-relaxed text-slate-600">一个人，一支 AI 团队，把想法造成能用的东西。</p>
+          <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+            <a href={SITE.works} class="hover:text-slate-900">造物档案</a>
+            <a href={SITE.github} rel="me" class="hover:text-slate-900">GitHub</a>
+            <a href="https://x.com/JerryBobAI" rel="me" class="hover:text-slate-900">X</a>
+            <a href="https://www.youtube.com/@JerryBobsWorkshop" rel="me" class="hover:text-slate-900">YouTube</a>
+            <a href="/rss.xml" class="hover:text-slate-900">RSS</a>
+          </p>
+        </div>
+      </div>
+
       <img
         src="/covers/about-workshop.jpg"
-        alt="方头小机器人在造物间的工作台前干活，身后木架上摆着书、钢琴、火箭和一个空画框"
+        alt="方头小机器人在工作台前干活，身后木架上摆着书、钢琴、火箭和一个空画框"
         class="mt-8 w-full rounded-2xl border border-slate-200"
         width={900}
         height={600}
       />
       <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
         <p>
-          我是 Jerry，用代码造东西的 builder。这个站叫「造物间」，因为这里造的不止代码：工具、产品、内容——连把内容分发到全平台的那条流水线，本身也是造出来的东西。
+          我是 Jerry。这个站叫「Jerry 的一人公司」，字面意思：公司只有我一个人，员工是一支 AI 团队。
+        </p>
+        <p>
+          想法冒出来，我自己判断值不值得做；写代码、生图、配乐、剪片、发布，AI 同事各管一段。我不打算把公司做大，只想把「一个想法到上线」的距离做短。
         </p>
       </div>
 
-      <section class="mt-10" aria-label="造物间里有什么">
-        <h2 class="text-xl font-bold">造物间里有什么</h2>
+      <section class="mt-10" aria-label="两个站怎么分工">
+        <h2 class="text-xl font-bold">人和物，分两个站</h2>
         <ul class="mt-4 space-y-3 leading-relaxed text-slate-700">
-          <li><strong>文章</strong>：观点与造物长文，原创为主。</li>
-          <li><strong>点子</strong>：想法与灵感碎片，从种子到验证。</li>
-          <li><strong>项目</strong>：实战项目与在线产品。</li>
-          <li><strong>工具</strong>：随手造的在线小工具。</li>
+          <li><strong>这里（jerrybob.com）</strong>：人。写判断、方法、踩坑和点子，文章为主。</li>
+          <li><strong><a class="underline hover:text-slate-900" href={SITE.works}>One Mac · 造物间</a>（onemac.fun）</strong>：物。所有造物的档案页，能开的直接开。</li>
+          <li><strong>视频「Jerry的造物间」</strong>：过程。B站和 YouTube 上讲一件东西是怎么被造出来的。</li>
         </ul>
       </section>
 
       <section class="mt-10" aria-label="怎么造">
         <h2 class="text-xl font-bold">怎么造：和 AI 协作</h2>
         <div class="mt-4 space-y-4 leading-relaxed text-slate-700">
-          <p>整个造物间是我和 AI 协作跑出来的。我把重复的工作方式沉淀成一套技能：生图、配乐、长文转视频脚本，还有一条发布流水线。</p>
+          <p>这家公司是我和 AI 协作跑出来的。我把重复的工作方式沉淀成一套技能：生图、配乐、长文转视频脚本，还有一条发布流水线。</p>
           <p>
-            同一个造物项目，一次开发，就能转译成 B站视频、公众号长文、小红书图集、抖音切片——各自按平台的语言重新立论，不是复制粘贴。
+            同一个造物，一次开发，就能转译成 B站视频、公众号长文、小红书图集、抖音切片——各自按平台的语言重新立论，不是复制粘贴。
           </p>
         </div>
       </section>
 
       <section class="mt-10" aria-label="发布矩阵">
-        <h2 class="text-xl font-bold">发布矩阵</h2>
+        <h2 class="text-xl font-bold">在哪能看到</h2>
         <div class="mt-4 space-y-4 leading-relaxed text-slate-700">
-          <p>内容不只在这一个站。已上线：</p>
+          <p>站点分工之外，内容还散在几个平台。已上线：</p>
           <ul class="space-y-2">
-            <li><strong>B站</strong>「Jerry的造物间」——代码造物深度视频</li>
+            <li><strong>B站 / YouTube</strong>「Jerry的造物间」——代码造物深度视频。频道名沿用作品线，和这里的人线分开。</li>
             <li><strong>小红书</strong>「Jerry的一人公司」——一人公司真人 IP</li>
           </ul>
           <p>
-            筹备中，陆续上线：YouTube（<code class="rounded bg-slate-100 px-1 py-0.5 text-sm">@JerryBobBuilds</code>）、视频号「Jerry的造物日记」、抖音「看Jerry造东西」、公众号「Jerry造物手记」、X（英文线）。
+            筹备中，陆续上线：YouTube 英文线（<code class="rounded bg-slate-100 px-1 py-0.5 text-sm">@JerryBobsWorkshop</code>）、视频号「Jerry的造物日记」、抖音「看Jerry造东西」、公众号「Jerry造物手记」、X（英文线）。
           </p>
         </div>
       </section>
 
-      <div class="mt-10 space-y-4 leading-relaxed text-slate-700">
-        <p>GitHub：<a class="underline" href={SITE.github}>{SITE.github}</a></p>
-      </div>
+      {/* 链接已收进顶部个人卡，页尾不再重复 */}
     </div>
     <div class="hidden self-start lg:sticky lg:top-28 lg:block">
       <div id="about-figure" aria-hidden="true" class="w-full"></div>

@@ -12,7 +12,7 @@ export const HTML_LANG: Record<Locale, string> = { zh: 'zh-CN', en: 'en' };
 export const OG_LOCALE: Record<Locale, string> = { zh: 'zh_CN', en: 'en_US' };
 
 /** 各语言站名展示形式（品牌名中文不变，英文用译名） */
-export const SITE_NAME: Record<Locale, string> = { zh: SITE.name, en: "Jerry's Workshop" };
+export const SITE_NAME: Record<Locale, string> = { zh: SITE.name, en: "Jerry's One-Person Company" };
 
 /**
  * UI 字符串字典。key 全站唯一，中文是基准集——新增 key 先补 zh 再补 en。
@@ -22,24 +22,28 @@ const UI = {
     'site.tagline': SITE.tagline,
     'nav.aria': '主导航',
     'nav.news': '资讯',
-    'nav.projects': '项目',
+    'nav.projects': '造物档案',
     'nav.blog': '文章',
     'nav.tools': '工具',
     'nav.about': '关于',
     'footer.archive': '文章归档',
+    'footer.news': '资讯',
+    'footer.tools': '工具',
     'footer.stats': '统计',
     'langswitch.label': 'EN',
     'langswitch.title': 'Switch to English',
   },
   en: {
-    'site.tagline': 'I build everything with code',
+    'site.tagline': 'One person, a team of AI, shipping ideas into things that work',
     'nav.aria': 'Main navigation',
     'nav.news': 'News',
-    'nav.projects': 'Projects',
+    'nav.projects': 'Builds',
     'nav.blog': 'Blog',
     'nav.tools': 'Tools',
     'nav.about': 'About',
     'footer.archive': 'Archive',
+    'footer.news': 'News',
+    'footer.tools': 'Tools',
     'footer.stats': 'Stats',
     'langswitch.label': '中文',
     'langswitch.title': '切换到中文',
