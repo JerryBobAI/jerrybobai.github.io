@@ -42,6 +42,13 @@ const related = allPosts
 const collection = COLLECTIONS.map((def) => ({ def, list: postsFor(def, allPosts) })).find(
   ({ list }) => list.some((p) => p.id === post.id),
 );
+// 系列内前后篇：合集成员已按配置排序（编号系列 asc），顺着读就是下一篇
+const seriesIdx = collection ? collection.list.findIndex((p) => p.id === post.id) : -1;
+const seriesPrev = collection && seriesIdx > 0 ? collection.list[seriesIdx - 1] : undefined;
+const seriesNext =
+  collection && seriesIdx >= 0 && seriesIdx < collection.list.length - 1
+    ? collection.list[seriesIdx + 1]
+    : undefined;
 
 // 分享一律用线上正式地址，本地预览复制出去的也是 jerrybob.com
 const shareUrl = new URL(Astro.url.pathname, SITE.url).href;
@@ -144,6 +151,34 @@ const jsonLd = [
       >分享微博</a>
       <a href="/rss.xml" class="text-slate-500 underline hover:text-slate-900">RSS 订阅</a>
     </div>
+
+    {/* 系列导航：连载按顺序读，读完一篇直接接上下篇，不用回合集页翻 */}
+    {collection && collection.list.length > 1 && (seriesPrev || seriesNext) && (
+      <nav aria-label="系列导航" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+        <p class="text-sm text-slate-500">
+          《<a href={`/blog/collection/${collection.def.slug}/`} class="underline hover:text-slate-900">{collection.def.title}</a>》
+          第 {seriesIdx + 1} / {collection.list.length} 篇
+        </p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-between">
+          {seriesPrev ? (
+            <a
+              href={`/blog/${seriesPrev.id}/`}
+              class="rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400"
+            >← 上一篇：{seriesPrev.data.title}</a>
+          ) : (
+            <span class="hidden sm:block"></span>
+          )}
+          {seriesNext ? (
+            <a
+              href={`/blog/${seriesNext.id}/`}
+              class="rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400 sm:max-w-[48%] sm:text-right"
+            >下一篇：{seriesNext.data.title} →</a>
+          ) : (
+            <span class="hidden sm:block"></span>
+          )}
+        </div>
+      </nav>
+    )}
 
     {/* 作者卡：人站的身份锚点，顺手把人导去造物档案 */}
     <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-start">
