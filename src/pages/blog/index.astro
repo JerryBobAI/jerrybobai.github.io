@@ -45,7 +45,7 @@ const jsonLd = [{
   <div id="view-posts">
     {posts.length === 0 && <p class="mt-6 text-slate-500">写作中，敬请期待。</p>}
     <ul class="mt-8 grid gap-6 md:grid-cols-2">
-      {posts.map((post) => (
+      {posts.map((post, i) => (
         <li data-tags={post.data.tags.join(' ')}>
           <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
             <a href={`/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
@@ -53,14 +53,22 @@ const jsonLd = [{
             </a>
             {post.data.cover && (
               <div class="pointer-events-none overflow-hidden border-b border-slate-200">
-                <img
-                  src={post.data.cover}
-                  alt={`${post.data.title} 封面插图`}
-                  class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
-                  width={900}
-                  height={600}
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset={`${post.data.cover.replace(/\.(jpe?g|png)$/, '-480.webp')} 480w, ${post.data.cover.replace(/\.(jpe?g|png)$/, '.webp')} 900w`}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
+                  <img
+                    src={post.data.cover}
+                    alt={`${post.data.title} 封面插图`}
+                    class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading={i < 2 ? undefined : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : undefined}
+                    width={900}
+                    height={600}
+                  />
+                </picture>
               </div>
             )}
             <div class="flex flex-1 flex-col p-6">
@@ -104,14 +112,21 @@ const jsonLd = [{
             >
               {cover && (
                 <div class="overflow-hidden border-b border-slate-200">
-                  <img
-                    src={cover}
-                    alt={`${def.title} 合集封面`}
-                    class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                    width={900}
-                    height={600}
-                  />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset={`${cover.replace(/\.(jpe?g|png)$/, '-480.webp')} 480w, ${cover.replace(/\.(jpe?g|png)$/, '.webp')} 900w`}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                    <img
+                      src={cover}
+                      alt={`${def.title} 合集封面`}
+                      class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      width={900}
+                      height={600}
+                    />
+                  </picture>
                 </div>
               )}
               <div class="flex flex-1 flex-col p-6">
