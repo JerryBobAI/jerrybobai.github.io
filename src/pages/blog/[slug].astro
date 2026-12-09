@@ -408,4 +408,132 @@ const jsonLd = [
       }
     });
   }
+
+  // 可运行实验卡（Lab）：文章里的代码就地执行。llm() 是 OpenAI 兼容最小客户端，
+  // 端点/模型/Key 存 localStorage（配一次全站生效）；实验代码在 AsyncFunction 里跑，
+  // 只有 llm 和 console 两个入参——页面其余世界对它不可见。
+  const labs = document.querySelectorAll<HTMLElement>('.prose .lab');
+  if (labs.length > 0) {
+    const CFG_KEY = 'jerrybob.llm-cfg';
+    const readCfg = (): { baseUrl?: string; model?: string; key?: string } => {
+      try { return JSON.parse(localStorage.getItem(CFG_KEY) ?? '{}'); } catch { return {}; }
+    };
+
+    const openCfgDialog = () => {
+      let dialog = document.getElementById('lab-cfg-dialog') as HTMLDialogElement | null;
+      if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'lab-cfg-dialog';
+        dialog.className = 'lab-dialog';
+        dialog.innerHTML = `
+          <h3>端点配置</h3>
+          <p class="hint">任意 OpenAI 兼容端点：Ollama（用 <code>OLLAMA_ORIGINS=*</code> 启动以放开跨域）/ LM Studio / vLLM / OpenRouter。配置只存本机浏览器，不经过任何服务器。</p>
+          <label>Base URL（含 /v1）<input id="lab-cfg-base" placeholder="http://localhost:11434/v1"></label>
+          <label>模型名<input id="lab-cfg-model" placeholder="qwen3:8b"></label>
+          <label>API Key（本地端点可留空）<input id="lab-cfg-key" type="password" placeholder="sk-…"></label>
+          <div class="lab-dialog-foot">
+            <button type="button" class="lab-cancel">取消</button>
+            <button type="button" class="lab-save">保存</button>
+          </div>`;
+        document.body.appendChild(dialog);
+        dialog.querySelector('.lab-cancel')!.addEventListener('click', () => dialog!.close());
+        dialog.querySelector('.lab-save')!.addEventListener('click', () => {
+          const next = {
+            baseUrl: (dialog!.querySelector('#lab-cfg-base') as HTMLInputElement).value.trim(),
+            model: (dialog!.querySelector('#lab-cfg-model') as HTMLInputElement).value.trim(),
+            key: (dialog!.querySelector('#lab-cfg-key') as HTMLInputElement).value.trim(),
+          };
+          localStorage.setItem(CFG_KEY, JSON.stringify(next));
+          dialog!.close();
+        });
+      }
+      const cfg = readCfg();
+      (dialog.querySelector('#lab-cfg-base') as HTMLInputElement).value = cfg.baseUrl ?? '';
+      (dialog.querySelector('#lab-cfg-model') as HTMLInputElement).value = cfg.model ?? '';
+      (dialog.querySelector('#lab-cfg-key') as HTMLInputElement).value = cfg.key ?? '';
+      dialog.showModal();
+    };
+
+    const llm = async (
+      messages: { role: string; content: string }[],
+      opts: { temperature?: number } = {},
+    ): Promise<string> => {
+      const cfg = readCfg();
+      if (!cfg.baseUrl || !cfg.model) {
+        openCfgDialog();
+        throw new Error('还没有配置端点——已为你打开配置面板，填好 Base URL 和模型名再运行');
+      }
+      let res: Response;
+      try {
+        res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}),
+          },
+          body: JSON.stringify({ model: cfg.model, messages, temperature: opts.temperature ?? 0.7 }),
+        });
+      } catch {
+        throw new Error('请求发不出去：多半是端点跨域（CORS）没开。Ollama 用 OLLAMA_ORIGINS=* ollama serve 启动即可');
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + (await res.text()).slice(0, 160));
+      const data = await res.json();
+      if (data.usage) console.log('[usage] ' + JSON.stringify(data.usage));
+      return data.choices[0].message.content as string;
+    };
+
+    labs.forEach((lab) => {
+      const ta = lab.querySelector('textarea');
+      const out = lab.querySelector<HTMLElement>('.lab-out');
+      const status = lab.querySelector<HTMLElement>('.status');
+      const runBtn = lab.querySelector<HTMLButtonElement>('.run');
+      const resetBtn = lab.querySelector<HTMLButtonElement>('.reset');
+      if (!ta || !out || !status || !runBtn) return;
+      const defaultCode = ta.value;
+
+      // 端点配置入口：每个实验卡的按钮排里放一个 ⚙
+      const foot = lab.querySelector('.lab-foot');
+      if (foot && !foot.querySelector('.cfg')) {
+        const cfgBtn = document.createElement('button');
+        cfgBtn.type = 'button';
+        cfgBtn.className = 'cfg';
+        cfgBtn.textContent = '⚙ 端点';
+        cfgBtn.addEventListener('click', openCfgDialog);
+        foot.insertBefore(cfgBtn, foot.firstChild);
+      }
+
+      runBtn.addEventListener('click', async () => {
+        out.hidden = false;
+        out.textContent = '';
+        status.classList.remove('err');
+        status.textContent = '运行中…';
+        runBtn.disabled = true;
+        const lines: string[] = [];
+        const fakeConsole = { log: (...args: unknown[]) => lines.push(args.map(String).join(' ')) };
+        try {
+          const AsyncFunction = (async function () {}).constructor;
+          const fn = new AsyncFunction('llm', 'console', ta.value) as (
+            llm: typeof llm,
+            console: typeof fakeConsole,
+          ) => Promise<unknown>;
+          const result = await fn(llm, fakeConsole);
+          if (result !== undefined) lines.push('→ ' + String(result));
+          out.textContent = lines.join('\n') || '(无输出)';
+          status.textContent = '完成';
+        } catch (e) {
+          out.textContent = [...lines, '❌ ' + (e instanceof Error ? e.message : String(e))].join('\n');
+          status.textContent = '出错';
+          status.classList.add('err');
+        }
+        runBtn.disabled = false;
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        ta.value = defaultCode;
+        out.hidden = true;
+        status.textContent = '';
+        status.classList.remove('err');
+      });
+    });
+  }
 </script>

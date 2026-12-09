@@ -25,6 +25,13 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     order: 'asc',
   },
   {
+    slug: 'ai-road',
+    title: 'AI 工程师的炼丹之路',
+    summary: '连载：从一次裸调用到常驻 Personal Agent——理论地图与施工图二合一，每篇的代码就在文章里跑。',
+    tag: '炼丹之路',
+    order: 'asc',
+  },
+  {
     slug: 'builds',
     title: '造物记：自己动手造东西',
     summary: '七件造物，从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
