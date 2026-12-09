@@ -415,7 +415,7 @@ const jsonLd = [
   const labs = document.querySelectorAll<HTMLElement>('.prose .lab');
   if (labs.length > 0) {
     const CFG_KEY = 'jerrybob.llm-cfg';
-    const readCfg = (): { baseUrl?: string; model?: string; key?: string } => {
+    const readCfg = (): { baseUrl?: string; model?: string; key?: string; protocol?: string } => {
       try { return JSON.parse(localStorage.getItem(CFG_KEY) ?? '{}'); } catch { return {}; }
     };
 
@@ -427,10 +427,15 @@ const jsonLd = [
         dialog.className = 'lab-dialog';
         dialog.innerHTML = `
           <h3>端点配置</h3>
-          <p class="hint">任意 OpenAI 兼容端点：Ollama（用 <code>OLLAMA_ORIGINS=*</code> 启动以放开跨域）/ LM Studio / vLLM / OpenRouter。配置只存本机浏览器，不经过任何服务器。</p>
-          <label>Base URL（含 /v1）<input id="lab-cfg-base" placeholder="http://localhost:11434/v1"></label>
+          <p class="hint">任意 OpenAI 兼容端点：Ollama（用 <code>OLLAMA_ORIGINS=*</code> 启动以放开跨域）/ LM Studio / vLLM / OpenRouter；Anthropic 原生 API 也支持。api.anthropic.com 会自动识别，中转网关请在「协议」里手动指定。配置只存本机浏览器，不经过任何服务器。</p>
+          <label>Base URL（OpenAI 兼容填到 /v1；Anthropic 填域名或 /v1）<input id="lab-cfg-base" placeholder="http://localhost:11434/v1"></label>
           <label>模型名<input id="lab-cfg-model" placeholder="qwen3:8b"></label>
           <label>API Key（本地端点可留空）<input id="lab-cfg-key" type="password" placeholder="sk-…"></label>
+          <label>协议<select id="lab-cfg-protocol">
+            <option value="auto">自动识别（按域名判断）</option>
+            <option value="openai">OpenAI 兼容（/chat/completions）</option>
+            <option value="anthropic">Anthropic 原生（/v1/messages）</option>
+          </select></label>
           <div class="lab-dialog-foot">
             <button type="button" class="lab-cancel">取消</button>
             <button type="button" class="lab-save">保存</button>
@@ -442,6 +447,7 @@ const jsonLd = [
             baseUrl: (dialog!.querySelector('#lab-cfg-base') as HTMLInputElement).value.trim(),
             model: (dialog!.querySelector('#lab-cfg-model') as HTMLInputElement).value.trim(),
             key: (dialog!.querySelector('#lab-cfg-key') as HTMLInputElement).value.trim(),
+            protocol: (dialog!.querySelector('#lab-cfg-protocol') as HTMLSelectElement).value,
           };
           localStorage.setItem(CFG_KEY, JSON.stringify(next));
           dialog!.close();
@@ -451,35 +457,97 @@ const jsonLd = [
       (dialog.querySelector('#lab-cfg-base') as HTMLInputElement).value = cfg.baseUrl ?? '';
       (dialog.querySelector('#lab-cfg-model') as HTMLInputElement).value = cfg.model ?? '';
       (dialog.querySelector('#lab-cfg-key') as HTMLInputElement).value = cfg.key ?? '';
+      (dialog.querySelector('#lab-cfg-protocol') as HTMLSelectElement).value = cfg.protocol ?? 'auto';
       dialog.showModal();
     };
 
     const llm = async (
       messages: { role: string; content: string }[],
-      opts: { temperature?: number } = {},
+      opts: { temperature?: number; maxTokens?: number } = {},
     ): Promise<string> => {
       const cfg = readCfg();
       if (!cfg.baseUrl || !cfg.model) {
         openCfgDialog();
         throw new Error('还没有配置端点——已为你打开配置面板，填好 Base URL 和模型名再运行');
       }
+      const base = cfg.baseUrl.replace(/\/+$/, '');
+      // 双协议：Anthropic 原生走 /v1/messages（system 独立字段、x-api-key 鉴权、
+      // 浏览器直连需显式声明 dangerous-direct-browser-access），其余按 OpenAI 兼容处理。
+      // api.anthropic.com 按域名自动识别；中转网关（域名不含 anthropic.com）由配置里的
+      // protocol 手动指定（auto = 按域名判断）
+      const isAnthropic =
+        cfg.protocol === 'anthropic' ||
+        (cfg.protocol !== 'openai' && /anthropic\.com/i.test(base));
+      let url: string;
+      let headers: Record<string, string>;
+      let body: Record<string, unknown>;
+      if (isAnthropic) {
+        url = (base.endsWith('/v1') ? base : base + '/v1') + '/messages';
+        headers = {
+          'Content-Type': 'application/json',
+          'x-api-key': cfg.key ?? '',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        };
+        const sys = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
+        body = {
+          model: cfg.model,
+          max_tokens: opts.maxTokens ?? 1024,
+          temperature: opts.temperature ?? 0.7,
+          messages: messages.filter((m) => m.role !== 'system'),
+          ...(sys ? { system: sys } : {}),
+        };
+      } else {
+        url = base + '/chat/completions';
+        headers = {
+          'Content-Type': 'application/json',
+          ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}),
+        };
+        body = { model: cfg.model, messages, temperature: opts.temperature ?? 0.7 };
+      }
       let res: Response;
       try {
-        res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}),
-          },
-          body: JSON.stringify({ model: cfg.model, messages, temperature: opts.temperature ?? 0.7 }),
-        });
+        res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
       } catch {
-        throw new Error('请求发不出去：多半是端点跨域（CORS）没开。Ollama 用 OLLAMA_ORIGINS=* ollama serve 启动即可');
+        if (/bigmodel\.cn/i.test(base)) {
+          throw new Error('智谱（bigmodel.cn）的端点没有开放浏览器跨域（CORS 预检不放行），网页里直连不了——换 DeepSeek（国内直连）/ Ollama（本机）/ OpenRouter 均可，协议选 OpenAI 兼容');
+        }
+        throw new Error(
+          isAnthropic
+            ? '请求发不出去：这个 Anthropic 端点没开放浏览器跨域（CORS）。官方 api.anthropic.com 支持；自建网关需要响应 OPTIONS 预检并在 Access-Control-Allow-Headers 里放行 content-type、x-api-key、anthropic-version、anthropic-dangerous-direct-browser-access'
+            : '请求发不出去：多半是端点跨域（CORS）没开。Ollama 用 OLLAMA_ORIGINS=* ollama serve 启动即可',
+        );
       }
       if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + (await res.text()).slice(0, 160));
       const data = await res.json();
       if (data.usage) console.log('[usage] ' + JSON.stringify(data.usage));
-      return data.choices[0].message.content as string;
+      const text = isAnthropic
+        ? (data.content?.[0]?.text ?? '')
+        : (data.choices?.[0]?.message?.content ?? '');
+      if (!text) {
+        const peek = JSON.stringify(data)?.slice(0, 160) ?? '(空响应)';
+        throw new Error('端点返回了无法解析的响应（' + peek + '）——如果端点是 Anthropic 方言的中转网关，在 ⚙ 端点配置里把「协议」手动切到 Anthropic');
+      }
+      return text as string;
+    };
+
+    // 实验卡代码语法高亮：textarea 文字透明 + 背后 pre 高亮层滚动同步（零依赖 overlay 法）
+    const escHtml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const hlRe =
+      /(\/\/[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|for|of|in|if|else|await|async|function|return|new|typeof|while|break|continue)\b|(\b\d+(?:\.\d+)?\b)/g;
+    const hlCode = (src: string): string => {
+      let out = '';
+      let i = 0;
+      let m: RegExpExecArray | null;
+      hlRe.lastIndex = 0;
+      while ((m = hlRe.exec(src))) {
+        out += escHtml(src.slice(i, m.index));
+        const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n';
+        out += `<span class="tk-${cls}">${escHtml(m[0])}</span>`;
+        i = m.index + m[0].length;
+      }
+      return out + escHtml(src.slice(i));
     };
 
     labs.forEach((lab) => {
@@ -501,6 +569,24 @@ const jsonLd = [
         cfgBtn.addEventListener('click', openCfgDialog);
         foot.insertBefore(cfgBtn, foot.firstChild);
       }
+
+      // 高亮层：textarea 包进 lab-code，文字透明，背后 pre 同步渲染
+      const pre = document.createElement('pre');
+      pre.className = 'lab-hl';
+      pre.setAttribute('aria-hidden', 'true');
+      const wrap = document.createElement('div');
+      wrap.className = 'lab-code';
+      ta.parentNode!.insertBefore(wrap, ta);
+      wrap.appendChild(pre);
+      wrap.appendChild(ta);
+      const syncHl = () => {
+        pre.innerHTML = hlCode(ta.value) + '\n';
+        pre.scrollTop = ta.scrollTop;
+        pre.scrollLeft = ta.scrollLeft;
+      };
+      ta.addEventListener('input', syncHl);
+      ta.addEventListener('scroll', syncHl);
+      syncHl();
 
       runBtn.addEventListener('click', async () => {
         out.hidden = false;
@@ -530,6 +616,7 @@ const jsonLd = [
 
       resetBtn?.addEventListener('click', () => {
         ta.value = defaultCode;
+        syncHl();
         out.hidden = true;
         status.textContent = '';
         status.classList.remove('err');

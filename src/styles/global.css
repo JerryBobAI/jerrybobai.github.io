@@ -200,14 +200,36 @@ a {
   border-bottom: 1px solid #e7e5e4;
   background: #f5f5f4;
 }
-.prose .lab textarea {
+/* 代码区容器：底色移到容器，textarea 文字透明叠在高亮层上 */
+.prose .lab .lab-code {
+  position: relative;
+  background: #faf9f6;
+}
+.prose .lab .lab-code pre.lab-hl {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: transparent; /* 站内 pre 有深色代码块底，此处重置为透出纸底 */
+  padding: 0.9rem 1rem;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #44403c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.prose .lab .lab-code textarea {
+  position: relative;
   display: block;
   width: 100%;
   border: none;
   outline: none;
   resize: vertical;
-  background: #faf9f6;
-  color: #44403c;
+  background: transparent;
+  color: transparent;
+  caret-color: #44403c;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8125rem;
   line-height: 1.6;
@@ -216,6 +238,11 @@ a {
   max-height: 30rem;
   field-sizing: content;
 }
+/* 高亮 token：陶土系四色——注释灰、字符串陶土、关键字深陶土、数字 amber */
+.prose .lab .lab-hl .tk-c { color: #a8a29e; font-style: italic; }
+.prose .lab .lab-hl .tk-s { color: #a15c42; }
+.prose .lab .lab-hl .tk-k { color: #7e4630; font-weight: 600; }
+.prose .lab .lab-hl .tk-n { color: #b45309; }
 .prose .lab .lab-out {
   border-top: 1px dashed #d6d3cd;
   padding: 0.8rem 1rem;
@@ -273,8 +300,11 @@ a {
   color: #c26d4f;
 }
 
-/* Lab 端点设置弹层：原生 dialog，stone 纸卡观感 */
+/* Lab 端点设置弹层：原生 dialog，stone 纸卡观感（margin auto 恢复被 Tailwind reset 覆盖的 UA 居中） */
 dialog.lab-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   border: 1px solid #e7e5e4;
   border-radius: 12px;
   background: #faf9f6;
@@ -282,6 +312,7 @@ dialog.lab-dialog {
   padding: 1.4rem 1.5rem;
   max-width: 26rem;
   width: calc(100vw - 3rem);
+  height: fit-content;
 }
 dialog.lab-dialog::backdrop {
   background: rgb(68 64 60 / 0.25);
@@ -302,7 +333,8 @@ dialog.lab-dialog label {
   color: #78716c;
   margin-top: 0.7rem;
 }
-dialog.lab-dialog input {
+dialog.lab-dialog input,
+dialog.lab-dialog select {
   width: 100%;
   margin-top: 0.25rem;
   border: 1px solid #d6d3cd;
@@ -312,7 +344,8 @@ dialog.lab-dialog input {
   font-size: 0.85rem;
   color: #44403c;
 }
-dialog.lab-dialog input:focus {
+dialog.lab-dialog input:focus,
+dialog.lab-dialog select:focus {
   outline: none;
   border-color: #c26d4f;
 }
