@@ -17,7 +17,7 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 - <span class="u-sketch"><strong>模型只是变量，包在外面的框架（harness）决定收敛</strong></span>——这句话是整条炼丹之路的公理，不懂模型就上框架，等于不懂火候就开炉；
 - 裸调用逼你直面三个最容易被框架藏起来的东西：<strong>采样参数、上下文边界、错误处理</strong>。
 
-踩坑实录：我第一次调 API 时把 temperature 设成 0，以为会得到确定性输出——结果同一段代码两次运行答案还是不一样。这不是玄学，是浮点并行计算的锅（batch 内非确定性）。理解这一层，才不会在「为什么模型不稳定」上浪费一周。这种坑教程不会写，踩过才有体感。
+踩坑实录：我第一次调 API 时把 temperature 设成 0，以为会得到确定性输出——结果同一段代码两次运行答案还是不一样。这不是玄学，是浮点并行计算的锅（batch 内非确定性）。理解这一层，才不会在「为什么模型不稳定」上浪费一周。
 
 ## 模型从哪来：一头大象的四块肉
 
@@ -115,10 +115,12 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 | 场景 | 算式 | 结果 |
 |---|---|---|
 | 7B 推理 FP16 | 7×10⁹ 参数 × 2 字节 | <span class="hl-data">~14 GB 权重</span> |
-| 7B 推理 INT4 量化 | 7×10⁹ × 0.5 字节 | ~3.5-4 GB |
-| 7B 全参微调 FP16 | 权重 7×2 + 梯度 7×2 + Adam 状态 7×2×2 | <span class="hl-data">约 56 GB</span>（还没算激活）——Adam 要为每个参数多记动量和二阶矩两个滑动平均，全参微调贵就贵在这 |
-| 7B QLoRA 微调 | 基座 7×0.5 ≈ 3.5 + LoRA 旁路及其优化器（MB~GB 级） | 约 6 GB——一张消费级显卡 |
-| KV cache 推理时 | 层数×kv头×头维×序列长×批量×精度字节 | 随序列长度线性涨——长上下文吃显存的元凶 |
+| 7B 推理 INT4 | 7×10⁹ × 0.5 字节 | ~3.5-4 GB |
+| 7B 全参微调 FP16 | 权重 7×2 + 梯度 7×2 + Adam 状态 7×2×2 | <span class="hl-data">约 56 GB</span>（不含激活） |
+| 7B QLoRA 微调 | 基座 7×0.5 ≈ 3.5 GB + LoRA 旁路 | 约 6 GB，一张消费级显卡 |
+| KV cache | 层数×kv头×头维×序列长×批量×字节 | 随序列长度线性涨 |
+
+全参微调贵就贵在 Adam 状态：它要为每个参数多记动量和二阶矩两个滑动平均——上面 56 GB 还没算激活，实际 mixed-precision 还会更高。
 
 三条例推：
 
@@ -130,13 +132,29 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 
 ## 动手里程碑 M1：亲手调出第一批生产参数
 
-先点下面任意实验卡里的「⚙ 端点」填一个端点：OpenAI 兼容都行（本机 Ollama 最省事——用 `OLLAMA_ORIGINS=* ollama serve` 启动以放开跨域；vLLM / LM Studio / OpenRouter 都行），Anthropic 原生 API（api.anthropic.com）也可以，会自动识别。然后逐个实验点「▶ 运行」。配置只存你的浏览器。三个实验都是产品形状的任务——结构化抽取、政策问答、意图分类，跑完你手里就有了第一批生产参数，而不是三段观察作业。
+先点下面任意实验卡里的「⚙ 端点」填一个端点：OpenAI 兼容都行（本机 Ollama 最省事——用 `OLLAMA_ORIGINS=* ollama serve` 启动以放开跨域；vLLM / LM Studio / OpenRouter 都行），Anthropic 原生 API（api.anthropic.com）也可以，会自动识别。然后逐个实验点「▶ 运行」。配置只存你的浏览器。实验 1 先跑一个温度探针，确认你的端点真的尊重温度——少数推理模型会锁死它，参数发了也白发。三个实验都是产品形状的任务——结构化抽取、政策问答、意图分类，跑完你手里就有了第一批生产参数，而不是三段观察作业。
 
 <div class="lab">
 <div class="lab-head">实验 1 · temperature：扫出你产品的生产值</div>
 <textarea spellcheck="false">// 实验 1 · 同一个抽取任务，扫温度——这是产品决策，不是好奇心
-// 观察点：t=0 两次都出合法 JSON；t=1.2 开始字段跑飞、格式崩坏
-// 产品决策：你的后端要稳定解析 JSON，温度该锁几？
+// 观察：t=0 两次应完全一致；温度越高，越可能出现多余字段、note 变长、措辞漂移
+// 如果 t=1.2 的 JSON 依然合法——你这模型格式训练得好；老模型在这就开始崩，崩坏阈值是模型属性
+// 产品决策：你的后端要稳定解析 JSON，温度该锁几？拿你自己的模型扫出来
+// —— 第 0 步 · 温度探针：先确认端点真的尊重温度（少数推理模型会锁死它）——
+// 用开放式大词表任务（动物名），温度才能拉开差异；「挑一个数」的分布太尖，高温也拉不动
+const spread = async (t) => {
+  const seen = new Set();
+  for (let i = 0; i < 3; i++) {
+    seen.add((await llm([{ role: 'user', content: '随便说一种动物的名称，只回答名称' }], { temperature: t })).trim());
+  }
+  return seen;
+};
+const lo = await spread(0);
+const hi = await spread(2.0);
+console.log('探针 temp=0 三次：' + [...lo].join(' / '));
+console.log('探针 temp=2.0 三次：' + [...hi].join(' / '));
+if (hi.size > 1 && hi.size > lo.size) console.log('✓ 温度有效，往下做');
+else console.log('⚠ 两档一样 → 温度没生效，按顺序排查：① 走中转网关的换官方直连（网关转发常吞参数）；② 模型是推理模型的话换普通 chat 模型（DeepSeek 的 reasoner/R1、OpenAI 的 o 系列会静默忽略温度，传了也白发）；③ 都不是就换 Ollama / OpenRouter 复核');
 const msg = '帮我改地址，订单 A-20391 那个，改到上海，电话 13800138000，急';
 const ask = '从这条消息抽取信息，只输出 JSON：{"order_id":"...","city":"...","phone":"..."}\n消息：' + msg;
 for (const t of [0.0, 0.7, 1.2]) {
@@ -177,18 +195,25 @@ console.log(await llm([
 </div>
 
 <div class="lab">
-<div class="lab-head">实验 3 · temp=0 的生产一致率</div>
-<textarea spellcheck="false">// 实验 3 · temp=0 也不保证每次一样——用生产任务测一致率
-// 观察点：意图分类跑 5 次，出现几种答案？全一致才敢上线
-// 这份「不稳定」没法靠感觉管理——这就是 M3 评测的引子
-const q = '用户消息：「这东西用了三天就掉漆了，我要退了它」。\n只输出一个词：退款 / 换货 / 咨询';
-const seen = {};
-for (let i = 0; i < 5; i++) {
-  const r = (await llm([{ role: 'user', content: q }], { temperature: 0 })).trim();
-  seen[r] = (seen[r] || 0) + 1;
-}
-console.log('temp=0 跑 5 次意图分类：');
-for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n);</textarea>
+<div class="lab-head">实验 3 · 一致率对照：低温 vs 高温</div>
+<textarea spellcheck="false">// 实验 3 · 一致率要对着温度看——低温和高温各跑 5 次做对照
+// 故意选了道模糊题——退款/换货/咨询都说得通，温度才拉得开差异；
+// 答案没有歧义的题（掉漆要退款）分布太尖，高温也全同，对照就白做了
+// 观察：低温档 5 次答案一致吗？高温档呢？一致率是低温买来的，代价是多样性
+// 如果两档还是全同——先跑实验 1 的动物探针确认温度生效，再换一道更模糊的题试试
+// 别迷信低温——开篇说过 temp=0 也有偶发不同，量出来才知道你的模型稳不稳
+const q = '用户消息：「这东西质量不太行啊，我该怎么办？」。\n只输出一个词：退款 / 换货 / 咨询';
+const run5 = async (t) => {
+  const seen = {};
+  for (let i = 0; i < 5; i++) {
+    const r = (await llm([{ role: 'user', content: q }], { temperature: t })).trim();
+    seen[r] = (seen[r] || 0) + 1;
+  }
+  console.log('temp=' + t + ' 跑 5 次：');
+  for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n);
+};
+await run5(0);
+await run5(1.0);</textarea>
 <div class="lab-out" hidden></div>
 <div class="lab-foot">
 <button class="run" type="button">▶ 运行</button>
@@ -220,7 +245,7 @@ for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n
 
 行动清单：
 
-- 跑通三个实验，把 JSON 崩坏率和意图一致率记下来——这就是你产品的第一批参数依据；
+- 跑通三个实验，把各档温度的 JSON 合法率和意图一致率记下来——崩与不崩都是你产品的第一批参数依据；
 - 换一个模型重跑实验 1 的温度扫描，亲眼确认「最优温度是模型属性」；
 - 然后进下一篇——**Agent Loop**，让裸调用长出「自己决定下一步做什么」的能力。
 

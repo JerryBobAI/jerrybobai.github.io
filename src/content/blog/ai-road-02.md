@@ -1,6 +1,6 @@
 ---
 title: AI 工程师的炼丹之路（二）：最小 Agent Loop
-pubDate: 2026-12-11T09:00:00
+pubDate: 2026-12-10T09:02:00
 figure: plot
 cover: /covers/blog-ai-road-02.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
@@ -17,7 +17,7 @@ summary: 炼丹第二课：把裸调用装进循环。十几行循环加三工�
 - **死循环**——模型反复请求同一个工具，或者永远忘记收尾；
 - **最阴险的是上下文账本记错**——忘了把 assistant 的发言 push 回去，下一轮模型「失忆」，一本正经地重复自己。
 
-这三个坑各烧掉我一次 API 账单才学会。教程不会写这些，踩过才有体感。
+这三个坑的学费我都是真交过的。教程里它们通常就一句「注意维护对话历史」——看完该踩还是踩。
 
 ## 理论地图：Agent 到底是什么
 
@@ -98,10 +98,11 @@ const tools = {
   time: () => new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }),
   calc: (arg) => Function('"use strict"; return (' + arg + ')')(),
   weather: async (city) => {
-    const geo = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
+    const geo = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&amp;count=1&amp;language=zh')).json();
     if (!geo.results) return '查不到城市：' + city;
     const g = geo.results[0];
-    const w = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.latitude + '&longitude=' + g.longitude + '&current=temperature_2m&timezone=auto')).json();
+    const w = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.latitude + '&amp;longitude=' + g.longitude + '&amp;current=temperature_2m&amp;timezone=auto')).json();
+    if (w.error) return '天气接口报错：' + (w.reason || '未知原因') + '（稍后重试）';
     return g.name + ' 现在气温 ' + w.current.temperature_2m + ' °C';
   },
 };
@@ -140,10 +141,11 @@ const tools = {
   time: () => new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }),
   calc: (arg) => Function('"use strict"; return (' + arg + ')')(),
   weather: async (city) => {
-    const geo = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=zh')).json();
+    const geo = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&amp;count=1&amp;language=zh')).json();
     if (!geo.results) return '查不到城市：' + city;
     const g = geo.results[0];
-    const w = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.latitude + '&longitude=' + g.longitude + '&current=temperature_2m&timezone=auto')).json();
+    const w = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.latitude + '&amp;longitude=' + g.longitude + '&amp;current=temperature_2m&amp;timezone=auto')).json();
+    if (w.error) return '天气接口报错：' + (w.reason || '未知原因') + '（稍后重试）';
     return g.name + ' 现在气温 ' + w.current.temperature_2m + ' °C';
   },
 };
