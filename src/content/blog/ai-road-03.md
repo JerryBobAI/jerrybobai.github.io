@@ -1,6 +1,6 @@
 ---
 title: AI 工程师的炼丹之路（三）：改动前先跑
-pubDate: 2026-12-12T09:00:00
+pubDate: 2026-12-10T09:03:00
 figure: plot
 cover: /covers/blog-ai-road-03.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 评测]
@@ -25,7 +25,7 @@ summary: 炼丹第三课：把「感觉变好了」变成「数字变好了」�
 | 规则 / 包含 | 关键词、正则、长度 | 便宜且稳，分类类输出的主力 |
 | LLM-as-judge | 再调一次模型判「对 / 错」 | 通用（开放回答也能判），但每题多一次调用，且判卷模型自己也有偏差 |
 
-三档不是越贵越好——判分器一换，结论就跟着换。我拿本篇实验 1 的同一批输出跑过三档：<span class="hl-data">精确匹配判 7/10，包含匹配判 9/10，LLM 判卷判 9/10</span>——同一批输出，换个判分器，合格率从七成变九成。选判分器跟选模型一样，是产品决策。
+三档不是越贵越好——判分器一换，结论就跟着换。模型输出干净时（每题只输出类别词）三档会同分，精确匹配无罚可扣；输出一变花，三档立刻拉开：<span class="hl-data">输出带个前缀，精确匹配先掉；输出换个说法（语义对字面不同），规则匹配掉、LLM 判卷稳住</span>。选判分器跟选模型一样，是产品决策。
 
 还有 01 留的那个问题：「temp=0 输出都不完全确定，那评测怎么可复现？」答案是<strong>不看单次，看分布</strong>：同一套题跑三轮，分数在一个范围里晃——涨的幅度没超出这个范围，就当它是噪音。单次跑分会骗你，分布不会。
 
@@ -60,9 +60,10 @@ summary: 炼丹第三课：把「感觉变好了」变成「数字变好了」�
     <text x="230" y="212" text-anchor="middle" font-size="13.5" fill="#57534e">跌 → 回滚再改</text>
     <path d="M 645 147 L 645 210 L 612 210" fill="none" stroke="#78716c" stroke-width="1.2" marker-end="url(#arr3)"/>
     <text x="654" y="180" font-size="10.5" fill="#a1705a">涨</text>
-    <path d="M 555 191 L 105 238 L 105 148" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr3)"/>
-    <path d="M 230 190 L 230 147" fill="none" stroke="#a8a29e" stroke-width="1" marker-end="url(#arr3)"/>
-    <text x="230" y="172" font-size="10.5" fill="#a8a29e">跌</text>
+    <path d="M 600 147 L 600 168 L 230 168 L 230 190" fill="none" stroke="#a8a29e" stroke-width="1" marker-end="url(#arr3)"/>
+    <text x="420" y="162" font-size="10.5" fill="#a8a29e">跌</text>
+    <path d="M 230 234 L 230 262 L 105 262 L 105 150" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr3)"/>
+    <text x="160" y="258" font-size="10.5" fill="#a8a29e">再改</text>
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">02 的 loop 在线上跑，这个 loop 在每次改动前跑——一个是运行时，一个是开发时</text>
   </g>
 </svg>
@@ -78,6 +79,8 @@ summary: 炼丹第三课：把「感觉变好了」变成「数字变好了」�
 <div class="lab-head">实验 1 · 同一批输出，三个判分器</div>
 <textarea spellcheck="false">// 实验 1 · 同一批模型输出，三个判分器打分——判分器本身是产品决策
 // 观察点：三个分数一样吗？判分器一换，结论跟着变
+// 三档同分 = 你的输出够干净（每题都只有类别词）；把 temperature 调到 1 或换个弱模型再跑，
+// 输出一变花（带前缀 / 换说法）三档立刻拉开：精确先掉、判卷最稳
 const RAW = '这东西用了三天就掉漆了，我要退了它|退款\n尺码拍小了一码，能换个大一号的吗|换货\n这个款还有库存吗，什么时候发货|咨询\n你们这是什么破店，东西烂成这样，我要退钱！|退款\n运费险怎么用啊，我退货要自己出运费吗|咨询\n发票抬头写错了，麻烦重开一下|其他\n上次买的用着不错，再买一件有优惠吗|咨询\n帮我查下物流，三天了一直没动|咨询\n当时客服说七天无理由，现在第六天还能退吗|咨询\n太棒了！再买两件送朋友|其他';
 const CASES = RAW.split('\n').map(l => { const [q, want] = l.split('|'); return { q, want }; });
 const outs = [];
