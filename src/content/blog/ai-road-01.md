@@ -4,7 +4,7 @@ pubDate: 2026-12-10T09:01:00
 figure: terminal
 cover: /covers/blog-ai-road-01.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
-summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一个 LLM。三个实验把 temperature 和 system prompt 从玄学变成直觉，两笔账把采样和显存变成可以徒手算的工程直觉。
+summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一个 LLM。三个产品形状的实验（结构化抽取、政策问答、意图分类）把 temperature 和 system prompt 从玄学变成生产参数，两笔账把采样和显存变成可以徒手算的工程直觉。
 ---
 
 <!-- 开篇 -->
@@ -119,18 +119,22 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 
 <div class="takeaway">采样管输出的随机程度，显存管模型装不装得下——两笔账都要求徒手会算，这是炼丹师和调包侠的分界线。</div>
 
-## 动手里程碑 M1：三个实验，就地跑
+## 动手里程碑 M1：亲手调出第一批生产参数
 
-先点下面任意实验卡里的「⚙ 端点」填一个端点：OpenAI 兼容都行（本机 Ollama 最省事——用 `OLLAMA_ORIGINS=* ollama serve` 启动以放开跨域；vLLM / LM Studio / OpenRouter 都行），Anthropic 原生 API（api.anthropic.com）也可以，会自动识别。然后逐个实验点「▶ 运行」。配置只存你的浏览器。
+先点下面任意实验卡里的「⚙ 端点」填一个端点：OpenAI 兼容都行（本机 Ollama 最省事——用 `OLLAMA_ORIGINS=* ollama serve` 启动以放开跨域；vLLM / LM Studio / OpenRouter 都行），Anthropic 原生 API（api.anthropic.com）也可以，会自动识别。然后逐个实验点「▶ 运行」。配置只存你的浏览器。三个实验都是产品形状的任务——结构化抽取、政策问答、意图分类，跑完你手里就有了第一批生产参数，而不是三段观察作业。
 
 <div class="lab">
-<div class="lab-head">实验 1 · temperature 分布锐化器</div>
-<textarea spellcheck="false">// 实验 1 · temperature 分布锐化器
-// 观察点：temp=0 每次同一个答案；1.2 时句式发散甚至跑题
-const q = [{ role: 'user', content: '用一句话解释什么是递归' }];
-for (const t of [0.0, 0.5, 1.2]) {
-  console.log('=== temperature=' + t + ' ===');
-  console.log(await llm(q, { temperature: t }));
+<div class="lab-head">实验 1 · temperature：扫出你产品的生产值</div>
+<textarea spellcheck="false">// 实验 1 · 同一个抽取任务，扫温度——这是产品决策，不是好奇心
+// 观察点：t=0 两次都出合法 JSON；t=1.2 开始字段跑飞、格式崩坏
+// 产品决策：你的后端要稳定解析 JSON，温度该锁几？
+const msg = '帮我改地址，订单 A-20391 那个，改到上海，电话 13800138000，急';
+const ask = '从这条消息抽取信息，只输出 JSON：{"order_id":"...","city":"...","phone":"..."}\n消息：' + msg;
+for (const t of [0.0, 0.7, 1.2]) {
+  for (let i = 1; i <= 2; i++) {
+    const out = await llm([{ role: 'user', content: ask }], { temperature: t });
+    console.log('t=' + t.toFixed(1) + ' 第' + i + '次：' + out.trim().replace(/\s+/g, ' ').slice(0, 90));
+  }
 }</textarea>
 <div class="lab-out" hidden></div>
 <div class="lab-foot">
@@ -141,9 +145,11 @@ for (const t of [0.0, 0.5, 1.2]) {
 </div>
 
 <div class="lab">
-<div class="lab-head">实验 2 · system prompt 是运行时人格编程</div>
-<textarea spellcheck="false">// 实验 2 · system prompt 是运行时人格编程
-// 观察点：无政策时模型自由发挥编造退款政策；有政策时被锁死
+<div class="lab-head">实验 2 · system prompt：政策问答与幻觉测试</div>
+<textarea spellcheck="false">// 实验 2 · system prompt 是运行时人格编程——第三个 case 是重点
+// 无政策：模型自由发挥，一本正经编造退款政策（幻觉本幻）
+// 有政策：被锁死，只按政策答
+// 政策没覆盖的追问：看它是老实转人工，还是继续编——产品上线前就这么测
 console.log('=== 无 system prompt ===');
 console.log(await llm([{ role: 'user', content: '客户问：退款要多久到账？' }]));
 console.log('');
@@ -162,18 +168,18 @@ console.log(await llm([
 </div>
 
 <div class="lab">
-<div class="lab-head">实验 3 · temperature=0 的非确定性</div>
-<textarea spellcheck="false">// 实验 3 · temperature=0 也未必每次一样
-// 观察点：多数模型 3 次答案不全同——batch 并行浮点非确定性
-const answers = new Set();
-for (let i = 0; i < 3; i++) {
-  answers.add(await llm(
-    [{ role: 'user', content: '随机想一个 1-100 的数字，只回答数字本身' }],
-    { temperature: 0 }
-  ));
+<div class="lab-head">实验 3 · temp=0 的生产一致率</div>
+<textarea spellcheck="false">// 实验 3 · temp=0 也不保证每次一样——用生产任务测一致率
+// 观察点：意图分类跑 5 次，出现几种答案？全一致才敢上线
+// 这份「不稳定」没法靠感觉管理——这就是 M3 评测的引子
+const q = '用户消息：「这东西用了三天就掉漆了，我要退了它」。\n只输出一个词：退款 / 换货 / 咨询';
+const seen = {};
+for (let i = 0; i < 5; i++) {
+  const r = (await llm([{ role: 'user', content: q }], { temperature: 0 })).trim();
+  seen[r] = (seen[r] || 0) + 1;
 }
-console.log('temp=0 跑 3 次，得到 ' + answers.size + ' 种答案：');
-console.log([...answers].join(' / '));</textarea>
+console.log('temp=0 跑 5 次意图分类：');
+for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n);</textarea>
 <div class="lab-out" hidden></div>
 <div class="lab-foot">
 <button class="run" type="button">▶ 运行</button>
@@ -201,9 +207,9 @@ console.log([...answers].join(' / '));</textarea>
 
 行动清单：
 
-- 跑通三个实验，把输出记到你的笔记；
-- 换一个模型重跑温度扫描，亲眼确认「最优温度是模型属性」；
-- 然后进下一篇——**20 行的 Agent Loop**，让裸调用长出「自己决定下一步做什么」的能力。
+- 跑通三个实验，把 JSON 崩坏率和意图一致率记下来——这就是你产品的第一批参数依据；
+- 换一个模型重跑实验 1 的温度扫描，亲眼确认「最优温度是模型属性」；
+- 然后进下一篇——**Agent Loop**，让裸调用长出「自己决定下一步做什么」的能力。
 
 <div class="ref-list">
 
