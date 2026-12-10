@@ -7,7 +7,7 @@ seoDescription: 免费儿童英语单词游戏：在场景里撕贴纸、贴剪�
 kind: 实战项目
 status: 已上线
 cover: /covers/word-peel.jpg
-link: https://onemac.fun/study/word-peel/
+link: https://onemac.fun/works/word-peel/
 stats: [41 个场景, 476 个词条, 撕贴纸配对, 手机触屏可玩]
 cta: 进入游戏
 ---

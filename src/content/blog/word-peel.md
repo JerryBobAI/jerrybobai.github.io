@@ -52,4 +52,4 @@ cover: /covers/blog-word-peel.jpg
 
 **单词不是背下来的，是被放到一个地方、亲手贴上去的。**
 
-[去撕一张贴纸](https://onemac.fun/study/word-peel/)，或者到[造物档案](/projects/)看看别的。
+[去撕一张贴纸](https://onemac.fun/works/word-peel/)，或者到[造物档案](/projects/)看看别的。
