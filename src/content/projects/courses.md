@@ -6,7 +6,7 @@ summary: 自学课程的交互学习中心：6 门课的蒸馏笔记、时间戳
 kind: 实战项目
 status: 进行中
 cover: /covers/courses.png
-link: https://onemac.fun/courses/
+link: https://onemac.fun/works/courses/
 stats: [6 门课, 70+ 讲, 数百张 Anki 卡, 视频时间戳 seek]
 cta: 进入学习中心
 ---

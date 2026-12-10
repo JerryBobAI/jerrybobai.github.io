@@ -6,7 +6,7 @@ summary: 一张会响的解剖图——88 键、3 套踏板、200+ 零件标注�
 kind: 实战项目
 status: 已上线
 cover: /covers/piano.jpg
-link: https://onemac.fun/piano/OUT.html
+link: https://onemac.fun/works/piano/
 stats: [可弹奏, 透视剖面, 自动播放曲库, 中文标注]
 cta: 打开钢琴
 ---
