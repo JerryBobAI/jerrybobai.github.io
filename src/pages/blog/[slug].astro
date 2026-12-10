@@ -595,19 +595,36 @@ const jsonLd = [
         status.textContent = '运行中…';
         runBtn.disabled = true;
         const lines: string[] = [];
-        const fakeConsole = { log: (...args: unknown[]) => lines.push(args.map(String).join(' ')) };
+        const append = (s: string) => {
+          lines.push(s);
+          out.textContent = lines.join('\n');
+          out.scrollTop = out.scrollHeight;
+        };
+        // 等待提示：每次调模型先在输出区挂一行「调用中」，回话后撤掉——多轮实验它就是进度条
+        let callN = 0;
+        const llmShown = async (messages: unknown, opts?: unknown) => {
+          callN++;
+          append('⏳ 第 ' + callN + ' 次调用模型中…' + (callN === 1 ? '（长任务可能要等几十秒）' : ''));
+          try {
+            return await llm(messages as Parameters<typeof llm>[0], opts as Parameters<typeof llm>[1]);
+          } finally {
+            lines.pop();
+            out.textContent = lines.join('\n');
+          }
+        };
+        const fakeConsole = { log: (...args: unknown[]) => append(args.map(String).join(' ')) };
         try {
           const AsyncFunction = (async function () {}).constructor;
           const fn = new AsyncFunction('llm', 'console', ta.value) as (
-            llm: typeof llm,
+            llm: typeof llmShown,
             console: typeof fakeConsole,
           ) => Promise<unknown>;
-          const result = await fn(llm, fakeConsole);
-          if (result !== undefined) lines.push('→ ' + String(result));
-          out.textContent = lines.join('\n') || '(无输出)';
+          const result = await fn(llmShown, fakeConsole);
+          if (result !== undefined) append('→ ' + String(result));
+          if (!lines.length) append('(无输出)');
           status.textContent = '完成';
         } catch (e) {
-          out.textContent = [...lines, '❌ ' + (e instanceof Error ? e.message : String(e))].join('\n');
+          append('❌ ' + (e instanceof Error ? e.message : String(e)));
           status.textContent = '出错';
           status.classList.add('err');
         }
