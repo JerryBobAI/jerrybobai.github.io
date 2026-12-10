@@ -11,7 +11,7 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 
 所有 Agent 入门教程都从装框架开始：十行代码一个「Agent」，看起来一天就能上天。然后生产环境一炸——死循环烧钱、幻觉工具调用、删库——回头补课，发现地基上全是洞。
 
-炼丹之路反过来走：<strong>第一课裸调用，一个框架都不装</strong>。理由有三。其一，Agent 的核心循环总共不到 20 行，框架帮你省的行数，正是你要理解的行数。其二，<span class="u-sketch"><strong>模型只是变量，包在外面的框架（harness）决定收敛</strong></span>——这句话是整条炼丹之路的公理，不懂模型就上框架，等于不懂火候就开炉。其三，裸调用逼你直面三个最容易被框架藏起来的东西：<strong>采样参数、上下文边界、错误处理</strong>。
+炼丹之路反过来走：<strong>第一课裸调用，一个框架都不装</strong>。理由有三。其一，Agent 的核心循环只有十几行，框架帮你省的行数，正是你要理解的行数。其二，<span class="u-sketch"><strong>模型只是变量，包在外面的框架（harness）决定收敛</strong></span>——这句话是整条炼丹之路的公理，不懂模型就上框架，等于不懂火候就开炉。其三，裸调用逼你直面三个最容易被框架藏起来的东西：<strong>采样参数、上下文边界、错误处理</strong>。
 
 踩坑实录：我第一次调 API 时把 temperature 设成 0，以为会得到确定性输出——结果同一段代码两次运行答案还是不一样。这不是玄学，是浮点并行计算的锅（batch 内非确定性）。理解这一层，才不会在「为什么模型不稳定」上浪费一周。这种坑教程不会写，踩过才有体感。
 
@@ -77,11 +77,11 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 
 <strong>SFT</strong>（监督微调）用百万级高质量对话把「助手人格」用例子编程进去，base model 从此变成 <strong><mark>instruct model</mark></strong>——这才是你在 API 里调到的那个东西。
 
-<strong>RL</strong> 在能自动判对错的领域（数学、代码）让模型长出真思考；在判不了的领域，RLHF 本质是「按人类偏好打分」的妥协。
+<strong>RL</strong> 在能自动判对错的领域（数学、代码）让模型长出真思考；在判不了的领域，RLHF（用人类反馈训练）本质是「按人类偏好打分」的妥协。
 
 <strong>部署</strong>做量化、缓存、路由，把几百 GB 的权重变成你能负担得起的一次调用。
 
-为什么会有幻觉？因为训练目标是「预测下一个 token」，不是「陈述事实」——模型学到的是<strong>统计上像真的话怎么说</strong>，事实核查机制在训练目标里根本不存在。这个认知直接决定工程决策：<span class="u-sketch"><strong>不能靠换 prompt 根治幻觉，只能靠外挂验证（RAG、grader）兜住</strong></span>。
+为什么会有幻觉？因为训练目标是「预测下一个 token」，不是「陈述事实」——模型学到的是<strong>统计上像真的话怎么说</strong>，事实核查机制在训练目标里根本不存在。这个认知直接决定工程决策：<span class="u-sketch"><strong>不能靠换 prompt 根治幻觉，只能靠外挂验证（检索核对、判分器打分）兜住</strong></span>。
 
 <div class="takeaway">预训练教的是语言，不是知识——所以幻觉不是 bug，是训练目标的自然产物；根治它靠外挂验证，不靠换 prompt。</div>
 
@@ -114,7 +114,7 @@ summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一�
 三条例推：
 
 - 推理用量化几乎免费省一半以上显存；
-- 训练别碰全参，<span class="hl-data">LoRA 把可训练参数砍约 250 倍</span>；
+- 训练别碰全参，<span class="hl-data">LoRA（冻结原模型，只训一个 MB 级旁路）把可训练参数砍约 250 倍</span>；
 - 长上下文的真实成本在 KV cache 不在权重——这是整条路「上下文是最大系统约束」的物理根源。
 
 <div class="takeaway">采样管输出的随机程度，显存管模型装不装得下——两笔账都要求徒手会算，这是炼丹师和调包侠的分界线。</div>
@@ -188,7 +188,7 @@ for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n
 </div>
 </div>
 
-三个新手必踩的坑，提前排掉：实验 2 模型没被 system prompt 锁死——先检查模型是不是 instruct 版（base model 对 system prompt 基本免疫）；报 <mark>context length exceeded</mark>——你撞上上下文窗口上限了，这是下一篇的主角，先记住这个报错；实验一直 401/404——检查端点路径（Base URL 要带 `/v1`）和模型名拼写。
+三个新手必踩的坑，提前排掉：实验 2 模型没被 system prompt 锁死——先检查模型是不是 instruct 版（base model 对 system prompt 基本免疫）；报 <mark>context length exceeded</mark>——你撞上上下文窗口上限了，下一篇专门教你管它，先记住这个报错；实验一直 401/404——检查端点路径（Base URL 要带 `/v1`）和模型名拼写。
 
 ### 过站验收（徒手回答）
 
@@ -203,7 +203,7 @@ for (const [ans, n] of Object.entries(seen)) console.log('  ' + ans + ' × ' + n
 
 - **temperature=0 输出仍不完全确定**——那「评测可复现」怎么办？这是 M3（评测）的引子。
 - **system prompt 写得越长越好吗**——试一个 2000 字的和 100 字的对比，你会提前撞上「注意力预算」。
-- **库存问答加 RAG**——检索回来的片段怎么拼进 prompt？这是 M2（上下文拼接）的引子。
+- **库存问答加 RAG**——检索回来的片段怎么拼进 prompt？这是 M2（Agent Loop 的账本拼接）的引子。
 
 行动清单：
 
