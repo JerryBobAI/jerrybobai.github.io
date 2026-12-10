@@ -82,7 +82,7 @@ summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条
     <path d="M 290 189 L 290 128" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr0)"/>
     <path d="M 475 189 L 475 128" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr0)"/>
     <!-- 人 -->
-    <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">inbox 的人类输入侧：你每天写进去的指令与纠偏（↑ inbox）</text>
+    <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">inbox 是你唯一的入口：每天写进指令与纠偏，剩下的它自己跑</text>
   </g>
 </svg>
 </div>
@@ -91,7 +91,7 @@ summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条
 
 | 组件 | 能力 | 来自哪一篇 |
 |---|---|---|
-| loop | 收到事件→模型推理→执行→回报 | M2 |
+| loop | 收到事件→模型推理→执行→交付结果 | M2 |
 | tools | 查数据、读写文件、跑命令——工具即函数 | M2 + M5（MCP 协议视角） |
 | memory | 跨会话记住你是谁、项目在哪、上次纠了什么偏 | M6（文件系统即第二大脑） |
 | guardrails | 红线动作必须过审批，爆炸半径有隔离 | M7（权限三层） |
@@ -138,7 +138,7 @@ summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条
 
 每篇正文固定四段，读法也是这四段：
 
-<div class="takeaway">炼丹叙事：这一步为什么难、我踩了什么坑——教程不会写的部分。理论地图：自含的最小知识集，白话为主。动手里程碑：文章里直接跑的代码加验收题。炼丹炉：开放问题和下一步行动。</div>
+<div class="takeaway">炼丹叙事：这一步为什么难、我踩了什么坑——教程不会写的部分。<br>理论地图：自含的最小知识集，白话为主。<br>动手里程碑：文章里直接跑的代码加验收题。<br>炼丹炉：开放问题和下一步行动。</div>
 
 ## 你需要带什么上路
 
