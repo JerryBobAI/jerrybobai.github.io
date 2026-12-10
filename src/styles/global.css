@@ -373,3 +373,17 @@ dialog.lab-dialog .lab-dialog-foot .lab-save:hover {
   background: #a15c42;
 }
 
+
+/* 行内 code 去 typography 主题默认的反引号装饰（05 实锤：::before/::after content:"`" 让表格整列 code 两侧显示字面 `，像渲染错误） */
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+  content: none !important;
+}
+
+/* 行内 code 常规底色块（用户参考 GitHub 式渲染：浅底圆角微 padding；排除 pre 内 code 避免双层底） */
+.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)):not(pre code) {
+  background: #f4f1ea;
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+  font-size: 0.875em;
+}
