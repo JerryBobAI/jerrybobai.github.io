@@ -109,11 +109,10 @@
 
 **SEO 侧字段与规则**（`seoDescription`、`origin/source` 校验、canonical/OG/hreflang、jsonLd 分工、收录范围与 robots/sitemap 决策）已整体迁至 **`docs/geo-seo-guide.md`**，本文不再双头维护。
 
-## 九、i18n 与导航口径
+## 九、导航口径与 i18n 指针
 
 - **导航三栏**：文章（双语）/ 造物档案 / 关于（双语）。资讯、工具退到页脚二级入口（裁决：人站只留核心三栏，避免导航膨胀）。
-- **UI 字典**（`src/i18n/ui.ts`）：key 全站唯一，**中文是基准集——新增 key 先补 zh 再补 en**；品牌名中文不变，英文用 "Jerry's One-Person Company"。
-- **Nav 按语言过滤**：`NAV_ITEMS` 的 `locales` 字段决定该栏目在哪个语言渲染，避免点进 404。
+- **i18n 实现规则整体迁至 `docs/i18n-guide.md`**（语言架构、alternates 接线、blog-en 翻译线、已知坑、双语 Checklist），本文不再双头维护。
 
 ## 十、交互状态与迁移模式
 
@@ -135,7 +134,7 @@
 加新栏目/页面时过一遍：
 
 1. BaseLayout `width` 选档；`jsonLd` 配类型；`title`/`description` 命名
-2. 双语？→ `alternates` + i18n 字典补 key（zh 先行）；不做英文则 `NAV_ITEMS.locales` 不含 en（或干脆只进页脚）
+2. 双语？→ 按 `docs/i18n-guide.md` 第七节走（`alternates` 双向传 + 字典补 key + NAV_ITEMS 配 locales）；不做英文则 `NAV_ITEMS.locales` 不含 en（或干脆只进页脚）
 3. 入口位置：主导航三栏已满，新栏目先进页脚二级
 4. hover 体系：对照第三节分档表，不引入冷色 hover、不新增静息彩色
 5. 列表页 → 卡片网格骨架 + ViewSwitch；详情页 → 正文+右栏骨架（右栏 hairline 图选一个没撞的图案）

@@ -4,10 +4,11 @@ Jerry 的一人公司（jerrybob.com）——Astro 5 静态站 + Tailwind v4。
 
 ## 站点规范（改样式/发内容必读）
 
-权威文档两份，定了新规则也落回原文档。**往文档写规则时必须对着源码核实，注释会撒谎**——「BaseHead 截断 158」（注释声称、实现不存在）与「noindex 必须在 sitemap」（转述抄反）都是 2026-12-11 审查实锤：
+权威文档三份，定了新规则也落回原文档。**往文档写规则时必须对着源码核实，注释会撒谎**——「BaseHead 截断 158」（注释声称、实现不存在）与「noindex 必须在 sitemap」（转述抄反）都是 2026-12-11 审查实锤：
 
 - **`docs/ui-guide.md`** —— 布局与 UI：hover 暖色分档、三种骨架、组件规范、prose 特殊块、坑册、新页面 checklist
 - **`docs/geo-seo-guide.md`** —— SEO 与 GEO：收录范围（robots 六段/sitemap filter/noindex 联动）、BaseHead 收口、jsonLd 分工、内容闸门、LCP、GSC 口径
+- **`docs/i18n-guide.md`** —— 双语与 i18n：两站模式对照、ui.ts 语言架构、alternates 接线（hreflang + 切换器一 prop 两用）、blog-en 翻译线、双语 checklist
 
 最容易踩的三条 UI 规则：
 
