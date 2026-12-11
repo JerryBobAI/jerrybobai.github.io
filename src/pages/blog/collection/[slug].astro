@@ -45,8 +45,8 @@ const jsonLd = [{
   <ul class="mt-8 grid gap-6 md:grid-cols-2">
     {posts.map((post, i) => (
       <li>
-        <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
-          <a href={`/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
+        <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
+          <a href={`/blog/${post.id}/?from=collection/${def.slug}`} class="absolute inset-0" aria-label={post.data.title}>
             <span class="sr-only">{post.data.title}</span>
           </a>
           {post.data.cover && (
@@ -66,11 +66,11 @@ const jsonLd = [{
               {numbered && <span class="mr-2 text-slate-500">{String(i + 1).padStart(2, '0')}</span>}
               {formatDate(post.data.pubDate)} · {post.data.origin}
             </p>
-            <h2 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-sky-700">
+            <h2 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
               {post.data.title}
             </h2>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
-            <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-sky-700">
+            <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
               阅读
               <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </span>
@@ -79,4 +79,13 @@ const jsonLd = [{
       </li>
     ))}
   </ul>
+
+  <script>
+    // —— 滚动位置记忆：点文章离开前记位置，从文章返回（同 URL）时还原（2026-12-11） ——
+    import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
+    document.querySelectorAll<HTMLAnchorElement>('a[href*="?from=collection/"]').forEach((a) => {
+      a.addEventListener('click', () => rememberScrollHere());
+    });
+    restoreScrollHere();
+  </script>
 </BaseLayout>

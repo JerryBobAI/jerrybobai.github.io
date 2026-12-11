@@ -35,12 +35,12 @@ const { tag, posts } = Astro.props;
       <ul class="mt-8 space-y-6">
         {posts.map((post) => (
           <li class="border-b pb-6">
-            <a href={`/blog/${post.id}/`} class="text-xl font-medium hover:underline">{post.data.title}</a>
+            <a href={`/blog/${post.id}/?from=tag/${encodeURIComponent(tag)}`} class="text-xl font-medium hover:underline">{post.data.title}</a>
             <p class="mt-2 text-sm text-slate-500">
               {formatDate(post.data.pubDate)}
               <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs">{post.data.origin}</span>
               {post.data.tags.filter((t) => t !== tag).map((t) => (
-                <a href={`/tags/${encodeURIComponent(t)}/`} class="ml-1 text-xs text-slate-400 hover:text-slate-900">#{t}</a>
+                <a href={`/tags/${encodeURIComponent(t)}/`} class="ml-1 text-xs text-slate-400 hover:text-amber-700">#{t}</a>
                 ))}
             </p>
             <p class="mt-2 text-slate-600">{post.data.summary}</p>
@@ -58,4 +58,13 @@ const { tag, posts } = Astro.props;
   import { hub } from '@lucasmarkes/hairline';
   const el = document.getElementById('tags-figure');
   if (el) hub(el as HTMLElement, { play: true });
+</script>
+
+<script>
+  // —— 滚动位置记忆：点文章离开前记位置，从文章返回（同 URL）时还原（2026-12-11） ——
+  import { rememberScrollHere, restoreScrollHere } from '../../lib/scroll-restore';
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="?from=tag"]').forEach((a) => {
+    a.addEventListener('click', () => rememberScrollHere());
+  });
+  restoreScrollHere();
 </script>
