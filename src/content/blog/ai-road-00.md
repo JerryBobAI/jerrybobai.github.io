@@ -1,7 +1,7 @@
 ---
 title: AI 工程师的炼丹之路（序）：发刊词
 pubDate: 2026-12-10T09:00:00
-figure: plot
+figure: terrain
 cover: /covers/blog-ai-road-00.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
 summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条能走的路：从一次裸调用，到造一个常驻 Personal Agent。理论地图与施工图二合一，每篇的代码就在文章里跑。
@@ -149,6 +149,8 @@ summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条
 
 下一篇就是正式开工：不装任何框架，在浏览器里直接调通一个 LLM，亲手把「采样参数」和「system prompt」从玄学变成生产参数。
 
+
+## 出处与延伸
 
 <div class="ref-list">
 
