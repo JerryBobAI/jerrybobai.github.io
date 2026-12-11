@@ -8,12 +8,14 @@ const { href, label } = Astro.props;
 
 <a
   href={href}
-  class="inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-slate-900"
+  title={label}
+  aria-label={label}
+  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
+    width="20"
+    height="20"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -25,5 +27,4 @@ const { href, label } = Astro.props;
     <path d="M19 12H5"></path>
     <path d="M12 19l-7-7 7-7"></path>
   </svg>
-  {label}
 </a>

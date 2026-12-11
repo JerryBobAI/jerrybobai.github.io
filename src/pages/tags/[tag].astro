@@ -27,8 +27,10 @@ const { tag, posts } = Astro.props;
   {/* 内容 + 右栏 hairline 同容器（同文章详情页模型），右栏收窄正文列宽 */}
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
-      <BackLink href="/blog/?view=tags" label="返回标签" />
-      <h1 class="mt-4 text-3xl font-bold">#{tag}</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/blog/?view=tags" label="返回标签" />
+        <h1 class="text-3xl font-bold">#{tag}</h1>
+      </div>
       <p class="mt-2 text-sm text-slate-500">共 {posts.length} 篇文章。</p>
       <ul class="mt-8 space-y-6">
         {posts.map((post) => (

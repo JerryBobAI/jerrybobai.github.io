@@ -18,8 +18,10 @@ const jsonLd = [
   {/* 与首页同宽的容器；hairline 右栏收窄正文列，行宽保持舒适（同文章详情页模型） */}
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
-      <BackLink href="/" label="返回首页" />
-      <h1 class="mt-4 text-3xl font-bold">关于</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/" label="返回首页" />
+        <h1 class="text-3xl font-bold">关于</h1>
+      </div>
 
       {/* 个人卡：人站的身份锚点，链接顺序沿用旧页尾口径（造物 → GitHub → X → YouTube） */}
       <div class="mt-6 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-center">

@@ -96,8 +96,10 @@ const jsonLd = [
   {/* 文章 + 右栏（hairline 图/目录）作为一个整体容器，总宽与首页一致；右栏 sticky 跟随滚动 */}
   <div class="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
     <article>
-      <BackLink href="/blog/" label="返回文章列表" />
-    <h1 class="mt-4 text-3xl font-bold">{post.data.title}</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/blog/" label="返回文章列表" />
+        <h1 class="text-3xl font-bold">{post.data.title}</h1>
+      </div>
     <p class="mt-2 text-sm text-slate-500">
       {formatDate(post.data.pubDate)} · {post.data.origin}
       {post.data.source && <a href={post.data.source} class="ml-2 underline">原文</a>}

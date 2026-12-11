@@ -33,8 +33,10 @@ const jsonLd = [{
 }];
 ---
 <BaseLayout width="wide" title={`${def.title} · 合集 · ${SITE.name}`} description={def.summary} jsonLd={jsonLd}>
-  <BackLink href="/blog/?view=collections" label="返回合集" />
-  <h1 class="mt-4 text-3xl font-bold">{def.title}</h1>
+  <div class="mt-4 flex items-center gap-2.5">
+    <BackLink href="/blog/?view=collections" label="返回合集" />
+    <h1 class="text-3xl font-bold">{def.title}</h1>
+  </div>
   <p class="mt-3 max-w-2xl text-pretty leading-relaxed text-slate-600">{def.summary}</p>
   <p class="mt-2 font-mono text-xs uppercase tracking-widest text-slate-400">
     合集 · {posts.length} 篇{numbered ? ' · 按顺序读' : ''}
