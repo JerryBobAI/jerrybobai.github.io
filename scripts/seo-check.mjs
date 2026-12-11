@@ -1,5 +1,5 @@
 // 构建后 SEO 长度闸门：标题 ≤ 65 字符、描述 ≤ 160 字符，超限直接让构建失败。
-// 描述侧 BaseHead 已统一截断到 158；这里再扫一遍产物，防止绕过布局的页面重新变长。
+// BaseHead 不做截断——本脚本是长度控制的唯一强制层，防止超长页面混进产物（2026-12-11 修正旧注释）。
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

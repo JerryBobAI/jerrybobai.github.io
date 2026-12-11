@@ -11,9 +11,10 @@
 | 范围 | 处置 | 裁决 |
 |---|---|---|
 | `/` `/blog/` `/blog/*` `/projects/` `/log/` `/about/` `/news/` `/tools/` `/en/*` | 正常收录 | 主站内容面 |
-| `/tags/*` | **noindex + 出 sitemap** | 2026-12-08：标签交互已并入 `/blog/?view=tags`，独立标签页与主列表重复 |
-| `/ideas/` | **noindex + 出 sitemap** | JS 跳转残页，内容已并入 `/projects/?view=ideas` |
-| `/docs/*` | **robots Disallow + noindex + 出 sitemap + 入口收缩** | 2026-12-11：重建前的旧文归档，368 篇静态页整体退出 SEO/GEO；站内入口只留造物志页脚一处 |
+| `/tags/*` | **noindex + 移出 sitemap** | 2026-12-08：标签交互已并入 `/blog/?view=tags`，独立标签页与主列表重复 |
+| `/ideas/` | **noindex + 移出 sitemap** | JS 跳转残页，内容已并入 `/projects/?view=ideas` |
+| `/docs/*` | **robots Disallow + noindex + 移出 sitemap + 入口收缩** | 2026-12-11：重建前的旧文归档，368 篇静态页整体退出 SEO/GEO；站内入口只留造物志页脚一处 |
+| `/die-daily/` `/piano/` `/yinshi/` `/paper-plane/` `/otherworld-ride/` `/courses/` | 默认收录，**不在 sitemap** | public/ 静态子站：构建器不扫 public/，sitemap 天然不含它们，靠自然爬取；GoatCounter 的 SUBS 口径即这批子站（+docs） |
 
 裁决理由（/docs/ 案例）：归档是历史留底不是内容资产——留在 sitemap 里会在 GSC 报「已提交但被 noindex 排除」，放行爬取则稀释全站质量信号。退出要**三层同时做**：robots 屏蔽抓取、页面 noindex、sitemap filter 排除，缺一层就有一处报错或漏抓。
 
@@ -30,15 +31,16 @@
 
 `astro.config.mjs` 的 sitemap `filter` 是收录范围的**权威落点**，每条排除都有日期注释。规则：
 
-- **凡 noindex 的页面必须出 sitemap**，否则 GSC 报「已提交但被 noindex 排除」。
+- **凡 noindex 的页面必须从 sitemap 移出**（filter 排除）。反了就会出事：留在 sitemap 里的 noindex 页面会让 GSC 覆盖率报告报「已提交但被 noindex 排除」。
 - filter 判断的是 URL path，新增退出页面时加一行 `path !== '/x/'` 或 `!path.startsWith('/x/')`。
-- sitemap 由 `@astrojs/sitemap` 构建期生成，robots.txt 引用其产物。
+- sitemap 由 `@astrojs/sitemap` 构建期生成、只扫 Astro 构建路由——`public/` 下的静态子站（die-daily、piano、yinshi、paper-plane、otherworld-ride、courses）**天然不在 sitemap**，这是架构事实不是决策；robots.txt 引用其产物。
 
 ## 四、页面级 SEO（BaseHead 统一出）
 
 `src/components/BaseHead.astro` 是 head 元素唯一收口，各页不散写：
 
 - **canonical**：`SITE.url` + 当前 path 拼绝对地址——分享出去的链接一律正式域名，本地预览复制出去也不带 localhost。
+- **html lang**：BaseLayout 按 locale 出 `lang="zh-CN"` / `"en"`，与 hreflang 配合声明页面语言。
 - **OG 全套**：`og:title/description/url/image/site_name/locale`；`article:published_time` 仅文章页（`ogType="article"` + `pubDate`）。
 - **Twitter card**：`summary_large_image` + image alt。
 - **默认 og 图**：`/covers/about-workshop.jpg`；文章页传 `cover`。
@@ -49,11 +51,11 @@
 
 ## 五、内容规范（写文章时的 SEO 侧）
 
-- **`seoDescription` ≤158 字符**：搜索/社交摘要专用；缺省回落 `summary`，BaseHead 统一截断到 158。
-- **构建期闸门**（`scripts/seo-check.mjs`）：扫 dist 全部产物，标题 >65 或描述 >160 **直接让构建失败**——防止绕过布局的页面重新变长。
+- **`seoDescription` ≤158 字符**：搜索/社交摘要专用；缺省回落 `summary`。**BaseHead 不做截断**（曾有注释声称截断，实为不存在——2026-12-11 审查修正），实际安全网是构建后闸门。
+- **构建期闸门**（`scripts/seo-check.mjs`，挂在 **postbuild** 钩子，`npm run build` 自动触发）：扫 dist 全部产物，标题 >65 或描述 >160 **直接让构建失败**——这是长度控制的唯一强制层，写超了构建会红。
 - **`origin`/`source` 强校验**：非原创必须带 `source`（content.config schema + 文章页构建报错）——转载可追溯是搜索信任的基础。
 - **文章格式审计**（`scripts/article-audit.mjs`）：四维度盘点——结构（frontmatter 四件/出处节/ref-list）、强调组件使用度、废弃区块（`--fix` 可删）、**onemac.fun 互链**（介绍造物的文章应链 works 页，人站↔物站互链是两站共同的内链资产）。
-- 文章详情页旧地址删除时走重定向壳模式（见 ui-guide 第十节），不留软 404。
+- 文章详情页旧地址删除时走重定向壳模式（见 ui-guide 第十节），不留软 404。**服务端 301 在本站不可得**（GitHub Pages 无重定向机制），JS 跳转是已知取舍——权重传递弱于 301，所以旧地址能不删就不删。
 
 ## 六、性能与 LCP（SEO 的速度面）
 
@@ -65,7 +67,7 @@
 
 | 脚本 | 作用 | 时机 |
 |---|---|---|
-| `seo-check.mjs` | 标题 ≤65 / 描述 ≤160，超限构建失败 | 每次 `npm run build` 末尾 |
+| `seo-check.mjs` | 标题 ≤65 / 描述 ≤160，超限构建失败 | **postbuild 钩子**（`npm run build` 自动触发） |
 | `article-audit.mjs` | 文章格式四维度审计（`--fix` 删废弃区块） | 发文后/批量改格式时手动跑 |
 | `check-archive-urls.mjs` | 归档 368 篇完整性与外链回归 | 动 `/docs/` 相关时跑 |
 
