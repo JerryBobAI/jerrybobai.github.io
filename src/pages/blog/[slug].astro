@@ -50,18 +50,29 @@ const shortTitle = (t: string) => {
   return t;
 };
 
-// 相关阅读：同系列只取当前篇之后的，按阅读顺序排；其余按标签重合度，重合相同时取更新的
-// 标签零重叠不再过滤（score>0 会把 6 篇孤岛文章的模块整块清空）——兜底取最新，模块永不空
+// 相关阅读：分层兜底，模块永不空——
+// ① 同系列后续篇（连载按阅读顺序）② 标签重合（重合多优先，新优先）
+// ③ 同系列前文（末篇兜底：标签重合的都在前文时不至于推荐无关文章，近的先）
+// ④ 其余取最新
 const tagSet = new Set(post.data.tags);
 const seriesPos = (id: string) =>
   collection ? collection.list.findIndex((p) => p.id === id) : -1;
+const tierOf = (x: { score: number; pos: number }) => {
+  if (seriesIdx < 0) return x.score > 0 ? 1 : 3;
+  if (x.pos > seriesIdx) return 0;
+  if (x.score > 0) return 1;
+  if (x.pos >= 0) return 2;
+  return 3;
+};
 const related = allPosts
   .filter((p) => p.id !== post.id)
   .map((p) => ({ p, score: p.data.tags.filter((t) => tagSet.has(t)).length, pos: seriesPos(p.id) }))
-  .filter((x) => x.pos < 0 || x.pos > seriesIdx)
   .sort((a, b) => {
-    if (a.pos >= 0 && b.pos >= 0) return a.pos - b.pos;
-    if ((a.pos >= 0) !== (b.pos >= 0)) return a.pos >= 0 ? -1 : 1;
+    const ta = tierOf(a);
+    const tb = tierOf(b);
+    if (ta !== tb) return ta - tb;
+    if (ta === 0) return a.pos - b.pos;
+    if (ta === 2) return b.score - a.score || b.pos - a.pos;
     return b.score - a.score || byDateDesc(a.p, b.p);
   })
   .slice(0, 3)
