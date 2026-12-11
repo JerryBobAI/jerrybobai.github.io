@@ -140,3 +140,17 @@
 4. hover 体系：对照第三节分档表，不引入冷色 hover、不新增静息彩色
 5. 列表页 → 卡片网格骨架 + ViewSwitch；详情页 → 正文+右栏骨架（右栏 hairline 图选一个没撞的图案）
 6. SEO/GEO：收录范围、head 元素、长度闸门对照 `docs/geo-seo-guide.md`；旧地址存在则加重定向壳
+
+## 十三、验证口径（改 UI 后怎么验）
+
+流程：`npm run build`（postbuild 自动跑 seo-check 闸门）→ `python3 -m http.server 4323` 伺服 `dist/`（**改 src 必先 build，伺服的是产物不是源码**）→ Playwright headless 断言/截图。
+
+- **Playwright 本机不在全局**：ESM 直接绝对路径 import 借用 `~/Workspace/Creation/cat-chores/node_modules/playwright/index.mjs`（NODE_PATH 对 ESM 无效）。
+- **模拟 hover 再断言样式**：`page.mouse.move(x, y, { steps: 8 })` 后等 `duration-300` 过完再读样式；多步移动先落在远处再移入，避免命中 transition 起点。
+- **Tailwind v4 断言三坑**：
+  1. `hover:-translate-y-0.5` 等上浮效果查 `getComputedStyle` 的 **`translate` 属性**（如 `0px -2px`）——查 `transform` 恒为 `none`，会误判成没生效；
+  2. `boxShadow` 多层逗号分隔，取 `split('), ').pop()` 末段比对；
+  3. `:has()` 规则（CTA 退灰）是样式表层，直接对目标元素 computed style 断言即可，别查伪类本身。
+- **hairline 的 stroke 在 CSSOM 注入层**：引擎经 adoptedStyleSheets 注入、path 无内联 style——判断某线是否带样式要用 `getComputedStyle` 或按 class 找，`querySelector('[style]')` 选不到。
+- **测试一律 headless 后台跑，截图贴路径**；只有需要用户亲眼裁决的图才 `open`（全局纪律，此处复述防漏）。
+- 无人看的中途验证图落 `/tmp`，不落仓库。
