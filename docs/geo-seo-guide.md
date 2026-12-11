@@ -1,4 +1,4 @@
-# jerrybob.com SEO 与 GEO 规范
+# jerrybob.com GEO 与 SEO 规范
 
 > 目的：收拢搜索可见性（SEO）与 AI 引擎可见性（GEO）的全部规则与裁决。改收录范围、写新文章、动 head 元素前对照本文；定了新规则落回本文。UI 侧规范另见 `docs/ui-guide.md`。
 

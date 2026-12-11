@@ -99,7 +99,7 @@
 
 以上块都在 markdown 里手工 `<div class="...">` 包裹，样式收口在 global.css，不改 typography 主题本体。
 
-## 八、内容与图片规范（SEO/GEO 另见 `docs/seo-guide.md`）
+## 八、内容与图片规范（SEO/GEO 另见 `docs/geo-seo-guide.md`）
 
 **frontmatter（blog schema）中影响 UI 的字段**：
 
@@ -107,7 +107,7 @@
 - `hideHero: true` 用于正文自带题图的文章（列表卡仍显示封面，详情页不重复）。
 - `figure` 指定文章页右栏 hairline 图案名。
 
-**SEO 侧字段与规则**（`seoDescription`、`origin/source` 校验、canonical/OG/hreflang、jsonLd 分工、收录范围与 robots/sitemap 决策）已整体迁至 **`docs/seo-guide.md`**，本文不再双头维护。
+**SEO 侧字段与规则**（`seoDescription`、`origin/source` 校验、canonical/OG/hreflang、jsonLd 分工、收录范围与 robots/sitemap 决策）已整体迁至 **`docs/geo-seo-guide.md`**，本文不再双头维护。
 
 ## 九、i18n 与导航口径
 
@@ -139,4 +139,4 @@
 3. 入口位置：主导航三栏已满，新栏目先进页脚二级
 4. hover 体系：对照第三节分档表，不引入冷色 hover、不新增静息彩色
 5. 列表页 → 卡片网格骨架 + ViewSwitch；详情页 → 正文+右栏骨架（右栏 hairline 图选一个没撞的图案）
-6. SEO/GEO：收录范围、head 元素、长度闸门对照 `docs/seo-guide.md`；旧地址存在则加重定向壳
+6. SEO/GEO：收录范围、head 元素、长度闸门对照 `docs/geo-seo-guide.md`；旧地址存在则加重定向壳
