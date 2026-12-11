@@ -7,6 +7,7 @@ kind: 实战项目
 status: 已上线
 cover: /covers/otherworld-ride.png
 link: https://onemac.fun/works/otherworld-ride/
+article: /blog/otherworld-ride/
 stats: [40+ 世界, 4 种模式, 宠物组合技, 单文件 636KB]
 cta: 进入游戏
 ---

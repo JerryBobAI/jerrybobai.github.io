@@ -32,10 +32,10 @@ const jsonLd = [
     <div>
       <h1 class="text-4xl font-bold tracking-tight lg:text-5xl">把想法造成能用的东西</h1>
       <p class="mt-4 text-lg leading-relaxed text-slate-600">一个人，一支 AI 团队，从想法到上线。</p>
-      <p class="mt-2 text-sm text-slate-500">这里是人：写判断、方法和踩坑。东西本身在 <a class="underline hover:text-slate-900" href={SITE.works}>One Mac · 造物间</a>。</p>
+      <p class="mt-2 text-sm text-slate-500">这里是人：写判断、方法和踩坑。东西本身在 <a class="underline transition-colors hover:text-amber-800" href={SITE.works}>One Mac · 造物间</a>。</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/blog/" class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700">读文章</a>
-        <a href={SITE.works} class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium transition-colors hover:border-slate-900">看我在造什么 →</a>
+        <a href="/blog/" class="rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:bg-amber-800/85">读文章</a>
+        <a href={SITE.works} class="rounded-lg border border-stone-300 px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:text-amber-700">看我在造什么 →</a>
       </div>
     </div>
     <div id="hero-figure" aria-hidden="true" class="mx-auto w-full max-w-[240px] sm:max-w-xs lg:max-w-lg"></div>
@@ -45,80 +45,87 @@ const jsonLd = [
     #hero-figure {
       aspect-ratio: 2 / 1;
     }
+    /* 悬停卡内具体条目时，「查看全部/全部造物」退回静息灰——此刻语义是进这一篇，不是进全部 */
+    .card-block:has(.item-link:hover) .card-cta {
+      color: var(--color-slate-500, #64748b);
+      text-decoration-line: none;
+    }
   </style>
 
   <section aria-label="栏目精选" class="mt-6 grid items-start gap-6 sm:grid-cols-2">
-    <div class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+    <div class="card-block group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
       <h2 class="text-lg font-bold">最新文章</h2>
       {posts.length === 0 && <p class="mt-4 text-sm text-slate-500">写作中，敬请期待。</p>}
       <ul class="mt-4 space-y-4">
         {posts.map((post) => (
           <li>
-            <a href={`/blog/${post.id}/`} class="font-medium hover:underline">{post.data.title}</a>
+            <a href={`/blog/${post.id}/`} class="item-link font-medium transition-colors hover:text-amber-700 hover:underline">{post.data.title}</a>
             <p class="mt-1 line-clamp-2 text-sm text-slate-500">{formatDate(post.data.pubDate)} · {post.data.summary}</p>
           </li>
         ))}
       </ul>
-      <a href="/blog/" class="mt-5 inline-block text-sm text-sky-700 hover:underline">查看全部 →</a>
+      <a href="/blog/" class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">查看全部 →</a>
     </div>
 
-    <div class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+    <div class="card-block group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
       <h2 class="text-lg font-bold">造物档案</h2>
       <p class="mt-1 text-sm text-slate-500">每件东西都在物站有档案页，点进去直接玩。</p>
       {projects.length === 0 && <p class="mt-4 text-sm text-slate-500">造物整理中，敬请期待。</p>}
       <ul class="mt-4 space-y-4">
         {projects.map((p) => (
           <li>
-            <a href={p.data.link ?? `/projects/#${p.id}`} class="font-medium hover:underline">{p.data.title}</a>
+            <a href={p.data.article ?? p.data.link ?? `/projects/#${p.id}`} class="item-link font-medium transition-colors hover:text-amber-700 hover:underline">{p.data.title}</a>
             <p class="mt-1 line-clamp-2 text-sm text-slate-500">{p.data.summary}</p>
           </li>
         ))}
       </ul>
-      <a href={SITE.works} class="mt-5 inline-block text-sm text-sky-700 hover:underline">全部造物 →</a>
+      <a href={SITE.works} class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">全部造物 →</a>
     </div>
 
     {/* 工具卡暂不显示（工具还在制作中）；恢复时 grid 改回三列 */}
-    {/* <div class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+    {/* <div class="card-block group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
       <h2 class="text-lg font-bold">工具</h2>
       {sortedTools.length === 0 && <p class="mt-4 text-sm text-slate-500">工具制作中。每个工具独立成页，进入才加载交互代码。</p>}
       <ul class="mt-4 space-y-4">
         {sortedTools.map((t) => (
           <li>
-            <a href={`/tools/${t.slug}/`} class="font-medium hover:underline">{t.title}</a>
+            <a href={`/tools/${t.slug}/`} class="item-link font-medium transition-colors hover:text-amber-700 hover:underline">{t.title}</a>
             <p class="mt-1 line-clamp-2 text-sm text-slate-500">{t.description}</p>
           </li>
         ))}
       </ul>
-      <a href="/tools/" class="mt-5 inline-block text-sm text-sky-700 hover:underline">查看全部 →</a>
+      <a href="/tools/" class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">查看全部 →</a>
     </div> */}
   </section>
 
-  <section aria-label="系列连载" class="mt-6">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-bold">系列连载</h2>
-        <p class="text-sm text-slate-500">不知道从哪读起？按系列从头读，一篇接一篇。</p>
-      </div>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        {series.map(({ def, members }) => (
-          <li>
-            <a
-              href={`/blog/collection/${def.slug}/`}
-              class="flex h-full flex-col rounded-xl border border-slate-200 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70"
-            >
-              <span class="font-medium">{def.title}</span>
-              <span class="mt-1 line-clamp-2 text-sm text-slate-500">{members.length} 篇 · {def.summary}</span>
-              <span class="mt-auto pt-3 text-sm text-sky-700">进入系列 →</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+  <section aria-label="系列连载" class="mt-10">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-lg font-bold">系列连载</h2>
+      <p class="text-sm text-slate-500">不知道从哪读起？按系列从头读，一篇接一篇。</p>
     </div>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {series.map(({ def, members }) => (
+        <li>
+          <a
+            href={`/blog/collection/${def.slug}/`}
+            class="group flex h-full flex-col rounded-xl border border-slate-200 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70"
+          >
+            <span class="font-medium">{def.title}</span>
+            <span class="mt-1 line-clamp-2 text-sm text-slate-500">{members.length} 篇 · {def.summary}</span>
+            <span class="mt-auto pt-3 text-sm text-slate-500 transition-colors group-hover:text-amber-700">进入系列 →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
 <script>
   import { terrain } from '@lucasmarkes/hairline';
+  import { warmByPointer } from '../lib/hairline-warm';
   const el = document.getElementById('hero-figure');
-  if (el) terrain(el as HTMLElement, { play: true });
+  if (el) {
+    terrain(el as HTMLElement, { play: true });
+    warmByPointer(el);
+  }
 </script>

@@ -7,6 +7,7 @@ kind: 实战项目
 status: 已上线
 cover: /covers/yinshi.jpg
 link: https://onemac.fun/works/yinshi/
+article: /blog/yinshi/
 stats: [72 首课本诗, 3 种版式, 飞花令·接龙, 诗人足迹地图]
 cta: 打开吟诗
 ---

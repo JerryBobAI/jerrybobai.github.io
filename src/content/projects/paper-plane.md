@@ -7,6 +7,7 @@ kind: 实战项目
 status: 已上线
 cover: /covers/paper-plane.jpg
 link: https://onemac.fun/works/paper-plane/
+article: /blog/paper-plane/
 stats: [五种折法, 可拖视角, 照片级渲染, 程序化音效]
 cta: 折一架
 ---

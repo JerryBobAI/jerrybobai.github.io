@@ -8,6 +8,7 @@ kind: 实战项目
 status: 已上线
 cover: /covers/word-peel.jpg
 link: https://onemac.fun/works/word-peel/
+article: /blog/word-peel/
 stats: [41 个场景, 476 个词条, 撕贴纸配对, 手机触屏可玩]
 cta: 进入游戏
 ---

@@ -37,7 +37,7 @@ const allTags = [...new Set(entries.flatMap((log) => log.tags ?? []))];
 // 卡面文本支持 markdown 内联链接 [文本](路径)；先转义 HTML 再替换，数据源是站内 JSON
 function renderInline(text: string): string {
   const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline decoration-slate-300 underline-offset-2 hover:text-slate-900">$1</a>');
+  return escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline decoration-stone-300 underline-offset-2 transition-colors hover:text-amber-800">$1</a>');
 }
 ---
 
@@ -58,7 +58,7 @@ function renderInline(text: string): string {
             <button
               type="button"
               data-tagchip={tag}
-              class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 data-[active]:border-slate-900 data-[active]:bg-slate-900 data-[active]:text-white"
+              class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600 transition-colors hover:border-stone-400 hover:text-amber-700 data-[active]:border-slate-900 data-[active]:bg-slate-900 data-[active]:text-white"
             >
               {tag}
             </button>
@@ -69,7 +69,7 @@ function renderInline(text: string): string {
       <ul id="log-list" class="mt-8 space-y-8">
         {entries.map((log) => (
           <li id={`log-${log.id}`} data-logcard data-logtags={(log.tags ?? []).join(',')}>
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/70">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
               <div class="flex items-center gap-3">
                 <h2 class="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-medium text-slate-600">#{log.id}</h2>
                 <span class="text-sm text-slate-500">{fmtWindow(log.window)}</span>
@@ -110,7 +110,7 @@ function renderInline(text: string): string {
           <ul class="mt-2 space-y-1.5">
             {entries.map((log) => (
               <li>
-                <a href={`#log-${log.id}`} class="text-sm text-slate-500 hover:text-slate-900">
+                <a href={`#log-${log.id}`} class="text-sm text-slate-500 hover:text-amber-700">
                   #{log.id} <span class="ml-1 text-xs text-slate-400">{fmtDate(log.date)}</span>
                 </a>
               </li>
