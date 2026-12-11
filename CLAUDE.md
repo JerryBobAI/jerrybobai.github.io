@@ -7,7 +7,7 @@ Jerry 的一人公司（jerrybob.com）——Astro 5 静态站 + Tailwind v4。
 权威文档两份，定了新规则也落回原文档：
 
 - **`docs/ui-guide.md`** —— 布局与 UI：hover 暖色分档、三种骨架、组件规范、prose 特殊块、坑册、新页面 checklist
-- **`docs/seo-guide.md`** —— SEO 与 GEO：收录范围（robots 六段/sitemap filter/noindex 联动）、BaseHead 收口、jsonLd 分工、内容闸门、LCP、GSC 口径
+- **`docs/geo-seo-guide.md`** —— SEO 与 GEO：收录范围（robots 六段/sitemap filter/noindex 联动）、BaseHead 收口、jsonLd 分工、内容闸门、LCP、GSC 口径
 
 最容易踩的三条 UI 规则：
 
