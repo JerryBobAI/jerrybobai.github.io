@@ -14,21 +14,21 @@ const showArchive = Astro.url.pathname === '/log/' || Astro.url.pathname.startsW
 ---
 <footer class="mt-10 border-t border-slate-200">
   <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-500">
-    <p><a href="/log/" class="hover:text-slate-900" title="造物志：一人公司运行日志">{t('site.tagline')}</a></p>
+    <p><a href="/log/" class="hover:text-amber-700" title="造物志：一人公司运行日志">{t('site.tagline')}</a></p>
     <p class="mt-2">
       {showArchive && (
         <>
-          <a href="/docs/timeline/" class="hover:text-slate-900">{t('footer.archive')}</a>
+          <a href="/docs/timeline/" class="hover:text-amber-700">{t('footer.archive')}</a>
           <span class="mx-2">·</span>
         </>
       )}
-      <a href="/news/" class="hover:text-slate-900">{t('footer.news')}</a>
+      <a href="/news/" class="hover:text-amber-700">{t('footer.news')}</a>
       <span class="mx-2">·</span>
-      <a href="/tools/" class="hover:text-slate-900">{t('footer.tools')}</a>
+      <a href="/tools/" class="hover:text-amber-700">{t('footer.tools')}</a>
       <span class="mx-2">·</span>
-      <a href={SITE.github} rel="me" class="hover:text-slate-900">GitHub</a>
+      <a href={SITE.github} rel="me" class="hover:text-amber-700">GitHub</a>
       <span class="mx-2">·</span>
-      <a href="https://jerrybob.goatcounter.com/" target="_blank" rel="noopener" class="hover:text-slate-900">{t('footer.stats')}</a>
+      <a href="https://jerrybob.goatcounter.com/" target="_blank" rel="noopener" class="hover:text-amber-700">{t('footer.stats')}</a>
       <span class="mx-2">·</span>
       <span>&copy; {year} {SITE.author}</span>
     </p>
