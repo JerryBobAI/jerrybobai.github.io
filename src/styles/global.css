@@ -254,6 +254,33 @@ a {
   word-break: break-word;
   background: #ffffff;
 }
+/* 输出区 Markdown 渲染件：模型回话常带表格/加粗/行内码 */
+.prose .lab .lab-out strong {
+  font-weight: 600;
+}
+.prose .lab .lab-out .md-c {
+  background: #f5f4f2;
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+}
+.prose .lab .lab-out .md-t {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  white-space: normal;
+  word-break: normal;
+}
+.prose .lab .lab-out .md-t th,
+.prose .lab .lab-out .md-t td {
+  border: 1px solid #e7e5e4;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose .lab .lab-out .md-t th {
+  background: #faf9f7;
+  font-weight: 600;
+}
 .prose .lab .lab-foot {
   display: flex;
   align-items: center;
