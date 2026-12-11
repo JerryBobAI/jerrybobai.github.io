@@ -124,6 +124,8 @@ Robinson 的公式讲到这里有个漏洞，他自己那个募捐故事里就�
 
 <div class="takeaway">重复是把第一年复印十遍，迭代是把每一年改一版。AI 已经把复印的成本降到接近零，也让迭代的复利大到前所未有的程度——选哪条曲线，是你自己的决定。</div>
 
+## 出处与延伸
+
 <div class="ref-list">
 
 - Farnam Street — *The Knowledge Project Podcast: Adam Robinson*(对话中关于学习循环、巴西足球、投资验证、街头募捐与麦当劳话术的案例均出自该期）

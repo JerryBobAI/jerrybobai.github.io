@@ -225,6 +225,8 @@ summary: 同一张考卷，五组实验——把「模型规模」和「检索�
 
 系列到这里告一段落。下一站还没想好——可能是把这些模型接进真实产品里折腾，也可能换个题目继续陪跑。想看什么，来信或者评论区说。
 
+## 出处与延伸
+
 <div class="ref-list">
 
 - [BAAI/bge-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) — 中文嵌入模型（ONNX，95MB）
