@@ -52,6 +52,8 @@ const projects = defineCollection({
     kind: z.enum(['实战项目', '在线产品']).default('实战项目'),
     // 站内相对路径（如 /die-daily/）或完整外链均可
     link: z.string().optional(),
+    // 对应的站内文章（如 /blog/die-daily/）；首页造物卡作品名优先链文章（2026-12-11）
+    article: z.string().optional(),
     status: z.enum(['进行中', '已上线', '维护中', '已归档']).default('进行中'),
     cover: z.string().optional(),
     // 卡片统计行（如「30 关」「每关 3 目标」）

@@ -7,6 +7,7 @@ kind: 实战项目
 status: 已上线
 cover: /covers/piano.jpg
 link: https://onemac.fun/works/piano/
+article: /blog/grand-piano/
 stats: [可弹奏, 透视剖面, 自动播放曲库, 中文标注]
 cta: 打开钢琴
 ---
