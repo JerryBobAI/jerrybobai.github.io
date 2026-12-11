@@ -51,13 +51,14 @@ const shortTitle = (t: string) => {
 };
 
 // 相关阅读：同系列只取当前篇之后的，按阅读顺序排；其余按标签重合度，重合相同时取更新的
+// 标签零重叠不再过滤（score>0 会把 6 篇孤岛文章的模块整块清空）——兜底取最新，模块永不空
 const tagSet = new Set(post.data.tags);
 const seriesPos = (id: string) =>
   collection ? collection.list.findIndex((p) => p.id === id) : -1;
 const related = allPosts
   .filter((p) => p.id !== post.id)
   .map((p) => ({ p, score: p.data.tags.filter((t) => tagSet.has(t)).length, pos: seriesPos(p.id) }))
-  .filter((x) => x.score > 0 && (x.pos < 0 || x.pos > seriesIdx))
+  .filter((x) => x.pos < 0 || x.pos > seriesIdx)
   .sort((a, b) => {
     if (a.pos >= 0 && b.pos >= 0) return a.pos - b.pos;
     if ((a.pos >= 0) !== (b.pos >= 0)) return a.pos >= 0 ? -1 : 1;
