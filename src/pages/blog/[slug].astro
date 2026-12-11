@@ -149,25 +149,26 @@ const jsonLd = [
       <Content />
     </div>
 
-    {/* 分享：复制的是正式域名；X / 微博走官方 share intent */}
+    {/* 分享：复制的是「标题+钩子+链接」完整文案（微信/QQ 等无 intent 渠道走复制粘贴）；X / 微博走官方 share intent */}
     <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6 text-sm">
       <span class="text-slate-500">觉得有用？</span>
       <button
         id="share-copy"
         data-url={shareUrl}
-        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60"
-      >复制链接</button>
+        data-text={shareText}
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60 hover:text-amber-800"
+      >复制文案</button>
       <a
         href={xShare}
         target="_blank"
         rel="noopener"
-        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60 hover:text-amber-800"
       >分享 X</a>
       <a
         href={weiboShare}
         target="_blank"
         rel="noopener"
-        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60 hover:text-amber-800"
       >分享微博</a>
       <a href="/rss.xml" class="text-slate-500 underline transition-colors hover:text-amber-800">RSS 订阅</a>
     </div>
@@ -398,22 +399,24 @@ const jsonLd = [
     }
   }
 
-  // 分享：复制线上链接，按钮就地反馈（clipboard 不可用时用 execCommand 兜底）
+  // 分享：复制「标题+钩子+链接」完整文案，按钮就地反馈（clipboard 不可用时用 execCommand 兜底）
   const copyBtn = document.getElementById('share-copy') as HTMLButtonElement | null;
   if (copyBtn) {
-    const label = copyBtn.textContent ?? '复制链接';
+    const label = copyBtn.textContent ?? '复制文案';
     const done = (ok: boolean) => {
       copyBtn.textContent = ok ? '已复制' : '复制失败';
       setTimeout(() => { copyBtn.textContent = label; }, 1600);
     };
     copyBtn.addEventListener('click', async () => {
       const url = copyBtn.dataset.url ?? location.href;
+      const text = copyBtn.dataset.text;
+      const payload = text ? `${text}\n${url}` : url;
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(payload);
         done(true);
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        ta.value = payload; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         done(document.execCommand('copy')); ta.remove();
       }
