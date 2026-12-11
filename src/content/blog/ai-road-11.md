@@ -1,7 +1,7 @@
 ---
 title: AI 工程师的炼丹之路（十一）：教它开口说话
 pubDate: 2026-12-11T16:30:00
-figure: plot
+figure: slow
 cover: /covers/blog-ai-road-11.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 语音交互]
 summary: 炼丹第十一课：语音不是换嗓子是换时间观——三世代架构、talking/thinking 分离、800ms 延迟预算、endpointing 与打断三件事；实测「静音计时器抢答犹豫句」「只停喇叭不修历史=模型引用你没听到的话」。
@@ -232,8 +232,12 @@ console.log(' 打断三件事：丢队列音频、取消在飞生成、把历史
 
 ## 出处与延伸
 
-- OpenAI GPT-Live 工程细节：Alex Xu 对 GPT Voice 团队 Zahan Malkani 与 Justin Uberti 的访谈（2026-09）
-- thinking cannot be done in speech 与三段式替代：Bojie Li（2026-11）
-- 延迟预算与生产调参口径：LiveKit、Pipecat、Cartesia、ElevenLabs 官方指南；Codebridge 2026-08 的 499 通真实电话分段基准
-- 全双工工具调用完成率：NVIDIA 全双工语音 agent 论文（2026）
-- 误打断率对照：小红书 FireRed 团队 FireRedChat 开源框架论文（2025-10）
+<div class="ref-list">
+
+- Alex Xu — *GPT-Live 官方工程拆解：三世代架构与说话思考分离* · [x.com](https://x.com/alexxubyte/status/2102421991240401113) — GPT Voice 团队（Zahan Malkani、Justin Uberti）访谈，三世代与 talking/thinking 分离的一手出处（2026-09）
+- Bojie Li — *全双工语音的思考死穴* · [x.com](https://x.com/bojie_li/status/2121903370609062376) — thinking cannot be done in speech 与三段式替代（2026-11）
+- Parth — *800ms 问题：延迟预算与 turn-taking 生产调参* · [x.com](https://x.com/parthdot404/status/2129816182115221571) — LiveKit、Pipecat、Cartesia、ElevenLabs 官方指南与 Codebridge 499 通真实电话基准的汇总（2026-08）
+- elvis（转）— *NVIDIA 全双工语音 agent 论文* · [x.com](https://x.com/omarsar0/status/2101597276242325864) — 工具调用完成率差距与前后端委派架构（2026）
+- shao__meng（转）— *FireRedChat 开源全双工框架* · [x.com](https://x.com/shao__meng/status/1975721108902191247) — 小红书 FireRed 团队，pVAD 与语义结束检测的误打断率对照（2025-10）
+
+</div>
