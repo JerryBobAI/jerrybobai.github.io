@@ -1,20 +1,27 @@
 User-agent: *
 Allow: /
+# /docs/ 是重建前的旧文归档，不参与 SEO/GEO（入口只留造物志页底，2026-12-11）
+Disallow: /docs/
 
 # AI 爬虫显式放行（GEO：让 AI 能引用这里的文章）
 User-agent: GPTBot
 Allow: /
+Disallow: /docs/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /docs/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /docs/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /docs/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /docs/
 
 Sitemap: https://jerrybob.com/sitemap-index.xml
