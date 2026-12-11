@@ -68,8 +68,10 @@ const related = allPosts
 
 // 分享一律用线上正式地址，本地预览复制出去的也是 jerrybob.com
 const shareUrl = new URL(Astro.url.pathname, SITE.url).href;
-const xShare = `https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(shareUrl)}`;
-const weiboShare = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(post.data.title)}`;
+// 分享文本带一句话钩子（seoDescription ≤160 字符）——光标题勾不来人
+const shareText = `${post.data.title}\n${post.data.seoDescription ?? post.data.summary}`;
+const xShare = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+const weiboShare = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
 
 const jsonLd = [
   {
