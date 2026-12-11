@@ -5,6 +5,7 @@ tags: [management, agents]
 summary: "Managing people taught me that management is lossy compression. Directing agent fleets taught me the channel is now clean — which moves the whole game up one level. Follow that curve to its limit and you arrive somewhere strange: a minor character in a science fiction novel, humming at his day job."
 seoDescription: "From managing engineers to agent fleets to the Singer's foil: intent compression, the three channel losses, and a carbon-silicon duet."
 figure: relay
+cover: /covers/blog-foldsong.jpg
 ---
 
 Monday morning, one-on-one. I walk my tech lead through the quarter's plan. He nods. He takes notes — better notes than mine. Three weeks later I ask how things are going, and the version he describes has drifted from the one in my head. Not dramatically; just enough that we spend the meeting re-aligning instead of reviewing. Six weeks after that, a risk detonates in the retro — one that had been growing quietly the entire time. Nobody hid it. Nobody thought it was worth escalating early. Everyone was busy.
