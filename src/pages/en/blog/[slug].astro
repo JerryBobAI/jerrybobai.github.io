@@ -95,19 +95,20 @@ const jsonLd = [
       <Content />
     </div>
 
-    {/* Share: production URL; X uses the official share intent */}
+    {/* Share: production URL; copy carries the full share text (title + hook + link); X uses the official share intent */}
     <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6 text-sm">
       <span class="text-slate-500">Enjoyed this?</span>
       <button
         id="share-copy"
         data-url={shareUrl}
-        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60"
-      >Copy link</button>
+        data-text={shareText}
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60 hover:text-amber-800"
+      >Copy post</button>
       <a
         href={xShare}
         target="_blank"
         rel="noopener"
-        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60 hover:text-amber-800"
       >Share on X</a>
       <a href="/rss.xml" class="text-slate-500 underline transition-colors hover:text-amber-800">RSS</a>
     </div>
@@ -285,19 +286,21 @@ const jsonLd = [
 
   const copyBtn = document.getElementById('share-copy') as HTMLButtonElement | null;
   if (copyBtn) {
-    const label = copyBtn.textContent ?? 'Copy link';
+    const label = copyBtn.textContent ?? 'Copy post';
     const done = (ok: boolean) => {
       copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
       setTimeout(() => { copyBtn.textContent = label; }, 1600);
     };
     copyBtn.addEventListener('click', async () => {
       const url = copyBtn.dataset.url ?? location.href;
+      const text = copyBtn.dataset.text;
+      const payload = text ? `${text}\n${url}` : url;
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(payload);
         done(true);
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        ta.value = payload; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         done(document.execCommand('copy')); ta.remove();
       }
