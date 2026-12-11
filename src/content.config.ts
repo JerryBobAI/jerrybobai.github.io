@@ -6,7 +6,7 @@ const shared = {
   pubDate: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   summary: z.string(),
-  /** 搜索/社交摘要专用（≤158 字符）；缺省用 summary（BaseHead 会截断超长部分） */
+  /** 搜索/社交摘要专用（≤158 字符）；缺省用 summary。BaseHead 不截断，超长由 postbuild 的 seo-check 闸门拦截（2026-12-11 修正旧注释） */
   seoDescription: z.string().optional(),
   draft: z.boolean().default(false),
 };
