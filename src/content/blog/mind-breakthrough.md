@@ -1,7 +1,7 @@
 ---
 title: 心智突围：与拖延、焦虑、空虚共处
 pubDate: 2026-11-18
-tags: [心理, 成长]
+tags: [心理, 成长, 哲学]
 summary: 拖延、焦虑、空虚不是三种病，是同一个机制戴着三副面具。18 篇心智主题短文的凝练：停止向自己宣战，把自己当成需要被理解的系统。
 origin: 原创
 cover: /covers/blog-mind-breakthrough.jpg
