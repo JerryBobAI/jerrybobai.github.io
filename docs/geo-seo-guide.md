@@ -44,7 +44,7 @@
 - **OG 全套**：`og:title/description/url/image/site_name/locale`；`article:published_time` 仅文章页（`ogType="article"` + `pubDate`）。
 - **Twitter card**：`summary_large_image` + image alt。
 - **默认 og 图**：`/covers/about-workshop.jpg`；文章页传 `cover`。
-- **hreflang**：中英同 slug 互指（BaseLayout 的 `alternates`）；无翻译时**不输出**该 hreflang，LangSwitch 回落对方入口页——绝不给切换器造 404。
+- **hreflang**：中英同 slug 互指（BaseLayout 的 `alternates`）；无翻译时**不输出**该 hreflang，LangSwitch 回落对方入口页——绝不给切换器造 404。实现规则（`alternates` 接线、x-default 自动输出、官方三要求验证清单）见 `docs/i18n-guide.md` 第三、五节，本文不双头维护。
 - **noindex**：`noindex, follow`（跟链接不跟收录），用于重定向壳与被视图取代的页面。
 
 **JSON-LD 类型分工**：首页 `WebSite`、文章列表 `Blog`（含 blogPost 数组）、文章详情 `Article`（author=Person）、聚合页 `CollectionPage`（造物/造物志/资讯，`hasPart` 列成员）、关于页 `Person`（`sameAs` 列全外链档案）。

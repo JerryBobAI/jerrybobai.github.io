@@ -50,6 +50,8 @@ const alternateUrl = alternates?.[otherLocale];
     {alternates && Object.entries(alternates).map(([altLocale, path]) => (
       <link rel="alternate" hreflang={HTML_LANG[altLocale as Locale]} href={new URL(path, Astro.site)} />
     ))}
+    {/* x-default：语言不匹配时的兜底页，指默认语言（中文）版——Google 官方推荐 */}
+    {alternates?.zh && <link rel="alternate" hreflang="x-default" href={new URL(alternates.zh, Astro.site)} />}
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
     {/* GoatCounter 访问统计（无 cookie） */}
     <script is:inline data-goatcounter="https://jerrybob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
