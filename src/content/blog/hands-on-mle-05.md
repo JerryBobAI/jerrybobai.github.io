@@ -315,6 +315,8 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
 
 这些一句话不是面经里抄的段子，每条都有出处：路由架构来自 Lyft、Vodafone、LATAM 三家生产系统的公开复盘（LangChain 工程博客）；评测校准和 99.9% exit criteria 来自 DoorDash 工程博客；模拟用户校准的教训来自 Lyft；13% 到 1% 的覆盖缺口案例来自 LATAM；幻觉归因和 −90% 来自 DoorDash；新鲜度指标体系见 Atlan 的知识库新鲜度框架；语义缓存三到七成是 GPTCache 与 Redis 向量缓存的公开基准；转人工率 8.56% 到 8.20% 出自一篇生产环境的 arXiv 论文。链接汇总：
 
+## 出处与延伸
+
 <div class="ref-list">
 
 - DoorDash — [*A Simulation and Evaluation Flywheel to Develop LLM Chatbots at Scale*](https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/)（2026-01）

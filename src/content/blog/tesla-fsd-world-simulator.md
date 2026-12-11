@@ -9,11 +9,11 @@ cover: /covers/blog-tesla-fsd-world-simulator.jpg
 figure: hub
 ---
 
-Ashok Elluswamy（Tesla AI 副总裁）在 ICCV 2025 WDFM-AD 研讨会（2nd Workshop on Distillation of Foundation Models for Autonomous Driving，檀香山）发表主题演讲「Building an Autonomous Future」，远程出席。这是 Tesla 首次对外结构化拆解其端到端基础模型技术栈。本文基于演讲字幕全文逐段精读整理，并与研讨会主办方发布的官方博客交叉验证——文中演讲者的宣称均已标注口径，未经 Tesla 官方确认的数字单独说明。
+Ashok Elluswamy（Tesla AI 副总裁）在 ICCV 2025 WDFM-AD 研讨会（2nd Workshop on Distillation of Foundation Models for Autonomous Driving，檀香山）发表主题演讲「Building an Autonomous Future」，远程出席。这是 Tesla 首次对外结构化拆解其<mark>端到端</mark>基础模型技术栈。本文基于演讲字幕全文逐段精读整理，并与研讨会主办方发布的官方博客交叉验证——文中演讲者的宣称均已标注口径，未经 Tesla 官方确认的数字单独说明。
 
 ## 1. 一句话
 
-Tesla 首次公开拆解：FSD（Full Self-Driving，完全自动驾驶）与 Robotaxi 由**一个大型端到端神经网络**驱动——摄像头像素直接进、控制动作直接出，中间没有人工设计的模块边界；而 Ashok 认为**评估（evaluation）才是最难的一环**，解法是自研神经网络世界模拟器，把评估搬进可交互的生成式环境里。
+Tesla 首次公开拆解：FSD（Full Self-Driving，完全自动驾驶）与 Robotaxi 由**一个大型端到端神经网络**驱动——摄像头像素直接进、控制动作直接出，中间没有人工设计的模块边界；而 Ashok 认为**评估（evaluation）才是最难的一环**，解法是自研神经网络<mark>世界模拟器</mark>，把评估搬进可交互的生成式环境里。
 
 ## 2. 成绩单：2025 年的 Robotaxi 走到哪了
 
@@ -74,7 +74,7 @@ Ashok 说开发这样的系统「非常难」，第一个难点是 curse of dime
 </ul>
 </details>
 
-Tesla 的应对是数据引擎（data engine：从车队海量行驶记录中筛选、定向采集高价值训练数据的系统）：50 万年量级的驾驶数据（原文「500 years of driving」）远超集群存储能力，必须提炼出「覆盖驾驶谱系的精华数据」。三种提炼手段（演讲原话归纳）：
+Tesla 的应对是数据引擎（data engine：从车队海量行驶记录中筛选、定向采集高价值训练数据的系统）：<span class="hl-data">50 万年量级的驾驶数据</span>（原文「500 years of driving」）远超集群存储能力，必须提炼出「覆盖驾驶谱系的精华数据」。三种提炼手段（演讲原话归纳）：
 
 1. **显式触发器**——命中预设场景条件时自动留存片段；
 2. **小型专用神经网络**——针对特定场景定向挖掘；
@@ -138,11 +138,11 @@ Ashok 原话：评估「是这三个问题里**最难的**」（三个问题指�
 
 ## 7. 世界模拟器：把评估搬进神经网络
 
-这是全场技术含量最高的部分。核心洞察一句话：**把「状态-动作对」反过来用，就能免费训练一个世界模型**。
+这是全场技术含量最高的部分。核心洞察一句话：<span class="u-sketch"><strong>把「状态-动作对」反过来用，就能免费训练一个世界模型</strong></span>。
 
 ### 7.1 训练原理
 
-state-action pairs（状态-动作对：某时刻的环境快照 + 当时执行的动作）是驾驶数据里**免费且廉价**的东西——不需要人工标注、不需要最优驾驶。训练目标反转：**给定过去状态 + 动作，预测下一状态**。任何「trash driving（垃圾驾驶）」都能当训练数据，因为模拟器需要的恰恰是各种边缘情况。
+<mark>state-action pairs</mark>（状态-动作对：某时刻的环境快照 + 当时执行的动作）是驾驶数据里**免费且廉价**的东西——不需要人工标注、不需要最优驾驶。训练目标反转：**给定过去状态 + 动作，预测下一状态**。任何「trash driving（垃圾驾驶）」都能当训练数据，因为模拟器需要的恰恰是各种边缘情况。
 
 <details class="mt-3 mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
 <summary><strong>展开论证｜为什么 state-action 反转就能学出世界模型</strong></summary>
@@ -160,7 +160,7 @@ state-action pairs（状态-动作对：某时刻的环境快照 + 当时执行�
 - **单网络同时生成 8 路相机视频**（前排、左右侧、后视各若干），每路 5MP；
 - **动作条件化**（action-conditioned：生成结果随输入动作变化）——可以实时「驾驶」这个模拟器，转向、刹车都响应；
 - 一次连续生成 1-1.5 分钟、8 路 5MP 全程一致；跨相机一致性到「轮圈、红绿灯」级别；
-- 降低 test-time compute 可达**近实时渲染**，演示了 6 分钟连续可交互驾驶，甚至故意开上路缘（curb）测试泛化，画面依然稳定。
+- 降低 test-time compute 可达**近实时渲染**，演示了 <span class="hl-data">6 分钟连续可交互驾驶</span>，甚至故意开上路缘（curb）测试泛化，画面依然稳定。
 
 ### 7.3 三种评估用法
 
@@ -202,7 +202,7 @@ state-action pairs（状态-动作对：某时刻的环境快照 + 当时执行�
 
 - **端到端辩护 = LLM 范式迁移**。Ashok 三条理由里最硬的一条是「人类偏好难显式编码」——这与 RLHF（基于人类反馈的强化学习）存在的理由是同一件事：与其手写规则，不如从人类行为分布里学偏好。自动驾驶的今天就是语言模型的昨天，模块化 → 端到端的迁移剧本完全同构。
 - **「20 亿进 2 出」是约束不是缺陷**。动作空间极小反而逼出了正确的工程方向：既然输出没法靠「生成多个候选挑一个」，唯一杠杆就是输入侧的数据质量与训练侧的评估闭环。这与 LLM 靠采样多样性绕错的路完全不同，值得记在「问题形态决定方法论」这一类。
-- **评估瓶颈论与行业共振**。「loss 不预测真实表现、开环假指标」在 agent 开发里一比一复现——benchmark 分数不预测真实任务成功率。Tesla 的答案是自造可交互环境（世界模拟器）；对任何 agent 项目的启示：**先造环境，再谈能力**。世界模拟器的 state-action 反转训练经济学（本来就要发生的事当免费标签）是范式级技巧，任何「有历史行为日志 + 最终结果」的领域都能抄。
+- **评估瓶颈论与行业共振**。「loss 不预测真实表现、开环假指标」在 agent 开发里一比一复现——benchmark 分数不预测真实任务成功率。Tesla 的答案是自造可交互环境（世界模拟器）；对任何 agent 项目的启示：<span class="u-sketch"><strong>先造环境，再谈能力</strong></span>。世界模拟器的 state-action 反转训练经济学（本来就要发生的事当免费标签）是范式级技巧，任何「有历史行为日志 + 最终结果」的领域都能抄。
 - **「难例深想、常态直出」的双模式**就是 reasoning model 的 adaptive thinking 在实时系统的落地形态——按需分配 test-time compute，这在实时产品里是通用架构模式。
 
 **阅读姿势（打折扣的部分）：**
@@ -251,3 +251,12 @@ state-action pairs（状态-动作对：某时刻的环境快照 + 当时执行�
 | Ground truth（真值） | 作为参照标准的事实数据 |
 | Closed-loop RL（闭环强化学习） | 让策略在环境里试错、用奖励信号改进的方法；环境由世界模拟器提供 |
 | VLA（Vision-Language-Action） | 视觉-语言-动作模型：看图像、懂语言、出动作的统一模型；主办方博客称 Tesla 架构为其变体 |
+
+## 出处与延伸
+
+<div class="ref-list">
+
+- Ashok Elluswamy — *Building an Autonomous Future*（ICCV 2025 WDFM-AD 主题演讲）· [YouTube](https://www.youtube.com/watch?v=IRu-cPkpiFk) — 本文基于的演讲字幕全文
+- WDFM-AD 研讨会主办方官方博客 — 演讲内容的交叉验证口径（正文中已逐处标注）
+
+</div>

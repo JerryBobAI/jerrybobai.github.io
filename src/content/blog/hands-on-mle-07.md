@@ -242,6 +242,8 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
 
 系列至此，从 30M 概念模型到三道深水区，MLE 的「上手」部分到此收官——剩下的（H 层扩容、真实工单回流、线上 A/B）是运营侧的长跑，有新的读数再写。
 
+## 出处与延伸
+
 <div class="ref-list">
 
 - LangChain — [*How Lyft Ships LLM Features*](https://blog.langchain.dev/devx-customer-stories-lyft/)（2025）— 模拟用户校准教训：太有礼貌的模拟用户虚高 deflection，本篇深水区一是它的本地复刻
