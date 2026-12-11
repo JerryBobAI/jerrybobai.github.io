@@ -40,6 +40,16 @@ const seriesNext =
     ? collection.list[seriesIdx + 1]
     : undefined;
 
+// 导航卡片里剥掉系列名前缀——它已经在导航头顶那行出现过，重复显示会把卡片挤成两行
+// 系列导航里的短标题：系列条已显示系列名，成员标题「系列主名（序号）：副标题」
+// 只留副标题省空间（2026-12-11 用户裁决）。剥不掉的（非本系列命名法）原样返回。
+const shortTitle = (t: string) => {
+  if (!collection) return t;
+  const m = t.match(/^([^：]+)：(.+)$/);
+  if (m && collection.def.title.startsWith(m[1].replace(/（[^）]*）$/, ''))) return m[2];
+  return t;
+};
+
 // 相关阅读：同系列只取当前篇之后的，按阅读顺序排；其余按标签重合度，重合相同时取更新的
 const tagSet = new Set(post.data.tags);
 const seriesPos = (id: string) =>
@@ -164,21 +174,18 @@ const jsonLd = [
         <p class="text-sm text-slate-500">
           {collection.def.title} · 第 {seriesIdx + 1} / {collection.list.length} 篇
         </p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class:list={['mt-4 flex flex-wrap items-center gap-3', seriesPrev ? 'justify-between' : 'justify-end']}>
           {seriesPrev && (
             <a
               href={`/blog/${seriesPrev.id}/`}
-              class="rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400"
-            >← 上一篇：{seriesPrev.data.title}</a>
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400"
+            >← 上一篇：{shortTitle(seriesPrev.data.title)}</a>
           )}
           {seriesNext && (
             <a
               href={`/blog/${seriesNext.id}/`}
-              class:list={[
-                'rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400',
-                seriesPrev && 'sm:col-start-2 sm:text-right',
-              ]}
-            >下一篇：{seriesNext.data.title} →</a>
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-slate-400"
+            >下一篇：{shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
       </nav>
@@ -308,8 +315,8 @@ const jsonLd = [
 <script>
   // 文章 hairline 线条图：图案名来自 frontmatter figure 字段（data-figure）
   // 注意：不能 import * 后按名索引——Rollup 会把 namespace 砍到只剩被静态引用的绑定，动态查找落空
-  import { rail, hub, exploded, keyboard, rebuild, relay, stack, settle, loupe, slow, turntable, vault, cabinet, terrain, sieve } from '@lucasmarkes/hairline';
-  const figures: Record<string, ((el: HTMLElement, opts?: { play?: boolean }) => unknown) | undefined> = { rail, hub, exploded, keyboard, rebuild, relay, stack, settle, loupe, slow, turntable, vault, cabinet, terrain, sieve };
+  import { rail, hub, exploded, keyboard, rebuild, relay, stack, settle, loupe, slow, turntable, vault, cabinet, terrain, sieve, plot, drawer, padlock, elevator, phone, riffle } from '@lucasmarkes/hairline';
+  const figures: Record<string, ((el: HTMLElement, opts?: { play?: boolean }) => unknown) | undefined> = { rail, hub, exploded, keyboard, rebuild, relay, stack, settle, loupe, slow, turntable, vault, cabinet, terrain, sieve, plot, drawer, padlock, elevator, phone, riffle };
   const figureEl = document.getElementById('post-figure');
   const figureName = figureEl?.dataset.figure;
   const draw = figureName ? figures[figureName] : undefined;
@@ -534,6 +541,41 @@ const jsonLd = [
     // 实验卡代码语法高亮：textarea 文字透明 + 背后 pre 高亮层滚动同步（零依赖 overlay 法）
     const escHtml = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // 实验卡输出的迷你 Markdown 渲染：模型会吐表格/加粗/行内码，纯文本全裸露。
+    // 零依赖、先转义再拼标签壳——模型输出是外部内容，innerHTML 前必须过 escHtml。
+    const mdInline = (s: string): string =>
+      escHtml(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="md-c">$1</code>');
+    const mdOut = (src: string): string => {
+      const rows = src.split('\n');
+      let html = '';
+      let i = 0;
+      while (i < rows.length) {
+        const tr = rows[i].trim();
+        // 表格块：本行以 | 开头且下一行是 |---| 分隔行
+        if (tr.startsWith('|') && /^\|?[\s:|-]+\|?$/.test(rows[i + 1]?.trim() || '')) {
+          const head = tr.split('|').slice(1, -1).map((c) => c.trim());
+          html += '<table class="md-t"><thead><tr>';
+          for (const c of head) html += '<th>' + mdInline(c) + '</th>';
+          html += '</tr></thead><tbody>';
+          i += 2;
+          while (i < rows.length && rows[i].trim().startsWith('|')) {
+            const cells = rows[i].trim().split('|').slice(1, -1).map((c) => c.trim());
+            html += '<tr>';
+            for (let k = 0; k < head.length; k++) html += '<td>' + mdInline(cells[k] ?? '') + '</td>';
+            html += '</tr>';
+            i++;
+          }
+          html += '</tbody></table>';
+          continue;
+        }
+        html += '<div>' + (mdInline(rows[i]) || '&nbsp;') + '</div>';
+        i++;
+      }
+      return html;
+    };
     const hlRe =
       /(\/\/[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|for|of|in|if|else|await|async|function|return|new|typeof|while|break|continue)\b|(\b\d+(?:\.\d+)?\b)/g;
     const hlCode = (src: string): string => {
@@ -597,7 +639,7 @@ const jsonLd = [
         const lines: string[] = [];
         const append = (s: string) => {
           lines.push(s);
-          out.textContent = lines.join('\n');
+          out.innerHTML = mdOut(lines.join('\n'));
           out.scrollTop = out.scrollHeight;
         };
         // 等待提示：每次调模型先在输出区挂一行「调用中」，回话后撤掉——多轮实验它就是进度条
@@ -609,7 +651,7 @@ const jsonLd = [
             return await llm(messages as Parameters<typeof llm>[0], opts as Parameters<typeof llm>[1]);
           } finally {
             lines.pop();
-            out.textContent = lines.join('\n');
+            out.innerHTML = mdOut(lines.join('\n'));
           }
         };
         const fakeConsole = { log: (...args: unknown[]) => append(args.map(String).join(' ')) };
