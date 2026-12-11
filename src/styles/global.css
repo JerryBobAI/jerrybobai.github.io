@@ -414,3 +414,8 @@ dialog.lab-dialog .lab-dialog-foot .lab-save:hover {
   padding: 0.12em 0.35em;
   font-size: 0.875em;
 }
+
+/* hairline 彩蛋：指针区域线稿渐变回暖（上色逻辑见 src/lib/hairline-warm.ts） */
+.hl-host svg path {
+  transition: stroke 0.25s ease;
+}
