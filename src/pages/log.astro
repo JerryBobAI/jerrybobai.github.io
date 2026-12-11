@@ -44,8 +44,10 @@ function renderInline(text: string): string {
 <BaseLayout width="wide" jsonLd={jsonLd} title={`造物志 · ${SITE.name}`} description={`${LOG_TAGLINE}只记事实，不硬凑。共 ${entries.length} 张。`}>
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
-      <BackLink href="/" label="返回首页" />
-      <h1 class="mt-4 text-3xl font-bold">造物志</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/" label="返回首页" />
+        <h1 class="text-3xl font-bold">造物志</h1>
+      </div>
       <p class="mt-2 text-sm text-slate-500">
         {LOG_TAGLINE}只记事实，不硬凑。共 {entries.length} 张。
       </p>

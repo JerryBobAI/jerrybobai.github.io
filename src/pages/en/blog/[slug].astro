@@ -41,8 +41,10 @@ const jsonLd = [
   {/* Article + right rail (hairline figure / TOC) share one container as wide as the homepage; rail sticks on scroll */}
   <div class="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
     <article>
-      <BackLink href="/en/blog/" label="Back to all posts" />
-    <h1 class="mt-4 text-3xl font-bold">{post.data.title}</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/en/blog/" label="Back to all posts" />
+        <h1 class="text-3xl font-bold">{post.data.title}</h1>
+      </div>
     <p class="mt-2 text-sm text-slate-500">
       {formatDate(post.data.pubDate)} · Original
       {post.data.translatedFrom && <a href={post.data.translatedFrom} class="ml-2 underline">Chinese version</a>}

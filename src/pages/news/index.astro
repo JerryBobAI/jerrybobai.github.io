@@ -24,8 +24,10 @@ const domainOf = (url: string) => {
 };
 ---
 <BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="精选资讯源：核心重要的站点与内容源，持续补充。" jsonLd={jsonLd}>
-  <BackLink href="/" label="返回首页" />
-  <h1 class="mt-4 text-3xl font-bold">资讯</h1>
+  <div class="mt-4 flex items-center gap-2.5">
+    <BackLink href="/" label="返回首页" />
+    <h1 class="text-3xl font-bold">资讯</h1>
+  </div>
   <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>
 
   {/* 分类过滤 + 排序 */}

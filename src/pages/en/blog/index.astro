@@ -30,8 +30,10 @@ const jsonLd = [{
   jsonLd={jsonLd}
   alternates={{ zh: '/blog/', en: '/en/blog/' }}
 >
-  <BackLink href="/en/" label="Back to home" />
-  <h1 class="mt-4 text-3xl font-bold">Blog</h1>
+  <div class="mt-4 flex items-center gap-2.5">
+    <BackLink href="/en/" label="Back to home" />
+    <h1 class="text-3xl font-bold">Blog</h1>
+  </div>
   {posts.length === 0 && <p class="mt-6 text-slate-500">Essays are on the roadmap — they will land here.</p>}
   <ul class="mt-8 grid gap-6 md:grid-cols-2">
     {posts.map((post) => (

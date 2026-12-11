@@ -35,11 +35,13 @@ const jsonLd = [{
 }];
 ---
 <BaseLayout width="wide" title={`文章 · ${SITE.name}`} description="观点文章：原创为主，转载注明来源。" jsonLd={jsonLd} alternates={{ zh: '/blog/', en: '/en/blog/' }}>
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <BackLink href="/" label="返回首页" />
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <BackLink href="/" label="返回首页" />
+      <h1 id="page-title" class="text-3xl font-bold">文章</h1>
+    </div>
     <ViewSwitch options={[{ key: 'posts', label: '文章' }, { key: 'collections', label: '合集' }, { key: 'tags', label: '标签' }]} />
   </div>
-  <h1 id="page-title" class="mt-4 text-3xl font-bold">文章</h1>
 
   {/* —— 文章卡片视图（默认） —— */}
   <div id="view-posts">

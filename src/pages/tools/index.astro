@@ -10,8 +10,10 @@ const sorted = [...tools].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   {/* 内容 + 右栏 hairline 同容器（同文章详情页模型），右栏收窄正文列宽 */}
   <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <div>
-      <BackLink href="/" label="返回首页" />
-      <h1 class="mt-4 text-3xl font-bold">工具</h1>
+      <div class="mt-4 flex items-center gap-2.5">
+        <BackLink href="/" label="返回首页" />
+        <h1 class="text-3xl font-bold">工具</h1>
+      </div>
       {sorted.length === 0 && <p class="mt-6 text-slate-500">工具制作中。每个工具独立成页，进入才加载交互代码。</p>}
       <ul class="mt-6 space-y-4">
         {sorted.map((t) => (
