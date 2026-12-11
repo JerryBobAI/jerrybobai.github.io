@@ -122,10 +122,6 @@ const jsonLd = [
 
 <script>
   import { terrain } from '@lucasmarkes/hairline';
-  import { warmByPointer } from '../lib/hairline-warm';
   const el = document.getElementById('hero-figure');
-  if (el) {
-    terrain(el as HTMLElement, { play: true });
-    warmByPointer(el);
-  }
+  if (el) terrain(el as HTMLElement, { play: true });
 </script>
