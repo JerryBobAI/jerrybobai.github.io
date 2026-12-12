@@ -2,10 +2,22 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BackLink from '../../../components/BackLink.astro';
+import ViewSwitch from '../../../components/ViewSwitch.astro';
 import { notDraft, byDateDesc, formatDate } from '../../../lib/content';
 import { SITE } from '../../../config/site';
+import { COLLECTIONS } from '../../../config/collections';
+import { postsFor, collectionCover } from '../../../lib/collections';
 
 const posts = (await getCollection('blogEn', notDraft)).sort(byDateDesc);
+// 合集：按配置收成员，空合集不上架（与中文 /blog/ 同规）
+const collections = COLLECTIONS.map((def) => ({ def, posts: postsFor(def, posts) })).filter(
+  (c) => c.posts.length > 0,
+);
+const tagCount = new Map<string, number>();
+for (const post of posts) {
+  for (const t of post.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+}
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -30,53 +42,295 @@ const jsonLd = [{
   jsonLd={jsonLd}
   alternates={{ zh: '/blog/', en: '/en/blog/' }}
 >
-  <div class="mt-4 flex items-center gap-2.5">
-    <BackLink href="/en/" label="Back to home" />
-    <h1 class="text-3xl font-bold">Blog</h1>
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <BackLink href="/en/" label="Back to home" />
+      <h1 id="page-title" class="text-3xl font-bold">Blog</h1>
+    </div>
+    <ViewSwitch
+      ariaLabel="Toggle view"
+      options={[{ key: 'posts', label: 'Posts' }, { key: 'collections', label: 'Collections' }, { key: 'tags', label: 'Tags' }]}
+    />
   </div>
-  {posts.length === 0 && <p class="mt-6 text-slate-500">Essays are on the roadmap — they will land here.</p>}
-  <ul class="mt-8 grid gap-6 md:grid-cols-2">
-    {posts.map((post) => (
-      <li>
-        <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
-          <a href={`/en/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
-            <span class="sr-only">{post.data.title}</span>
-          </a>
-          {post.data.cover && (
-            <div class="pointer-events-none overflow-hidden border-b border-slate-200">
-              <img
-                src={post.data.cover}
-                alt={`Cover illustration for ${post.data.title}`}
-                class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                loading="lazy"
-                width={900}
-                height={600}
-              />
-            </div>
-          )}
-          <div class="flex flex-1 flex-col p-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">{formatDate(post.data.pubDate)} · Original</p>
-            <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
-              {post.data.title}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
-            <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
-              {post.data.tags.map((t) => (
-                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500">#{t}</span>
-              ))}
-              <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
-                Read
-                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </span>
+
+  {/* —— Posts view（默认） —— */}
+  <div id="view-posts">
+    {posts.length === 0 && <p class="mt-6 text-slate-500">Essays are on the roadmap — they will land here.</p>}
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+      {posts.map((post, i) => (
+        <li data-tags={post.data.tags.join(' ')}>
+          <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
+            <a href={`/en/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
+              <span class="sr-only">{post.data.title}</span>
+            </a>
+            {post.data.cover && (
+              <div class="pointer-events-none overflow-hidden border-b border-slate-200">
+                <img
+                  src={post.data.cover}
+                  alt={`Cover illustration for ${post.data.title}`}
+                  class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  loading={i < 2 ? undefined : 'lazy'}
+                  width={900}
+                  height={600}
+                />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col p-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">{formatDate(post.data.pubDate)} · Original</p>
+              <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
+                {post.data.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
+                {post.data.tags.map((t) => (
+                  <a
+                    href={`/en/blog/?view=tags&tag=${encodeURIComponent(t)}`}
+                    class="relative z-10 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:bg-stone-200 hover:text-amber-700"
+                  >#{t}</a>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
+                  Read
+                  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </div>
             </div>
           </div>
+        </li>
+      ))}
+    </ul>
+    {posts.length > 0 && (
+      <p class="mt-8 text-sm text-slate-500">
+        Looking for more? Everything else lives in the <a class="underline" href="/blog/">Chinese blog</a>.
+      </p>
+    )}
+  </div>
+
+  {/* —— Collections view：与中文 /blog/ 同规，点卡片进 EN 合集页 —— */}
+  <div id="view-collections" class="hidden">
+    <p class="mt-6 text-sm text-slate-500">Essays gathered into collections: numbered series read in order, the rest by date.</p>
+    <ul class="mt-6 grid gap-6 md:grid-cols-2">
+      {collections.map(({ def, posts: members }) => {
+        const cover = collectionCover(def, members);
+        return (
+          <li>
+            <a
+              href={`/en/blog/collection/${def.slug}/`}
+              class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70"
+            >
+              {cover && (
+                <div class="overflow-hidden border-b border-slate-200">
+                  <img
+                    src={cover}
+                    alt={`${def.titleEn ?? def.title} cover illustration`}
+                    class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    width={900}
+                    height={600}
+                  />
+                </div>
+              )}
+              <div class="flex flex-1 flex-col p-6">
+                <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+                  Collection · {members.length} posts
+                </p>
+                <h3 class="mt-2 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
+                  {def.titleEn ?? def.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-2">{def.summaryEn ?? def.summary}</p>
+                <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
+                  Open collection
+                  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  {/* —— Tags view（客户端过滤 + 前端分页，结构同中文页） —— */}
+  <div id="view-tags" class="hidden">
+    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div>
+        <p id="tag-hint" class="mt-6 text-sm text-slate-500" data-total={posts.length} data-tag-count={tags.length}></p>
+        <div id="tag-cloud" class="mt-6 flex max-h-36 flex-wrap gap-2 overflow-y-auto md:max-h-[106px]">
+          <button
+            data-tag=""
+            class="rounded-full border px-3 py-1 text-sm transition-colors"
+          >
+            All <span class="text-slate-400">{posts.length}</span>
+          </button>
+          {tags.map(([t, n]) => (
+            <button
+              data-tag={t}
+              class="rounded-full border px-3 py-1 text-sm transition-colors"
+            >
+              #{t} <span class="text-slate-400">{n}</span>
+            </button>
+          ))}
         </div>
-      </li>
-    ))}
-  </ul>
-  {posts.length > 0 && (
-    <p class="mt-8 text-sm text-slate-500">
-      Looking for more? Everything else lives in the <a class="underline" href="/blog/">Chinese blog</a>.
-    </p>
-  )}
+        <ul id="post-list" class="mt-8 space-y-6">
+          {posts.map((post) => (
+            <li class="border-b pb-6" data-tags={post.data.tags.join('\t')}>
+              <a href={`/en/blog/${post.id}/`} class="text-xl font-medium hover:underline">{post.data.title}</a>
+              <p class="mt-2 text-sm text-slate-500">
+                {formatDate(post.data.pubDate)}
+                <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs">Original</span>
+                {post.data.tags.map((t) => (
+                  <span class="ml-1 text-xs text-slate-400">#{t}</span>
+                ))}
+              </p>
+              <p class="mt-2 text-slate-600">{post.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <nav id="pager" aria-label="Pagination" class="mt-8 hidden items-center justify-between text-sm">
+          <button id="pager-prev" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">← Prev</button>
+          <span id="pager-info" class="text-slate-500"></span>
+          <button id="pager-next" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">Next →</button>
+        </nav>
+      </div>
+      <div class="hidden self-start lg:sticky lg:top-28 lg:block">
+        <div id="tags-figure" aria-hidden="true" class="w-full"></div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
+<script>
+  import { hub } from '@lucasmarkes/hairline';
+  import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
+
+  // —— View switch: posts ↔ collections ↔ tags (state in URL, /en/blog/?view=tags&tag=xx&page=N) ——
+  const viewPosts = document.getElementById('view-posts')!;
+  const viewCollections = document.getElementById('view-collections')!;
+  const viewTags = document.getElementById('view-tags')!;
+  const switchBtns = [...document.querySelectorAll<HTMLButtonElement>('#view-switch [data-view]')];
+  const titleEl = document.getElementById('page-title')!;
+  const TITLES: Record<string, string> = { posts: 'Blog', collections: 'Collections', tags: 'Tags' };
+
+  const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
+
+  // —— Tags view: filter in place + client-side paging (full list server-rendered, this only slices) ——
+  const PAGE_SIZE = 10;
+  const list = document.getElementById('post-list')!;
+  const items = [...list.children] as HTMLElement[];
+  const hint = document.getElementById('tag-hint')!;
+  const cloud = document.getElementById('tag-cloud')!;
+  const chips = [...cloud.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+  const pager = document.getElementById('pager')!;
+  const prevBtn = document.getElementById('pager-prev')!;
+  const nextBtn = document.getElementById('pager-next')!;
+  const info = document.getElementById('pager-info')!;
+
+  const chipActiveCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const chipIdleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
+
+  let activeTag = '';
+  let page = 1;
+  let tagsFigureInit = false;
+
+  // URL init (?view=tags or ?tag=xx lands filtered — tag links from post pages come in pre-filtered)
+  const params = new URLSearchParams(window.location.search);
+  const urlTag = params.get('tag') ?? '';
+  if (urlTag && chips.some((c) => c.dataset.tag === urlTag)) activeTag = urlTag;
+  page = Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1);
+
+  function apply() {
+    const filtered = items.filter(
+      (li) => !activeTag || (li.dataset.tags ?? '').split('\t').includes(activeTag),
+    );
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    page = Math.min(Math.max(1, page), totalPages);
+
+    items.forEach((li) => (li.style.display = 'none'));
+    filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach((li) => (li.style.display = ''));
+
+    hint.textContent = activeTag
+      ? `#${activeTag} · ${filtered.length} post${filtered.length === 1 ? '' : 's'} (click "All" to see everything)`
+      : `${hint.dataset.total} posts · ${hint.dataset.tagCount} tags`;
+
+    chips.forEach((chip) => {
+      const active = chip.dataset.tag === activeTag;
+      chip.classList.remove(...chipActiveCls, ...chipIdleCls);
+      chip.classList.add(...(active ? chipActiveCls : chipIdleCls));
+    });
+
+    pager.classList.toggle('hidden', totalPages <= 1);
+    pager.classList.toggle('flex', totalPages > 1);
+    info.textContent = `Page ${page} / ${totalPages}`;
+    (prevBtn as HTMLButtonElement).disabled = page <= 1;
+    (nextBtn as HTMLButtonElement).disabled = page >= totalPages;
+
+    const qs = new URLSearchParams();
+    qs.set('view', 'tags');
+    if (activeTag) qs.set('tag', activeTag);
+    if (page > 1) qs.set('page', String(page));
+    history.replaceState(null, '', `/en/blog/?${qs}`);
+  }
+
+  function setView(view: 'posts' | 'collections' | 'tags', writeUrl: boolean) {
+    const tagsView = view === 'tags';
+    const collectionsView = view === 'collections';
+    viewPosts.classList.toggle('hidden', view !== 'posts');
+    viewCollections.classList.toggle('hidden', !collectionsView);
+    viewTags.classList.toggle('hidden', !tagsView);
+    titleEl.textContent = TITLES[view];
+    switchBtns.forEach((b) => {
+      const on = b.dataset.view === view;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.remove(...activeCls, ...idleCls);
+      b.classList.add(...(on ? activeCls : idleCls));
+    });
+    if (tagsView) {
+      // hairline can't measure inside display:none — init on first entry to the tags view
+      if (!tagsFigureInit) {
+        tagsFigureInit = true;
+        const el = document.getElementById('tags-figure');
+        if (el) hub(el as HTMLElement, { play: true });
+      }
+      if (writeUrl) apply();
+    } else if (collectionsView && writeUrl) {
+      history.replaceState(null, '', '/en/blog/?view=collections');
+    } else if (writeUrl) {
+      history.replaceState(null, '', '/en/blog/');
+    }
+  }
+
+  switchBtns.forEach((b) =>
+    b.addEventListener('click', () => setView(b.dataset.view as 'posts' | 'collections' | 'tags', true)),
+  );
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag ?? '';
+      activeTag = activeTag === tag ? '' : tag; // clicking the active tag again clears the filter
+      page = 1;
+      apply();
+    }),
+  );
+  prevBtn.addEventListener('click', () => { page -= 1; apply(); });
+  nextBtn.addEventListener('click', () => { page += 1; apply(); });
+
+  if (params.get('view') === 'collections') setView('collections', true);
+  else if (params.get('view') === 'tags' || activeTag) setView('tags', true);
+
+  // —— Scroll position & return-source memory (same scheme as the Chinese page) ——
+  document
+    .querySelectorAll<HTMLAnchorElement>('#view-collections a[href^="/en/blog/collection/"]')
+    .forEach((a) => {
+      a.addEventListener('click', () => rememberScrollHere());
+    });
+
+  list.querySelectorAll<HTMLAnchorElement>('a[href^="/en/blog/"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (!activeTag) return;
+      const path = new URL(a.href).pathname;
+      a.href = `${path}?from=tags-view/${encodeURIComponent(activeTag)}/${page}`;
+      rememberScrollHere();
+    });
+  });
+
+  restoreScrollHere();
+</script>

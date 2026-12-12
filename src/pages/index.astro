@@ -7,6 +7,7 @@ import { notDraft, byDateDesc, formatDate } from '../lib/content';
 import { tools } from '../data/tools';
 import { COLLECTIONS } from '../config/collections';
 import { postsFor } from '../lib/collections';
+import { SERIES_ICONS, SERIES_ICON_CLASS as iconColor } from '../lib/series-icons';
 
 const allPosts = (await getCollection('blog', notDraft)).sort(byDateDesc);
 const posts = allPosts.slice(0, 3);
@@ -16,19 +17,6 @@ const series = COLLECTIONS.map((def) => ({ def, members: postsFor(def, allPosts)
 );
 const projects = (await getCollection('projects', notDraft)).sort(byDateDesc).slice(0, 3);
 const sortedTools = [...tools].sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).slice(0, 3);
-
-// 系列卡图标：slug → CardIcon 名称；新系列记得配一个贴题的，缺省不显示图标
-const SERIES_ICONS: Record<string, string> = {
-  mle: 'rocket',
-  'ai-road': 'flask-conical',
-  builds: 'hammer',
-  kids: 'key-round',
-  'ai-era': 'signpost',
-  thinking: 'brain',
-  teardown: 'telescope',
-};
-// 图标颜色走 ui-guide 分档表的「卡标题图标」档：静息低饱和暖灰，随卡片 hover 加深
-const iconColor = 'shrink-0 text-amber-700/70 transition-colors group-hover:text-amber-700';
 
 const jsonLd = [
   {
