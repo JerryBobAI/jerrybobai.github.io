@@ -5,6 +5,7 @@ cover: /covers/blog-hands-on-mle-03.jpg
 figure: cabinet
 tags: [MLE, RAG, 检索, LoRA, 实战]
 summary: 同一张考卷，五组实验——把「模型规模」和「检索质量」两个变量彻底拆开，得到一条单调曲线和一个定量答案：微调与检索不是二选一，是乘积。
+seoDescription: 微调还是检索？同一张考卷五组实验，把模型规模和检索质量拆开——不是二选一，是乘积，还有一个定量答案。
 ---
 
 <!-- 开篇 -->

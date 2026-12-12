@@ -3,6 +3,7 @@ title: AI 时代的生存与转型
 pubDate: 2026-11-18
 tags: [AI, 职业, 转型]
 summary: AI 是一面镜子、一根杠杆——它不赠送天赋，只让资产更显形。17 篇 AI 生存主题短文的凝练：从「你拥有什么」到「你是谁」的标尺更换。
+seoDescription: AI 不赠送天赋，只让资产更显形——从「你拥有什么」到「你是谁」，17 篇生存短文凝练成一根杠杆和一面镜子。
 origin: 原创
 cover: /covers/blog-ai-survival.jpg
 figure: rebuild

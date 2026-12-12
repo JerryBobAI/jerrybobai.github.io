@@ -5,6 +5,7 @@ figure: turntable
 cover: /covers/blog-ai-road-02.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
 summary: 炼丹第二课：把裸调用装进循环。十几行循环加三工具工具箱，让模型自己决定下一步、真查世界各地的天气——工具的本质是文本协议，熔断是二十行也要装的保险丝，上下文账本从这一篇开始记账。
+seoDescription: 十几行循环加三个工具，Agent 就会自己决定下一步？工具的本质是文本协议，熔断是二十行也要装的保险丝——最小 Agent Loop 从这篇开始。
 ---
 
 <!-- 开篇：炼丹叙事 -->

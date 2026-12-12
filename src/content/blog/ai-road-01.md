@@ -5,6 +5,7 @@ figure: terminal
 cover: /covers/blog-ai-road-01.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
 summary: 炼丹第一课：不装任何框架，在浏览器里直接调通一个 LLM。三个产品形状的实验（结构化抽取、政策问答、意图分类）把 temperature 和 system prompt 从玄学变成生产参数，两笔账把采样和显存变成可以徒手算的工程直觉。
+seoDescription: 不装框架，浏览器里直接调 LLM——temperature 和 system prompt 凭什么从玄学变成生产参数？三个实验加两笔账，徒手算采样和显存。
 ---
 
 <!-- 开篇 -->

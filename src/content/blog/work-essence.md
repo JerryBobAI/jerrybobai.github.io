@@ -3,6 +3,7 @@ title: 工作的本质与职场修炼
 pubDate: 2026-11-18
 tags: [职场, 管理, 思考]
 summary: 工作是一笔交易：你交出有限生命的一部分，换回生存资源与社会地位。19 篇职场主题短文的凝练——看清交易、攒够筹码、尽快赎身、不争头牌。
+seoDescription: 工作是一笔交易：交出有限生命换回生存资源与社会地位——看清交易、攒够筹码、尽快赎身、不争头牌，19 篇凝练。
 origin: 原创
 cover: /covers/blog-work-essence.jpg
 figure: cabinet

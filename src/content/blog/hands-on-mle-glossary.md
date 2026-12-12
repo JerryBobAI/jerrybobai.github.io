@@ -5,6 +5,7 @@ cover: /covers/blog-hands-on-mle-glossary.jpg
 figure: cabinet
 tags: [MLE, 术语, LoRA, RAG, 实战]
 summary: 正传三篇里的术语都是踩坑时登场的。番外把它们按三站顺序串成一张地图：每个术语给白话解释、登场故事、类比锚和常见误解，收尾附全系列速查表。
+seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术语按三站顺序串成地图：白话解释、登场故事、类比锚、常见误解。
 ---
 
 <!-- 开篇 -->

@@ -5,6 +5,7 @@ figure: loupe
 cover: /covers/blog-ai-road-04.jpg
 tags: [炼丹之路, AI 工程, LLM, RAG, 检索]
 summary: 炼丹第四课：把知识库从模型外面接进来。十行检索加一段拼接，让 Agent 先查资料再回答——每个答案带出处，每道题先拉对再答对。
+seoDescription: RAG 只要十行检索加一段拼接？让 Agent 先查再答，每个答案带出处——先拉对再答对，知识库就该这么接。
 ---
 
 <!-- 开篇：炼丹叙事 -->

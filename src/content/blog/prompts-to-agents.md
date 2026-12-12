@@ -3,6 +3,7 @@ title: AI 技术实践：从提示词到智能体
 pubDate: 2026-11-18
 tags: [AI, Agent, 提示词工程]
 summary: 当执行变得越来越便宜，人把自己放在哪里？23 篇 AI 实践笔记的凝练：从说话、设计环境到当导演，AI 是镜子，照见你自己的上限。
+seoDescription: 当执行越来越便宜，人把自己放在哪里？从说话、设计环境到当导演——23 篇实践笔记：AI 是镜子，照见你的上限。
 origin: 原创
 cover: /covers/blog-prompts-to-agents.jpg
 figure: keyboard

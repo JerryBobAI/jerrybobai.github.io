@@ -3,6 +3,7 @@ title: 学习的操作系统
 pubDate: 2026-11-18
 tags: [学习, 方法论]
 summary: 大脑不是硬盘，是一座花园。16 篇学习主题短文的凝练：真正值得学习的对象从来不是信息本身，而是处理信息的这套系统。
+seoDescription: 大脑不是硬盘是花园：真正值得学的不是信息，是处理信息的系统——16 篇学习短文凝练成一套操作系统。
 origin: 原创
 cover: /covers/blog-learning-system.jpg
 figure: stack

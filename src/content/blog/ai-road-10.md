@@ -5,6 +5,7 @@ figure: phone
 cover: /covers/blog-ai-road-10.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 多端接入]
 summary: 炼丹第十课：brain-hands 分离——端只是手，通道归一成事件，鉴权授权两层，凭据不进端，通知分型防狼来了；实测「Markdown 指令不是授权」「session 持久≠handler 可用」。手机上也能使唤它，机器成型——还剩开口说话与上岗复盘两站。
+seoDescription: 手机也能使唤你的 Agent？brain-hands 分离、通道归一成事件、凭据不进端——实测「Markdown 指令不是授权」。
 ---
 
 <!-- 开篇：炼丹叙事 -->
