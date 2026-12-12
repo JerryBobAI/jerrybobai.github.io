@@ -160,4 +160,12 @@ const jsonLd = [
   import { terrain } from '@lucasmarkes/hairline';
   const el = document.getElementById('hero-figure');
   if (el) terrain(el as HTMLElement, { play: true });
+
+  // Entering a post straight from the home page: append ?from=home on click so the
+  // back icon on the post page returns here instead of the blog list
+  document.querySelectorAll<HTMLAnchorElement>('a.item-link[href^="/en/blog/"]').forEach((a) =>
+    a.addEventListener('click', () => {
+      a.href = `${new URL(a.href).pathname}?from=home`;
+    }),
+  );
 </script>

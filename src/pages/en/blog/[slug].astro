@@ -126,7 +126,7 @@ const jsonLd = [
         ))}
       </div>
     )}
-    {post.data.cover && (
+    {post.data.cover && !post.data.hideHero && (
       // LCP 图：优先给 WebP，另加 fetchpriority=high（构建脚本会为每张 cover 生成同名 .webp）
       <picture>
         <source
@@ -404,4 +404,28 @@ const jsonLd = [
       }
     });
   }
+</script>
+
+<script is:inline>
+  // Back icon follows the entry point (?from=), same scheme as the Chinese page:
+  // collection → collection page, tags-view → filtered list, home → home page
+  (() => {
+    const back = document.querySelector('a[data-backlink]');
+    const from = new URLSearchParams(location.search).get('from');
+    if (!back || !from) return;
+    const slash = from.indexOf('/');
+    const kind = slash > -1 ? from.slice(0, slash) : from;
+    const param = slash > -1 ? from.slice(slash + 1) : '';
+    if (kind === 'collection' && param) {
+      back.href = `/en/blog/collection/${param}/`;
+      back.title = 'Back to collection';
+    } else if (kind === 'tags-view' && param) {
+      const sep = param.lastIndexOf('/');
+      back.href = `/en/blog/?view=tags&tag=${param.slice(0, sep)}&page=${param.slice(sep + 1) || '1'}`;
+      back.title = 'Back to tags';
+    } else if (kind === 'home') {
+      back.href = '/en/';
+      back.title = 'Back to home';
+    }
+  })();
 </script>
