@@ -1,5 +1,5 @@
 ---
-title: "OTHERWORLD RIDE: One Bike, Two Philosophies"
+title: "OTHERWORLD RIDE: One Bike, Two Ways"
 pubDate: 2026-11-25
 tags: [games, indie dev]
 summary: "The second web game I've shipped on itch.io: a POV endless ride through 40+ floating worlds where falling bounces you back and there is no failure screen. The last game made death the reward; this one turns failure into a bounce — pressure comes not from punishment but from coin chains, daily runs, and a single life."

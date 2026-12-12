@@ -1,5 +1,5 @@
 ---
-title: "Yinshi: A Pinyin Poetry Desk for Kids"
+title: "Yinshi: A Pinyin Poetry Desk"
 pubDate: 2026-11-25
 tags: [parenting, chinese classics, indie dev]
 summary: "A fully static page that puts pinyin over classical poems: 107 textbook poems proofread character by character, three layouts (horizontal, vertical, tian grid), covered-line recitation and dictation check-ins, homework lists for your kid, and a journey map of eight poets. Open and use; everything stays in your browser."

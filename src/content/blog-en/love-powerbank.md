@@ -1,5 +1,5 @@
 ---
-title: "The Sticker Goblin and the Love Battery"
+title: "The Sticker Goblin and Love Battery"
 pubDate: 2026-12-12T15:10
 tags: [parenting, family, emotional growth]
 summary: "A real interview with an 18-year-old founder-in-the-making, rewritten as a road map a kid can read alone: the Sticker Goblin who counts other people's stickers, the Inside Scale that wobbles, the Love Battery that never runs out, a magic evening, the Magic Key of I-don't-know, and the AI Mirror with one question only you can answer."

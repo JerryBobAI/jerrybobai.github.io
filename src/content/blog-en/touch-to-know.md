@@ -1,5 +1,5 @@
 ---
-title: "Take the World Apart: A Kid's Detective Manual"
+title: "Take the World Apart"
 pubDate: 2026-12-12T13:04
 tags: [parenting, learning, chinese classics]
 summary: "'Gewu zhizhi' — a 2,000-year-old Chinese idea about how knowledge really works — rewritten as a detective manual an 8-to-12-year-old can read alone: a whisper from an old book, the Detective's Four Tools, the Great Bamboo Stare, the debate that built science, and your first case tonight."

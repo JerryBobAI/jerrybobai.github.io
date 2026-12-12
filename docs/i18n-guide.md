@@ -25,6 +25,14 @@
 - **字典纪律**：key 全站唯一；**中文是基准集**——`UiKey` 类型从 `UI.zh` 推导，新 key 不进 zh 直接编译报错，不进 en 只会运行时回落（UI 上出现中英混杂 = en 漏 key，回 ui.ts 补）。所以「先补 zh 再补 en」是类型约束，不是习惯。
 - **常量表**：`HTML_LANG`（`zh-CN`/`en`，出 `<html lang>`）、`OG_LOCALE`（`zh_CN`/`en_US`）、`SITE_NAME`（品牌名中文不变，英文用 "Jerry's One-Person Company"）。
 
+**EN 品牌名统一（2026-12-13 用户裁决）**：英文站身份名全站只此一个——`SITE_NAME.en` = "Jerry's One-Person Company"，三处报名字段必须一致：
+
+1. 左上角站名（SiteNav，走 `SITE_NAME[locale]`）与 og:site_name（BaseHead，同样走 `SITE_NAME[locale]`，**不得写死 `SITE.name`**——那会往 EN 页喂中文名，2026-12-13 实锤过 `en/projects` 标签页标题中英混杂）；
+2. EN 页面 `<title>` 尾缀统一 `· Jerry's One-Person Company`（文章/合集/列表页一致）；尾缀 29 字符，文章标题本体预算 = 65 − 29 = **36 字符**（闸门见 geo-seo-guide）。历史上曾用短尾缀 "Jerry's Workshop" 换预算（本体 46），裁决后废弃——全站（含 jsonLd name、转义写法 `Jerry\'s`）不得再出现 Workshop 残留；
+3. jsonLd 的站点/面包屑 name 用同一英文名。
+
+曾考虑过缩写 "Jerry's OPC"：否决——无语义、有工业协议歧义、丢 "one-person company" 核心关键词，站名是全站权重最高的关键词位。
+
 ## 三、双语页面接线：`alternates` 一 prop 两用
 
 BaseLayout 的 `alternates` prop（`{ zh: 路径, en: 路径 }`）**同时管两件事**，这是全站双语接线的核心设计：

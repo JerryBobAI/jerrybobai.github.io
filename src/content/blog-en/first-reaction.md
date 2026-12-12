@@ -1,5 +1,5 @@
 ---
-title: "Your First Reaction Deserves the Most Doubt"
+title: "Doubt Your First Reaction the Most"
 pubDate: 2026-12-06T09:04:00
 tags: [thinking methods, reading list, decision making, systems thinking, cognitive biases]
 summary: "After finishing all 12 thinking books on the same viral reading list, I found they treat one disease: the brain's first reaction never gets checked. This post reorganizes the 12 books into a case file — four common thinking diseases, each with its own symptom checks, a one-line prescription, and one move you can make today. Don't read by the list; prescribe by symptom."

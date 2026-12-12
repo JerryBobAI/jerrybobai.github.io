@@ -1,5 +1,5 @@
 ---
-title: "Language, Communication, and Human Nature"
+title: "Language and Human Nature"
 pubDate: 2026-11-18
 tags: [communication, human nature, social skills]
 summary: "Language is the operating system that encapsulates thought — your only output interface to the world, and everyone else's default channel for writing into you. Eighteen short essays on language and human nature, distilled into one argument."

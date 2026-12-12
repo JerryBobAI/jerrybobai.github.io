@@ -1,5 +1,5 @@
 ---
-title: "From Prompts to Agents: AI in Practice"
+title: "From Prompts to Agents"
 pubDate: 2026-11-18
 tags: [AI, agents, prompt engineering]
 summary: "As execution gets cheaper and cheaper, where does the human fit? Distilled from 23 hands-on AI practice notes: talk, design environments, direct. AI is a mirror — it reflects the ceiling of your own thinking."

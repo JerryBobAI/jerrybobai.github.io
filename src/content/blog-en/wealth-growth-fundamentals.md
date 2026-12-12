@@ -1,5 +1,5 @@
 ---
-title: "The Underlying Logic of Wealth and Growth"
+title: "The Logic of Wealth and Growth"
 pubDate: 2026-11-18
 tags: [business, wealth, growth, entrepreneurship]
 summary: "The line between rich and poor isn't drawn by the amount of effort — it's drawn by the shape of what you make. Thirty-one essays on wealth, distilled: from selling time to building assets, from perfectionism to fast loops."

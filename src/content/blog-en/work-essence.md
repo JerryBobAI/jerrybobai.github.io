@@ -1,5 +1,5 @@
 ---
-title: "Work Is a Transaction. Learn to Play It Well."
+title: "Work Is a Transaction"
 pubDate: 2026-11-18
 tags: [career, management, thinking]
 summary: "Work is a transaction: you trade part of your finite life for the resources to survive and a place in the social order. Nineteen workplace essays distilled into one playbook — see the deal clearly, stack your chips, buy your freedom early, and skip the race for top billing."
