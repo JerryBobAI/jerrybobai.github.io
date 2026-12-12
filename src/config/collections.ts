@@ -73,7 +73,10 @@ export const COLLECTIONS: readonly CollectionDef[] = [
   {
     slug: 'thinking',
     title: '思维与自我',
+    titleEn: 'Mind and Self',
     summary: '怀疑第一反应，重装学习系统，再和工作、财富、沟通各谈一遍。',
+    summaryEn:
+      'Doubt your first reaction, reinstall your learning system, then take on work, wealth, and communication — one at a time.',
     ids: ['first-reaction', 'learning-system', 'work-essence', 'wealth-growth-fundamentals', 'language-communication'],
   },
   {
