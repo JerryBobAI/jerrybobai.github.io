@@ -5,6 +5,7 @@ figure: sieve
 cover: /covers/blog-ai-road-03.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 评测]
 summary: 炼丹第三课：把「感觉变好了」变成「数字变好了」。十题回归集加三档判分器，改动前先跑基线——这一步是 AI 工程和玄学的分界线。
+seoDescription: 「感觉变好了」不算数——十题回归集加三档判分器，改动前先跑基线。这一步是 AI 工程和玄学的分界线，也是最便宜的保险。
 ---
 
 <!-- 开篇：炼丹叙事 -->

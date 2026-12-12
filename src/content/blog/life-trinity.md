@@ -3,6 +3,7 @@ title: 生命的三位一体：体验·创造·连接
 pubDate: 2026-11-18
 tags: [哲学, 人生, 成长]
 summary: 意义只在三种能量流动里产生——体验、创造、连接。20 篇人生主题短文的凝练：它们不是三座岛，是同一棵生命之树的根、干、果。
+seoDescription: 意义只在三种能量流动里产生：体验、创造、连接——不是三座岛，是同一棵生命之树的根、干、果。20 篇凝练。
 origin: 原创
 cover: /covers/blog-life-trinity.jpg
 figure: settle

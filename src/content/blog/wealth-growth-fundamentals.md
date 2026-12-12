@@ -3,6 +3,7 @@ title: 财富与增长的底层逻辑
 pubDate: 2026-11-18
 tags: [商业, 财富, 增长, 创业]
 summary: 穷与富的分野不在努力的总量，而在你制造的东西的形状。31 篇财富主题短文的凝练：从卖时间到建资产，从完美主义到快速闭环。
+seoDescription: 穷与富的分野不在努力总量，在你制造的东西的形状——从卖时间到建资产，从完美主义到快速闭环，31 篇凝练。
 origin: 原创
 cover: /covers/blog-wealth-growth-fundamentals.jpg
 figure: vault

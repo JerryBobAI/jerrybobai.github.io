@@ -5,6 +5,7 @@ figure: cabinet
 cover: /covers/blog-ai-road-05.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 工具设计]
 summary: 炼丹第五课：工具不是 API 文档的搬运工。菜单、回传、描述三个杠杆实测「工具越多越好」的直觉错在哪——顺带看清 MCP 代码执行省 98.7% token 的适用边界。
+seoDescription: 工具越多越好？菜单、回传、描述三个杠杆实测翻车现场——顺带看清 MCP 代码执行省 98.7% token 的真实边界。
 ---
 
 <!-- 开篇：炼丹叙事 -->

@@ -3,6 +3,7 @@ title: 时间与当下：走出时间幻觉
 pubDate: 2026-11-18
 tags: [时间, 当下, 哲学]
 summary: 钟表量的是刻度，你活的是密度。13 篇时间主题短文的凝练：走出时间幻觉，把记忆密度、当下复利与时间主权收回来。
+seoDescription: 钟表量刻度，你活密度：走出时间幻觉，把记忆密度、当下复利与时间主权收回来——13 篇时间短文的凝练。
 origin: 原创
 cover: /covers/blog-time-and-presence.jpg
 figure: slow

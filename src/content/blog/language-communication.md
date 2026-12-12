@@ -3,6 +3,7 @@ title: 语言、沟通与人性的博弈
 pubDate: 2026-11-18
 tags: [沟通, 人性, 社交]
 summary: 语言是封装思想的操作系统——你向世界输出的唯一界面，也是别人向你写入的默认通道。18 篇语言与人性主题短文的凝练。
+seoDescription: 语言是封装思想的操作系统：你向世界输出的唯一界面，也是别人向你写入的默认通道——18 篇语言与人性短文的凝练。
 origin: 原创
 cover: /covers/blog-language-communication.jpg
 figure: relay

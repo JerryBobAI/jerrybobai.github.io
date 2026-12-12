@@ -3,6 +3,7 @@ title: DieDaily：把死亡数当分数的 30 关摩托闯关
 pubDate: 2026-11-22
 tags: [游戏, 独立开发]
 summary: 我第一款上线的网页游戏：黑白物理摩托即死闯关，死亡数就是分数。8 个自然日从首个 commit 到上线，30 关的锯齿难度曲线，是手工坐标加机器验证摆出来的。
+seoDescription: 死亡数就是分数：30 关黑白摩托即死闯关，8 个自然日从 commit 到上线——锯齿难度曲线是手工坐标加机器验证摆出来的。
 origin: 原创
 cover: /covers/blog-die-daily.jpg
 figure: rail

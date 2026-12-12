@@ -5,6 +5,7 @@ cover: /covers/blog-hands-on-mle-04.jpg
 figure: stack
 tags: [MLE, 生产化, 系统设计, RAG, 实战]
 summary: 考卷 1.27 分不等于能上线。换个方向做体检：假设明天推给真实用户，从会话、知识、评测、安全、延迟到数据飞轮，逐层盘点已有什么、还差什么——这也是 ML System Design 的答题骨架。
+seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用户：会话、知识、评测、安全、延迟、数据飞轮六层体检——也是 ML System Design 答题骨架。
 ---
 
 

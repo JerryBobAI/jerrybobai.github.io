@@ -5,6 +5,7 @@ cover: /covers/blog-hands-on-mle-01.jpg
 figure: turntable
 tags: [MLE, 预训练, LoRA, NanoGPT, 实战]
 summary: 我从零训了一个 30M 参数的小语言模型。它学会了我说话的语气，却什么知识都教不会——这个失败比任何成功都值钱。系列第一篇：预训练、SFT、LoRA、DPO，在最小的模型上把坑全踩一遍。
+seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不会——这个失败比成功值钱。预训练、SFT、LoRA、DPO，坑全踩一遍。
 ---
 
 <!-- 开篇 -->

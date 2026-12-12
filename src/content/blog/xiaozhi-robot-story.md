@@ -3,6 +3,7 @@ title: 给娃造一台 AI 机器人：从开箱翻车到自建整套系统
 pubDate: 2026-11-25
 tags: [AI 玩具, ESP32, 独立开发, 亲子]
 summary: 一台 300 元级的 Otto 机器人 + 开源小智生态，六天里从开箱翻车到脱云自建，再到一天加满四个新玩法——选型对比、装机坑、服务端架构、家长后台与成本台账，全在这篇。
+seoDescription: 300 元机器人六天从开箱翻车到脱云自建：选型对比、装机坑、服务端架构、家长后台与成本台账——一天加满四个新玩法。
 origin: 原创
 cover: /covers/blog-xiaozhi-sketch.jpg
 figure: exploded

@@ -3,6 +3,7 @@ title: 内心修行：从收音机到音乐厅
 pubDate: 2026-11-18
 tags: [修行, 内心, 哲学]
 summary: 修行不是换一台更昂贵的机器，而是按下你生来就持有却从未按下的静音键。18 篇修行主题短文的凝练：穿越喧闹，拜访内在最深邃的寂静。
+seoDescription: 修行不是换更贵的机器，是按下你生来就有却从未按下的静音键——18 篇修行短文，穿越喧闹拜访内在的寂静。
 origin: 原创
 cover: /covers/blog-inner-journey.jpg
 figure: turntable
