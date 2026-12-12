@@ -91,6 +91,7 @@ const jsonLd = [
     '@type': 'Article',
     headline: post.data.title,
     datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updated ?? post.data.pubDate).toISOString(),
     author: { '@type': 'Person', name: SITE.author, url: SITE.url },
     description: post.data.summary,
     mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
