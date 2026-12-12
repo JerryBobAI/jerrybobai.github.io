@@ -30,7 +30,7 @@ const UI = {
     'footer.news': '资讯',
     'footer.tools': '工具',
     'footer.stats': '统计',
-    'langswitch.label': 'EN',
+    'langswitch.label': '中文',
     'langswitch.title': 'Switch to English',
   },
   en: {
@@ -45,7 +45,7 @@ const UI = {
     'footer.news': 'News',
     'footer.tools': 'Tools',
     'footer.stats': 'Stats',
-    'langswitch.label': '中文',
+    'langswitch.label': 'EN',
     'langswitch.title': '切换到中文',
   },
 } as const;
