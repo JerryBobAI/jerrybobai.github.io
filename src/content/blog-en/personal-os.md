@@ -1,5 +1,5 @@
 ---
-title: "The Freer Intelligence Gets, the More You Need Your Own Operating System"
+title: "Intelligence Gets Free. You Still Need an OS."
 pubDate: 2026-12-07T09:00:00
 tags: [AI era, personal assets, positioning, judgment system, makery]
 summary: "Over two weeks I killed one real project and two hypotheticals — an ancient-poetry SEO site that died in a headwind search ecosystem, a GPU-cloud comparison site that died on zero experience, and a Mac local-model benchmark table that died because vertical sites filled the gap first. All three point to the same root cause: projects started on intuition, with no judgment system for standing in the right place. Here is that system in full — the tollbooth ledger, five principles, three gates, the maker's three questions, four ledgers, and the master question: once intelligence is free, does the position still hold?"
