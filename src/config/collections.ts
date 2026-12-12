@@ -43,9 +43,9 @@ export const COLLECTIONS: readonly CollectionDef[] = [
   {
     slug: 'kids',
     title: '小孩秘籍',
-    summary: '把大人的方法翻译成孩子自己能读的故事：五部曲讲透育儿第一性原理，外加勇气闯关笔记、格物侦探秘籍和 AI 工作间参观记——每套今晚就能练，孩子自己读，爸妈负责参演。',
+    summary: '把大人的方法翻译成孩子自己能读的故事：五部曲讲透育儿第一性原理，外加勇气闯关笔记、格物侦探秘籍、AI 工作间参观记和 AI 时代升级指南——每套今晚就能练，孩子自己读，爸妈负责参演。',
     titleEn: "Kid's Playbook",
-    summaryEn: 'Grown-up methods rewritten as stories a kid can read alone: a five-part parenting series, plus a courage notebook, a detective guide, and an AI workshop tour.',
+    summaryEn: 'Grown-up methods rewritten as stories a kid can read alone: five-part parenting series, courage notebook, detective guide, AI workshop tour, kid\'s AI manual.',
     cover: '/covers/blog-love-powerbank.jpg',
     ids: [
       // 五部曲：育儿第一性原理的孩子版（总纲→辅导作业→坏习惯→自驱力→陪伴）
@@ -58,6 +58,7 @@ export const COLLECTIONS: readonly CollectionDef[] = [
       'love-powerbank',
       'touch-to-know',
       'agent-workshop',
+      'candy-tree-loops',
     ],
     order: 'manual',
   },
