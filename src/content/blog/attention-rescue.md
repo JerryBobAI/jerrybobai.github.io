@@ -7,6 +7,7 @@ seoDescription: 高质量陪伴的行为科学（静止脸实验、发球回球�
 origin: 原创
 figure: phone
 cover: /covers/blog-attention-rescue.jpg
+translatedFrom: /en/blog/attention-rescue/
 ---
 
 先别急着往下翻，问你三个问题：
