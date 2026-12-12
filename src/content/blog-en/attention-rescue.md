@@ -154,10 +154,10 @@ The method underneath comes from Siegel & Bryson's *The Power of Showing Up* (th
 
 <div class="ref-list">
 
-- Daniel J. Siegel & Tina Payne Bryson — *The Power of Showing Up* (2020)
-- Dana Suskind — *Thirty Million Words* (2015)
-- Alison Gopnik — *The Gardener and the Carpenter* (2016)
-- Lawrence Cohen — *Playful Parenting* (2001)
-- Chinese source — Longhai, "The First Principles of Quality Time" (2026)
+- Daniel J. Siegel & Tina Payne Bryson — [*The Power of Showing Up* (2020)](https://openlibrary.org/works/OL20641111W)
+- Dana Suskind — [*Thirty Million Words* (2015)](https://openlibrary.org/works/OL20006758W)
+- Alison Gopnik — [*The Gardener and the Carpenter* (2016)](https://openlibrary.org/works/OL20033620W)
+- Lawrence Cohen — [*Playful Parenting* (2001)](https://openlibrary.org/works/OL9183891W)
+- Chinese source — [Longhai, "The First Principles of Quality Time" (2026)](https://x.com/longhaiqwe123/status/2131686218362736944)
 
 </div>

@@ -155,10 +155,10 @@ translatedFrom: /en/blog/attention-rescue/
 
 <div class="ref-list">
 
-- Daniel J. Siegel & Tina Payne Bryson — *The Power of Showing Up / 高质量陪伴*（2020）
-- Dana Suskind — *Thirty Million Words / 父母的语言*（2015）
-- Alison Gopnik — *The Gardener and the Carpenter / 园丁与木匠*（2016）
-- Lawrence Cohen — *Playful Parenting / 游戏力*（2001）
-- 中文转述源 — 龙海《万字长文，讲透高质量陪伴的第一性原理》（2026）
+- Daniel J. Siegel & Tina Payne Bryson — [*The Power of Showing Up / 高质量陪伴*（2020）](https://book.douban.com/subject/36158440/)
+- Dana Suskind — [*Thirty Million Words / 父母的语言*（2015）](https://book.douban.com/subject/27136643/)
+- Alison Gopnik — [*The Gardener and the Carpenter / 园丁与木匠*（2016）](https://book.douban.com/subject/34481379/)
+- Lawrence Cohen — [*Playful Parenting / 游戏力*（2001）](https://book.douban.com/subject/35879908/)
+- 中文转述源 — [龙海《万字长文，讲透高质量陪伴的第一性原理》（2026）](https://x.com/longhaiqwe123/status/2131686218362736944)
 
 </div>

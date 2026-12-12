@@ -167,8 +167,8 @@ translatedFrom: /en/blog/impulse-guard/
 
 <div class="ref-list">
 
-- Alan E. Kazdin — *The Everyday Parenting Toolkit*（2013）
-- Daniel J. Siegel & Tina Payne Bryson — *The Whole-Brain Child / 去情绪化管教*（2018）
-- 方法论中文转述源 — 龙海《万字长文，讲透纠正孩子坏习惯的第一性原理》（2026）
+- Alan E. Kazdin — [*The Everyday Parenting Toolkit*（2013）](https://openlibrary.org/works/OL19967974W)
+- Daniel J. Siegel & Tina Payne Bryson — [*The Whole-Brain Child / 去情绪化管教*（2018）](https://book.douban.com/subject/26600414/)
+- 方法论中文转述源 — [龙海《万字长文，讲透纠正孩子坏习惯的第一性原理》（2026）](https://x.com/longhaiqwe123/status/2130276085396889927)
 
 </div>
