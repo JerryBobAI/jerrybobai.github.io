@@ -9,7 +9,7 @@ cover: /covers/blog-attention-rescue.jpg
 translatedFrom: /blog/attention-rescue/
 ---
 
-Before you scroll away, three questions:
+Quick test. Count how many of these have happened to you:
 
 Have you ever built an awesome block castle and ran over shouting "Look!" — and your parents said "Mm-hm, nice" without looking up, eyes still glued to the phone?
 
