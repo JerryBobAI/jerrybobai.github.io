@@ -91,7 +91,15 @@ The psychologist Lawrence Cohen found the cheapest way to refill the cup: "Speci
 
 Four rules. Send this to your parents:
 
-> "Please give me 15 minutes of Special Time every day. Rules: 1. Set an alarm; when it rings, we're done — and you keep that promise. 2. Phones on silent, in another room. 3. I'm the boss of these 15 minutes — I choose what we play, and as long as it's safe, you go along with it. 4. You're my playmate, not my referee — allow silly, and please laugh out loud."
+> "Please give me 15 minutes of Special Time every day. Rules:
+>
+> 1. Set an alarm; when it rings, we're done — and you keep that promise.
+>
+> 2. Phones on silent, in another room.
+>
+> 3. I'm the boss of these 15 minutes — I choose what we play, and as long as it's safe, you go along with it.
+>
+> 4. You're my playmate, not my referee — allow silly, and please laugh out loud."
 
 One piece of intel: Special Time changes loadout by age.
 
@@ -109,7 +117,13 @@ What matters is what comes after. Scientists found that <span class="u-sketch">h
 
 Hand your parents this script:
 
-> "1. Cool down first, then come close: get calm yourself, then come over, crouch to my eye level, no blaming, no digging up old scores. 2. Admit it, don't shift it: say 'I yelled. That's on me, not you. I'm sorry.' 3. Reconnect, then problem-solve: hug me first, tell me 'we can have conflicts, but you will never lose my love' — and only when we're both calm, talk about the actual issue."
+> "Fixing things takes three steps:
+>
+> 1. Cool down first, then come close: get calm yourself, then come over, crouch to my eye level, no blaming, no digging up old scores.
+>
+> 2. Admit it, don't shift it: say 'I yelled. That's on me, not you. I'm sorry.'
+>
+> 3. Reconnect, then problem-solve: hug me first, tell me 'we can have conflicts, but you will never lose my love' — and only when we're both calm, talk about the actual issue."
 
 You might ask: why should I be the one teaching my parents?
 
