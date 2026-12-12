@@ -209,6 +209,8 @@ const jsonLd = [{
   const switchBtns = [...document.querySelectorAll<HTMLButtonElement>('#view-switch [data-view]')];
   const titleEl = document.getElementById('page-title')!;
   const TITLES: Record<string, string> = { posts: 'Blog', collections: 'Collections', tags: 'Tags' };
+  // View choice is remembered per page (/en/blog/ has its own key); localStorage failures degrade silently
+  const VIEW_KEY = `blog:view${window.location.pathname}`;
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
@@ -297,6 +299,10 @@ const jsonLd = [{
     } else if (writeUrl) {
       history.replaceState(null, '', '/en/blog/');
     }
+    // Record the view on every settle (a URL landing counts as a choice too); restored when no params
+    if (writeUrl) {
+      try { localStorage.setItem(VIEW_KEY, view); } catch { /* ignore */ }
+    }
   }
 
   switchBtns.forEach((b) =>
@@ -315,6 +321,12 @@ const jsonLd = [{
 
   if (params.get('view') === 'collections') setView('collections', true);
   else if (params.get('view') === 'tags' || activeTag) setView('tags', true);
+  else {
+    // No URL params (e.g. returning from a post): restore the last view instead of dropping to posts
+    let savedView: string | null = null;
+    try { savedView = localStorage.getItem(VIEW_KEY); } catch { /* ignore */ }
+    if (savedView === 'collections' || savedView === 'tags') setView(savedView, true);
+  }
 
   // —— Scroll position & return-source memory (same scheme as the Chinese page) ——
   document
