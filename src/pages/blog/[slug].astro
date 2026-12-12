@@ -40,6 +40,13 @@ const seriesNext =
     ? collection.list[seriesIdx + 1]
     : undefined;
 
+// 时间线前后篇（散篇用）：按发布日期，「上一篇」= 更早发的，「下一篇」= 更新发的。
+// 有系列导航的文章不挂时间线导航——顺着系列读已经够用，两套导航同屏会打架
+const tlIdx = allPosts.findIndex((p) => p.id === post.id);
+const tlPrev = tlIdx >= 0 && tlIdx < allPosts.length - 1 ? allPosts[tlIdx + 1] : undefined;
+const tlNext = tlIdx > 0 ? allPosts[tlIdx - 1] : undefined;
+const showTimelineNav = !(collection && (seriesPrev || seriesNext));
+
 // 导航卡片里剥掉系列名前缀——它已经在导航头顶那行出现过，重复显示会把卡片挤成两行
 // 系列导航里的短标题：系列条已显示系列名，成员标题「系列主名（序号）：副标题」
 // 只留副标题省空间（2026-12-11 用户裁决）。剥不掉的（非本系列命名法）原样返回。
@@ -221,6 +228,24 @@ const jsonLd = [
             >下一篇：{shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
+      </nav>
+    )}
+
+    {/* 时间线导航：散篇按发布日期前后翻；系列文章已有系列导航，不重复挂 */}
+    {showTimelineNav && (tlPrev || tlNext) && (
+      <nav aria-label="文章导航" class="mt-10 flex flex-wrap items-center justify-between gap-3">
+        {tlPrev && (
+          <a
+            href={`/blog/${tlPrev.id}/`}
+            class="inline-flex min-w-0 max-w-full items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+          >← 上一篇：{tlPrev.data.title}</a>
+        )}
+        {tlNext && (
+          <a
+            href={`/blog/${tlNext.id}/`}
+            class="ml-auto inline-flex min-w-0 max-w-full items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+          >{tlNext.data.title}：下一篇 →</a>
+        )}
       </nav>
     )}
 
