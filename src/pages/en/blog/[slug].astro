@@ -183,7 +183,7 @@ const jsonLd = [
             <a
               href={`#${h.slug}`}
               data-toc-link={h.slug}
-              class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm leading-snug text-slate-500 transition-colors hover:border-stone-400 hover:text-amber-700"
+              class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm leading-snug text-slate-500 transition-colors hover:text-amber-700"
             >
               {h.text}
             </a>
@@ -193,7 +193,7 @@ const jsonLd = [
       <a
         href="#"
         id="toc-top"
-        class="mt-3 -ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-slate-500 transition-colors hover:border-stone-400 hover:text-amber-700"
+        class="mt-3 -ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-slate-500 transition-colors hover:text-amber-700"
       >Back to top ↑</a>
     </nav>
   )}
@@ -204,6 +204,10 @@ const jsonLd = [
   .prose h2,
   .prose h3 {
     scroll-margin-top: 5rem;
+  }
+  /* 正文链接 hover 一律变暖（amber-700），与中文站惯例一致 */
+  .prose a:hover {
+    color: rgb(180 83 9);
   }
 </style>
 <script>
