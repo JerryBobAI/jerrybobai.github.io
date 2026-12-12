@@ -193,6 +193,8 @@ This article is written for the kid. You're a supporting actor. Three ways to pl
 
 The method comes from Daniel Willingham's *Why Don't Students Like School?* (brains avoid thinking; working memory holds about 3-4 chunks; background knowledge drives cognitive load) and Sweller's cognitive load theory. You don't need the theory. Neither does the kid. Just play the game.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - Daniel T. Willingham — [*Why Don't Students Like School?*（2009）](https://openlibrary.org/works/OL15174480W)

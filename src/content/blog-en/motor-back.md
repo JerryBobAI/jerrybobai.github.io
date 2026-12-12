@@ -178,6 +178,8 @@ This piece was written for the kid to read alone. You're a supporting actor. Thr
 
 The method comes from *The Self-Driven Child* (Stixrud & Johnson) and *Why We Do What We Do* (Deci & Flaste), backed by decades of cross-cultural research on Self-Determination Theory. You don't need to master the theory. Neither does the kid. Just run the playbook.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - William Stixrud & Ned Johnson — [*The Self-Driven Child*（2018）](https://openlibrary.org/works/OL20159685W)

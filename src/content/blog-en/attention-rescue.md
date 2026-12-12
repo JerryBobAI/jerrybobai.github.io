@@ -152,6 +152,8 @@ This piece was written for kids to read by themselves. You're a supporting actor
 
 The method underneath comes from Siegel & Bryson's *The Power of Showing Up* (the 4S attachment model), Dana Suskind's *Thirty Million Words* (serve-and-return), Alison Gopnik's *The Gardener and the Carpenter*, and Lawrence Cohen's *Playful Parenting* (the cup and Special Time) — all backed by lots of real research. You don't need the theory. Your kid doesn't either. Just play.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - Daniel J. Siegel & Tina Payne Bryson — [*The Power of Showing Up* (2020)](https://openlibrary.org/works/OL20641111W)

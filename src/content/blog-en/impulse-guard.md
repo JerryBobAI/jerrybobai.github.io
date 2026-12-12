@@ -162,6 +162,8 @@ This piece was written for kids to read by themselves. You're a supporting actor
 
 The method underneath is Alan Kazdin's parent management training from Yale, plus Siegel's whole-brain discipline — validated in plenty of randomized controlled trials. You don't need the theory. Your kid doesn't either. Just play.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - Alan E. Kazdin — [*The Everyday Parenting Toolkit* (2013)](https://openlibrary.org/works/OL19967974W)

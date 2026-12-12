@@ -143,6 +143,8 @@ translatedFrom: /en/blog/touch-to-know/
 
 方法源头：《大学》「致知在格物」与王阳明《传习录》所记「格竹」旧事；「格致」为清末对 science 的通行译名，京师同文馆设格致课程，《格致汇编》为最早的中文科学普及期刊。
 
+## 出处
+
 <div class="ref-list">
 
 - 《礼记·大学》 — *「致知在格物，物格而后知至」*（先秦）[中国哲学书电子化计划](https://ctext.org/liji/da-xue/zh)

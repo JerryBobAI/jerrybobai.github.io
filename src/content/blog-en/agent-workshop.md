@@ -150,6 +150,8 @@ This piece was written for kids to read by themselves. You're in the cast, not t
 
 The seven pieces map onto the real components of agent engineering: the Plan Book is planning and reasoning, the Toolbox is tools and action, the Memory Book is memory, the Desk and Drawers are context engineering, the Team Captain is multi-agent orchestration, the Workshop is the harness, and the Save File and tests are experiential learning and evaluation. Your kid doesn't need those words. You do, maybe, once.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - [Anthropic — *Building effective agents* (2024)](https://www.anthropic.com/research/building-effective-agents)

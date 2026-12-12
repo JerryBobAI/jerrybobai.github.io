@@ -183,6 +183,8 @@ translatedFrom: /en/blog/motor-back/
 
 方法本体来自《自驱型成长》（Stixrud & Johnson）与《内在动机》（德西 & 弗拉斯特），背后是自我决定理论几十年的跨文化实证——你不需要懂原理，孩子也不需要，照着做就行。
 
+## 出处
+
 <div class="ref-list">
 
 - William Stixrud & Ned Johnson — [*The Self-Driven Child / 自驱型成长*（2018/2020）](https://book.douban.com/subject/35320768/)

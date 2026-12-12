@@ -140,6 +140,8 @@ This piece was written for kids to read by themselves. You're the detective's ap
 
 Sources: *The Great Learning* ("the extension of knowledge consists in the investigation of things") and Wang Yangming's own account of the bamboo episode in *Instructions for Practical Living*; "Gezhi" was the standard late-Qing Chinese name for science — the Tongwen Gu school in Beijing taught "Gezhi" courses, and *Gezhi Huibian* was China's first popular science magazine.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - *The Great Learning* — *"zhizhi zai gewu" — the extension of knowledge lies in investigating things* (pre-Qin classic) [Chinese Text Project](https://ctext.org/liji/da-xue/zh)

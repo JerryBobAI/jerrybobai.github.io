@@ -182,6 +182,8 @@ This piece is written for kids to read by themselves. You're a cast member, not 
 
 This road map is adapted from a real interview: journalist Kelly Peng in conversation with 18-year-old learner Xu Haoming (Jerry), posted on Xiaohongshu (RedNote), December 2026. The psychology underneath is Carl Rogers' "unconditional positive regard" — love that doesn't hinge on performance, and a human being's built-in drive to grow.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - Carl Rogers — *On Becoming a Person* (1961), the origin of "unconditional positive regard"

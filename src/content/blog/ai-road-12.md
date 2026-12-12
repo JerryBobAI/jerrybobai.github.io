@@ -31,7 +31,7 @@ seoDescription: 上岗一周复盘：机器扛住执行，翻车的是边界。�
 ### 判断分工的 spectrum
 
 修完粒度那晚我重看了一遍这一周我亲手确认过的每一件事，发现人在环（human-in-the-loop，人卡在决策链里做批准的那一环）真正的功能不是「监督机器」，是<strong>校准人的判断</strong>：哪些判断可以放心交，哪些必须人扛。Addy Osmani 的认知投降光谱（cognitive offloading spectrum，人对 AI 让渡认知任务的连续刻度）给了一个可操作的分法：格式转换、事实检索这类可以全交；数值推理、政策解读要抽查；<mark>责任决定——签字、发送、花钱、对外承诺——永远人扛</mark>。责任不可委托（responsibility cannot be delegated）：你可以让模型写好 everything，但你不能让模型替你负责。周三那封邮件的「确认发送？」之所以没拦住张三，就是因为「确认」这个动作被我用成了仪式——按下去之前我没有真的在看收件人。
-<div class="plot">
+<div style="margin:2rem 0">
 <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="判断分工光谱图">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">判断分工光谱：校准的目标，是把自己放进对的那一段</text>
   <!-- 四段光谱条 -->
