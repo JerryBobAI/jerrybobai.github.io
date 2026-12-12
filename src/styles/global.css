@@ -127,6 +127,7 @@ a {
 }
 
 /* 出处列表：文末参考链接，小半号退灰、下划线弱化，hover 恢复（markdown 里 <div class="ref-list"> 手工包裹） */
+/* 正文以列表收尾时，出处块前要加 H2 标题（如「出处」）做语义边界，别靠列表黏连硬扛（2026-12-13 candy 实锤） */
 .prose .ref-list {
   font-size: 0.875rem;
   color: #78716c;
