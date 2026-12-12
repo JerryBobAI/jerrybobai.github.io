@@ -164,8 +164,8 @@ The method underneath is Alan Kazdin's parent management training from Yale, plu
 
 <div class="ref-list">
 
-- Alan E. Kazdin — *The Everyday Parenting Toolkit* (2013)
-- Daniel J. Siegel & Tina Payne Bryson — *The Whole-Brain Child* (2018)
-- Chinese source — Longhai, "The First Principles of Fixing Kids' Bad Habits" (2026)
+- Alan E. Kazdin — [*The Everyday Parenting Toolkit* (2013)](https://openlibrary.org/works/OL19967974W)
+- Daniel J. Siegel & Tina Payne Bryson — [*The Whole-Brain Child* (2018)](https://openlibrary.org/works/OL19355472W)
+- Chinese source — [Longhai, "The First Principles of Fixing Kids' Bad Habits" (2026)](https://x.com/longhaiqwe123/status/2130276085396889927)
 
 </div>
