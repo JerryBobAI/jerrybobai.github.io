@@ -6,6 +6,9 @@ export interface CollectionDef {
   slug: string;
   title: string;
   summary: string;
+  /** EN 合集页标题/简介；EN 侧有成员时用，缺省回落中文 */
+  titleEn?: string;
+  summaryEn?: string;
   /** 卡片封面；缺省取组内第一篇的封面 */
   cover?: string;
   /** 按标签收文章 */
@@ -41,6 +44,8 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     slug: 'kids',
     title: '小孩秘籍',
     summary: '把大人的方法翻译成孩子自己能读的故事：五部曲讲透育儿第一性原理，外加勇气闯关笔记、格物侦探秘籍和 AI 工作间参观记——每套今晚就能练，孩子自己读，爸妈负责参演。',
+    titleEn: "Kid's Playbook",
+    summaryEn: 'Grown-up methods rewritten as stories a kid can read alone: a five-part parenting series, plus a courage notebook, a detective guide, and an AI workshop tour.',
     cover: '/covers/blog-love-powerbank.jpg',
     ids: [
       // 五部曲：育儿第一性原理的孩子版（总纲→辅导作业→坏习惯→自驱力→陪伴）
@@ -72,6 +77,8 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     slug: 'teardown',
     title: '前沿拆解',
     summary: '演讲、论文、发布会——把前沿技术一份份拆开讲清楚。',
+    titleEn: 'Frontier Teardowns',
+    summaryEn: 'Talks, papers, and launch events — taking frontier tech apart, one piece at a time.',
     ids: ['tesla-fsd-world-simulator'],
   },
 ];
