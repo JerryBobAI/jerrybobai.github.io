@@ -32,7 +32,7 @@ const jsonLd = [{
   })),
 }];
 ---
-<BaseLayout width="wide" title={`${def.title} · 合集 · ${SITE.name}`} description={def.summary} jsonLd={jsonLd}>
+<BaseLayout width="wide" title={`${def.title} · 合集 · ${SITE.name}`} description={def.summary} jsonLd={jsonLd} alternates={{ zh: `/blog/collection/${def.slug}/`, en: `/en/blog/collection/${def.slug}/` }}>
   <div class="mt-4 flex items-center gap-2.5">
     <BackLink href="/blog/?view=collections" label="返回合集" />
     <h1 class="text-3xl font-bold">{def.title}</h1>
