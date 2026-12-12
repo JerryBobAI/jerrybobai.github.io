@@ -88,6 +88,3 @@ figure: turntable
 繁花盛开，音乐正起。
 
 <div class="takeaway">静音不是躲开音乐，而是听见自性、拿回遥控器，然后回到世界里主动选择。</div>
-
----
-

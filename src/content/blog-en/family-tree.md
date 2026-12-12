@@ -147,6 +147,8 @@ This piece was written for kids to read by themselves. You're a supporting actor
 
 The method underneath comes from Chen Xingjia's book *You Are Your Child's Prequel* (the roots-trunk-branches-leaves model; Chen founded the "Robin" public-interest project for teen mental health), Longhai's long-form retelling (home of the gas-pedal, rocket, and fitting-room metaphors), and the developmental-psychology consensus behind them — the prefrontal cortex maturing around age 25, and the dual-systems model of adolescence. You don't need the theory. Your kid doesn't either. Just loosen the soil together.
 
+## Sources and Further Reading
+
 <div class="ref-list">
 
 - Chen Xingjia — [*你，是孩子的前传 / You Are Your Child's Prequel* (2026)](https://book.douban.com/subject/38414677/)

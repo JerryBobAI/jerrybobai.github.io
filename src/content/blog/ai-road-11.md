@@ -162,7 +162,7 @@ console.log(' 打断三件事：丢队列音频、取消在飞生成、把历史
 </div>
 </div>
 
-<div class="plot">
+<div style="margin:2rem 0">
 <svg viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语音级联管线延迟解剖图">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">一次语音回答的延迟解剖：钱花在哪，从哪省</text>
   <!-- 时间轴骨架 -->

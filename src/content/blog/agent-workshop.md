@@ -151,6 +151,8 @@ translatedFrom: /en/blog/agent-workshop/
 
 文中的七件装备，对应 agent 工程的七个真实组件：计划本＝规划与推理，工具箱＝工具与行动，小本本＝记忆，桌子和抽屉＝上下文工程，队长分活＝多智能体编排，工作间＝harness，存档和考试＝经验学习与评测。孩子不需要记住这些名词，你需要的时候知道就行。
 
+## 出处
+
 <div class="ref-list">
 
 - [Anthropic — *Building effective agents*（2024）](https://www.anthropic.com/research/building-effective-agents)

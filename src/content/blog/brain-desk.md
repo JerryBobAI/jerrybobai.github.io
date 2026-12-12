@@ -195,6 +195,8 @@ translatedFrom: /en/blog/brain-desk/
 
 方法本体来自 Daniel Willingham《Why Don't Students Like School?》的认知科学框架（大脑规避思考、工作记忆 3-4 组块、背景知识决定认知负荷）与 Sweller 认知负荷理论——你不需要懂原理，孩子也不需要，照着做就行。
 
+## 出处与延伸
+
 <div class="ref-list">
 
 - Daniel T. Willingham — [*为什么学生不喜欢上学?*（第 2 版，2023）](https://book.douban.com/subject/36211119/)

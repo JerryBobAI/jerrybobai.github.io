@@ -165,6 +165,8 @@ translatedFrom: /en/blog/impulse-guard/
 
 方法本体来自耶鲁大学 Alan Kazdin 的父母管理训练体系与 Siegel 的《去情绪化管教》，经大量随机对照实验验证——你不需要懂原理，孩子也不需要，照着玩就行。
 
+## 出处
+
 <div class="ref-list">
 
 - Alan E. Kazdin — [*The Everyday Parenting Toolkit*（2013）](https://openlibrary.org/works/OL19967974W)

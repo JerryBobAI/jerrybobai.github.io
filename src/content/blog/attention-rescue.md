@@ -153,6 +153,8 @@ translatedFrom: /en/blog/attention-rescue/
 
 方法论来自西格尔与布莱森《高质量陪伴》（4S 依恋模型）、萨斯金德《父母的语言》（3T 与发球回球）、高普尼克《园丁与木匠》、科恩《游戏力》（蓄杯与游戏时光），经大量实证研究支撑——你不需要懂原理，孩子也不需要，照着玩就行。
 
+## 出处
+
 <div class="ref-list">
 
 - Daniel J. Siegel & Tina Payne Bryson — [*The Power of Showing Up / 高质量陪伴*（2020）](https://book.douban.com/subject/36158440/)
