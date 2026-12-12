@@ -162,4 +162,11 @@ const jsonLd = [
   import { terrain } from '@lucasmarkes/hairline';
   const el = document.getElementById('hero-figure');
   if (el) terrain(el as HTMLElement, { play: true });
+
+  // 从首页直接进文章：点击时带 ?from=home，文章页返回 icon 指回首页（怎么进怎么回）
+  document.querySelectorAll<HTMLAnchorElement>('a.item-link[href^="/blog/"]').forEach((a) =>
+    a.addEventListener('click', () => {
+      a.href = `${new URL(a.href).pathname}?from=home`;
+    }),
+  );
 </script>

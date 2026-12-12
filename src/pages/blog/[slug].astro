@@ -767,6 +767,9 @@ const jsonLd = [
       const sep = param.lastIndexOf('/');
       back.href = `/blog/?view=tags&tag=${param.slice(0, sep)}&page=${param.slice(sep + 1) || '1'}`;
       back.title = '返回标签';
+    } else if (kind === 'home') {
+      back.href = '/';
+      back.title = '返回首页';
     }
   }
 </script>
