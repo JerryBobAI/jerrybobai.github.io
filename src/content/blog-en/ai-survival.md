@@ -1,5 +1,5 @@
 ---
-title: "Survival and Reinvention in the Age of AI"
+title: "Survival and Reinvention in AI"
 pubDate: 2026-11-18
 tags: [AI, career, transformation]
 summary: "AI is a mirror and a lever: it grants no talent, it only makes your assets more visible. Seventeen essays on surviving the AI era, distilled into one shift of the measuring stick — from 'what you have' to 'who you are.'"

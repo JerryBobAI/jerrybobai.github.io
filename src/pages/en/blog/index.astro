@@ -22,7 +22,7 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Blog — Jerry\'s Workshop',
+  name: 'Blog — Jerry\'s One-Person Company',
   url: `${SITE.url}/en/blog/`,
   description: 'Essays and build deep-dives from Jerry\'s workshop, in English.',
   inLanguage: 'en',
@@ -37,7 +37,7 @@ const jsonLd = [{
 <BaseLayout
   lang="en"
   width="wide"
-  title="Blog — Jerry's Workshop"
+  title="Blog — Jerry's One-Person Company"
   description="Essays and build deep-dives from Jerry's workshop, in English."
   jsonLd={jsonLd}
   alternates={{ zh: '/blog/', en: '/en/blog/' }}

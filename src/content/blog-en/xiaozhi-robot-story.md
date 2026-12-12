@@ -1,5 +1,5 @@
 ---
-title: "My Kid's AI Robot: Unboxing to Self-Hosted"
+title: "My Kid's AI Robot, Self-Hosted"
 pubDate: 2026-11-25
 tags: [AI toys, ESP32, indie dev, parenting]
 summary: "A 300-yuan-class Otto robot plus the open-source Xiaozhi ecosystem: six days from unboxing disaster to unplugging from the cloud and self-hosting, then four new features shipped in a single day — the hardware comparison, assembly pitfalls, server architecture, parent dashboard, and cost ledger, all in this one post."

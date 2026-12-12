@@ -1,5 +1,5 @@
 ---
-title: "The Imp and the Thinker: A Kid's Habit Manual"
+title: "The Imp and the Thinker"
 pubDate: 2026-12-12T12:00
 tags: [parenting, habits, behavioral science]
 summary: "Kazdin's behavioral science for breaking bad habits, rewritten as a six-level playbook an 8-to-10-year-old can read alone: the Imp and the Thinker, ears that shut when you're angry, flipping don'ts into dos, pretend drills, the most dangerous three days, and a compliment manual for parents."

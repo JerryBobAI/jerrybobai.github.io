@@ -1,5 +1,5 @@
 ---
-title: "The AI Helper's Workshop: A Seven-Stop Tour"
+title: "AI Helper's Workshop: Seven Stops"
 pubDate: 2026-12-12T19:00
 tags: [parenting, AI, science for kids, thinking skills]
 summary: "How AI agents actually work, rewritten as a workshop tour a kid can read alone: the Plan Book, the Toolbox, the Memory Book, the Desk and the Drawers, the Team Captain, the Workshop itself, and the Save File. For ages 8-12; parents play supporting roles."

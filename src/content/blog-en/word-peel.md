@@ -1,5 +1,5 @@
 ---
-title: "Hiding Words in Scenes: The Story of Word Peel"
+title: "Hiding Words in Scenes: Word Peel"
 pubDate: 2026-12-10
 tags: [parenting, learning, indie dev, web app]
 summary: "A sticker-peeling word game for a 7-year-old that grew from 6 words in one airport scene to 41 scenes — torn down twice along the way: objects have to live in the scene, and the phone taught five hard lessons."

@@ -1,5 +1,5 @@
 ---
-title: "Steal Your Parents Back from the Phone Monster"
+title: "Steal Your Parents Back from Phones"
 pubDate: 2026-12-12T13:30
 tags: [parenting, habits, behavioral science]
 summary: "The behavioral science of quality time, rewritten as a battle manual kids can read on their own: the Phone Monster, Grandpa Carpenter, the respawn point, your invisible cup, and the Special Time Request."

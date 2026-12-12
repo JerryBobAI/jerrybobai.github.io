@@ -1,5 +1,5 @@
 ---
-title: "Candy Loop and Tree Loop: A Kid's AI Manual"
+title: "Candy Loop and Tree Loop"
 pubDate: 2026-12-13T12:00
 tags: [parenting, AI, habits]
 summary: "Growing up with AI, rewritten as a guide an 8-to-12-year-old can read alone: the Answer Machine that answers everything but never asks, Mistake Radar that only grows when you learn a little yourself, the Candy Loop that leaves you hungrier, the Tree Loop that pays you back, and playtesters whose complaints beat compliments."
