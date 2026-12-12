@@ -4,6 +4,8 @@ import { glob } from 'astro/loaders';
 const shared = {
   title: z.string(),
   pubDate: z.coerce.date(),
+  /** 实质改版日（GEO：sitemap lastmod / JSON-LD dateModified 用）；改版时手动 bump，缺省回退 pubDate */
+  updated: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   summary: z.string(),
   /** 搜索/社交摘要专用（≤158 字符）；缺省用 summary。BaseHead 不截断，超长由 postbuild 的 seo-check 闸门拦截（2026-12-11 修正旧注释） */
