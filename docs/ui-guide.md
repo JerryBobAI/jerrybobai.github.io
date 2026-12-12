@@ -34,7 +34,7 @@
 | prose 正文链接 | 深色 + 下划线 | `hover:text-amber-800` |
 | 导航/功能链接/TOC/CTA | 深色或 `slate-500/600` | `hover:text-amber-700` |
 | 描边按钮（次按钮） | `border-stone-300`，描边**不动** | 文字变暖 `hover:text-amber-700` |
-| 描边 chip/标签 | `border-slate-200` | `hover:border-stone-400` + `hover:text-amber-700` |
+| 描边 chip/标签 | `border-slate-200` | 文字变暖 `hover:text-amber-700`（描边不动，2026-12-12 与描边按钮同规，全站 11 处 `hover:border-stone-400` 已清除） |
 | 主按钮（实心） | `bg-stone-900` | `hover:bg-amber-800/85` + 上浮 + 阴影 |
 | 卡片 | 白底描边 | `-translate-y-1` + `shadow-stone-200/70` + 标题变暖 |
 | BackLink 圆形箭头 | `slate-400` | `hover:bg-stone-100` + `hover:text-amber-700` |
@@ -104,8 +104,20 @@
 **frontmatter（blog schema）中影响 UI 的字段**：
 
 - `cover` 3:2（900×600）；构建脚本为每张生成 `-480.webp` 变体；列表页 `srcset` 双档 + `sizes`。文章页封面是 LCP 图：`fetchpriority="high"`、首屏外才 `loading="lazy"`。
+- **封面一律 `/am-image` 生成统一风格，不用产品截图**（2026-12-12 裁决）：铅笔素描故事书插画——warm cream 纸底 + 棕色铅笔线稿 + 主体局部琥珀橙点缀（提示词锚点：`Pencil sketch storybook illustration on warm cream paper … amber-orange color accents only on …`），`--aspect-ratio 3:2 --quality medium` 直出后 `sips` 缩 900×600 + `cwebp` 出双变体。多生成两张候选时**核对画面里的细节是否经得起推敲**（实锤：一张候选把 72+16=88 打了叉，数学硬伤，家长读者会抓包；另一张 81−37=45 才打叉，选它）。
 - `hideHero: true` 用于正文自带题图的文章（列表卡仍显示封面，详情页不重复）。
 - `figure` 指定文章页右栏 hairline 图案名。
+
+**正文插图（图文并茂，2026-12-12 裁决）**：
+
+文章尽量图文并茂——核心反差、机制、产品结构优先配一张图帮读者理解，别让长文纯文字硬扛。两种载体：
+
+- **手写 SVG（对比/流程/结构示意）**：对齐 `ai-road` 系列惯例——外层 `<div style="margin:2rem 0">`；`viewBox="0 0 760 300"` + `width="100%"`；`role="img"` + 中文 `aria-label`；`#faf9f6` 圆角底；描边 `#d6d3cd`、主字 `#44403c`、辅助 `#a8a29e`；琥珀强调框 `#f2e7d2` + 边 `#c26d4f` + 主字 `#7e4630` bold；标题 serif 20px、框内正文 sans 14px。
+- **markdown 管道表格（机制浓缩/对照总结）**：typography 默认样式，先例 `ai-road-00` 组件表。
+
+**红线：HTML 块内禁空行。** CommonMark 的 HTML 块遇空行即终止，后半段带缩进的源码会被解析成缩进代码块（`<pre>`），既不渲染成图还把页面撑出横向滚动（2026-12-12 实锤：SVG 中段两个排版空行让下半张图变成 dark 代码块，article 被撑到 1246px）。
+
+插图后验证三件套（headless 探针 + 截图目检）：① `.prose pre` 数量为 0；② `document.scrollWidth` ≤ 视口宽；③ 各 SVG 宽高比 ≈ 760/300。
 
 **SEO 侧字段与规则**（`seoDescription`、`origin/source` 校验、canonical/OG/hreflang、jsonLd 分工、收录范围与 robots/sitemap 决策）已整体迁至 **`docs/geo-seo-guide.md`**，本文不再双头维护。
 
