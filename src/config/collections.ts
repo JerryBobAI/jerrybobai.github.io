@@ -12,8 +12,8 @@ export interface CollectionDef {
   tag?: string;
   /** 手动指定文章 id（对应 src/content/blog 下的文件名） */
   ids?: readonly string[];
-  /** 时间排序；有编号的系列用 asc，让第一篇排最前 */
-  order?: 'asc' | 'desc';
+  /** 时间排序；有编号的系列用 asc，让第一篇排最前；manual 按 ids 配置序（策展序） */
+  order?: 'asc' | 'desc' | 'manual';
 }
 
 export const COLLECTIONS: readonly CollectionDef[] = [
@@ -36,6 +36,25 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     title: '造物记：自己动手造东西',
     summary: '七件造物，从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
     tag: '独立开发',
+  },
+  {
+    slug: 'kids',
+    title: '小孩秘籍',
+    summary: '把大人的方法翻译成孩子自己能读的故事：五部曲讲透育儿第一性原理，外加勇气闯关笔记、格物侦探秘籍和 AI 工作间参观记——每套今晚就能练，孩子自己读，爸妈负责参演。',
+    cover: '/covers/blog-love-powerbank.jpg',
+    ids: [
+      // 五部曲：育儿第一性原理的孩子版（总纲→辅导作业→坏习惯→自驱力→陪伴）
+      'family-tree',
+      'brain-desk',
+      'impulse-guard',
+      'motor-back',
+      'attention-rescue',
+      // 散篇
+      'love-powerbank',
+      'touch-to-know',
+      'agent-workshop',
+    ],
+    order: 'manual',
   },
   {
     slug: 'ai-era',
