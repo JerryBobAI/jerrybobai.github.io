@@ -2,10 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BackLink from '../../../components/BackLink.astro';
+import ViewSwitch from '../../../components/ViewSwitch.astro';
 import { SITE } from '../../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../../lib/content';
 
 const entries = (await getCollection('projectsEn', notDraft)).sort(byDateDesc);
+const ideas = (await getCollection('ideas', notDraft)).sort(byDateDesc);
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -22,11 +24,13 @@ const jsonLd = [{
   })),
 }];
 
-// EN 侧暂无点子库（ideas collection 为空），不做双视图；有了 EN 点子再引入 ViewSwitch
+// EN 侧与 zh 共用 ideas collection（暂为空库），开关结构对齐 zh 版；点子入库后此页直接亮
 const KINDS = ['build', 'product'] as const;
 const KIND_LABEL: Record<string, string> = { build: 'Builds', product: 'Products' };
 // 分组标题只在多组并存时渲染——单组时 h1 "Builds" 与组名重复，视觉冗余
 const multiKind = KINDS.filter((k) => entries.some((e) => e.data.kind === k)).length > 1;
+const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
+const STATUS_LABEL: Record<string, string> = { 种子: 'Seed', 验证中: 'Validating', 已验证: 'Validated', 搁置: 'Shelved' };
 ---
 <BaseLayout
   lang="en"
@@ -39,15 +43,18 @@ const multiKind = KINDS.filter((k) => entries.some((e) => e.data.kind === k)).le
   <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
       <BackLink href="/en/" label="Back to home" />
-      <h1 class="text-3xl font-bold">Builds</h1>
+      <h1 id="page-title" class="text-3xl font-bold">Builds</h1>
     </div>
+    <ViewSwitch options={[{ key: 'projects', label: 'Builds' }, { key: 'ideas', label: 'Ideas' }]} ariaLabel="Switch view" />
   </div>
   <p class="mt-3 max-w-2xl text-slate-600">
     This page is only an index — the things themselves live at <a class="underline transition-colors hover:text-amber-800" href={SITE.works}>One Mac</a>: every build has an archive page, and the playable ones open right up.
   </p>
 
-  {entries.length === 0 && <p class="mt-6 text-slate-500">Builds are being cataloged — check back soon.</p>}
-  {KINDS.map((kind) => {
+  {/* —— 项目卡片视图（默认） —— */}
+  <div id="view-projects">
+    {entries.length === 0 && <p class="mt-6 text-slate-500">Builds are being cataloged — check back soon.</p>}
+    {KINDS.map((kind) => {
     const group = entries.filter((e) => e.data.kind === kind);
     if (group.length === 0) return null;
     return (
@@ -103,4 +110,82 @@ const multiKind = KINDS.filter((k) => entries.some((e) => e.data.kind === k)).le
       </section>
     );
   })}
+  </div>
+
+  {/* —— 点子视图（开关打开；与 zh 结构对齐，EN 点子暂空） —— */}
+  <div id="view-ideas" class="hidden">
+    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div>
+        {ideas.length === 0 && <p class="mt-6 text-slate-500">The idea notebook is being filled — the first batch ships when it's ready.</p>}
+        {STATUS_ORDER.map((status) => {
+          const group = ideas.filter((e) => e.data.status === status);
+          if (group.length === 0) return null;
+          return (
+            <section class="mt-8">
+              <h2 class="text-xl font-bold">{STATUS_LABEL[status]}</h2>
+              <ul class="mt-3 space-y-3">
+                {group.map((e) => (
+                  <li>
+                    <span class="font-medium">{e.data.title}</span>
+                    <span class="ml-2 text-sm text-slate-400">{formatDate(e.data.pubDate)}</span>
+                    <p class="mt-1 text-sm text-slate-500">{e.data.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+      <div class="hidden self-start lg:sticky lg:top-28 lg:block">
+        <div id="ideas-figure" aria-hidden="true" class="w-full"></div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
+<script>
+  import { exploded } from '@lucasmarkes/hairline';
+
+  // —— 视图开关：项目卡片 ↔ 点子视图（URL 记态，/en/projects/?view=ideas） ——
+  const viewProjects = document.getElementById('view-projects')!;
+  const viewIdeas = document.getElementById('view-ideas')!;
+  const switchBtns = [...document.querySelectorAll<HTMLButtonElement>('#view-switch [data-view]')];
+  const titleEl = document.getElementById('page-title')!;
+  const TITLES: Record<string, string> = { projects: 'Builds', ideas: 'Ideas' };
+
+  const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
+
+  let ideasFigureInit = false;
+
+  function setView(view: 'projects' | 'ideas', writeUrl: boolean) {
+    const ideasView = view === 'ideas';
+    viewProjects.classList.toggle('hidden', ideasView);
+    viewIdeas.classList.toggle('hidden', !ideasView);
+    titleEl.textContent = TITLES[view];
+    switchBtns.forEach((b) => {
+      const on = b.dataset.view === view;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.remove(...activeCls, ...idleCls);
+      b.classList.add(...(on ? activeCls : idleCls));
+    });
+    if (ideasView) {
+      // hairline 在 display:none 容器里拿不到尺寸，首次切入点子视图才初始化
+      if (!ideasFigureInit) {
+        ideasFigureInit = true;
+        const el = document.getElementById('ideas-figure');
+        if (el) exploded(el as HTMLElement, { play: true });
+      }
+      if (writeUrl) history.replaceState(null, '', '/en/projects/?view=ideas');
+    } else if (writeUrl) {
+      history.replaceState(null, '', '/en/projects/');
+    }
+  }
+
+  switchBtns.forEach((b) =>
+    b.addEventListener('click', () => setView(b.dataset.view as 'projects' | 'ideas', true)),
+  );
+
+  // URL 初始化：/en/projects/?view=ideas 落地即为点子视图
+  if (new URLSearchParams(window.location.search).get('view') === 'ideas') setView('ideas', false);
+</script>
