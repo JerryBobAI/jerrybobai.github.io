@@ -67,4 +67,20 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, blogEn, ideas, projects };
+// 英文项目档案线：slug 与中文版一致；kind/status 枚举用英文值（页面直接渲染，status 走 uppercase kicker 样式）
+const projectsEn = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects-en' }),
+  schema: z.object({
+    ...shared,
+    kind: z.enum(['build', 'product']).default('build'),
+    // 站内相对路径（如 /en/blog/die-daily/）或完整外链均可；EN 侧 article 优先指 EN 文章
+    link: z.string().optional(),
+    article: z.string().optional(),
+    status: z.enum(['in progress', 'live', 'maintenance', 'archived']).default('in progress'),
+    cover: z.string().optional(),
+    stats: z.array(z.string()).default([]),
+    cta: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, blogEn, ideas, projects, projectsEn };

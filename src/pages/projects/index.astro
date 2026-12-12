@@ -27,7 +27,7 @@ const jsonLd = [{
 const KINDS = ['实战项目', '在线产品'] as const;
 const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
 ---
-<BaseLayout width="wide" title={`造物档案 · ${SITE.name}`} description="实战项目与在线产品的索引，卡片直接外链到 One Mac · 造物间，点开就能玩。" jsonLd={jsonLd}>
+<BaseLayout width="wide" title={`造物档案 · ${SITE.name}`} description="实战项目与在线产品的索引，卡片直接外链到 One Mac · 造物间，点开就能玩。" jsonLd={jsonLd} alternates={{ zh: '/projects/', en: '/en/projects/' }}>
   <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
       <BackLink href="/" label="返回首页" />

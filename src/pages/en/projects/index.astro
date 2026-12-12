@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BackLink from '../../../components/BackLink.astro';
+import { SITE } from '../../../config/site';
+import { notDraft, byDateDesc, formatDate } from '../../../lib/content';
+
+const entries = (await getCollection('projectsEn', notDraft)).sort(byDateDesc);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Builds',
+  url: `${SITE.url}/en/projects/`,
+  description: 'Index of shipped builds and live products — every card links straight to One Mac so you can play it right away.',
+  inLanguage: 'en',
+  hasPart: entries.map((e) => ({
+    '@type': 'CreativeWork',
+    name: e.data.title,
+    ...(e.data.link
+      ? { url: e.data.link.startsWith('http') ? e.data.link : new URL(e.data.link, SITE.url).href }
+      : {}),
+  })),
+}];
+
+// EN 侧暂无点子库（ideas collection 为空），不做双视图；有了 EN 点子再引入 ViewSwitch
+const KINDS = ['build', 'product'] as const;
+const KIND_LABEL: Record<string, string> = { build: 'Builds', product: 'Products' };
+// 分组标题只在多组并存时渲染——单组时 h1 "Builds" 与组名重复，视觉冗余
+const multiKind = KINDS.filter((k) => entries.some((e) => e.data.kind === k)).length > 1;
+---
+<BaseLayout
+  lang="en"
+  width="wide"
+  title={`Builds · ${SITE.name}`}
+  description="Index of shipped builds and live products — every card links straight to One Mac so you can play it right away."
+  jsonLd={jsonLd}
+  alternates={{ zh: '/projects/', en: '/en/projects/' }}
+>
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <BackLink href="/en/" label="Back to home" />
+      <h1 class="text-3xl font-bold">Builds</h1>
+    </div>
+  </div>
+  <p class="mt-3 max-w-2xl text-slate-600">
+    This page is only an index — the things themselves live at <a class="underline transition-colors hover:text-amber-800" href={SITE.works}>One Mac</a>: every build has an archive page, and the playable ones open right up.
+  </p>
+
+  {entries.length === 0 && <p class="mt-6 text-slate-500">Builds are being cataloged — check back soon.</p>}
+  {KINDS.map((kind) => {
+    const group = entries.filter((e) => e.data.kind === kind);
+    if (group.length === 0) return null;
+    return (
+      <section class="mt-8">
+        {multiKind && <h2 class="text-xl font-bold">{KIND_LABEL[kind]}</h2>}
+        <ul class="mt-4 grid gap-6 md:grid-cols-2">
+          {group.map((e) => {
+            const body = (
+              <>
+                {e.data.cover && (
+                  <div class="overflow-hidden border-b border-slate-200">
+                    <img
+                      src={e.data.cover}
+                      alt={`${e.data.title} preview`}
+                      class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      width={900}
+                      height={600}
+                    />
+                  </div>
+                )}
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
+                    {e.data.status} · {formatDate(e.data.pubDate)}
+                  </p>
+                  <h3 class="mt-2 text-xl font-bold">{e.data.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">{e.data.summary}</p>
+                  {e.data.stats.length > 0 && (
+                    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-slate-500">
+                      {e.data.stats.map((s) => <li>{s}</li>)}
+                    </ul>
+                  )}
+                  {e.data.link && (
+                    <p class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors group-hover:text-amber-700">
+                      {e.data.cta ?? 'View details'}
+                      <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </p>
+                  )}
+                </div>
+              </>
+            );
+            const classes =
+              'group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70';
+            return (
+              <li>
+                {e.data.link
+                  ? <a href={e.data.link} class={`${classes} block`}>{body}</a>
+                  : <div class={classes}>{body}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  })}
+</BaseLayout>

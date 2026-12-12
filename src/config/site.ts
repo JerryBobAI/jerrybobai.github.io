@@ -19,6 +19,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   // 人站只留三栏：文章（人）/ 造物档案（站内索引，卡片外链物站）/ 关于（人）
   // 资讯、工具退到页脚二级入口，不再占主导航
   { href: '/blog/', key: 'nav.blog', locales: ['zh', 'en'] },
-  { href: '/projects/', key: 'nav.projects' },
+  { href: '/projects/', key: 'nav.projects', locales: ['zh', 'en'] },
   { href: '/about/', key: 'nav.about', locales: ['zh', 'en'] },
 ];
