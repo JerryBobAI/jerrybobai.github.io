@@ -24,4 +24,22 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /docs/
 
+# 检索引用与用户实时浏览类（2026-12-12 对照官方清单补全：放行标准=能带来 AI 引用/推荐，纯训练类不放）
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /docs/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /docs/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /docs/
+
+# Siri/Spotlight/Apple Intelligence 的检索爬虫（Applebot-Extended 才是训练用，不放）
+User-agent: Applebot
+Allow: /
+Disallow: /docs/
+
 Sitemap: https://jerrybob.com/sitemap-index.xml
