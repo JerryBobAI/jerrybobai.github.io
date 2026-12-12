@@ -123,7 +123,7 @@ const jsonLd = [
         {post.data.tags.map((t) => (
           <a
             href={`/blog/?view=tags&tag=${encodeURIComponent(t)}`}
-            class="rounded-full border border-slate-200 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:border-stone-400 hover:text-amber-700"
+            class="rounded-full border border-slate-200 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:text-amber-700"
           >
             #{t}
           </a>
@@ -195,13 +195,13 @@ const jsonLd = [
           {seriesPrev && (
             <a
               href={`/blog/${seriesPrev.id}/`}
-              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-stone-400"
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
             >← 上一篇：{shortTitle(seriesPrev.data.title)}</a>
           )}
           {seriesNext && (
             <a
               href={`/blog/${seriesNext.id}/`}
-              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:border-stone-400"
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
             >下一篇：{shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
@@ -278,7 +278,7 @@ const jsonLd = [
             <a
               href={`#${h.slug}`}
               data-toc-link={h.slug}
-              class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm leading-snug text-slate-500 transition-colors hover:border-stone-400 hover:text-amber-700"
+              class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm leading-snug text-slate-500 transition-colors hover:text-amber-700"
             >
               {h.text}
             </a>
@@ -288,7 +288,7 @@ const jsonLd = [
       <a
         href="#"
         id="toc-top"
-        class="mt-3 -ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-slate-500 transition-colors hover:border-stone-400 hover:text-amber-700"
+        class="mt-3 -ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-slate-500 transition-colors hover:text-amber-700"
       >回到顶部 ↑</a>
     </nav>
   )}
@@ -296,6 +296,10 @@ const jsonLd = [
   </div>
 </BaseLayout>
 <style is:global>
+  /* 正文链接 hover 一律变暖（amber-700），与全站按钮 hover 惯例一致（描边不变） */
+  .prose a:hover {
+    color: rgb(180 83 9);
+  }
   /* 锚点跳转时标题不被视口顶部裁掉 */
   .prose h2,
   .prose h3 {
@@ -326,7 +330,7 @@ const jsonLd = [
     text-underline-offset: 2px;
   }
   .prose hr ~ ul a:hover {
-    color: rgb(71 85 105);
+    color: rgb(180 83 9);
   }
 </style>
 <script>

@@ -188,9 +188,9 @@ const jsonLd = [{
           ))}
         </ul>
         <nav id="pager" aria-label="分页" class="mt-8 hidden items-center justify-between text-sm">
-          <button id="pager-prev" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60">← 上一页</button>
+          <button id="pager-prev" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">← 上一页</button>
           <span id="pager-info" class="text-slate-500"></span>
-          <button id="pager-next" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:border-amber-400/60">下一页 →</button>
+          <button id="pager-next" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">下一页 →</button>
         </nav>
       </div>
       <div class="hidden self-start lg:sticky lg:top-28 lg:block">
@@ -228,7 +228,7 @@ const jsonLd = [{
   const info = document.getElementById('pager-info')!;
 
   const chipActiveCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
-  const chipIdleCls = ['border-slate-200', 'text-slate-600', 'hover:border-stone-400', 'hover:text-amber-700'];
+  const chipIdleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
 
   let activeTag = '';
   let page = 1;
