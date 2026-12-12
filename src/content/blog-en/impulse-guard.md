@@ -9,7 +9,7 @@ cover: /covers/blog-impulse-guard.jpg
 translatedFrom: /blog/impulse-guard/
 ---
 
-Before you scroll away, one question:
+One question for you:
 
 Have you ever been building a block tower, it toppled over, and your arm just — threw everything? Been told "TV time is over" and heard yourself scream before you even decided to? Meant to say something nicely, and out came a yell?
 

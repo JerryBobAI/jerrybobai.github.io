@@ -10,7 +10,7 @@ cover: /covers/blog-attention-rescue.jpg
 translatedFrom: /en/blog/attention-rescue/
 ---
 
-先别急着往下翻，问你三个问题：
+来，先做个小测试。下面三件事，数数你中过几条：
 
 喊爸妈来看你搭的城堡，他们头也不抬，回一句「嗯嗯，真棒」，眼睛还黏在手机上——有过吧？
 

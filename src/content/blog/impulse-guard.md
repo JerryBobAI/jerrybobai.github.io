@@ -10,7 +10,7 @@ cover: /covers/blog-impulse-guard.jpg
 translatedFrom: /en/blog/impulse-guard/
 ---
 
-先别急着往下翻，问你一个问题：
+先问你一个问题：
 
 搭积木的时候，塔倒了，你有没有过一下子把积木全推开的时候？被喊「关电视」，你有没有过明明不想发火，话却冲出去了？想好好说话，结果变成了尖叫？
 
