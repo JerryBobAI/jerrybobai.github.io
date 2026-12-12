@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BackLink from '../../../components/BackLink.astro';
 import { SITE } from '../../../config/site';
+import { COLLECTIONS } from '../../../config/collections';
+import { postsFor } from '../../../lib/collections';
 import { notDraft, formatDate, byDateDesc } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -30,6 +32,25 @@ const shareUrl = new URL(Astro.url.pathname, SITE.url).href;
 // Share text carries the one-line hook (seoDescription is capped at 160 chars) — title alone is not a hook
 const shareText = `${post.data.title}\n${post.data.seoDescription ?? post.data.summary}`;
 const xShare = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+// Series position: collection members follow the config order (manual ids order); reading straight through walks the series
+const collection = COLLECTIONS.map((def) => ({ def, list: postsFor(def, allEnPosts) })).find(
+  ({ list }) => list.some((p) => p.id === post.id),
+);
+const seriesIdx = collection ? collection.list.findIndex((p) => p.id === post.id) : -1;
+const seriesPrev = collection && seriesIdx > 0 ? collection.list[seriesIdx - 1] : undefined;
+const seriesNext =
+  collection && seriesIdx >= 0 && seriesIdx < collection.list.length - 1
+    ? collection.list[seriesIdx + 1]
+    : undefined;
+
+// Nav cards strip the series-name prefix — the header line already shows it (mirrors the Chinese template)
+const shortTitle = (t: string) => {
+  if (!collection) return t;
+  const m = t.match(/^([^:]+):(.+)$/);
+  if (m && (collection.def.titleEn ?? collection.def.title).startsWith(m[1].replace(/\([^)]*\)$/, ''))) return m[2];
+  return t;
+};
 
 const jsonLd = [
   {
@@ -67,6 +88,15 @@ const jsonLd = [
       {formatDate(post.data.pubDate)} · Original
       {post.data.translatedFrom && <a href={post.data.translatedFrom} class="ml-2 underline">Chinese version</a>}
     </p>
+    {collection && (
+      <p class="mt-3 text-sm text-slate-500">
+        Part of collection:
+        <a
+          href={`/en/blog/collection/${collection.def.slug}/`}
+          class="underline transition-colors hover:text-amber-800"
+        >{collection.def.titleEn ?? collection.def.title}</a>
+      </p>
+    )}
     {post.data.tags.length > 0 && (
       <div class="mt-3 flex flex-wrap gap-2">
         {post.data.tags.map((t) => (
@@ -113,6 +143,29 @@ const jsonLd = [
       >Share on X</a>
       <a href="/rss.xml" class="text-slate-500 underline transition-colors hover:text-amber-800">RSS</a>
     </div>
+
+    {/* Series nav: read the collection in order — collection entry lives at the top, no repeated link here */}
+    {collection && collection.list.length > 1 && (seriesPrev || seriesNext) && (
+      <nav aria-label="Series navigation" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+        <p class="text-sm text-slate-500">
+          {collection.def.titleEn ?? collection.def.title} · Post {seriesIdx + 1} of {collection.list.length}
+        </p>
+        <div class:list={['mt-4 flex flex-wrap items-center gap-3', seriesPrev ? 'justify-between' : 'justify-end']}>
+          {seriesPrev && (
+            <a
+              href={`/en/blog/${seriesPrev.id}/`}
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+            >← Previous: {shortTitle(seriesPrev.data.title)}</a>
+          )}
+          {seriesNext && (
+            <a
+              href={`/en/blog/${seriesNext.id}/`}
+              class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+            >Next: {shortTitle(seriesNext.data.title)} →</a>
+          )}
+        </div>
+      </nav>
+    )}
 
     {/* Author card: the identity anchor of the person site */}
     <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-start">
