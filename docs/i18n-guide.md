@@ -31,6 +31,7 @@ BaseLayout 的 `alternates` prop（`{ zh: 路径, en: 路径 }`）**同时管两
 
 1. **head 里输出 hreflang**：`{alternates && ...}` 逐语言出 `<link rel="alternate" hreflang>`——**不传就不输出**，没有对应翻译的页面不出 hreflang（不出指空的声明）。传了 `alternates.zh` 时 BaseLayout **自动追加一行 `hreflang="x-default"`** 指向中文版（语言不匹配时的兜底页，Google 官方推荐；2026-12-11 补）。产物形如 `/about/` 出三行：`zh-CN` + `en` + `x-default`（都指 zh 路径）。
 2. **语言切换器指向**：BaseLayout 取 `alternates[另一语言]` 作为 `alternateUrl` 传给 SiteNav → LangSwitch。**缺省时切换链接回落另一语言的入口页**（`/` 或 `/en/`），绝不造 404。
+3. **切换器标签显示当前语言**（2026-12-13 用户裁决）：按钮文字是身份标识——中文页显示「中文」、英文页显示 "EN"；切换动作的语义放悬停提示（`title` 仍是 Switch to English/切换到中文）。不是常见的「显示目标语言」模式，别当 bug「修正」回去。
 
 页面侧写法（对照 `src/pages/index.astro` 等）：
 
