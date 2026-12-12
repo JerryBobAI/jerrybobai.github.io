@@ -7,6 +7,7 @@ seoDescription: 格物致知改写成孩子自己能读的侦探秘籍：《大�
 origin: 原创
 figure: drawer
 cover: /covers/blog-touch-to-know.jpg
+translatedFrom: /en/blog/touch-to-know/
 ---
 
 先问你一个问题：
