@@ -406,6 +406,276 @@ const jsonLd = [
   }
 </script>
 
+<script>
+  // 可运行实验卡（Lab）：从 zh 模板移植（2026-12-13，炼丹之路系列 EN 上线）。
+  // 纯 class 选择器接线，与语言无关；仅 UI 文案换英。llm() 是 OpenAI 兼容最小客户端，
+  // 端点/模型/Key 存 localStorage（配一次全站生效）；实验代码在 AsyncFunction 里跑。
+  const labs = document.querySelectorAll<HTMLElement>('.prose .lab');
+  if (labs.length > 0) {
+    const CFG_KEY = 'jerrybob.llm-cfg';
+    const readCfg = (): { baseUrl?: string; model?: string; key?: string; protocol?: string } => {
+      try { return JSON.parse(localStorage.getItem(CFG_KEY) ?? '{}'); } catch { return {}; }
+    };
+
+    const openCfgDialog = () => {
+      let dialog = document.getElementById('lab-cfg-dialog') as HTMLDialogElement | null;
+      if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'lab-cfg-dialog';
+        dialog.className = 'lab-dialog';
+        dialog.innerHTML = `
+          <h3>Endpoint settings</h3>
+          <p class="hint">Any OpenAI-compatible endpoint: Ollama (start with <code>OLLAMA_ORIGINS=*</code> to allow cross-origin) / LM Studio / vLLM / OpenRouter; the native Anthropic API works too. api.anthropic.com is auto-detected; for relay gateways, set the protocol manually below. The config lives only in this browser's localStorage — it never touches any server.</p>
+          <label>Base URL (OpenAI-compatible: up to /v1; Anthropic: domain or /v1)<input id="lab-cfg-base" placeholder="http://localhost:11434/v1"></label>
+          <label>Model name<input id="lab-cfg-model" placeholder="qwen3:8b"></label>
+          <label>API key (leave empty for local endpoints)<input id="lab-cfg-key" type="password" placeholder="sk-…"></label>
+          <label>Protocol<select id="lab-cfg-protocol">
+            <option value="auto">Auto-detect (by domain)</option>
+            <option value="openai">OpenAI-compatible (/chat/completions)</option>
+            <option value="anthropic">Anthropic native (/v1/messages)</option>
+          </select></label>
+          <div class="lab-dialog-foot">
+            <button type="button" class="lab-cancel">Cancel</button>
+            <button type="button" class="lab-save">Save</button>
+          </div>`;
+        document.body.appendChild(dialog);
+        dialog.querySelector('.lab-cancel')!.addEventListener('click', () => dialog!.close());
+        dialog.querySelector('.lab-save')!.addEventListener('click', () => {
+          const next = {
+            baseUrl: (dialog!.querySelector('#lab-cfg-base') as HTMLInputElement).value.trim(),
+            model: (dialog!.querySelector('#lab-cfg-model') as HTMLInputElement).value.trim(),
+            key: (dialog!.querySelector('#lab-cfg-key') as HTMLInputElement).value.trim(),
+            protocol: (dialog!.querySelector('#lab-cfg-protocol') as HTMLSelectElement).value,
+          };
+          localStorage.setItem(CFG_KEY, JSON.stringify(next));
+          dialog!.close();
+        });
+      }
+      const cfg = readCfg();
+      (dialog.querySelector('#lab-cfg-base') as HTMLInputElement).value = cfg.baseUrl ?? '';
+      (dialog.querySelector('#lab-cfg-model') as HTMLInputElement).value = cfg.model ?? '';
+      (dialog.querySelector('#lab-cfg-key') as HTMLInputElement).value = cfg.key ?? '';
+      (dialog.querySelector('#lab-cfg-protocol') as HTMLSelectElement).value = cfg.protocol ?? 'auto';
+      dialog.showModal();
+    };
+
+    const llm = async (
+      messages: { role: string; content: string }[],
+      opts: { temperature?: number; maxTokens?: number } = {},
+    ): Promise<string> => {
+      const cfg = readCfg();
+      if (!cfg.baseUrl || !cfg.model) {
+        openCfgDialog();
+        throw new Error('No endpoint configured yet — the settings panel just opened; fill in Base URL and model name, then run again');
+      }
+      const base = cfg.baseUrl.replace(/\/+$/, '');
+      // Dual protocol: Anthropic native goes through /v1/messages (separate system field,
+      // x-api-key auth, explicit dangerous-direct-browser-access for browser calls);
+      // everything else is treated as OpenAI-compatible. api.anthropic.com is detected
+      // by domain; relay gateways are set manually via the configured protocol (auto = by domain).
+      const isAnthropic =
+        cfg.protocol === 'anthropic' ||
+        (cfg.protocol !== 'openai' && /anthropic\.com/i.test(base));
+      let url: string;
+      let headers: Record<string, string>;
+      let body: Record<string, unknown>;
+      if (isAnthropic) {
+        url = (base.endsWith('/v1') ? base : base + '/v1') + '/messages';
+        headers = {
+          'Content-Type': 'application/json',
+          'x-api-key': cfg.key ?? '',
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        };
+        const sys = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
+        body = {
+          model: cfg.model,
+          max_tokens: opts.maxTokens ?? 1024,
+          temperature: opts.temperature ?? 0.7,
+          messages: messages.filter((m) => m.role !== 'system'),
+          ...(sys ? { system: sys } : {}),
+        };
+      } else {
+        url = base + '/chat/completions';
+        headers = {
+          'Content-Type': 'application/json',
+          ...(cfg.key ? { Authorization: 'Bearer ' + cfg.key } : {}),
+        };
+        body = { model: cfg.model, messages, temperature: opts.temperature ?? 0.7 };
+      }
+      let res: Response;
+      try {
+        res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+      } catch {
+        if (/bigmodel\.cn/i.test(base)) {
+          throw new Error('Zhipu (bigmodel.cn) blocks browser cross-origin (CORS preflight denied), so a page cannot connect directly — use DeepSeek / Ollama (local) / OpenRouter instead, with the OpenAI-compatible protocol');
+        }
+        throw new Error(
+          isAnthropic
+            ? 'Request failed: this Anthropic endpoint does not allow browser cross-origin (CORS). The official api.anthropic.com works; a self-hosted gateway must answer the OPTIONS preflight and allow content-type, x-api-key, anthropic-version and anthropic-dangerous-direct-browser-access in Access-Control-Allow-Headers'
+            : 'Request failed: the endpoint most likely blocks browser cross-origin (CORS). Start Ollama with OLLAMA_ORIGINS=* ollama serve',
+        );
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' — ' + (await res.text()).slice(0, 160));
+      const data = await res.json();
+      if (data.usage) console.log('[usage] ' + JSON.stringify(data.usage));
+      const text = isAnthropic
+        ? (data.content?.[0]?.text ?? '')
+        : (data.choices?.[0]?.message?.content ?? '');
+      if (!text) {
+        const peek = JSON.stringify(data)?.slice(0, 160) ?? '(empty response)';
+        throw new Error('The endpoint returned an unparseable response (' + peek + ') — if it is an Anthropic-dialect relay gateway, switch Protocol to Anthropic manually in ⚙ Endpoint settings');
+      }
+      return text as string;
+    };
+
+    // 实验卡代码语法高亮：textarea 文字透明 + 背后 pre 高亮层滚动同步（零依赖 overlay 法）
+    const escHtml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // Mini Markdown renderer for lab output: models emit tables/bold/inline code —
+    // plain text would show them raw. Zero-dependency, escape first, then wrap tags —
+    // model output is external content and MUST pass escHtml before innerHTML.
+    const mdInline = (s: string): string =>
+      escHtml(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="md-c">$1</code>');
+    const mdOut = (src: string): string => {
+      const rows = src.split('\n');
+      let html = '';
+      let i = 0;
+      while (i < rows.length) {
+        const tr = rows[i].trim();
+        // Table block: line starts with | and next line is a |---| separator
+        if (tr.startsWith('|') && /^\|?[\s:|-]+\|?$/.test(rows[i + 1]?.trim() || '')) {
+          const head = tr.split('|').slice(1, -1).map((c) => c.trim());
+          html += '<table class="md-t"><thead><tr>';
+          for (const c of head) html += '<th>' + mdInline(c) + '</th>';
+          html += '</tr></thead><tbody>';
+          i += 2;
+          while (i < rows.length && rows[i].trim().startsWith('|')) {
+            const cells = rows[i].trim().split('|').slice(1, -1).map((c) => c.trim());
+            html += '<tr>';
+            for (let k = 0; k < head.length; k++) html += '<td>' + mdInline(cells[k] ?? '') + '</td>';
+            html += '</tr>';
+            i++;
+          }
+          html += '</tbody></table>';
+          continue;
+        }
+        html += '<div>' + (mdInline(rows[i]) || '&nbsp;') + '</div>';
+        i++;
+      }
+      return html;
+    };
+    const hlRe =
+      /(\/\/[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|for|of|in|if|else|await|async|function|return|new|typeof|while|break|continue)\b|(\b\d+(?:\.\d+)?\b)/g;
+    const hlCode = (src: string): string => {
+      let out = '';
+      let i = 0;
+      let m: RegExpExecArray | null;
+      hlRe.lastIndex = 0;
+      while ((m = hlRe.exec(src))) {
+        out += escHtml(src.slice(i, m.index));
+        const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n';
+        out += `<span class="tk-${cls}">${escHtml(m[0])}</span>`;
+        i = m.index + m[0].length;
+      }
+      return out + escHtml(src.slice(i));
+    };
+
+    labs.forEach((lab) => {
+      const ta = lab.querySelector('textarea');
+      const out = lab.querySelector<HTMLElement>('.lab-out');
+      const status = lab.querySelector<HTMLElement>('.status');
+      const runBtn = lab.querySelector<HTMLButtonElement>('.run');
+      const resetBtn = lab.querySelector<HTMLButtonElement>('.reset');
+      if (!ta || !out || !status || !runBtn) return;
+      const defaultCode = ta.value;
+
+      // 端点配置入口：每个实验卡的按钮排里放一个 ⚙
+      const foot = lab.querySelector('.lab-foot');
+      if (foot && !foot.querySelector('.cfg')) {
+        const cfgBtn = document.createElement('button');
+        cfgBtn.type = 'button';
+        cfgBtn.className = 'cfg';
+        cfgBtn.textContent = '⚙ Endpoint';
+        cfgBtn.addEventListener('click', openCfgDialog);
+        foot.insertBefore(cfgBtn, foot.firstChild);
+      }
+
+      // 高亮层：textarea 包进 lab-code，文字透明，背后 pre 同步渲染
+      const pre = document.createElement('pre');
+      pre.className = 'lab-hl';
+      pre.setAttribute('aria-hidden', 'true');
+      const wrap = document.createElement('div');
+      wrap.className = 'lab-code';
+      ta.parentNode!.insertBefore(wrap, ta);
+      wrap.appendChild(pre);
+      wrap.appendChild(ta);
+      const syncHl = () => {
+        pre.innerHTML = hlCode(ta.value) + '\n';
+        pre.scrollTop = ta.scrollTop;
+        pre.scrollLeft = ta.scrollLeft;
+      };
+      ta.addEventListener('input', syncHl);
+      ta.addEventListener('scroll', syncHl);
+      syncHl();
+
+      runBtn.addEventListener('click', async () => {
+        out.hidden = false;
+        out.textContent = '';
+        status.classList.remove('err');
+        status.textContent = 'Running…';
+        runBtn.disabled = true;
+        const lines: string[] = [];
+        const append = (s: string) => {
+          lines.push(s);
+          out.innerHTML = mdOut(lines.join('\n'));
+          out.scrollTop = out.scrollHeight;
+        };
+        // 等待提示：每次调模型先在输出区挂一行「调用中」，回话后撤掉——多轮实验它就是进度条
+        let callN = 0;
+        const llmShown = async (messages: unknown, opts?: unknown) => {
+          callN++;
+          append('⏳ Model call ' + callN + ' in flight…' + (callN === 1 ? ' (long tasks may take tens of seconds)' : ''));
+          try {
+            return await llm(messages as Parameters<typeof llm>[0], opts as Parameters<typeof llm>[1]);
+          } finally {
+            lines.pop();
+            out.innerHTML = mdOut(lines.join('\n'));
+          }
+        };
+        const fakeConsole = { log: (...args: unknown[]) => append(args.map(String).join(' ')) };
+        try {
+          const AsyncFunction = (async function () {}).constructor;
+          const fn = new AsyncFunction('llm', 'console', ta.value) as (
+            llm: typeof llmShown,
+            console: typeof fakeConsole,
+          ) => Promise<unknown>;
+          const result = await fn(llmShown, fakeConsole);
+          if (result !== undefined) append('→ ' + String(result));
+          if (!lines.length) append('(no output)');
+          status.textContent = 'Done';
+        } catch (e) {
+          append('❌ ' + (e instanceof Error ? e.message : String(e)));
+          status.textContent = 'Failed';
+          status.classList.add('err');
+        }
+        runBtn.disabled = false;
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        ta.value = defaultCode;
+        syncHl();
+        out.hidden = true;
+        status.textContent = '';
+        status.classList.remove('err');
+      });
+    });
+  }
+</script>
+
 <script is:inline>
   // Back icon follows the entry point (?from=), same scheme as the Chinese page:
   // collection → collection page, tags-view → filtered list, home → home page
