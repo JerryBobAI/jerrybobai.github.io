@@ -52,6 +52,20 @@ const shortTitle = (t: string) => {
   return t;
 };
 
+// Breadcrumb: Home › Blog › (Collection ›) this post
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: "Jerry's One-Person Company", item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/en/blog/` },
+    ...(collection
+      ? [{ '@type': 'ListItem', position: 3, name: collection.def.titleEn ?? collection.def.title, item: `${SITE.url}/en/blog/collection/${collection.def.slug}/` }]
+      : []),
+    { '@type': 'ListItem', position: collection ? 4 : 3, name: post.data.title },
+  ],
+};
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -64,6 +78,7 @@ const jsonLd = [
     mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
     inLanguage: 'en',
   },
+  breadcrumb,
 ];
 ---
 <BaseLayout
