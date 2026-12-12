@@ -1,5 +1,5 @@
 ---
-title: Tesla AI 副总裁谈端到端自动驾驶：FSD 基础模型全栈拆解与世界模拟器（ICCV 2025）
+title: Tesla FSD 世界模拟器：端到端基础模型全栈拆解
 pubDate: 2026-11-22
 tags: [AI, 自动驾驶, 世界模型]
 summary: Tesla 首次公开拆解 FSD 基础模型全栈：摄像头像素直接进、控制动作直接出，20 亿 token 进、2 个 token 出；而最难的一环是评估——解法是把 state-action 对反转，免费训出一个可交互的世界模拟器。
