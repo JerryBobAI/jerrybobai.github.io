@@ -44,6 +44,13 @@ const seriesNext =
     ? collection.list[seriesIdx + 1]
     : undefined;
 
+// Timeline prev/next (posts outside any series): by publish date, "Previous" = older, "Next" = newer.
+// Posts with a series nav skip the timeline nav — two navs on one page would fight (mirrors the Chinese template)
+const tlIdx = allEnPosts.findIndex((p) => p.id === post.id);
+const tlPrev = tlIdx >= 0 && tlIdx < allEnPosts.length - 1 ? allEnPosts[tlIdx + 1] : undefined;
+const tlNext = tlIdx > 0 ? allEnPosts[tlIdx - 1] : undefined;
+const showTimelineNav = !(collection && (seriesPrev || seriesNext));
+
 // Nav cards strip the series-name prefix — the header line already shows it (mirrors the Chinese template)
 const shortTitle = (t: string) => {
   if (!collection) return t;
@@ -179,6 +186,24 @@ const jsonLd = [
             >Next: {shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
+      </nav>
+    )}
+
+    {/* Timeline nav: posts outside any series get publish-order prev/next; series posts already have theirs */}
+    {showTimelineNav && (tlPrev || tlNext) && (
+      <nav aria-label="Post navigation" class="mt-10 flex flex-wrap items-center justify-between gap-3">
+        {tlPrev && (
+          <a
+            href={`/en/blog/${tlPrev.id}/`}
+            class="inline-flex min-w-0 max-w-full items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+          >← Previous: {tlPrev.data.title}</a>
+        )}
+        {tlNext && (
+          <a
+            href={`/en/blog/${tlNext.id}/`}
+            class="ml-auto inline-flex min-w-0 max-w-full items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
+          >{tlNext.data.title}: Next →</a>
+        )}
       </nav>
     )}
 
