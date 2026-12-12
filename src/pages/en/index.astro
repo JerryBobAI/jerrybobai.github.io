@@ -4,8 +4,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardIcon from '../../components/CardIcon.astro';
 import { SITE } from '../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../lib/content';
+import { COLLECTIONS } from '../../config/collections';
+import { postsFor } from '../../lib/collections';
+import { SERIES_ICONS, SERIES_ICON_CLASS } from '../../lib/series-icons';
 
-const posts = (await getCollection('blogEn', notDraft)).sort(byDateDesc).slice(0, 3);
+const allEnPosts = await getCollection('blogEn', notDraft);
+const posts = [...allEnPosts].sort(byDateDesc).slice(0, 3);
+// EN 侧系列入口：与中文首页同规——成组文章按系列给一条「从哪读起」的路径（三篇起算）
+const series = COLLECTIONS.map((def) => ({ def, members: postsFor(def, allEnPosts) })).filter(
+  ({ members }) => members.length >= 3,
+);
 
 const title = "Jerry's One-Person Company — one person, a team of AI";
 const description =
@@ -117,6 +125,35 @@ const jsonLd = [
       <a href={SITE.works} class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">All works →</a>
     </div>
   </section>
+
+  {series.length > 0 && (
+    <section aria-label="Series" class="mt-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-bold">Series</h2>
+        <p class="text-sm text-slate-500">Not sure where to start? Read a series from the beginning, one post at a time.</p>
+      </div>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+        {series.map(({ def, members }) => {
+          const icon = SERIES_ICONS[def.slug];
+          return (
+            <li>
+              <a
+                href={`/en/blog/collection/${def.slug}/`}
+                class="group flex h-full flex-col rounded-xl border border-slate-200 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70"
+              >
+                <span class="flex items-center gap-2 font-medium">
+                  {icon && <CardIcon name={icon} strokeWidth={2.2} class={`h-4 w-4 ${SERIES_ICON_CLASS}`} />}
+                  {def.titleEn ?? def.title}
+                </span>
+                <span class="mt-1 line-clamp-2 text-sm text-slate-500">{members.length} posts · {def.summaryEn ?? def.summary}</span>
+                <span class="mt-auto pt-3 text-sm text-slate-500 transition-colors group-hover:text-amber-700">Enter series →</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <script>
