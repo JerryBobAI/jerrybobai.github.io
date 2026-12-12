@@ -33,6 +33,8 @@ const blogEn = defineCollection({
   schema: z.object({
     ...shared,
     cover: z.string().optional(),
+    // 与中文版同义：true 时详情页不渲染封面大图（正文自带题图的文章用）
+    hideHero: z.boolean().default(false),
     figure: z.string().optional(),
     // 对应中文版路径，如 /blog/die-daily/
     translatedFrom: z.string().optional(),
