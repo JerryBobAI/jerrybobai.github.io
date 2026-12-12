@@ -38,7 +38,21 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     slug: 'builds',
     title: '造物记：自己动手造东西',
     summary: '七件造物，从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
-    tag: '独立开发',
+    titleEn: 'Build Log: Things I Made Myself',
+    summaryEn:
+      'From games and a toy piano to a pinyin poetry desk for the kids — every build with its origin, sticking points, and fixes.',
+    // EN 侧靠 ids 收（EN tags 是英文，中文 tag 匹配不上）；新增造物记文章两边都要登记
+    ids: [
+      'die-daily',
+      'grand-piano',
+      'otherworld-ride',
+      'paper-plane',
+      'word-peel',
+      'school-adventure',
+      'xiaozhi-robot-story',
+      'yinshi',
+      'voice-gallery',
+    ],
   },
   {
     slug: 'kids',
