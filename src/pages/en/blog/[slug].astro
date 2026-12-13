@@ -732,7 +732,17 @@ const jsonLd = [
 <script>
   // Scroll memory: restore when coming back from a collection page; remember this
   // page's position before leaving via "Part of collection" (mirrors the Chinese page)
-  import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
+  import { rememberScrollHere, restoreScrollHere, rememberLangScroll, restoreLangScrollHere } from '../../../lib/scroll-restore';
   restoreScrollHere();
   document.querySelector<HTMLAnchorElement>('a[href*="from=post/"]')?.addEventListener('click', () => rememberScrollHere());
+
+  // Language switch carries the scroll ratio: the counterpart page lands near the same
+  // relative position (cross-language comparison reading, 2026-12-13). The is:inline
+  // script has already rewritten the switcher href; this module runs after it.
+  const langSw = document.querySelector<HTMLAnchorElement>('a.lang-switch');
+  const twinPath = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+  if (langSw && new URL(langSw.href).pathname === twinPath) {
+    langSw.addEventListener('click', () => rememberLangScroll(twinPath));
+  }
+  restoreLangScrollHere();
 </script>

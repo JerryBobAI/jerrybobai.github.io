@@ -28,3 +28,32 @@ export function restoreScrollHere() {
   window.addEventListener('load', jump, { once: true });
   setTimeout(jump, 500);
 }
+
+// —— 语言切换的滚动保留（2026-12-13）——
+// 切走时给对侧孪生页写「滚动比例」，对侧落地消费恢复。中英两版文章独立成文、
+// 长度不同，比例（而非像素）是对齐的可行上限——章节级近似，对照阅读够用。
+const LANG_SCROLL_KEY = 'blog:lang-scroll';
+
+/** 语言切换离开前：把当前滚动比例写给 twin（对侧孪生页的 pathname） */
+export function rememberLangScroll(twinPath: string) {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max > 0) sessionStorage.setItem(LANG_SCROLL_KEY + twinPath, String(window.scrollY / max));
+}
+
+/** 语言切换落进来：按对侧记下的比例恢复（一次性，读完即删——直连访问不误跳） */
+export function restoreLangScrollHere() {
+  const key = LANG_SCROLL_KEY + location.pathname;
+  const raw = sessionStorage.getItem(key);
+  if (raw === null) return;
+  sessionStorage.removeItem(key);
+  const ratio = parseFloat(raw);
+  if (!Number.isFinite(ratio) || ratio <= 0) return;
+  // 懒加载封面/插图会让文档高度后变，同 scroll-restore：rAF、load、兜底定时各校正一次
+  const jump = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0) window.scrollTo(0, Math.round(ratio * max));
+  };
+  requestAnimationFrame(jump);
+  window.addEventListener('load', jump, { once: true });
+  setTimeout(jump, 800);
+}

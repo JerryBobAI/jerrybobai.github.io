@@ -805,7 +805,16 @@ const jsonLd = [
 
 <script>
   // 返回位置记忆：从合集页返回本页时还原；点「收录于合集」离开前记住本页位置（2026-12-13）
-  import { rememberScrollHere, restoreScrollHere } from '../../lib/scroll-restore';
+  import { rememberScrollHere, restoreScrollHere, rememberLangScroll, restoreLangScrollHere } from '../../lib/scroll-restore';
   restoreScrollHere();
   document.querySelector<HTMLAnchorElement>('a[href*="from=post/"]')?.addEventListener('click', () => rememberScrollHere());
+
+  // 语言切换带滚动比例：对侧孪生页落点近似对齐（对照阅读不用从头找，2026-12-13）。
+  // 只在切换器指向真实孪生页时埋点（兜底入口不埋）；is:inline 先跑完补参，这里在其后。
+  const langSw = document.querySelector<HTMLAnchorElement>('a.lang-switch');
+  const twinPath = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+  if (langSw && new URL(langSw.href).pathname === twinPath) {
+    langSw.addEventListener('click', () => rememberLangScroll(twinPath));
+  }
+  restoreLangScrollHere();
 </script>
