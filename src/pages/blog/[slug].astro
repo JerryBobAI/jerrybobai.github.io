@@ -772,6 +772,14 @@ const jsonLd = [
       back.title = '返回首页';
     }
     back.setAttribute('aria-label', back.title);
+    // 系列导航/时间线导航/相关文章的站内文章链接也带上来源：中间跳一篇文章再返回，
+    // 来源不丢（合集→A→下一篇B→返回B仍指合集；首页→A→B→返回B仍指首页）（2026-12-13）
+    const known = kind === 'home' || ((kind === 'collection' || kind === 'tags-view' || kind === 'tag') && param);
+    if (known) {
+      document
+        .querySelectorAll('nav[aria-label="系列导航"] a, nav[aria-label="文章导航"] a, section[aria-label="相关文章"] a')
+        .forEach((a) => { a.href = a.pathname + '?from=' + from; });
+    }
     // 清掉 ?from=：滚动记忆的 key 与复制出去的 URL 都保持无参
     history.replaceState(null, '', location.pathname);
   }

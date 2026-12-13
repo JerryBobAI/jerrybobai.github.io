@@ -335,6 +335,13 @@ const jsonLd = [{
       a.addEventListener('click', () => rememberScrollHere());
     });
 
+  // Post cards remember the list position too (2026-12-13 — previously only collection cards did)
+  document
+    .querySelectorAll<HTMLAnchorElement>('#view-posts a[href^="/en/blog/"]:not([href*="view="])')
+    .forEach((a) => {
+      a.addEventListener('click', () => rememberScrollHere());
+    });
+
   list.querySelectorAll<HTMLAnchorElement>('a[href^="/en/blog/"]').forEach((a) => {
     a.addEventListener('click', () => {
       if (!activeTag) return;

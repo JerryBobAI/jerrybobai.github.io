@@ -1,7 +1,9 @@
 // 导航链路自动化测试（2026-12-13）：「哪里去哪里回 + 回哪像哪」全链路回归。
 // 自起静态服务器伺服 dist/（零依赖 node:http），Playwright 无头跑断言；
 // 跑法：npm run test:nav（先 build 再测）。退出码 0 = 全过，1 = 有失败。
-// 覆盖：首页/文章页 → 合集页的三条入口返回指向、地址栏清参、三条链路的滚动位置还原。
+// 覆盖：首页→文章/合集、博客列表三视图（文章/合集/标签）、/tags/ 标签页、
+// 合集页来源语义（覆写/刷新保留/未知来源/post 来源二次返回）、站内文章间跳转的
+// 来源传播、地址栏清参、各链路的滚动位置还原；zh 全量 + en 抽测。
 import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
@@ -74,6 +76,12 @@ const scrollY = (page) => page.evaluate(() => Math.round(window.scrollY));
 const near = (a, b, tol = 150) => Math.abs(a - b) <= tol;
 // DOM 程序化点击（不用 page.click：它会自动滚到元素处，污染要记的滚动位置）
 const domClick = (page, sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
+// 返回 icon 的 href+title 一次读齐（断言「指回哪」都走它）
+const backInfo = (page) =>
+  page.evaluate(() => {
+    const a = document.querySelector('a[data-backlink]');
+    return { href: a?.getAttribute('href') ?? null, title: a?.getAttribute('title') ?? null };
+  });
 // 拦截式点击：挂在 document 冒泡阶段——目标锚点上的改写监听器（bubble）先跑完，这里才读到
 // 改写后的 href；preventDefault 挡住导航。合集页会 replaceState 清掉 ?from=，导航后断言
 // page.url() 测不到带参瞬间，只能在点击瞬间读。
@@ -96,6 +104,28 @@ const clickRewrittenHref = (page, sel) =>
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
 try {
+  // —— zh：首页 → 文章 → 返回首页（文章卡与合集卡同规；顺带锁文章页地址栏清参）——
+  await page.goto(base + '/', { waitUntil: 'networkidle' }); // 全新 context 存储本就是空的
+  await page.evaluate(() => window.scrollTo(0, 1100));
+  await wait(300);
+  const homePostY = await scrollY(page);
+  const postRewritten = await clickRewrittenHref(page, 'a.item-link[href^="/blog/"]');
+  ok('zh 首页文章卡点击带 from=home', Boolean(postRewritten?.includes('from=home')), postRewritten);
+  await domClick(page, 'a.item-link[href^="/blog/"]');
+  await page.waitForURL(/\/blog\/.+\//);
+  await wait(300);
+  const zhPostBack = await backInfo(page);
+  ok(
+    'zh 文章页返回指向首页',
+    zhPostBack.href === '/' && zhPostBack.title === '返回首页',
+    `href=${zhPostBack.href} title=${zhPostBack.title}`,
+  );
+  ok('zh 文章页地址栏参数已清', !page.url().includes('from='), page.url());
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/');
+  await wait(900);
+  ok('zh 首页滚动位置还原（文章链路）', near(await scrollY(page), homePostY), `离开 ${homePostY} → 回来 ${await scrollY(page)}`);
+
   // —— zh：首页 → 合集 → 返回首页 ——
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.evaluate(() => window.scrollTo(0, 1200));
@@ -126,6 +156,26 @@ try {
   await page.waitForURL(base + '/');
   ok('zh 二次返回落回首页', page.url() === base + '/', page.url());
 
+  // —— zh：合集页来源语义——新参数覆写、刷新保留（sessionStorage）、未知来源 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/mle/?from=home', { waitUntil: 'domcontentloaded' });
+  const f1 = await backInfo(page);
+  ok('zh 合集首次带参指向首页', f1.href === '/' && f1.title === '返回首页', `href=${f1.href} title=${f1.title}`);
+  await page.goto(base + '/blog/collection/mle/?from=post/hands-on-mle-01', { waitUntil: 'domcontentloaded' });
+  const f2 = await backInfo(page);
+  ok(
+    'zh 合集来源被新参数覆写',
+    f2.href === '/blog/hands-on-mle-01/?from=collection/mle' && f2.title === '返回文章',
+    `href=${f2.href} title=${f2.title}`,
+  );
+  // 此时地址栏已被 replaceState 清参——reload 后来源只能靠 sessionStorage 续命
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const f3 = await backInfo(page);
+  ok('zh 合集刷新后来源保留（sessionStorage）', f3.href === '/blog/hands-on-mle-01/?from=collection/mle', `href=${f3.href}`);
+  await page.goto(base + '/blog/collection/mle/?from=bogus', { waitUntil: 'domcontentloaded' });
+  const f4 = await backInfo(page);
+  ok('zh 未知来源保持默认返回合集', f4.href === '/blog/?view=collections', `href=${f4.href}`);
+
   // —— zh：文章 → 合集 → 返回文章 ——
   await page.goto(base + '/blog/paper-plane/', { waitUntil: 'networkidle' });
   const collHref = await page.getAttribute('a[href*="/blog/collection/"]', 'href');
@@ -143,6 +193,27 @@ try {
   const postBackY = await scrollY(page);
   ok('zh 文章滚动位置还原', near(postBackY, postY), `离开 ${postY} → 回来 ${postBackY}`);
 
+  // —— zh：文章A → 合集 → 文章B → 返回合集（无参）→ back 仍指文章A（post 来源经 sessionStorage 续上）——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/builds/?from=post/paper-plane', { waitUntil: 'domcontentloaded' });
+  const g1 = await backInfo(page);
+  ok('zh 合集 post 来源返回指向文章A', g1.href === '/blog/paper-plane/?from=collection/builds', `href=${g1.href}`);
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(200);
+  const g2 = await backInfo(page);
+  ok('zh 中间文章返回仍指合集', g2.href === '/blog/collection/builds/' && g2.title === '返回合集', `href=${g2.href} title=${g2.title}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/collection\/builds/);
+  await wait(200);
+  const g3 = await backInfo(page);
+  ok('zh post 来源二次返回仍指原文章', g3.href === '/blog/paper-plane/?from=collection/builds', `href=${g3.href}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/paper-plane/);
+  await wait(200);
+  const g4 = await backInfo(page);
+  ok('zh 往复后文章A返回仍指合集', g4.href === '/blog/collection/builds/', `href=${g4.href}`);
+
   // —— zh：合集 → 文章 → 返回合集（2026-12-11 既有机制，一并锁住）——
   await page.goto(base + '/blog/collection/builds/', { waitUntil: 'networkidle' });
   await page.evaluate(() => window.scrollTo(0, 1500));
@@ -155,6 +226,38 @@ try {
   await page.waitForURL(/collection\/builds/);
   await wait(900);
   ok('zh 合集滚动位置还原（合集→文章→返回）', near(await scrollY(page), collY), `离开 ${collY} → 回来 ${await scrollY(page)}`);
+
+  // —— zh：站内文章间跳转传播来源（系列导航/时间线/相关文章带上 ?from=）——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/?from=home', { waitUntil: 'domcontentloaded' });
+  const s1 = await page.getAttribute('nav[aria-label="系列导航"] a', 'href');
+  ok('zh from=home 的系列链接带来源', Boolean(s1?.includes('?from=home')), s1);
+  await page.goto(base + '/blog/paper-plane/?from=collection/builds', { waitUntil: 'domcontentloaded' });
+  const s2 = await page.getAttribute('nav[aria-label="系列导航"] a', 'href');
+  ok(
+    'zh from=collection 的系列链接带来源',
+    /\/blog\/[^/]+\/\?from=collection\/builds$/.test(s2 ?? '') && !s2.includes('/paper-plane/'),
+    s2,
+  );
+  await page.evaluate(() => document.querySelector('nav[aria-label="系列导航"] a').click());
+  await page.waitForURL(/from=collection\/builds/);
+  await wait(300);
+  const s3 = await backInfo(page);
+  ok('zh 跳转到下一篇后返回仍指合集', s3.href === '/blog/collection/builds/' && s3.title === '返回合集', `href=${s3.href} title=${s3.title}`);
+
+  // —— zh：博客列表文章视图 → 文章 → 返回，列表滚动位置还原（2026-12-13 补的缺口）——
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, 1300));
+  await wait(300);
+  const listViewY = await scrollY(page);
+  await domClick(page, '#view-posts a[href^="/blog/"]:not([href*="view="])');
+  await page.waitForURL(/\/blog\/.+\//);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/blog/');
+  await wait(900);
+  ok('zh 博客列表滚动位置还原（文章视图）', near(await scrollY(page), listViewY), `离开 ${listViewY} → 回来 ${await scrollY(page)}`);
 
   // —— zh：博客页入口（from=blog）只存来源不重写；二次返回仍指合集列表 ——
   await page.evaluate(() => sessionStorage.clear());
@@ -172,6 +275,80 @@ try {
   await page.evaluate(() => sessionStorage.clear());
   await page.goto(base + '/blog/collection/mle/', { waitUntil: 'domcontentloaded' });
   ok('zh 默认返回合集不变', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+
+  // —— zh：文章页默认返回 / tags-view 返回链接 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
+  const c1 = await backInfo(page);
+  ok('zh 文章页默认返回文章列表', c1.href === '/blog/' && c1.title === '返回文章列表', `href=${c1.href} title=${c1.title}`);
+  const encTag = encodeURIComponent('深夜写作');
+  await page.goto(base + `/blog/paper-plane/?from=tags-view/${encTag}/2`, { waitUntil: 'domcontentloaded' });
+  const c2 = await backInfo(page);
+  // URLSearchParams.get 会把编码 tag 解码回中文，拼进 href 的是字面中文；
+  // 点击时浏览器才自动 percent-encode，落到过滤视图仍是正确参数
+  ok(
+    'zh tags-view 返回带过滤与页码',
+    c2.href === '/blog/?view=tags&tag=深夜写作&page=2' && c2.title === '返回标签',
+    `href=${c2.href} title=${c2.title}`,
+  );
+
+  // —— zh：标签视图完整往返——过滤态、页码、滚动位置一起还原 ——
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.querySelector('#view-switch [data-view="tags"]').click());
+  await wait(500); // hairline 图首次初始化
+  const chipTag = await page.evaluate(() => document.querySelectorAll('#tag-cloud [data-tag]')[1]?.dataset.tag);
+  await page.evaluate((t) => document.querySelector(`#tag-cloud [data-tag="${CSS.escape(t)}"]`).click(), chipTag);
+  await wait(300);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await wait(300);
+  const tvY = await scrollY(page);
+  const tvRewritten = await clickRewrittenHref(page, '#post-list a[href^="/blog/"]');
+  ok(
+    'zh 标签视图文章链接带 from=tags-view/<tag>/<page>',
+    Boolean(tvRewritten?.includes(`from=tags-view/${encodeURIComponent(chipTag)}/1`)),
+    tvRewritten,
+  );
+  await domClick(page, '#post-list a[href^="/blog/"]');
+  await page.waitForURL(/from=tags-view/);
+  await wait(300);
+  const e1 = await backInfo(page);
+  ok(
+    'zh 标签视图返回链接还原过滤与页码',
+    e1.href === `/blog/?view=tags&tag=${encodeURIComponent(chipTag)}&page=1` && e1.title === '返回标签',
+    `href=${e1.href} title=${e1.title}`,
+  );
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/view=tags/);
+  await wait(1100); // 过滤态还原 + hairline 图重初始化 + 滚动三连校正
+  const tvHint = await page.textContent('#tag-hint');
+  ok('zh 标签视图过滤态还原', Boolean(tvHint?.includes(chipTag)), tvHint);
+  ok('zh 标签视图滚动位置还原', near(await scrollY(page), tvY), `离开 ${tvY} → 回来 ${await scrollY(page)}`);
+
+  // —— zh：/tags/<tag>/ 标签页 → 文章 → 返回标签页（zh 独有链路）——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
+  const tagHref = await page.getAttribute('a[href*="view=tags&tag="]', 'href');
+  const tagName = decodeURIComponent(new URL(tagHref, base).searchParams.get('tag'));
+  await page.goto(base + `/tags/${encodeURIComponent(tagName)}/`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, 700));
+  await wait(300);
+  const tagsY = await scrollY(page);
+  const tagRewritten = await clickRewrittenHref(page, 'a[href*="from=tag/"]');
+  ok('zh 标签页文章链接点击带 from=tag/', Boolean(tagRewritten?.includes('from=tag/')), tagRewritten);
+  await domClick(page, 'a[href*="from=tag/"]');
+  await page.waitForURL(/from=tag\//);
+  await wait(300);
+  const t1 = await backInfo(page);
+  ok(
+    'zh 文章页返回指向标签页',
+    t1.href === `/tags/${encodeURIComponent(tagName)}/` && t1.title === '返回标签',
+    `href=${t1.href} title=${t1.title}`,
+  );
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/\/tags\//);
+  await wait(900);
+  ok('zh 标签页滚动位置还原', near(await scrollY(page), tagsY), `离开 ${tagsY} → 回来 ${await scrollY(page)}`);
 
   // —— en：同链路抽测 ——
   await page.goto(base + '/en/', { waitUntil: 'networkidle' });
@@ -204,6 +381,53 @@ try {
   await page.waitForURL(/\/en\/blog\/collection\/mle/);
   await wait(200);
   ok('en 二次进合集返回仍指 /en/', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+
+  // —— en：首页 → 文章 → 返回（文章卡改写、返回指向、地址栏清参、滚动还原）——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/en/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  await wait(300);
+  const enHomeY = await scrollY(page);
+  const enPostRewritten = await clickRewrittenHref(page, 'a.item-link[href^="/en/blog/"]');
+  ok('en 首页文章卡点击带 from=home', Boolean(enPostRewritten?.includes('from=home')), enPostRewritten);
+  await domClick(page, 'a.item-link[href^="/en/blog/"]');
+  await page.waitForURL(/\/en\/blog\/.+\//);
+  await wait(300);
+  const enPostBack = await backInfo(page);
+  ok(
+    'en 文章页返回指向 /en/ 且地址栏清参',
+    enPostBack.href === '/en/' && enPostBack.title === 'Back to home' && !page.url().includes('from='),
+    `href=${enPostBack.href} title=${enPostBack.title} url=${page.url()}`,
+  );
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/en/');
+  await wait(900);
+  ok('en 首页滚动位置还原（文章链路）', near(await scrollY(page), enHomeY), `离开 ${enHomeY} → 回来 ${await scrollY(page)}`);
+
+  // —— en：合集默认返回 + blog 入口二次返回 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/en/blog/collection/mle/', { waitUntil: 'domcontentloaded' });
+  ok('en 默认返回合集列表', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+  await page.goto(base + '/en/blog/collection/mle/?from=blog', { waitUntil: 'domcontentloaded' });
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/\/en\/blog\/collection\/mle/);
+  await wait(200);
+  ok('en blog 入口二次返回仍指合集列表', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+
+  // —— en：tags-view 返回链接 + 系列导航来源传播 ——
+  await page.goto(base + '/en/blog/hands-on-mle-01/?from=tags-view/agent/2', { waitUntil: 'domcontentloaded' });
+  const enTv = await backInfo(page);
+  ok(
+    'en tags-view 返回带过滤与页码',
+    enTv.href === '/en/blog/?view=tags&tag=agent&page=2' && enTv.title === 'Back to tags',
+    `href=${enTv.href} title=${enTv.title}`,
+  );
+  await page.goto(base + '/en/blog/hands-on-mle-01/?from=home', { waitUntil: 'domcontentloaded' });
+  const enSeries = await page.getAttribute('nav[aria-label="Series navigation"] a', 'href');
+  ok('en from=home 的系列链接带来源', Boolean(enSeries?.includes('?from=home')), enSeries);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }

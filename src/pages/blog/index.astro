@@ -338,6 +338,13 @@ const jsonLd = [{
       a.addEventListener('click', () => rememberScrollHere());
     });
 
+  // 文章卡：同样记住列表页位置，从文章返回时还原（2026-12-13 补齐，原先只有合集卡记）
+  document
+    .querySelectorAll<HTMLAnchorElement>('#view-posts a[href^="/blog/"]:not([href*="view="])')
+    .forEach((a) => {
+      a.addEventListener('click', () => rememberScrollHere());
+    });
+
   // 标签过滤视图：点文章动态带 ?from=tags-view/<tag>/<页码>，返回时过滤态、页码、滚动位置一起还原
   list.querySelectorAll<HTMLAnchorElement>('a[href^="/blog/"]').forEach((a) => {
     a.addEventListener('click', () => {
