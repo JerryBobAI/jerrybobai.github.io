@@ -698,5 +698,15 @@ const jsonLd = [
       back.title = 'Back to home';
     }
     back.setAttribute('aria-label', back.title);
+    // Strip ?from= so scroll-memory keys and copy-pasted URLs stay param-free
+    history.replaceState(null, '', location.pathname);
   })();
+</script>
+
+<script>
+  // Scroll memory: restore when coming back from a collection page; remember this
+  // page's position before leaving via "Part of collection" (mirrors the Chinese page)
+  import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
+  restoreScrollHere();
+  document.querySelector<HTMLAnchorElement>('a[href*="from=post/"]')?.addEventListener('click', () => rememberScrollHere());
 </script>

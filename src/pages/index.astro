@@ -160,15 +160,20 @@ const jsonLd = [
 
 <script>
   import { terrain } from '@lucasmarkes/hairline';
+  import { rememberScrollHere, restoreScrollHere } from '../lib/scroll-restore';
   const el = document.getElementById('hero-figure');
   if (el) terrain(el as HTMLElement, { play: true });
 
-  // 从首页直接进文章/合集：点击时带 ?from=home，文章页/合集页返回 icon 指回首页（怎么进怎么回）
+  restoreScrollHere();
+
+  // 从首页直接进文章/合集：点击时带 ?from=home，文章页/合集页返回 icon 指回首页；
+  // 同时记住本页位置，返回时还原（怎么进怎么回，回哪像哪）
   document
     .querySelectorAll<HTMLAnchorElement>('a.item-link[href^="/blog/"], a[href^="/blog/collection/"]')
     .forEach((a) =>
       a.addEventListener('click', () => {
         a.href = `${new URL(a.href).pathname}?from=home`;
+        rememberScrollHere();
       }),
     );
 </script>

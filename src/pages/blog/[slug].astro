@@ -772,5 +772,14 @@ const jsonLd = [
       back.title = '返回首页';
     }
     back.setAttribute('aria-label', back.title);
+    // 清掉 ?from=：滚动记忆的 key 与复制出去的 URL 都保持无参
+    history.replaceState(null, '', location.pathname);
   }
+</script>
+
+<script>
+  // 返回位置记忆：从合集页返回本页时还原；点「收录于合集」离开前记住本页位置（2026-12-13）
+  import { rememberScrollHere, restoreScrollHere } from '../../lib/scroll-restore';
+  restoreScrollHere();
+  document.querySelector<HTMLAnchorElement>('a[href*="from=post/"]')?.addEventListener('click', () => rememberScrollHere());
 </script>
