@@ -20,4 +20,4 @@ Jerry 的一人公司（jerrybob.com）——Astro 5 静态站 + Tailwind v4。
 
 hairline 与 Tailwind @layer 的 position 冲突、Rollup namespace 砍绑定、行内 code 反引号、滚动恢复三次校正——见 ui-guide 第十一节，动相关代码前先看。
 
-**导航回归测试**：改首页/博客列表/文章页/合集页/标签页的跳转与返回逻辑（`?from=` 机制、来源 sessionStorage 持久化、文章间跳转的来源传播、滚动还原），先 `npm run test:nav`（build + Playwright 无头 50 项断言，zh 全量 + en 抽测）；测试写断言别在导航后读 `page.url()`——合集页 replaceState 会清掉 `?from=`，要在 document 冒泡阶段拦截点击瞬间读 href；`URLSearchParams.get` 会解码参数，断言 `getAttribute('href')` 时拼回的是解码后的字面值。
+**导航回归测试**：改首页/博客列表/文章页/合集页/标签页的跳转与返回逻辑（`?from=` 机制、来源 sessionStorage 持久化、文章间跳转的来源传播、滚动还原、语言切换器落点与兜底），先 `npm run test:nav`（build + Playwright 无头 64 项断言，zh 全量 + en 抽测）；测试写断言别在导航后读 `page.url()`——合集页 replaceState 会清掉 `?from=`，要在 document 冒泡阶段拦截点击瞬间读 href；`URLSearchParams.get` 会解码参数，断言 `getAttribute('href')` 时拼回的是解码后的字面值。

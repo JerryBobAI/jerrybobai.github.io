@@ -428,6 +428,65 @@ try {
   await page.goto(base + '/en/blog/hands-on-mle-01/?from=home', { waitUntil: 'domcontentloaded' });
   const enSeries = await page.getAttribute('nav[aria-label="Series navigation"] a', 'href');
   ok('en from=home 的系列链接带来源', Boolean(enSeries?.includes('?from=home')), enSeries);
+
+  // —— zh：列表合集视图 → 合集 → 返回，列表滚动位置与合集视图态一起还原 ——
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.querySelector('#view-switch [data-view="collections"]').click());
+  await wait(300);
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  await wait(300);
+  const collViewY = await scrollY(page);
+  await domClick(page, '#view-collections a[href^="/blog/collection/"]');
+  await page.waitForURL(/collection\//);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/view=collections/);
+  await wait(900);
+  ok(
+    'zh 合集视图返回落回合集视图且滚动还原',
+    page.url().includes('view=collections') && near(await scrollY(page), collViewY),
+    `url=${page.url()} 离开 ${collViewY} → 回来 ${await scrollY(page)}`,
+  );
+
+  // —— zh/en 语言切换器——落点正确、无翻译兜底、切换重置来源语义 ——
+  // 有对应翻译：真实路径对映
+  await page.goto(base + '/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
+  ok('zh 文章切换器指向对应 EN 文章', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/paper-plane/', await page.getAttribute('a.lang-switch', 'href'));
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(base + '/en/blog/paper-plane/');
+  ok('zh 切 EN 落点有效且返回默认', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/' && !page.url().includes('from='), `back=${await page.getAttribute('a[data-backlink]', 'href')} url=${page.url()}`);
+  await page.goto(base + '/en/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
+  ok('en 文章切换器指向对应 zh 文章', (await page.getAttribute('a.lang-switch', 'href')) === '/blog/paper-plane/', await page.getAttribute('a.lang-switch', 'href'));
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(base + '/blog/paper-plane/');
+  ok('en 切 zh 落点有效且返回默认', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/' && !page.url().includes('from='), `back=${await page.getAttribute('a[data-backlink]', 'href')} url=${page.url()}`);
+  await page.goto(base + '/blog/collection/builds/', { waitUntil: 'domcontentloaded' });
+  ok('zh 合集切换器指向对应 EN 合集', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/collection/builds/', await page.getAttribute('a.lang-switch', 'href'));
+  await page.goto(base + '/en/blog/collection/builds/', { waitUntil: 'domcontentloaded' });
+  ok('en 合集切换器指向对应 zh 合集', (await page.getAttribute('a.lang-switch', 'href')) === '/blog/collection/builds/', await page.getAttribute('a.lang-switch', 'href'));
+  // 列表与首页
+  await page.goto(base + '/blog/', { waitUntil: 'domcontentloaded' });
+  ok('zh 列表切换器指向 EN 列表', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/', await page.getAttribute('a.lang-switch', 'href'));
+  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  ok('zh 首页切换器指向 /en/', (await page.getAttribute('a.lang-switch', 'href')) === '/en/', await page.getAttribute('a.lang-switch', 'href'));
+  await page.goto(base + '/en/', { waitUntil: 'domcontentloaded' });
+  ok('en 首页切换器指向 /', (await page.getAttribute('a.lang-switch', 'href')) === '/', await page.getAttribute('a.lang-switch', 'href'));
+  // 无翻译页兜底：/tools/ 在 EN 侧没有对应页，切换器必须跳入口页而不是造 404
+  // （localePath 生成 /en 无尾斜杠，托管层 301 到 /en/）
+  await page.goto(base + '/tools/', { waitUntil: 'domcontentloaded' });
+  const toolsSwitch = await page.getAttribute('a.lang-switch', 'href');
+  ok('zh 无翻译页切换器兜底到 EN 入口', toolsSwitch === '/en', toolsSwitch);
+  // tag 过滤不跨语言（zh 中文 tag 在 EN 匹配不上）：切换器只给干净列表页
+  await page.goto(base + '/blog/?view=tags&tag=test', { waitUntil: 'domcontentloaded' });
+  ok('zh tag 过滤态切换器不带过滤参数', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/', await page.getAttribute('a.lang-switch', 'href'));
+  // 切换重置来源语义：zh 文章带 from 进入（URL 已清参），切换后 EN 页无参、back 落默认
+  await page.goto(base + '/blog/paper-plane/?from=home', { waitUntil: 'domcontentloaded' });
+  const swHref = await page.getAttribute('a.lang-switch', 'href');
+  ok('切换器不携带 from 来源', swHref === '/en/blog/paper-plane/', swHref);
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(base + '/en/blog/paper-plane/');
+  ok('切换后 EN 返回语义重置为默认', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/' && !page.url().includes('from='), `back=${await page.getAttribute('a[data-backlink]', 'href')} url=${page.url()}`);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }
