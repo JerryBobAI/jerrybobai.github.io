@@ -5,8 +5,8 @@ tags: [工具站, 一人生意, SEO, 商业, 创业]
 summary: 扒了 30+ 个工具站的流量与定价，收入按证据分级。四个反直觉的发现：壁垒不在技术，在卡位；价格锚点公开直接抄；行为可定价，细到一次补签；流量不等于钱，结构决定收入。附五步路径与清醒剂。
 seoDescription: 30+ 工具站现场取证：壁垒不在技术在卡位，锚价公开直接抄，补打卡一张卖 6 块，流量不等于钱。附五步从 0 到 1 路径与清醒剂。
 origin: 原创
-hideHero: true
 figure: loupe
+cover: /covers/blog-tool-business-evidence.jpg
 ---
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="207" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
