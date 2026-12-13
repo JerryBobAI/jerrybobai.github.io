@@ -527,6 +527,27 @@ try {
   await page.waitForURL(/\/en\/blog\/collection\/builds\/\?from=home/);
   const lb3 = await backInfo(page);
   ok('EN 合集返回指回 EN 首页', lb3.href === '/en/' && lb3.title === 'Back to home', `href=${lb3.href} title=${lb3.title}`);
+
+  // —— zh/en 切换的滚动比例保留——对照阅读落点近似对齐（两版文章长度不同，只认比例）——
+  const ratioOf = (p) =>
+    p.evaluate(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return max > 0 ? window.scrollY / max : 0;
+    });
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+  await wait(400);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/paper-plane\//);
+  await wait(1300); // 三重校正（rAF/load/800ms 兜底）+ 懒加载图落位
+  const enRatio = await ratioOf(page);
+  ok('切 EN 后滚动比例近似保留', Math.abs(enRatio - 0.5) < 0.2, `EN ratio=${enRatio.toFixed(2)}`);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/blog\/paper-plane\//);
+  await wait(1300);
+  const zhRatio = await ratioOf(page);
+  ok('切回 zh 滚动比例近似保留', Math.abs(zhRatio - 0.5) < 0.2, `zh ratio=${zhRatio.toFixed(2)}`);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }
