@@ -80,6 +80,30 @@ const jsonLd = [{
     ))}
   </ul>
 
+  <script is:inline>
+    // 「哪里去哪里回」（2026-12-13）：从首页/文章页进来带 ?from=，返回 icon 指回来源；
+    // 识别后用 replaceState 清掉地址栏参数——滚动记忆的 key 与复制出去的 URL 都保持无参
+    (() => {
+      const back = document.querySelector('a[data-backlink]');
+      const from = new URLSearchParams(location.search).get('from');
+      if (!back || !from) return;
+      const slash = from.indexOf('/');
+      const kind = slash > -1 ? from.slice(0, slash) : from;
+      const param = slash > -1 ? from.slice(slash + 1) : '';
+      if (kind === 'home') {
+        back.href = '/';
+        back.title = '返回首页';
+      } else if (kind === 'post' && param) {
+        back.href = `/blog/${param}/`;
+        back.title = '返回文章';
+      } else {
+        return; // 未知来源不动，保持默认「返回合集」
+      }
+      back.setAttribute('aria-label', back.title);
+      history.replaceState(null, '', location.pathname);
+    })();
+  </script>
+
   <script>
     // —— 滚动位置记忆：点文章离开前记位置，从文章返回（同 URL）时还原（2026-12-11） ——
     import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';

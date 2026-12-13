@@ -82,6 +82,31 @@ const jsonLd = [{
     ))}
   </ul>
 
+  <script is:inline>
+    // Back icon follows the entry point (?from=): home → home page, post → the post
+    // itself. Clean the query from the address bar afterwards so scroll-memory keys
+    // and copy-pasted URLs stay param-free
+    (() => {
+      const back = document.querySelector('a[data-backlink]');
+      const from = new URLSearchParams(location.search).get('from');
+      if (!back || !from) return;
+      const slash = from.indexOf('/');
+      const kind = slash > -1 ? from.slice(0, slash) : from;
+      const param = slash > -1 ? from.slice(slash + 1) : '';
+      if (kind === 'home') {
+        back.href = '/en/';
+        back.title = 'Back to home';
+      } else if (kind === 'post' && param) {
+        back.href = `/en/blog/${param}/`;
+        back.title = 'Back to post';
+      } else {
+        return; // Unknown origin: keep the default "Back to blog"
+      }
+      back.setAttribute('aria-label', back.title);
+      history.replaceState(null, '', location.pathname);
+    })();
+  </script>
+
   <script>
     // Scroll-position memory: remember before leaving to a post, restore on return (same URL)
     import { rememberScrollHere, restoreScrollHere } from '../../../../lib/scroll-restore';
