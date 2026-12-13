@@ -749,13 +749,24 @@ const jsonLd = [
 </script>
 
 <script is:inline>
-  // 从合集/标签页进来的文章（?from=），返回 icon 指回来源而不是全部文章（2026-12-11）
-  const back = document.querySelector('a[data-backlink]');
-  const from = new URLSearchParams(location.search).get('from');
-  if (back && from) {
-    const slash = from.indexOf('/');
-    const kind = slash > -1 ? from.slice(0, slash) : from;
-    const param = slash > -1 ? from.slice(slash + 1) : '';
+  // 从首页/合集/标签进来的文章（?from=），返回 icon 指回来源而不是全部文章（2026-12-11）。
+  // 来源持久化进 sessionStorage（2026-12-13）：无参二次进入（往返回来、刷新、语言切换
+  // 落回）不丢来源；站内文章间跳转传播来源；语言切换器把来源带到对侧对应页。
+  (() => {
+    const back = document.querySelector('a[data-backlink]');
+    if (!back) return;
+    const ORIGIN_KEY = 'blog:post-origin' + location.pathname;
+    const from = new URLSearchParams(location.search).get('from');
+    if (from) {
+      sessionStorage.setItem(ORIGIN_KEY, from);
+      // 清掉 ?from=：滚动记忆的 key 与复制出去的 URL 都保持无参
+      history.replaceState(null, '', location.pathname);
+    }
+    const origin = from ?? sessionStorage.getItem(ORIGIN_KEY);
+    if (!origin) return;
+    const slash = origin.indexOf('/');
+    const kind = slash > -1 ? origin.slice(0, slash) : origin;
+    const param = slash > -1 ? origin.slice(slash + 1) : '';
     if (kind === 'collection' && param) {
       back.href = `/blog/collection/${param}/`;
       back.title = '返回合集';
@@ -770,6 +781,8 @@ const jsonLd = [
     } else if (kind === 'home') {
       back.href = '/';
       back.title = '返回首页';
+    } else {
+      return; // 未知来源不动
     }
     back.setAttribute('aria-label', back.title);
     // 系列导航/时间线导航/相关文章的站内文章链接也带上来源：中间跳一篇文章再返回，
@@ -778,11 +791,16 @@ const jsonLd = [
     if (known) {
       document
         .querySelectorAll('nav[aria-label="系列导航"] a, nav[aria-label="文章导航"] a, section[aria-label="相关文章"] a')
-        .forEach((a) => { a.href = a.pathname + '?from=' + from; });
+        .forEach((a) => { a.href = a.pathname + '?from=' + origin; });
     }
-    // 清掉 ?from=：滚动记忆的 key 与复制出去的 URL 都保持无参
-    history.replaceState(null, '', location.pathname);
-  }
+    // 语言切换器带上来源：只在对侧确有对应翻译页时带（兜底入口不带，防参数落到对侧
+    // 首页没人消费）；对侧页消费后返回 icon 指回对侧的同一来源，切语言不断返回链
+    const sw = document.querySelector('a.lang-switch');
+    const twin = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+    if (sw && known && new URL(sw.href).pathname === twin) {
+      sw.href = twin + '?from=' + origin;
+    }
+  })();
 </script>
 
 <script>

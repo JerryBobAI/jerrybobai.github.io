@@ -449,7 +449,8 @@ try {
     `url=${page.url()} 离开 ${collViewY} → 回来 ${await scrollY(page)}`,
   );
 
-  // —— zh/en 语言切换器——落点正确、无翻译兜底、切换重置来源语义 ——
+  // —— zh/en 语言切换器——落点正确、无翻译兜底、来源跨语言保留 ——
+  await page.evaluate(() => sessionStorage.clear());
   // 有对应翻译：真实路径对映
   await page.goto(base + '/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
   ok('zh 文章切换器指向对应 EN 文章', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/paper-plane/', await page.getAttribute('a.lang-switch', 'href'));
@@ -480,13 +481,52 @@ try {
   // tag 过滤不跨语言（zh 中文 tag 在 EN 匹配不上）：切换器只给干净列表页
   await page.goto(base + '/blog/?view=tags&tag=test', { waitUntil: 'domcontentloaded' });
   ok('zh tag 过滤态切换器不带过滤参数', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/', await page.getAttribute('a.lang-switch', 'href'));
-  // 切换重置来源语义：zh 文章带 from 进入（URL 已清参），切换后 EN 页无参、back 落默认
+  // 切换保留来源语义：首页→文章→切 EN→返回应落 EN 首页（2026-12-13 用户裁决，
+  // 此前「切换重置来源」的设计是错的——返回掉进对侧博客列表还被视图记忆渲染成合集）
   await page.goto(base + '/blog/paper-plane/?from=home', { waitUntil: 'domcontentloaded' });
   const swHref = await page.getAttribute('a.lang-switch', 'href');
-  ok('切换器不携带 from 来源', swHref === '/en/blog/paper-plane/', swHref);
+  ok('文章页切换器动态带上来源', swHref === '/en/blog/paper-plane/?from=home', swHref);
   await page.evaluate(() => document.querySelector('a.lang-switch').click());
-  await page.waitForURL(base + '/en/blog/paper-plane/');
-  ok('切换后 EN 返回语义重置为默认', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/' && !page.url().includes('from='), `back=${await page.getAttribute('a[data-backlink]', 'href')} url=${page.url()}`);
+  await page.waitForURL(/\/en\/blog\/paper-plane\/\?from=home/);
+  const lb1 = await backInfo(page);
+  ok('切 EN 后返回指回 EN 首页', lb1.href === '/en/' && lb1.title === 'Back to home', `href=${lb1.href} title=${lb1.title}`);
+  ok('切 EN 后地址栏参数已清', !page.url().includes('from='), page.url());
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/en/');
+  ok('返回落回 EN 首页', page.url() === base + '/en/', page.url());
+  // EN→zh 对称
+  await page.goto(base + '/en/blog/paper-plane/?from=home', { waitUntil: 'domcontentloaded' });
+  const swHref2 = await page.getAttribute('a.lang-switch', 'href');
+  ok('en 文章页切换器动态带上来源', swHref2 === '/blog/paper-plane/?from=home', swHref2);
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(/\/blog\/paper-plane\/\?from=home/);
+  const lb2 = await backInfo(page);
+  ok('切 zh 后返回指回首页', lb2.href === '/' && lb2.title === '返回首页', `href=${lb2.href} title=${lb2.title}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/');
+  ok('返回落回首页', page.url() === base + '/', page.url());
+
+  // —— zh：文章来源持久化——无参二次进入与刷新不丢来源（与合集页同规）——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/?from=collection/builds', { waitUntil: 'domcontentloaded' });
+  const p1 = await backInfo(page);
+  ok('zh 文章带参返回指合集', p1.href === '/blog/collection/builds/', `href=${p1.href}`);
+  await page.goto(base + '/blog/paper-plane/', { waitUntil: 'domcontentloaded' });
+  const p2 = await backInfo(page);
+  ok('zh 文章无参二次进入来源保留', p2.href === '/blog/collection/builds/', `href=${p2.href}`);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const p3 = await backInfo(page);
+  ok('zh 文章刷新后来源保留（sessionStorage）', p3.href === '/blog/collection/builds/', `href=${p3.href}`);
+
+  // —— zh：合集页切换器带来源——切 EN 后合集返回落 EN 首页 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/builds/?from=home', { waitUntil: 'domcontentloaded' });
+  const csHref = await page.getAttribute('a.lang-switch', 'href');
+  ok('合集页切换器动态带上来源', csHref === '/en/blog/collection/builds/?from=home', csHref);
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(/\/en\/blog\/collection\/builds\/\?from=home/);
+  const lb3 = await backInfo(page);
+  ok('EN 合集返回指回 EN 首页', lb3.href === '/en/' && lb3.title === 'Back to home', `href=${lb3.href} title=${lb3.title}`);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }

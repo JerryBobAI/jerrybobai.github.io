@@ -113,6 +113,12 @@ const jsonLd = [{
         return; // 未知来源不动，保持默认「返回合集」
       }
       back.setAttribute('aria-label', back.title);
+      // 语言切换器带上来源：home/post 来源跨语言保留，切语言不断返回链（blog/未知不带）
+      const sw = document.querySelector('a.lang-switch');
+      const twin = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+      if (sw && (kind === 'home' || kind === 'post') && new URL(sw.href).pathname === twin) {
+        sw.href = twin + '?from=' + origin;
+      }
     })();
   </script>
 

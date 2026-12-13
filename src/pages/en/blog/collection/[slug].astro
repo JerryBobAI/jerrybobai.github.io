@@ -116,6 +116,13 @@ const jsonLd = [{
         return; // Unknown origin: keep the default
       }
       back.setAttribute('aria-label', back.title);
+      // The language switcher carries the origin: home/post survive a language switch
+      // (blog/unknown don't — the counterpart default already points at the blog list)
+      const sw = document.querySelector('a.lang-switch');
+      const twin = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+      if (sw && (kind === 'home' || kind === 'post') && new URL(sw.href).pathname === twin) {
+        sw.href = twin + '?from=' + origin;
+      }
     })();
   </script>
 
