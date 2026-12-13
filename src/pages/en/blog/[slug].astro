@@ -677,15 +677,25 @@ const jsonLd = [
 </script>
 
 <script is:inline>
-  // Back icon follows the entry point (?from=), same scheme as the Chinese page:
-  // collection → collection page, tags-view → filtered list, home → home page
+  // Back icon follows the entry point (?from=), same scheme as the Chinese page.
+  // The origin persists in sessionStorage (2026-12-13): param-free re-entries (round
+  // trips, reloads, language switches back) keep it; post-to-post links carry it;
+  // the language switcher passes it to the counterpart page.
   (() => {
     const back = document.querySelector('a[data-backlink]');
+    if (!back) return;
+    const ORIGIN_KEY = 'blog:post-origin' + location.pathname;
     const from = new URLSearchParams(location.search).get('from');
-    if (!back || !from) return;
-    const slash = from.indexOf('/');
-    const kind = slash > -1 ? from.slice(0, slash) : from;
-    const param = slash > -1 ? from.slice(slash + 1) : '';
+    if (from) {
+      sessionStorage.setItem(ORIGIN_KEY, from);
+      // Strip ?from= so scroll-memory keys and copy-pasted URLs stay param-free
+      history.replaceState(null, '', location.pathname);
+    }
+    const origin = from ?? sessionStorage.getItem(ORIGIN_KEY);
+    if (!origin) return;
+    const slash = origin.indexOf('/');
+    const kind = slash > -1 ? origin.slice(0, slash) : origin;
+    const param = slash > -1 ? origin.slice(slash + 1) : '';
     if (kind === 'collection' && param) {
       back.href = `/en/blog/collection/${param}/`;
       back.title = 'Back to collection';
@@ -696,20 +706,26 @@ const jsonLd = [
     } else if (kind === 'home') {
       back.href = '/en/';
       back.title = 'Back to home';
+    } else {
+      return; // Unknown origin: keep the default (no 'tag' kind here — EN has no /tags/ pages)
     }
     back.setAttribute('aria-label', back.title);
     // Post-to-post links (series/timeline/related) carry the origin too: hopping through an
     // intermediate post must not drop it — collection → A → next B → back on B still targets
-    // the collection; home → A → B → back still targets home. (No 'tag' kind here: the EN
-    // site has no /tags/ pages. 2026-12-13)
+    // the collection; home → A → B → back still targets home. (2026-12-13)
     const known = kind === 'home' || ((kind === 'collection' || kind === 'tags-view') && param);
     if (known) {
       document
         .querySelectorAll('nav[aria-label="Series navigation"] a, nav[aria-label="Post navigation"] a, section[aria-label="Related posts"] a')
-        .forEach((a) => { a.href = a.pathname + '?from=' + from; });
+        .forEach((a) => { a.href = a.pathname + '?from=' + origin; });
     }
-    // Strip ?from= so scroll-memory keys and copy-pasted URLs stay param-free
-    history.replaceState(null, '', location.pathname);
+    // The language switcher carries the origin — only when the counterpart page truly
+    // exists (the fallback entry link stays clean; nobody would consume the param there)
+    const sw = document.querySelector('a.lang-switch');
+    const twin = location.pathname.startsWith('/en/') ? location.pathname.slice(3) : '/en' + location.pathname;
+    if (sw && known && new URL(sw.href).pathname === twin) {
+      sw.href = twin + '?from=' + origin;
+    }
   })();
 </script>
 
