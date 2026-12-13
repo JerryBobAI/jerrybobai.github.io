@@ -115,7 +115,7 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     summary: '智能变便宜之后，个人还剩什么筹码？判断系统、能动性，以及新的分工方式。',
     summaryEn:
       'When intelligence gets cheap, what leverage does an individual still hold? Judgment, agency, and the new division of labor.',
-    ids: ['ai-survival', 'personal-os', 'repeat-or-iterate', 'prompts-to-agents'],
+    ids: ['ai-survival', 'personal-os', 'repeat-or-iterate', 'prompts-to-agents', 'tool-business-evidence'],
   },
   {
     slug: 'thinking',
