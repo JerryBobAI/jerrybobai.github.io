@@ -5,8 +5,8 @@ tags: [tool sites, one-person business, SEO, positioning, evidence]
 summary: "I dug through traffic and pricing evidence on 30+ tool sites, grading every revenue claim. Four counterintuitive findings: the moat is positioning, not technology; price anchors are public and copyable; behavior itself can be priced, down to one missed check-in; and traffic isn't money — structure is. Comes with a five-step path and a sobriety test."
 seoDescription: "Evidence from 30+ tool sites: moats are positioning, not tech; price anchors are public; behavior is priceable; traffic isn't money. Five-step path included."
 origin: 原创
-hideHero: true
 figure: loupe
+cover: /covers/blog-tool-business-evidence.jpg
 translatedFrom: /blog/tool-business-evidence/
 ---
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="Helvetica, Arial, sans-serif">
