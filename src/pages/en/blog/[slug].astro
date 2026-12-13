@@ -726,6 +726,17 @@ const jsonLd = [
     if (sw && known && new URL(sw.href).pathname === twin) {
       sw.href = twin + '?from=' + origin;
     }
+    // When the origin is a collection, plant that collection's origin on the counterpart
+    // side too: collection → post → switch language → back lands on the counterpart
+    // collection, whose second back must still reach the original entry (2026-12-13)
+    if (kind === 'collection' && param) {
+      const collZh = '/blog/collection/' + param + '/';
+      const collEn = '/en' + collZh;
+      const fromKey = location.pathname.startsWith('/en/') ? collEn : collZh;
+      const toKey = location.pathname.startsWith('/en/') ? collZh : collEn;
+      const collOrigin = sessionStorage.getItem('blog:coll-origin' + fromKey);
+      if (collOrigin) sessionStorage.setItem('blog:coll-origin' + toKey, collOrigin);
+    }
   })();
 </script>
 

@@ -548,6 +548,41 @@ try {
   await wait(1300);
   const zhRatio = await ratioOf(page);
   ok('切回 zh 滚动比例近似保留', Math.abs(zhRatio - 0.5) < 0.2, `zh ratio=${zhRatio.toFixed(2)}`);
+
+  // —— 合集来源跨语言移植：首页→合集→文章→切EN→返回EN合集→二次返回仍落 EN 首页 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/builds/?from=home', { waitUntil: 'domcontentloaded' });
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(300);
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(/\/en\/blog\/.+\?from=collection/);
+  await wait(300);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/\/en\/blog\/collection\/builds/);
+  await wait(300);
+  const tr1 = await backInfo(page);
+  ok('合集来源移植：EN 合集二次返回指 EN 首页', tr1.href === '/en/' && tr1.title === 'Back to home', `href=${tr1.href} title=${tr1.title}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/en/');
+  ok('合集来源移植：返回落回 EN 首页', page.url() === base + '/en/', page.url());
+  // 对称：EN 侧同样链路切回 zh
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/en/blog/collection/builds/?from=home', { waitUntil: 'domcontentloaded' });
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(300);
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(/\/blog\/.+\?from=collection/);
+  await wait(300);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/\/blog\/collection\/builds/);
+  await wait(300);
+  const tr2 = await backInfo(page);
+  ok('合集来源移植对称：zh 合集二次返回指首页', tr2.href === '/' && tr2.title === '返回首页', `href=${tr2.href} title=${tr2.title}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/');
+  ok('合集来源移植对称：返回落回首页', page.url() === base + '/', page.url());
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }
