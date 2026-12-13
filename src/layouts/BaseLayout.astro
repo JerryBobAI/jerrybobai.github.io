@@ -62,6 +62,27 @@ const alternateUrl = alternates?.[otherLocale];
       <slot />
     </main>
     <SiteFooter locale={lang} />
+    {/* —— 语言切换全站保留（2026-12-13）：滚动比例 + 列表视图态跨语言跟随 —— */}
+    {/* 切换器指向真实孪生页时才埋点；无翻译页的兜底入口不埋（落点语义保持干净） */}
+    <script>
+      import { rememberLangScroll, restoreLangScrollHere } from '../lib/scroll-restore';
+      const sw = document.querySelector<HTMLAnchorElement>('a.lang-switch');
+      const here = location.pathname;
+      const twin = here.startsWith('/en/') ? here.slice(3) || '/' : '/en' + here;
+      if (sw && new URL(sw.href).pathname === twin) {
+        sw.addEventListener('click', () => {
+          rememberLangScroll(twin);
+          // 列表视图态跟随：文章/合集/标签视图切语言留在同类视图（tag 过滤不跨语言）
+          const view = new URLSearchParams(location.search).get('view');
+          if (view === 'collections' || view === 'tags') {
+            const u = new URL(sw.href);
+            u.searchParams.set('view', view);
+            sw.href = u.pathname + u.search; // 相对形态，与站内其他改写一致
+          }
+        });
+      }
+      restoreLangScrollHere();
+    </script>
     {/* 出口监听：站外链接与子站入口点击 → GoatCounter 事件（无脚本子站的唯一数据来源） */}
     <script is:inline>
       (function () {
