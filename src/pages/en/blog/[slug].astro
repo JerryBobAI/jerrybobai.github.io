@@ -698,6 +698,16 @@ const jsonLd = [
       back.title = 'Back to home';
     }
     back.setAttribute('aria-label', back.title);
+    // Post-to-post links (series/timeline/related) carry the origin too: hopping through an
+    // intermediate post must not drop it — collection → A → next B → back on B still targets
+    // the collection; home → A → B → back still targets home. (No 'tag' kind here: the EN
+    // site has no /tags/ pages. 2026-12-13)
+    const known = kind === 'home' || ((kind === 'collection' || kind === 'tags-view') && param);
+    if (known) {
+      document
+        .querySelectorAll('nav[aria-label="Series navigation"] a, nav[aria-label="Post navigation"] a, section[aria-label="Related posts"] a')
+        .forEach((a) => { a.href = a.pathname + '?from=' + from; });
+    }
     // Strip ?from= so scroll-memory keys and copy-pasted URLs stay param-free
     history.replaceState(null, '', location.pathname);
   })();
