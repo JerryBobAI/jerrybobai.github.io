@@ -113,6 +113,19 @@ try {
   const homeBackY = await scrollY(page);
   ok('zh 首页滚动位置还原', near(homeBackY, homeY), `离开 ${homeY} → 回来 ${homeBackY}`);
 
+  // —— zh：合集→文章→返回合集——二次进合集返回仍指首页（来源经 sessionStorage 续上）——
+  await page.goto(base + '/blog/collection/mle/?from=home', { waitUntil: 'networkidle' });
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/collection\/mle/);
+  await wait(200);
+  ok('zh 二次进合集返回仍指首页', (await page.getAttribute('a[data-backlink]', 'href')) === '/', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/');
+  ok('zh 二次返回落回首页', page.url() === base + '/', page.url());
+
   // —— zh：文章 → 合集 → 返回文章 ——
   await page.goto(base + '/blog/paper-plane/', { waitUntil: 'networkidle' });
   const collHref = await page.getAttribute('a[href*="/blog/collection/"]', 'href');
@@ -123,7 +136,7 @@ try {
   await domClick(page, 'a[href*="from=post/"]');
   await page.waitForURL(/collection\/builds/);
   await wait(200);
-  ok('zh 合集页返回指向来源文章', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/paper-plane/', `href=${await page.getAttribute('a[data-backlink]', 'href')} title=${await page.getAttribute('a[data-backlink]', 'title')}`);
+  ok('zh 合集页返回指向来源文章', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/paper-plane/?from=collection/builds', `href=${await page.getAttribute('a[data-backlink]', 'href')} title=${await page.getAttribute('a[data-backlink]', 'title')}`);
   await domClick(page, 'a[data-backlink]');
   await page.waitForURL(base + '/blog/paper-plane/');
   await wait(900);
@@ -143,7 +156,20 @@ try {
   await wait(900);
   ok('zh 合集滚动位置还原（合集→文章→返回）', near(await scrollY(page), collY), `离开 ${collY} → 回来 ${await scrollY(page)}`);
 
+  // —— zh：博客页入口（from=blog）只存来源不重写；二次返回仍指合集列表 ——
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/mle/?from=blog', { waitUntil: 'domcontentloaded' });
+  ok('zh blog 入口不改写返回', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/collection\/mle/);
+  await wait(200);
+  ok('zh blog 入口二次返回仍指合集列表', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+
   // —— zh：默认（无参进入）返回合集不变 ——
+  await page.evaluate(() => sessionStorage.clear());
   await page.goto(base + '/blog/collection/mle/', { waitUntil: 'domcontentloaded' });
   ok('zh 默认返回合集不变', (await page.getAttribute('a[data-backlink]', 'href')) === '/blog/?view=collections', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
 
@@ -163,11 +189,21 @@ try {
   await domClick(page, 'a[href*="from=post/"]');
   await page.waitForURL(/collection\/builds/);
   await wait(200);
-  ok('en 合集页返回指向来源文章', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/paper-plane/', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
+  ok('en 合集页返回指向来源文章', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/blog/paper-plane/?from=collection/builds', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
   await domClick(page, 'a[data-backlink]');
   await page.waitForURL(base + '/en/blog/paper-plane/');
   await wait(900);
   ok('en 文章滚动位置还原', near(await scrollY(page), enPostY), `离开 ${enPostY} → 回来 ${await scrollY(page)}`);
+
+  // —— en：二次进合集返回仍指 /en/（来源持久化）——
+  await page.goto(base + '/en/blog/collection/mle/?from=home', { waitUntil: 'networkidle' });
+  await domClick(page, 'a[href*="from=collection/"]');
+  await page.waitForURL(/from=collection/);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/\/en\/blog\/collection\/mle/);
+  await wait(200);
+  ok('en 二次进合集返回仍指 /en/', (await page.getAttribute('a[data-backlink]', 'href')) === '/en/', `href=${await page.getAttribute('a[data-backlink]', 'href')}`);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }
