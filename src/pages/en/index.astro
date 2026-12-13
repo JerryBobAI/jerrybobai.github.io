@@ -158,16 +158,21 @@ const jsonLd = [
 
 <script>
   import { terrain } from '@lucasmarkes/hairline';
+  import { rememberScrollHere, restoreScrollHere } from '../../lib/scroll-restore';
   const el = document.getElementById('hero-figure');
   if (el) terrain(el as HTMLElement, { play: true });
 
+  restoreScrollHere();
+
   // Entering a post or a collection straight from the home page: append ?from=home on
-  // click so the back icon there returns here instead of the blog list
+  // click so the back icon there returns here instead of the blog list; remember this
+  // page's scroll position so coming back lands where you left
   document
     .querySelectorAll<HTMLAnchorElement>('a.item-link[href^="/en/blog/"], a[href^="/en/blog/collection/"]')
     .forEach((a) =>
       a.addEventListener('click', () => {
         a.href = `${new URL(a.href).pathname}?from=home`;
+        rememberScrollHere();
       }),
     );
 </script>
