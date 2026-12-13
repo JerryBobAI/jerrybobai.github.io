@@ -114,7 +114,7 @@ const jsonLd = [
       <p class="mt-3 text-sm text-slate-500">
         Part of collection:
         <a
-          href={`/en/blog/collection/${collection.def.slug}/`}
+          href={`/en/blog/collection/${collection.def.slug}/?from=post/${post.id}`}
           class="underline transition-colors hover:text-amber-800"
         >{collection.def.titleEn ?? collection.def.title}</a>
       </p>
@@ -697,5 +697,6 @@ const jsonLd = [
       back.href = '/en/';
       back.title = 'Back to home';
     }
+    back.setAttribute('aria-label', back.title);
   })();
 </script>
