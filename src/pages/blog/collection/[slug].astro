@@ -81,26 +81,38 @@ const jsonLd = [{
   </ul>
 
   <script is:inline>
-    // 「哪里去哪里回」（2026-12-13）：从首页/文章页进来带 ?from=，返回 icon 指回来源；
-    // 识别后用 replaceState 清掉地址栏参数——滚动记忆的 key 与复制出去的 URL 都保持无参
+    // 「哪里去哪里回」（2026-12-13）：从首页/文章页/博客页进来带 ?from=，返回 icon 指回来源。
+    // 来源存 sessionStorage（按 pathname 分条）：合集→文章→返回合集时链接是无参的，
+    // 靠它续上原入口，否则二次返回会掉回博客列表。replaceState 清地址栏参数，
+    // 滚动记忆 key 与复制出去的 URL 保持无参。
     (() => {
       const back = document.querySelector('a[data-backlink]');
+      if (!back) return;
+      const ORIGIN_KEY = 'blog:coll-origin' + location.pathname;
       const from = new URLSearchParams(location.search).get('from');
-      if (!back || !from) return;
-      const slash = from.indexOf('/');
-      const kind = slash > -1 ? from.slice(0, slash) : from;
-      const param = slash > -1 ? from.slice(slash + 1) : '';
+      if (from) {
+        sessionStorage.setItem(ORIGIN_KEY, from);
+        history.replaceState(null, '', location.pathname);
+      }
+      const origin = from ?? sessionStorage.getItem(ORIGIN_KEY);
+      if (!origin) return;
+      const slash = origin.indexOf('/');
+      const kind = slash > -1 ? origin.slice(0, slash) : origin;
+      const param = slash > -1 ? origin.slice(slash + 1) : '';
       if (kind === 'home') {
         back.href = '/';
         back.title = '返回首页';
       } else if (kind === 'post' && param) {
-        back.href = `/blog/${param}/`;
+        // 带上合集上下文：文章页的返回才不会在「合集→文章→合集」往复里掉回默认
+        const slug = location.pathname.match(/collection\/([^/]+)/)?.[1];
+        back.href = `/blog/${param}/?from=collection/${slug}`;
         back.title = '返回文章';
+      } else if (kind === 'blog') {
+        return; // 博客页进来：默认已是「返回合集」，只存来源不重写
       } else {
         return; // 未知来源不动，保持默认「返回合集」
       }
       back.setAttribute('aria-label', back.title);
-      history.replaceState(null, '', location.pathname);
     })();
   </script>
 

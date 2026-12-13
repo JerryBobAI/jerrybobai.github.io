@@ -83,27 +83,39 @@ const jsonLd = [{
   </ul>
 
   <script is:inline>
-    // Back icon follows the entry point (?from=): home → home page, post → the post
-    // itself. Clean the query from the address bar afterwards so scroll-memory keys
-    // and copy-pasted URLs stay param-free
+    // Back icon follows the entry point (?from=): home / post / blog view. The origin
+    // is persisted in sessionStorage per pathname — the collection→post→back-to-
+    // collection hop arrives param-free, and without this the second back falls to the
+    // default blog list. replaceState strips the query so scroll-memory keys and
+    // copy-pasted URLs stay param-free.
     (() => {
       const back = document.querySelector('a[data-backlink]');
+      if (!back) return;
+      const ORIGIN_KEY = 'blog:coll-origin' + location.pathname;
       const from = new URLSearchParams(location.search).get('from');
-      if (!back || !from) return;
-      const slash = from.indexOf('/');
-      const kind = slash > -1 ? from.slice(0, slash) : from;
-      const param = slash > -1 ? from.slice(slash + 1) : '';
+      if (from) {
+        sessionStorage.setItem(ORIGIN_KEY, from);
+        history.replaceState(null, '', location.pathname);
+      }
+      const origin = from ?? sessionStorage.getItem(ORIGIN_KEY);
+      if (!origin) return;
+      const slash = origin.indexOf('/');
+      const kind = slash > -1 ? origin.slice(0, slash) : origin;
+      const param = slash > -1 ? origin.slice(slash + 1) : '';
       if (kind === 'home') {
         back.href = '/en/';
         back.title = 'Back to home';
       } else if (kind === 'post' && param) {
-        back.href = `/en/blog/${param}/`;
+        // Carry the collection context so the post's back survives the round trip
+        const slug = location.pathname.match(/collection\/([^/]+)/)?.[1];
+        back.href = `/en/blog/${param}/?from=collection/${slug}`;
         back.title = 'Back to post';
+      } else if (kind === 'blog') {
+        return; // Entered from the blog list: default "Back to blog" is already right
       } else {
-        return; // Unknown origin: keep the default "Back to blog"
+        return; // Unknown origin: keep the default
       }
       back.setAttribute('aria-label', back.title);
-      history.replaceState(null, '', location.pathname);
     })();
   </script>
 
