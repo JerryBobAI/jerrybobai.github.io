@@ -102,7 +102,10 @@ const clickRewrittenHref = (page, sel) =>
   }, sel);
 
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage();
+const context = await browser.newContext();
+// 外部资源（GoatCounter 统计脚本等）一律掐断：外网抖动会拖住 load 事件造成假超时（2026-12-13 实锤）
+await context.route(/^(?!http:\/\/127\.0\.0\.1)/, (route) => route.abort());
+const page = await context.newPage();
 try {
   // —— zh：首页 → 文章 → 返回首页（文章卡与合集卡同规；顺带锁文章页地址栏清参）——
   await page.goto(base + '/', { waitUntil: 'networkidle' }); // 全新 context 存储本就是空的
@@ -478,9 +481,11 @@ try {
   await page.goto(base + '/tools/', { waitUntil: 'domcontentloaded' });
   const toolsSwitch = await page.getAttribute('a.lang-switch', 'href');
   ok('zh 无翻译页切换器兜底到 EN 入口', toolsSwitch === '/en', toolsSwitch);
-  // tag 过滤不跨语言（zh 中文 tag 在 EN 匹配不上）：切换器只给干净列表页
+  // tag 过滤不跨语言、视图跟随（2026-12-13 穷举定版）：静态 href 干净；点击时由
+  // BaseLayout 全局接线补 ?view=tags——只跟视图，中文 tag 在 EN 匹配不上不带
   await page.goto(base + '/blog/?view=tags&tag=test', { waitUntil: 'domcontentloaded' });
-  ok('zh tag 过滤态切换器不带过滤参数', (await page.getAttribute('a.lang-switch', 'href')) === '/en/blog/', await page.getAttribute('a.lang-switch', 'href'));
+  const tagFilterSwitch = await clickRewrittenHref(page, 'a.lang-switch');
+  ok('zh tag 过滤态切换器点击只带视图不带过滤', tagFilterSwitch === '/en/blog/?view=tags', tagFilterSwitch);
   // 切换保留来源语义：首页→文章→切 EN→返回应落 EN 首页（2026-12-13 用户裁决，
   // 此前「切换重置来源」的设计是错的——返回掉进对侧博客列表还被视图记忆渲染成合集）
   await page.goto(base + '/blog/paper-plane/?from=home', { waitUntil: 'domcontentloaded' });
@@ -536,7 +541,7 @@ try {
     });
   await page.evaluate(() => sessionStorage.clear());
   await page.goto(base + '/blog/paper-plane/', { waitUntil: 'networkidle' });
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+  await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2));
   await wait(400);
   await domClick(page, 'a.lang-switch');
   await page.waitForURL(/\/en\/blog\/paper-plane\//);
@@ -583,6 +588,142 @@ try {
   await domClick(page, 'a[data-backlink]');
   await page.waitForURL(base + '/');
   ok('合集来源移植对称：返回落回首页', page.url() === base + '/', page.url());
+
+  // —— 穷举补全（2026-12-13）：切语言全站保留——滚动比例全站接线 + 列表视图态跟随 ——
+  // K1 合集页（用户实测缺口）：合集切语言滚动比例近似保留，往返对称
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/builds/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2));
+  await wait(400);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/collection\/builds\//);
+  await wait(1300);
+  const k1En = await ratioOf(page);
+  ok('切语言全站保留：合集切 EN 滚动比例近似保留', Math.abs(k1En - 0.5) < 0.2, `EN ratio=${k1En.toFixed(2)}`);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/blog\/collection\/builds\//);
+  await wait(1300);
+  const k1Zh = await ratioOf(page);
+  ok('切语言全站保留：合集切回 zh 比例近似保留', Math.abs(k1Zh - 0.5) < 0.2, `zh ratio=${k1Zh.toFixed(2)}`);
+
+  // K2 首页 + K3 列表：同一 BaseLayout 全局机制，两类页面各抽一条
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2));
+  await wait(400);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(base + '/en/');
+  await wait(1300);
+  const k2 = await ratioOf(page);
+  ok('切语言全站保留：首页切 EN 滚动比例近似保留', Math.abs(k2 - 0.5) < 0.2, `EN ratio=${k2.toFixed(2)}`);
+
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); }); // VIEW_KEY 残留会把列表恢复成 tags 视图
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2));
+  await wait(400);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/(\?|$)/);
+  await wait(1300);
+  const k3 = await ratioOf(page);
+  ok('切语言全站保留：列表切 EN 滚动比例近似保留', Math.abs(k3 - 0.5) < 0.2, `EN ratio=${k3.toFixed(2)}`);
+
+  // K4 合集视图跟随：切换器点击时补 ?view=collections，EN 落地同视图
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.querySelector('#view-switch [data-view="collections"]').click());
+  await wait(300);
+  const k4Href = await clickRewrittenHref(page, 'a.lang-switch');
+  ok('视图跟随：合集视图切换器点击带 view=collections', k4Href === '/en/blog/?view=collections', k4Href);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/\?view=collections/);
+  await wait(400);
+  const k4EnView = await page.evaluate(() => !document.getElementById('view-collections').classList.contains('hidden'));
+  ok('视图跟随：EN 落地合集视图', k4EnView, `view-collections 不可见`);
+
+  // K5 标签视图跟随（无过滤）：?view=tags 跨语言保持，tag 过滤不跟
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/?view=tags', { waitUntil: 'networkidle' });
+  await wait(500); // hairline 图首次初始化
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/\?view=tags/);
+  await wait(500);
+  const k5EnView = await page.evaluate(() => !document.getElementById('view-tags').classList.contains('hidden'));
+  ok('视图跟随：tags 视图跨语言保持（过滤不跟）', k5EnView, 'view-tags 不可见');
+
+  // K6 散篇文章（不在任何合集）：来源语义、无合集入口、时间线导航传播
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/time-and-presence/?from=home', { waitUntil: 'domcontentloaded' });
+  const k6Back = await backInfo(page);
+  ok('散篇文章返回指首页', k6Back.href === '/' && k6Back.title === '返回首页', `href=${k6Back.href} title=${k6Back.title}`);
+  const k6NoColl = await page.evaluate(() => !document.querySelector('a[href*="/blog/collection/"]'));
+  ok('散篇文章无收录于合集入口', k6NoColl);
+  const k6Nav = await page.getAttribute('nav[aria-label="文章导航"] a', 'href');
+  ok('散篇文章时间线导航带来源传播', Boolean(k6Nav?.includes('?from=home')), k6Nav);
+
+  // K7 EN 列表文章视图完整往返（EN 页面文件独立，防漂移）
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/en/blog/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await wait(300);
+  const k7Y = await scrollY(page);
+  await domClick(page, '#view-posts a[href^="/en/blog/"]:not([href*="view="])');
+  await page.waitForURL(/\/en\/blog\/.+\//);
+  await wait(300);
+  const k7Back = await backInfo(page);
+  ok('EN 列表文章页默认返回列表', k7Back.href === '/en/blog/' && k7Back.title === 'Back to all posts', `href=${k7Back.href} title=${k7Back.title}`);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/en/blog/');
+  await wait(900);
+  ok('EN 列表滚动位置还原', near(await scrollY(page), k7Y), `离开 ${k7Y} → 回来 ${await scrollY(page)}`);
+
+  // K8 合集 post 来源切语言：EN 合集返回指对侧来源文章（此前只测过 from=home）
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/collection/builds/?from=post/paper-plane', { waitUntil: 'domcontentloaded' });
+  const k8Href = await clickRewrittenHref(page, 'a.lang-switch');
+  ok('合集 post 来源切换器带来源', k8Href === '/en/blog/collection/builds/?from=post/paper-plane', k8Href);
+  await domClick(page, 'a.lang-switch');
+  await page.waitForURL(/\/en\/blog\/collection\/builds\/\?from=post/);
+  await wait(300);
+  const k8Back = await backInfo(page);
+  ok('EN 合集返回指 EN 来源文章', k8Back.href === '/en/blog/paper-plane/?from=collection/builds' && k8Back.title === 'Back to post', `href=${k8Back.href} title=${k8Back.title}`);
+
+  // K9 浏览器后退：跨语言后再后退，来源经 sessionStorage 恢复，返回链不断
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(base + '/blog/paper-plane/?from=collection/builds', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.querySelector('a.lang-switch').click());
+  await page.waitForURL(/\/en\/blog\/paper-plane\/\?from=collection/);
+  await wait(300);
+  await page.goBack();
+  await page.waitForURL(base + '/blog/paper-plane/');
+  await wait(400);
+  const k9Back = await backInfo(page);
+  ok('浏览器后退后来源 sessionStorage 恢复', k9Back.href === '/blog/collection/builds/', k9Back.href);
+
+  // K10 真实分页往返：LLM 15 篇第 2 页 → 文章 → 返回，页码/过滤/滚动一起还原
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  const k10Tag = 'LLM'; // 15 篇已发布 → 真实第 2 页（科普只有 1 篇，之前的 140 统计含草稿）
+  await page.goto(base + `/blog/?view=tags&tag=${encodeURIComponent(k10Tag)}&page=2`, { waitUntil: 'networkidle' });
+  await wait(600);
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await wait(300);
+  const k10Y = await scrollY(page);
+  const k10Link = await clickRewrittenHref(page, '#post-list a[href^="/blog/"]');
+  ok('第 2 页文章链接带 from=tags-view/<tag>/2', Boolean(k10Link?.includes(`from=tags-view/${encodeURIComponent(k10Tag)}/2`)), k10Link);
+  await domClick(page, '#post-list a[href^="/blog/"]');
+  await page.waitForURL(/from=tags-view/);
+  await wait(300);
+  const k10Back = await backInfo(page);
+  ok(
+    '第 2 页返回链接带过滤与页码',
+    k10Back.href === `/blog/?view=tags&tag=${k10Tag}&page=2` && k10Back.title === '返回标签',
+    `href=${k10Back.href} title=${k10Back.title}`,
+  );
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(/view=tags/);
+  await wait(1100); // 过滤态还原 + hairline 重初始化 + 滚动三连校正
+  const k10Url = page.url();
+  ok('第 2 页返回后页码还原', k10Url.includes('page=2') && k10Url.includes(encodeURIComponent(k10Tag)), k10Url);
+  ok('第 2 页返回后滚动还原', near(await scrollY(page), k10Y), `离开 ${k10Y} → 回来 ${await scrollY(page)}`);
 } catch (e) {
   results.push({ name: 'UNEXPECTED ERROR', pass: false, detail: e.message });
 }
