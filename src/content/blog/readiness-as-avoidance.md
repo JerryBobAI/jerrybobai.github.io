@@ -2,7 +2,7 @@
 title: 准备，是逃避的体面形式
 pubDate: 2026-12-14T09:01
 tags: [独立开发, 变现, 迭代, 行动力, 出海]
-summary: 手握几十个产品、几十件技能，收到的钱是 0——不是能力问题，是准备病：用准备逃避市场的审判。用自己的账本当第一案例，讲清楚 48 小时最小公开动作、为什么付费墙是最便宜的调研工具，以及为什么「喜欢且擅长」是筛出来的不是想出来的。
+summary: 手握几十个产品、几十件技能，收到的钱是 0——不是能力问题，是准备病：用准备逃避市场的审判。用自己的账本当第一案例，给一个 48 小时内就能做的清单。
 seoDescription: 几十个产品 0 美元的自指账本：准备是逃避审判的体面形式，市场只奖励在场的人，付费墙是最便宜的调研工具，附 48 小时最小公开动作清单。
 origin: 原创
 figure: sieve
@@ -102,14 +102,14 @@ hideHero: true
   <line x1="224" y1="88" x2="246" y2="88" stroke="#a8a29e" stroke-width="1.5"/>
   <polygon points="254,88 246,84 246,92" fill="#a8a29e"/>
   <text x="290" y="60" font-size="12" fill="#44403c" font-weight="bold">有起色的站内部：页面流量</text>
-  <rect x="290" y="72" width="150" height="14" fill="#c26d4f"/>
-  <rect x="290" y="92" width="105" height="14" fill="#c26d4f"/>
-  <rect x="290" y="112" width="34" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="132" width="24" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="152" width="16" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="172" width="10" height="14" fill="#d6d3cd"/>
-  <text x="456" y="92" font-size="13" fill="#7e4630" font-weight="bold">2–3 个页面</text>
-  <text x="456" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% 流量</text>
+  <rect x="290" y="72" width="160" height="14" fill="#c26d4f"/>
+  <rect x="290" y="92" width="112" height="14" fill="#c26d4f"/>
+  <rect x="290" y="112" width="12" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="132" width="9" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="152" width="6" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="172" width="3" height="14" fill="#d6d3cd"/>
+  <text x="462" y="92" font-size="13" fill="#7e4630" font-weight="bold">2–3 个页面</text>
+  <text x="462" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% 流量</text>
   <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">先在牌桌上，再谈打磨</text>
 </svg>
 
@@ -181,7 +181,17 @@ hideHero: true
 
 ## 五、48 小时清单
 
-<div class="takeaway">读完 48 小时内，从下面挑一个做完——只挑一个：①发样板：手上有半成品？今天让它能被陌生人打开，链接发到一个真实有人看的场合。②挂支付：产品能用了？接上支付通道，先标 1 美元测试价，走一遍真实付款。③发私信：想清楚卖给谁了？找出 10 个目标，发出第一条，别群发，一封一封写。三个的共同点：产物是链接，不是计划。做完任何一个，你今天就不再是「在准备的人」。</div>
+<div class="takeaway">
+
+读完 48 小时内，从下面挑一个做完——只挑一个：
+
+1. 发样板：手上有半成品？今天让它能被陌生人打开，链接发到一个真实有人看的场合；
+2. 挂支付：产品能用了？接上支付通道，先标 1 美元测试价，走一遍真实付款；
+3. 发私信：想清楚卖给谁了？找出 10 个目标，发出第一条，别群发，一封一封写。
+
+三个的共同点：产物是链接，不是计划。做完任何一个，你今天就不再是「在准备的人」。
+
+</div>
 
 最后说回开头那个 0 美元账本。这篇发出去的时候，我的 Stripe 后台依然是 0——但它的意思变了：从「从没开始过」变成「正在发生的起点」。收款通道的选择树已经摆在桌上，下一个产品上线当天挂付费墙。这篇文章本身也是清单上的一个动作——你正在读的，就是我的最小公开动作之一。
 
