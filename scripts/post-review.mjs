@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// post-review.mjs — 个人站新文章发布前程序化审查（2026-12-14 固化）
+// 用法: node scripts/post-review.mjs src/content/blog/<slug>.md
+// 程序化层；语义层清单（数字验算含 SVG 图内比例、事实口径、图文分工、但是/所以推进、标注下限）
+// 见记忆 jerrybobai-article-format-system「写完审查管线」
+
+import { readFileSync } from 'node:fs';
+
+const file = process.argv[2];
+if (!file) {
+  console.error('用法: node scripts/post-review.mjs <md文件>');
+  process.exit(2);
+}
+const src = readFileSync(file, 'utf8');
+
+const issues = [];
+const ok = [];
+const fm = src.match(/^---\n([\s\S]*?)\n---/);
+const body = fm ? src.slice(fm[0].length) : src;
+const front = fm ? fm[1] : '';
+
+// 1. summary ≤85 字（两句钩子；关键词归 seoDescription）
+const summary = front.match(/^summary:\s*(.+)$/m)?.[1] ?? '';
+if (summary.length > 85) issues.push(`summary ${summary.length} 字超 85——精简为两句钩子`);
+else ok.push(`summary ${summary.length} 字`);
+
+// 2. seoDescription 存在且 ≤160 字符
+const seo = front.match(/^seoDescription:\s*(.+)$/m)?.[1] ?? '';
+if (!seo) issues.push('缺 seoDescription');
+else if (seo.length > 160) issues.push(`seoDescription ${seo.length} 字符超 160`);
+else ok.push(`seoDescription ${seo.length} 字符`);
+
+// 3. 行内标注：全篇 6-12，单段 ≤2
+const marks = (body.match(/<mark>/g) ?? []).length;
+const hl = (body.match(/<span class="hl-data">/g) ?? []).length;
+const sk = (body.match(/<span class="u-sketch">/g) ?? []).length;
+const total = marks + hl + sk;
+if (total < 6 || total > 12) issues.push(`行内标注 ${total} 处越界（基准 6-12；0 处=规范未遵循事故重演）`);
+else ok.push(`行内标注 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}）`);
+for (const para of body.split(/\n\n/)) {
+  const n = (para.match(/<mark>|<span class="hl-data">|<span class="u-sketch">/g) ?? []).length;
+  if (n > 2) issues.push(`单段标注 ${n} 处超 2：${para.slice(0, 40).replace(/\n/g, ' ')}…`);
+}
+
+// 4. CJK 加粗闭合炸点：闭合 **（配对奇数位）前是 CJK 标点且后是汉字
+const cjkPunct = '。，：；？！、）》」』';
+const stars = [];
+body.split('\n\n').forEach(para => {
+  if (para.includes('`')) return; // 含行内 code 的段粗略跳过
+  for (const m of para.matchAll(/\*\*/g)) stars.push(m);
+});
+stars.forEach((m, i) => {
+  if (i % 2 === 1) { // 配对偶数位 = 闭合符
+    const prev = m.input[m.index - 1] ?? '';
+    const next = m.input[m.index + 2] ?? '';
+    if (cjkPunct.includes(prev) && /[一-鿿]/.test(next)) {
+      issues.push(`加粗闭合炸点：…${m.input.slice(Math.max(0, m.index - 12), m.index + 10)}…（加粗句调段尾或闭合后接标点）`);
+    }
+  }
+});
+
+// 5. 中文后半角标点（豁免 YAML flow 数组行）
+body.split('\n').forEach((line, i) => {
+  if (/^\s*\w+:\s*\[/.test(line)) return;
+  const m = line.match(/[一-鿿][,;:](?!\d)/);
+  if (m) issues.push(`L${i + 1} 中文后半角标点「${m[0]}」`);
+});
+
+// 6. ATX 标题前空行
+const allLines = body.split('\n');
+allLines.forEach((line, i) => {
+  if (line.startsWith('##') && i > 0) {
+    const prev = allLines[i - 1];
+    if (prev.trim() && !prev.startsWith('#') && !prev.startsWith('<')) issues.push(`L${i + 1} 标题「${line.slice(0, 20)}」前缺空行`);
+  }
+});
+
+// 7. takeaway 卡内无 **（渲染字面星号）
+for (const m of body.matchAll(/<div class="takeaway">([\s\S]*?)<\/div>/g)) {
+  if (m[1].includes('**')) issues.push('takeaway 卡内含 **——会渲染成字面星号，卡内纯文本');
+}
+
+// 8. ref-list 禁单行 <ul>（markdown 不解析）
+for (const m of body.matchAll(/<div class="ref-list">([\s\S]*?)<\/div>/g)) {
+  if (/<ul>/.test(m[1])) issues.push('ref-list 用了 <ul>——内部 markdown 不解析，改 div+空行+- 列表');
+}
+
+// 9. SVG：外框 rect 内缩半线宽 + line 连线（≥20px，排除刻度短线）应配 polygon 箭头
+for (const m of body.matchAll(/<svg[\s\S]*?<\/svg>/g)) {
+  const svg = m[0];
+  if (/<rect[^>]*x="0(\.0+)?"/.test(svg) && /<rect[^>]*x="0(\.0+)?"[^>]*stroke=/.test(svg))
+    issues.push('SVG 外框 rect 未内缩半线宽（x 应为 0.5，否则圆角弧被裁毛糙）');
+  const longLines = [...svg.matchAll(/<line [^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)]
+    .filter(a => Math.hypot(a[3] - a[1], a[4] - a[2]) >= 20).length;
+  const polys = (svg.match(/<polygon/g) ?? []).length;
+  if (longLines > 0 && polys === 0) issues.push(`SVG 有 ${longLines} 条连线但无 polygon 箭头（marker 兼容差，用 polygon）`);
+}
+
+console.log('\n== post-review ==');
+ok.forEach(o => console.log(`  ✓ ${o}`));
+if (issues.length) {
+  issues.forEach(e => console.log(`  ✗ ${e}`));
+  console.log(`\n${issues.length} 项待修`);
+  process.exit(1);
+}
+console.log('  程序化审查全部通过（语义层清单另行人工过：数字验算/事实口径/图文分工/推进/标注下限）');
