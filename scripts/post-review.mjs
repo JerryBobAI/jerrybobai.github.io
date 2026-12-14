@@ -19,10 +19,12 @@ const fm = src.match(/^---\n([\s\S]*?)\n---/);
 const body = fm ? src.slice(fm[0].length) : src;
 const front = fm ? fm[1] : '';
 
-// 1. summary ≤85 字（两句钩子；关键词归 seoDescription）
+// 1. summary 长度：中文 ≤85 字（两句钩子）；en 文惯例长（英文姊妹篇 ~350 字符），≤360
+const isEn = /blog-en\//.test(file);
 const summary = front.match(/^summary:\s*(.+)$/m)?.[1] ?? '';
-if (summary.length > 85) issues.push(`summary ${summary.length} 字超 85——精简为两句钩子`);
-else ok.push(`summary ${summary.length} 字`);
+const sumCap = isEn ? 360 : 85;
+if (summary.length > sumCap) issues.push(`summary ${summary.length} 超上限 ${sumCap}——精简为两句钩子`);
+else ok.push(`summary ${summary.length}${isEn ? ' 字符（en）' : ' 字'}`);
 
 // 2. seoDescription 存在且 ≤160 字符
 const seo = front.match(/^seoDescription:\s*(.+)$/m)?.[1] ?? '';
