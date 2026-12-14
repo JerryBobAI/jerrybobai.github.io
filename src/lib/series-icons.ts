@@ -8,6 +8,7 @@ export const SERIES_ICONS: Record<string, string> = {
   builds: 'hammer',
   kids: 'key-round',
   'ai-era': 'signpost',
+  'one-person-business': 'store',
   thinking: 'brain',
   teardown: 'telescope',
 };
