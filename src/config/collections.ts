@@ -23,10 +23,10 @@ export const COLLECTIONS: readonly CollectionDef[] = [
   {
     slug: 'mle',
     title: '上手 MLE：从零到生产',
-    summary: '九篇连载：从 30M 小模型起步，微调、检索、评测、上线，最后把挂着的账一笔笔结掉。',
+    summary: '从 30M 小模型起步，微调、检索、评测、上线，最后把挂着的账一笔笔结掉。',
     titleEn: 'Hands-On MLE: Zero to Production',
     summaryEn:
-      'Nine installments: from a 30M toy model to a support bot that actually ships — fine-tuning, retrieval, evals, launch, and the honest postmortems.',
+      'From a 30M toy model to a support bot that actually ships — fine-tuning, retrieval, evals, launch, and the honest postmortems.',
     // EN 侧靠 ids 收（EN tags 是英文，中文 tag 匹配不上）；order asc 按 id 升序即系列编号序
     ids: [
       'hands-on-mle-01',
@@ -44,10 +44,10 @@ export const COLLECTIONS: readonly CollectionDef[] = [
   {
     slug: 'ai-road',
     title: 'AI 工程师的炼丹之路',
-    summary: '连载：从一次裸调用到常驻 Personal Agent——理论地图与施工图二合一，每篇的代码就在文章里跑。',
+    summary: '从一次裸调用到常驻 Personal Agent——理论地图与施工图二合一，每篇的代码就在文章里跑。',
     titleEn: 'The Alchemy Road',
     summaryEn:
-      'A serialized build log: from one bare LLM call to a resident Personal Agent — theory map and blueprint in one, every snippet runs inside the post.',
+      'From one bare LLM call to a resident Personal Agent — theory map and blueprint in one, every snippet runs inside the post.',
     ids: [
       'ai-road-00',
       'ai-road-01',
@@ -69,7 +69,7 @@ export const COLLECTIONS: readonly CollectionDef[] = [
   {
     slug: 'builds',
     title: '造物记：自己动手造东西',
-    summary: '七件造物，从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
+    summary: '从游戏、钢琴到给娃的拼音诗词桌——每一件都写清来历、卡点和解法。',
     titleEn: 'Build Log: Things I Made Myself',
     summaryEn:
       'From games and a toy piano to a pinyin poetry desk for the kids — every build with its origin, sticking points, and fixes.',
