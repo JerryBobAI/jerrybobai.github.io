@@ -1,5 +1,5 @@
 ---
-title: "Preparation Is a Respectable Form of Avoidance"
+title: "Preparation Is Respectable Avoidance"
 pubDate: 2026-12-14T09:01:00
 tags: [indie hacking, monetization, iteration, bias for action, going global]
 summary: "Dozens of products shipped to no one, skills stacked high, and $0 in revenue — not a capability problem but preparation disease: using preparation to dodge the market's judgment. My own ledger as case #1, with a checklist you can finish in 48 hours."
