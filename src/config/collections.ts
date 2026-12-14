@@ -124,7 +124,8 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     summary: '不搭团队，一个人的生意怎么从想法走到收入？先上场，用真金白银的反馈迭代。',
     summaryEn:
       'How does a one-person business get from idea to income without a team? Show up first, and let real revenue do the iterating.',
-    ids: ['readiness-as-avoidance', 'tool-business-evidence', 'repeat-or-iterate'],
+    order: 'manual',
+    ids: ['readiness-as-avoidance', 'tool-business-evidence', 'understand-before-copy', 'repeat-or-iterate'],
   },
   {
     slug: 'thinking',
