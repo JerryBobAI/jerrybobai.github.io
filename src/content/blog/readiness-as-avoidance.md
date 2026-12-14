@@ -85,6 +85,34 @@ hideHero: true
 
 做出海 SEO 的哥飞有个更狠的概率口径：10 个站只有 2-3 个有起色，有起色的站里又是 2-3 个页面撑起 90% 的流量——<span class="u-sketch">上站是概率事件，shipping fast、shipping more 不是鸡汤，是铁律</span>。他的社群里见过太多人单站精雕三个月，不如别人粗上一个季度。他说得直白：现在的解决方案不完美并不重要，重要的是先在牌桌上。
 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
+  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
+  <rect x="40" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="76" y="52" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
+  <rect x="112" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="148" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="184" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="40" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="76" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="112" y="90" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
+  <rect x="148" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <rect x="184" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="126" y="148" font-size="12" fill="#44403c" text-anchor="middle">10 个站</text>
+  <text x="126" y="168" font-size="11" fill="#c26d4f" text-anchor="middle">2–3 个有起色</text>
+  <line x1="224" y1="88" x2="246" y2="88" stroke="#a8a29e" stroke-width="1.5"/>
+  <polygon points="254,88 246,84 246,92" fill="#a8a29e"/>
+  <text x="290" y="60" font-size="12" fill="#44403c" font-weight="bold">有起色的站内部：页面流量</text>
+  <rect x="290" y="72" width="150" height="14" fill="#c26d4f"/>
+  <rect x="290" y="92" width="105" height="14" fill="#c26d4f"/>
+  <rect x="290" y="112" width="34" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="132" width="24" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="152" width="16" height="14" fill="#d6d3cd"/>
+  <rect x="290" y="172" width="10" height="14" fill="#d6d3cd"/>
+  <text x="456" y="92" font-size="13" fill="#7e4630" font-weight="bold">2–3 个页面</text>
+  <text x="456" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% 流量</text>
+  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">先在牌桌上，再谈打磨</text>
+</svg>
+
 <span class="u-sketch">你想要的东西——反馈、收入、被需要的感觉——只在市场里，不在准备里。</span>准备室里没有观众，练习永远没有掌声。这句话的反面也成立：市场给不给你掌声不由你控制，但给不给你**信号**，只取决于你在不在场。
 
 ## 三、行动不是一次豪赌，是带反馈的循环
@@ -108,6 +136,46 @@ hideHero: true
 但方向这个东西有个悖论：你没法在动手前知道自己喜欢且擅长什么——喜欢需要真实体验过，擅长需要和世界交过手。在准备室里回答「我喜欢什么」，你回答的其实是「我幻想着我喜欢什么」。**这两样都得在市场里才能测出来。**
 
 所以顺序应该倒过来：不是「想清楚 → 行动 → 找到最优解」，而是「<span class="u-sketch">行动 → 收集数据 → 收敛方向 → 持续复利</span>」。高频迭代的真正用途是**当筛子**：每发一个东西，你就多一个数据点——哪个做得不烦、哪个有人愿意付钱、哪个写着写着忘了时间。三五个数据点看不出什么，二三十个之后，「喜欢且擅长」的交集会自己浮出来。
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
+  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
+  <g fill="#a8a29e">
+    <circle cx="60" cy="68" r="4"/><circle cx="78" cy="68" r="4"/><circle cx="96" cy="68" r="4"/><circle cx="114" cy="68" r="4"/><circle cx="132" cy="68" r="4"/><circle cx="150" cy="68" r="4"/>
+    <circle cx="60" cy="86" r="4"/><circle cx="78" cy="86" r="4"/><circle cx="96" cy="86" r="4"/><circle cx="114" cy="86" r="4"/><circle cx="132" cy="86" r="4"/><circle cx="150" cy="86" r="4"/>
+    <circle cx="60" cy="104" r="4"/><circle cx="78" cy="104" r="4"/><circle cx="96" cy="104" r="4"/><circle cx="114" cy="104" r="4"/><circle cx="132" cy="104" r="4"/><circle cx="150" cy="104" r="4"/>
+    <circle cx="60" cy="122" r="4"/><circle cx="78" cy="122" r="4"/><circle cx="96" cy="122" r="4"/><circle cx="114" cy="122" r="4"/><circle cx="132" cy="122" r="4"/><circle cx="150" cy="122" r="4"/>
+    <circle cx="60" cy="140" r="4"/><circle cx="78" cy="140" r="4"/><circle cx="96" cy="140" r="4"/><circle cx="114" cy="140" r="4"/><circle cx="132" cy="140" r="4"/><circle cx="150" cy="140" r="4"/>
+  </g>
+  <text x="105" y="48" font-size="12" fill="#44403c" text-anchor="middle">30 次尝试</text>
+  <text x="105" y="170" font-size="10" fill="#78716c" text-anchor="middle">每次发布 = 一个数据点</text>
+  <line x1="158" y1="105" x2="186" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
+  <polygon points="194,105 186,101 186,109" fill="#a8a29e"/>
+  <rect x="200" y="60" width="80" height="90" rx="8" fill="#ffffff" stroke="#c26d4f" stroke-width="1.5"/>
+  <line x1="200" y1="82" x2="280" y2="82" stroke="#ecdcd0" stroke-width="1"/>
+  <line x1="200" y1="104" x2="280" y2="104" stroke="#ecdcd0" stroke-width="1"/>
+  <line x1="200" y1="126" x2="280" y2="126" stroke="#ecdcd0" stroke-width="1"/>
+  <line x1="226" y1="60" x2="226" y2="150" stroke="#ecdcd0" stroke-width="1"/>
+  <line x1="253" y1="60" x2="253" y2="150" stroke="#ecdcd0" stroke-width="1"/>
+  <text x="240" y="170" font-size="11" fill="#c26d4f" text-anchor="middle">迭代当筛子</text>
+  <line x1="286" y1="105" x2="306" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
+  <polygon points="314,105 306,101 306,109" fill="#a8a29e"/>
+  <rect x="320" y="58" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="395" y="78" font-size="12" fill="#44403c" text-anchor="middle">做得不烦</text>
+  <rect x="320" y="95" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="395" y="115" font-size="12" fill="#44403c" text-anchor="middle">有人愿意付钱</text>
+  <rect x="320" y="132" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
+  <text x="395" y="152" font-size="12" fill="#44403c" text-anchor="middle">写着忘了时间</text>
+  <line x1="470" y1="73" x2="486" y2="73" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="470" y1="110" x2="486" y2="110" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="470" y1="147" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="486" y1="73" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
+  <line x1="486" y1="110" x2="500" y2="110" stroke="#c26d4f" stroke-width="1.5"/>
+  <polygon points="508,110 500,106 500,114" fill="#c26d4f"/>
+  <rect x="512" y="86" width="140" height="48" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1.5"/>
+  <text x="582" y="107" font-size="13" fill="#7e4630" font-weight="bold" text-anchor="middle">喜欢且擅长</text>
+  <text x="582" y="124" font-size="10" fill="#78716c" text-anchor="middle">迭代出的副产品</text>
+  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">交集不用想，数据点攒够自己浮出来</text>
+</svg>
 
 哥飞那套出海方法论里有个概念特别适合放在这：别把宝押在单个站的成败上，每站沉淀**上站模板、支付、登录**这些<mark>流程资产</mark>——单站会死，流程资产跟着你走。迭代也一样：单次尝试可以失败，但每次尝试留下的模板、判据、渠道认知，是下一轮的初始速度。复利不在某一个产品上，在你迭代的速度上。
 
