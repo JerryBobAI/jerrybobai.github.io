@@ -33,3 +33,13 @@ export function postsFor<T extends PostLike>(def: CollectionDef, all: readonly T
 export function collectionCover<T extends PostLike>(def: CollectionDef, posts: readonly T[]): string | undefined {
   return def.cover ?? posts[0]?.data.cover;
 }
+
+/**
+ * 合集列表排序：按组内最新文章的发布时间倒序——最近活跃的合集浮上来，新增合集零维护。
+ * 取 max(pubDate) 而非第一篇：编号系列（order: 'asc'）的第一篇不是最新篇。
+ * memberPosts 由调用方给（博客首页是 c.posts，站首页是 c.members），键名不统一不进签名。
+ */
+export function sortCollections<C, P extends PostLike>(cols: readonly C[], memberPosts: (c: C) => readonly P[]): C[] {
+  const latest = (c: C) => Math.max(...memberPosts(c).map((p) => p.data.pubDate.valueOf()));
+  return [...cols].sort((a, b) => latest(b) - latest(a));
+}

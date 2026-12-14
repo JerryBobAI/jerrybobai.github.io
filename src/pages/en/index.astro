@@ -5,14 +5,15 @@ import CardIcon from '../../components/CardIcon.astro';
 import { SITE } from '../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../lib/content';
 import { COLLECTIONS } from '../../config/collections';
-import { postsFor } from '../../lib/collections';
+import { postsFor, sortCollections } from '../../lib/collections';
 import { SERIES_ICONS, SERIES_ICON_CLASS } from '../../lib/series-icons';
 
 const allEnPosts = await getCollection('blogEn', notDraft);
 const posts = [...allEnPosts].sort(byDateDesc).slice(0, 3);
 // EN 侧系列入口：与中文首页同规——成组文章按系列给一条「从哪读起」的路径（三篇起算）
-const series = COLLECTIONS.map((def) => ({ def, members: postsFor(def, allEnPosts) })).filter(
-  ({ members }) => members.length >= 3,
+const series = sortCollections(
+  COLLECTIONS.map((def) => ({ def, members: postsFor(def, allEnPosts) })).filter(({ members }) => members.length >= 3),
+  (c) => c.members,
 );
 
 const title = "Jerry's One-Person Company — one person, a team of AI";
