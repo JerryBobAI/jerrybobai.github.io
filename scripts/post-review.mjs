@@ -32,7 +32,7 @@ if (!seo) issues.push('缺 seoDescription');
 else if (seo.length > 160) issues.push(`seoDescription ${seo.length} 字符超 160`);
 else ok.push(`seoDescription ${seo.length} 字符`);
 
-// 3. 行内标注：密度制（2026-12-14 修订）——每 8-18 行正文 1 处，绝对数不设上限；单段 ≤2；0 处仍报警
+// 3. 行内标注：密度制（2026-12-14 修订）——每 8-18 行正文 1 处（en 文等比 5-12：同语义英文物理行数约为中文 2/3），绝对数不设上限；单段 ≤2；0 处仍报警
 const nested = (body.match(/<span class="u-sketch">[\s\S]*?<\/span>/g) ?? [])
   .reduce((n, seg) => n + (seg.match(/<mark>/g) ?? []).length, 0);
 const marks = (body.match(/<mark>/g) ?? []).length - nested; // 划线句内嵌套 mark 不重复计
@@ -41,8 +41,10 @@ const sk = (body.match(/<span class="u-sketch">/g) ?? []).length;
 const total = marks + hl + sk;
 const nonempty = body.split('\n').filter(l => l.trim() && !l.startsWith('<svg') && !l.startsWith('</svg')).length;
 const density = nonempty / Math.max(total, 1);
+const dMin = isEn ? 5 : 8;
+const dMax = isEn ? 12 : 18;
 if (total === 0) issues.push('行内标注 0 处——规范未遵循事故重演');
-else if (density < 8 || density > 18) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 行 1 处（带宽 8-18；短文按比例少标，绝对数不设限）`);
+else if (density < dMin || density > dMax) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 行 1 处（带宽 ${dMin}-${dMax}${isEn ? '，en 等比' : ''}；短文按比例少标，绝对数不设限）`);
 else ok.push(`标注位 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}${nested ? `，嵌套 ${nested} 不重复计` : ''}），密度每 ${density.toFixed(1)} 行 1 处`);
 for (const para of body.split(/\n\n/)) {
   const n = (para.match(/<mark>|<span class="hl-data">|<span class="u-sketch">/g) ?? []).length;
