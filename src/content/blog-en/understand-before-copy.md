@@ -1,5 +1,5 @@
 ---
-title: "Benchmarking for a One-Person Business: Understand First, Then Move — Replication Is the Easiest Step"
+title: "Understand First, Then Copy"
 pubDate: 2026-12-14T09:02:00
 tags: [one-person business, benchmarking, methodology, business, AI]
 summary: "A 450K-view video says the whole secret of making money is one word: copy. I put the creator's five battle-tested lessons through an engineering frame — four transfer, one needs rework — and the most valuable step is the one the word hides: understanding, which is attribution analysis, an engineer's native instinct."
