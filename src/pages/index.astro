@@ -6,14 +6,15 @@ import { SITE } from '../config/site';
 import { notDraft, byDateDesc, formatDate } from '../lib/content';
 import { tools } from '../data/tools';
 import { COLLECTIONS } from '../config/collections';
-import { postsFor } from '../lib/collections';
+import { postsFor, sortCollections } from '../lib/collections';
 import { SERIES_ICONS, SERIES_ICON_CLASS as iconColor } from '../lib/series-icons';
 
 const allPosts = (await getCollection('blog', notDraft)).sort(byDateDesc);
 const posts = allPosts.slice(0, 3);
 // 系列入口：首页只放最新三篇会缺「从哪读起」，成组文章按系列顺序给一条路径（三篇起算）
-const series = COLLECTIONS.map((def) => ({ def, members: postsFor(def, allPosts) })).filter(
-  ({ members }) => members.length >= 3,
+const series = sortCollections(
+  COLLECTIONS.map((def) => ({ def, members: postsFor(def, allPosts) })).filter(({ members }) => members.length >= 3),
+  (c) => c.members,
 );
 const projects = (await getCollection('projects', notDraft)).sort(byDateDesc).slice(0, 3);
 const sortedTools = [...tools].sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).slice(0, 3);

@@ -6,12 +6,13 @@ import ViewSwitch from '../../components/ViewSwitch.astro';
 import { SITE } from '../../config/site';
 import { notDraft, byDateDesc, formatDate } from '../../lib/content';
 import { COLLECTIONS } from '../../config/collections';
-import { postsFor, collectionCover } from '../../lib/collections';
+import { postsFor, collectionCover, sortCollections } from '../../lib/collections';
 
 const posts = (await getCollection('blog', notDraft)).sort(byDateDesc);
 // 合集：按配置收成员，空合集不上架
-const collections = COLLECTIONS.map((def) => ({ def, posts: postsFor(def, posts) })).filter(
-  (c) => c.posts.length > 0,
+const collections = sortCollections(
+  COLLECTIONS.map((def) => ({ def, posts: postsFor(def, posts) })).filter((c) => c.posts.length > 0),
+  (c) => c.posts,
 );
 const tagCount = new Map<string, number>();
 for (const post of posts) {
