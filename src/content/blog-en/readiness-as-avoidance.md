@@ -6,7 +6,7 @@ summary: "Dozens of products shipped to no one, skills stacked high, and $0 in r
 seoDescription: "A $0 ledger from dozens of products: preparation dodges the market's judgment; a paywall is the cheapest research tool; a 48-hour checklist included."
 origin: 原创
 figure: sieve
-hideHero: true
+cover: /covers/blog-readiness-as-avoidance.jpg
 translatedFrom: /blog/readiness-as-avoidance/
 ---
 

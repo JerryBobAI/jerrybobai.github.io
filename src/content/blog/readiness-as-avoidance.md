@@ -6,7 +6,7 @@ summary: 手握几十个产品、几十件技能，收到的钱是 0——不是
 seoDescription: 几十个产品 0 美元的自指账本：准备是逃避审判的体面形式，市场只奖励在场的人，付费墙是最便宜的调研工具，附 48 小时最小公开动作清单。
 origin: 原创
 figure: sieve
-hideHero: true
+cover: /covers/blog-readiness-as-avoidance.jpg
 ---
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="PingFang SC, sans-serif">
