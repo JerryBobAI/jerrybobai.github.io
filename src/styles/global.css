@@ -81,6 +81,13 @@ a {
   padding-bottom: 0.18em;
 }
 
+/* 嵌套：划线句内标黄——波浪线画进 mark 背景上层防被黄底盖断，padding-bottom 对齐父线（2026-12-14 抄认知篇 2 处） */
+.prose .u-sketch mark {
+  padding-bottom: 0.18em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E") repeat-x 0 100% / auto 0.32em,
+              linear-gradient(color-mix(in srgb, #f8dc4c 55%, transparent), color-mix(in srgb, #f8dc4c 55%, transparent)) 0 0 / 100% 100% no-repeat;
+}
+
 /* 对话块：去中文伪斜体与伪引号，纸底卡片+铅笔框，说话人更醒目（文章里 > 引用块即对话） */
 .prose blockquote {
   font-style: normal;
