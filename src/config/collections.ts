@@ -115,7 +115,16 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     summary: '智能变便宜之后，个人还剩什么筹码？判断系统、能动性，以及新的分工方式。',
     summaryEn:
       'When intelligence gets cheap, what leverage does an individual still hold? Judgment, agency, and the new division of labor.',
-    ids: ['ai-survival', 'personal-os', 'repeat-or-iterate', 'readiness-as-avoidance', 'prompts-to-agents', 'tool-business-evidence'],
+    ids: ['ai-survival', 'personal-os', 'prompts-to-agents'],
+  },
+  {
+    slug: 'one-person-business',
+    title: '一人公司生意经',
+    titleEn: 'One-Person Business',
+    summary: '不搭团队，一个人的生意怎么从想法走到收入？先上场，用真金白银的反馈迭代。',
+    summaryEn:
+      'How does a one-person business get from idea to income without a team? Show up first, and let real revenue do the iterating.',
+    ids: ['readiness-as-avoidance', 'tool-business-evidence', 'repeat-or-iterate'],
   },
   {
     slug: 'thinking',
