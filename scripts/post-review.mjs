@@ -32,13 +32,18 @@ if (!seo) issues.push('缺 seoDescription');
 else if (seo.length > 160) issues.push(`seoDescription ${seo.length} 字符超 160`);
 else ok.push(`seoDescription ${seo.length} 字符`);
 
-// 3. 行内标注：全篇 6-12，单段 ≤2
-const marks = (body.match(/<mark>/g) ?? []).length;
+// 3. 行内标注：密度制（2026-12-14 修订）——每 8-18 行正文 1 处，绝对数不设上限；单段 ≤2；0 处仍报警
+const nested = (body.match(/<span class="u-sketch">[\s\S]*?<\/span>/g) ?? [])
+  .reduce((n, seg) => n + (seg.match(/<mark>/g) ?? []).length, 0);
+const marks = (body.match(/<mark>/g) ?? []).length - nested; // 划线句内嵌套 mark 不重复计
 const hl = (body.match(/<span class="hl-data">/g) ?? []).length;
 const sk = (body.match(/<span class="u-sketch">/g) ?? []).length;
 const total = marks + hl + sk;
-if (total < 6 || total > 12) issues.push(`行内标注 ${total} 处越界（基准 6-12；0 处=规范未遵循事故重演）`);
-else ok.push(`行内标注 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}）`);
+const nonempty = body.split('\n').filter(l => l.trim() && !l.startsWith('<svg') && !l.startsWith('</svg')).length;
+const density = nonempty / Math.max(total, 1);
+if (total === 0) issues.push('行内标注 0 处——规范未遵循事故重演');
+else if (density < 8 || density > 18) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 行 1 处（带宽 8-18；短文按比例少标，绝对数不设限）`);
+else ok.push(`标注位 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}${nested ? `，嵌套 ${nested} 不重复计` : ''}），密度每 ${density.toFixed(1)} 行 1 处`);
 for (const para of body.split(/\n\n/)) {
   const n = (para.match(/<mark>|<span class="hl-data">|<span class="u-sketch">/g) ?? []).length;
   if (n > 2) issues.push(`单段标注 ${n} 处超 2：${para.slice(0, 40).replace(/\n/g, ' ')}…`);
@@ -93,9 +98,10 @@ for (const m of body.matchAll(/<svg[\s\S]*?<\/svg>/g)) {
   if (/<rect[^>]*x="0(\.0+)?"/.test(svg) && /<rect[^>]*x="0(\.0+)?"[^>]*stroke=/.test(svg))
     issues.push('SVG 外框 rect 未内缩半线宽（x 应为 0.5，否则圆角弧被裁毛糙）');
   const longLines = [...svg.matchAll(/<line [^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)]
-    .filter(a => Math.hypot(a[3] - a[1], a[4] - a[2]) >= 20).length;
+    .filter(a => Math.hypot(a[3] - a[1], a[4] - a[2]) >= 20)
+    .filter(a => !(Math.abs(a[3] - a[1]) < 0.01 || Math.abs(a[4] - a[2]) < 0.01)).length; // 纯水平/垂直线=轴/分隔线，豁免
   const polys = (svg.match(/<polygon/g) ?? []).length;
-  if (longLines > 0 && polys === 0) issues.push(`SVG 有 ${longLines} 条连线但无 polygon 箭头（marker 兼容差，用 polygon）`);
+  if (longLines > 0 && polys === 0) issues.push(`SVG 有 ${longLines} 条斜连线但无 polygon 箭头（marker 兼容差，用 polygon）`);
 }
 
 console.log('\n== post-review ==');
