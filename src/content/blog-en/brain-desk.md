@@ -80,7 +80,7 @@ All of your thinking happens on the Desk. And the Desk has exactly <span class="
 
 Something new shows up? Something old gets shoved off. That's the real reason three little rings jammed you: three ring positions, three rules, a plan several moves deep — way past four slots.
 
-But don't lose hope, because the Desk has a superpower: **the fuller your Vault, the emptier your Desk stays.**
+But don't lose hope, because the Desk has a superpower: **<span class="u-sketch">the fuller your Vault, the emptier your Desk stays.</span>**
 
 Take 60 ÷ 3. If a division pouch exists in your Vault, "20" lands on the Desk in one slot and it's done. If no pouch exists, you have to break 60 into repeated addition and grind it out — three slots instantly swallowed by halfway numbers, and the Desk turns to chaos.
 
@@ -164,7 +164,7 @@ One hidden move left.
 
 Say you've diagnosed Jam #2 — the Empty Shelf. Division keeps tripping you up, say 60 ÷ 3. Don't stay in the big problem grinding against it. Every step of a big problem occupies Desk slots, and grinding there just makes a bigger pile.
 
-The smart play is: **step out of the big problem, run mini-levels.**
+The smart play is: **<mark>step out of the big problem, run mini-levels.</mark>**
 
 Stuck on division? Do a row of nothing-but division mini-problems (60÷3, 80÷4, 90÷3...), five in a row. No word problems, no story — just that one move, five reps. Once it flows, the pouch gets packed and shelved — maybe even upgrades to autopilot — and when you return to the big problem, that slot is suddenly free and the whole thing feels lighter.
 
