@@ -15,7 +15,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 番外补这个缺口。还是按三站顺序走（概念 → 流程 → 判断），但这次每个术语给足四样东西：**白话一句话、它在三篇里的登场故事、一个好记的类比、一个常见误解**。当回顾地图用，也可以当速查手册用。
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="三站路线图：30M 概念层、0.6B 流程层、4B 判断层">
+<svg style="min-width:720px" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="三站路线图：30M 概念层、0.6B 流程层、4B 判断层">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="gm1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -82,7 +82,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="阶段与手段正交：纵轴 SFT 与对齐，横轴全参数与 LoRA，四格填我们的四个实验">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="阶段与手段正交：纵轴 SFT 与对齐，横轴全参数与 LoRA，四格填我们的四个实验">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 轴标签 -->
   <text x="90" y="40" font-size="13" font-weight="600" fill="#44403c">阶段（练什么）</text>
@@ -127,7 +127,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="LoRA 旁路结构：问题进来后兵分两路，主路经过冻结的原权重，旁路经过 LoRA A、窄通道 rank、LoRA B，两路相加得到答案">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="LoRA 旁路结构：问题进来后兵分两路，主路经过冻结的原权重，旁路经过 LoRA A、窄通道 rank、LoRA B，两路相加得到答案">
   <defs>
     <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm7a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -196,7 +196,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="margin 天平：训练前横梁轻微偏向好答案（+150），DPO 训练后倾斜明显加大（+310），对数刻度翻倍等于坚决一倍">
+<svg style="min-width:720px" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="margin 天平：训练前横梁轻微偏向好答案（+150），DPO 训练后倾斜明显加大（+310），对数刻度翻倍等于坚决一倍">
   <defs>
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
@@ -283,7 +283,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="编排器：规则路由器按问题类型，把请求路由到政策、安抚、护栏三张 LoRA 便签，按需挂载">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="编排器：规则路由器按问题类型，把请求路由到政策、安抚、护栏三张 LoRA 便签，按需挂载">
   <defs>
     <marker id="gm4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
@@ -348,7 +348,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="同一道题的两条路：闭卷 flat 走权重记忆直接作答，开卷 RAG 走检索器、知识库、塞进提示词照着答">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="同一道题的两条路：闭卷 flat 走权重记忆直接作答，开卷 RAG 走检索器、知识库、塞进提示词照着答">
   <defs>
     <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm3a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -401,7 +401,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="命中率与 RAG 得分联动：BM25 top2 30%、BM25 top4 47%、向量 top4 73%、hybrid top4 83%，RAG 得分 0.63 到 1.27 同步爬升">
+<svg style="min-width:720px" viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="命中率与 RAG 得分联动：BM25 top2 30%、BM25 top4 47%、向量 top4 73%、hybrid top4 83%，RAG 得分 0.63 到 1.27 同步爬升">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">命中率</text>
   <text x="640" y="28" font-size="12" font-weight="600" fill="#44403c" text-anchor="end">RAG 得分</text>
@@ -461,7 +461,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="embedding 翻译官：问题被 bge 翻译成一串坐标，落进语义空间；意思近的文档坐标也近，检索就是找近邻">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="embedding 翻译官：问题被 bge 翻译成一串坐标，落进语义空间；意思近的文档坐标也近，检索就是找近邻">
   <defs>
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
     <marker id="gm5b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -522,7 +522,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="RRF 数字例：BM25 榜与向量榜各取前三，每篇按 1/(60+名次) 得分相加重排，两个第二名的文章 C 合计 0.0323 拿融合第一">
+<svg style="min-width:720px" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="RRF 数字例：BM25 榜与向量榜各取前三，每篇按 1/(60+名次) 得分相加重排，两个第二名的文章 C 合计 0.0323 拿融合第一">
   <defs>
     <marker id="gm6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
@@ -563,17 +563,17 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 按三站顺序，一表流。记不住定义时，先记类比锚，再回正传看故事。
 
-| 术语 | 白话一句话 | 类比锚 | 登场 |
-|---|---|---|---|
-| 预训练 / 先验 | 海量文本练出的语言能力和常识底子 | 读过的所有书 | 篇 1 |
-| SFT | 拿问答对继续训练，学特定任务的答法 | 上课（可全班重修） | 篇 1-2 |
-| LoRA / rank / adapter | 冻结原模型，旁路训练一小块新参数 | 便签 / 便签宽度 / 便签本身 | 篇 1-3 |
-| 对齐 / DPO | 让模型偏向人类认可的回答 | 品味课 | 篇 1-3 |
-| margin | 对「好比坏好多少」的认可差值，对数尺度无满分 | 偏心的强度 | 篇 2-3 |
-| rejected | 偏好对里的坏答案，质量决定 DPO 成败 | 像模像样的错误示范 | 篇 2 |
-| judge | 按固定标准给回答打分的 AI 判卷人 | 标准恒定的阅卷老师 | 篇 2-3 |
-| flat | 知识平铺训进权重，闭卷作答 | 背课文 | 篇 2-3 |
-| ICA | 带条件分支的行动指引式知识 | 背流程图 | 篇 2 |
+| 术语（登场篇章） | 白话一句话（括号里是类比锚） |
+|---|---|
+| 预训练 / 先验（篇 1） | 海量文本练出的语言能力和常识底子（读过的所有书） |
+| SFT（篇 1-2） | 拿问答对继续训练，学特定任务的答法（上课，可全班重修） |
+| LoRA / rank / adapter（篇 1-3） | 冻结原模型，旁路训练一小块新参数（便签 / 便签宽度 / 便签本身） |
+| 对齐 / DPO（篇 1-3） | 让模型偏向人类认可的回答（品味课） |
+| margin（篇 2-3） | 对「好比坏好多少」的认可差值，对数尺度无满分（偏心的强度） |
+| rejected（篇 2） | 偏好对里的坏答案，质量决定 DPO 成败（像模像样的错误示范） |
+| judge（篇 2-3） | 按固定标准给回答打分的 AI 判卷人（标准恒定的阅卷老师） |
+| flat（篇 2-3） | 知识平铺训进权重，闭卷作答（背课文） |
+| ICA（篇 2） | 带条件分支的行动指引式知识（背流程图） |
 | 编排器 | 路由层，按问题类型挂载对应 LoRA | 医院分诊台 | 篇 2 |
 | fuse / 量化 | 便签合并回书 / 权重压低精度换体积 | 誊抄进书 / 精装变口袋本 | 篇 2-3 |
 | RAG | 检索知识库 + 照着文档作答，开卷考试 | 查书再答题 | 篇 2-3 |
