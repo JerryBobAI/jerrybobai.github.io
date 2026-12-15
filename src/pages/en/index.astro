@@ -31,30 +31,18 @@ const jsonLd = [
 ];
 ---
 <BaseLayout lang="en" title={title} description={description} jsonLd={jsonLd} width="wide" alternates={{ zh: '/', en: '/en/' }}>
-  <!-- 语言软引导：中文浏览器访问英文站提示有中文版（与中文首页对称；关闭记忆共用 lang-hint=off） -->
-  <div id="lang-hint" hidden class="-mt-6 -mb-[18px] flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 px-4 py-2.5 text-sm">
-    <span>这个站也有<a href="/" hreflang="zh-CN" class="font-medium text-amber-700 underline underline-offset-2 transition-colors hover:text-amber-800">中文版</a> →</span>
-    <button id="lang-hint-close" aria-label="关闭提示" class="text-slate-400 transition-colors hover:text-slate-600">×</button>
-  </div>
   <script is:inline>
+    // 首访语言协商（与中文首页对称，与 one-mac 同口径）：无手动记忆 + 中文浏览器 → 自动回中文版。
+    // 爬虫 UA 不跳；手动切换过（jerrybob-lang）尊重记忆不再协商。
     (function () {
-      var hint = document.getElementById('lang-hint');
-      if (!hint) return;
+      var saved = null;
+      try { saved = localStorage.getItem('jerrybob-lang'); } catch (e) {}
+      if (saved) return;
       var lang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
-      var dismissed = false;
-      try { dismissed = localStorage.getItem('lang-hint') === 'off'; } catch (e) {}
-      if (lang && lang.startsWith('zh') && !dismissed) {
-        hint.hidden = false;
-        if (window.goatcounter) window.goatcounter.count({ path: 'lang-hint-zh-shown', event: true });
-        hint.querySelector('a').addEventListener('click', function () {
-          if (window.goatcounter) window.goatcounter.count({ path: 'lang-hint-zh-go', event: true });
-        });
-        document.getElementById('lang-hint-close').addEventListener('click', function () {
-          hint.hidden = true;
-          try { localStorage.setItem('lang-hint', 'off'); } catch (e) {}
-          if (window.goatcounter) window.goatcounter.count({ path: 'lang-hint-zh-off', event: true });
-        });
-      }
+      var bot = /bot|crawl|spider|slurp|bing|baidu|duckduck|yandex|facebook|embed|preview/i.test(navigator.userAgent);
+      if (bot || !lang || !lang.startsWith('zh')) return;
+      if (window.goatcounter) window.goatcounter.count({ path: 'lang-auto-zh', event: true });
+      location.replace('/');
     })();
   </script>
   <section class="grid items-center gap-6 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8">
@@ -72,10 +60,6 @@ const jsonLd = [
     <div id="hero-figure" aria-hidden="true" class="mx-auto w-full max-w-[240px] sm:max-w-xs lg:max-w-lg"></div>
   </section>
   <style>
-    /* 软引导提示条出现时收紧 hero 顶距（未分层规则压过 @layer utilities）；hidden 时零影响 */
-    #lang-hint:not([hidden]) ~ section {
-      padding-top: 0;
-    }
     /* hairline 默认 aspect-ratio 5/4，压扁到 2/1 与左侧文字块等高（同中文首页） */
     #hero-figure {
       aspect-ratio: 2 / 1;

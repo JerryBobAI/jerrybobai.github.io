@@ -72,6 +72,8 @@ const alternateUrl = alternates?.[otherLocale];
       if (sw && new URL(sw.href).pathname === twin) {
         sw.addEventListener('click', () => {
           rememberLangScroll(twin);
+          // 写语言记忆：两个首页的首访协商只认 jerrybob-lang，手动切过就不再自动跳
+          try { localStorage.setItem('jerrybob-lang', twin.startsWith('/en') ? 'en' : 'zh'); } catch (e) {}
           // 列表视图态跟随：文章/合集/标签视图切语言留在同类视图（tag 过滤不跨语言）
           const view = new URLSearchParams(location.search).get('view');
           if (view === 'collections' || view === 'tags') {
