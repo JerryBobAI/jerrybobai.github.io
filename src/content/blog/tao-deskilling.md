@@ -9,48 +9,16 @@ figure: sieve
 cover: /covers/blog-tao-deskilling.jpg
 ---
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="261" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="26" y="34" font-size="13" fill="#44403c" font-weight="bold">手感体检表（满分 10）</text>
-  <text x="616" y="34" font-size="10" fill="#a8a29e" text-anchor="end">AI 时代工程能力五项</text>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="48" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="68">徒手写</text>
-    <text x="118" y="68" font-size="10" fill="#78716c">不开 AI，从零写一段能跑的代码</text>
-    <rect x="596" y="54" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="68" font-size="11" fill="#c26d4f" text-anchor="middle" font-weight="bold">?</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="88" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="108">先预测再对照</text>
-    <text x="118" y="108" font-size="10" fill="#78716c">AI 给方案前，先想自己会怎么写、哪里会错</text>
-    <rect x="596" y="94" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="108" font-size="11" fill="#c26d4f" text-anchor="middle" font-weight="bold">?</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="128" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="148">独立调试</text>
-    <text x="118" y="148" font-size="10" fill="#78716c">bug 先自己立假设，再动用 AI</text>
-    <rect x="596" y="134" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="148" font-size="11" fill="#c26d4f" text-anchor="middle" font-weight="bold">?</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="168" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="188">架构判断</text>
-    <text x="118" y="188" font-size="10" fill="#78716c">能识破 AI 的过度工程与错误方案</text>
-    <rect x="596" y="174" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="188" font-size="11" fill="#c26d4f" text-anchor="middle" font-weight="bold">?</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="208" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="228">输出倒逼</text>
-    <text x="118" y="228" font-size="10" fill="#78716c">读完必写，用输出检验理解</text>
-    <rect x="596" y="214" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="228" font-size="11" fill="#c26d4f" text-anchor="middle" font-weight="bold">?</text>
-  </g>
-  <text x="340" y="256" font-size="10" fill="#a8a29e" text-anchor="middle">分数空着——文末揭晓作者自己的成绩，有一项很难看</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">手感体检表（满分 10） <span>AI 时代工程能力五项，逐项自评打分</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>徒手写</strong><div class="fig-flow-card"><strong>不开 AI，从零写一段能跑的代码</strong></div></li>
+<li class="fig-flow-split"><strong>先预测再对照</strong><div class="fig-flow-card"><strong>AI 给方案前，先想自己会怎么写、哪里会错</strong></div></li>
+<li class="fig-flow-split"><strong>独立调试</strong><div class="fig-flow-card"><strong>bug 先自己立假设，再动用 AI</strong></div></li>
+<li class="fig-flow-split"><strong>架构判断</strong><div class="fig-flow-card"><strong>能识破 AI 的过度工程与错误方案</strong></div></li>
+<li class="fig-flow-split"><strong>输出倒逼</strong><div class="fig-flow-card"><strong>读完必写，用输出检验理解</strong></div></li>
+</ol>
+<p class="fig-flow-note">分数空着——文末揭晓作者自己的成绩，有一项很难看</p>
 </div>
 
 写了十几年代码的人，比新手废得更快——陶哲轩给这件事起了名字：<mark>去技能化</mark>。
@@ -69,61 +37,13 @@ cover: /covers/blog-tao-deskilling.jpg
 
 AI 把这个循环外包了。代码由 AI 生成，错误发生在 AI 那边，修正也由 AI 完成——整个过程你只做一件事：看结果，说「行」或「不行」。结果又快又漂亮，但那个费劲的循环你一次都没经历。<span class="u-sketch">摩擦没了，模型就不再生长</span>。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="26" y="32" font-size="12" fill="#44403c" font-weight="bold">徒手写：循环长在你身上</text>
-  <g>
-    <rect x="36" y="46" width="128" height="36" rx="6" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="100" y="69" font-size="12" fill="#7e4630" text-anchor="middle" font-weight="bold">预测</text>
-    <rect x="196" y="46" width="128" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="260" y="69" font-size="12" fill="#44403c" text-anchor="middle">动手写</text>
-    <rect x="356" y="46" width="128" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="420" y="69" font-size="12" fill="#44403c" text-anchor="middle">犯错</text>
-    <rect x="516" y="46" width="128" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="580" y="69" font-size="12" fill="#44403c" text-anchor="middle">修正</text>
-    <g stroke="#c26d4f" stroke-width="1" fill="none">
-      <line x1="164" y1="64" x2="192" y2="64"/><path d="M192 64 l-3.5 -2.5 M192 64 l-3.5 2.5"/>
-      <line x1="324" y1="64" x2="352" y2="64"/><path d="M352 64 l-3.5 -2.5 M352 64 l-3.5 2.5"/>
-      <line x1="484" y1="64" x2="512" y2="64"/><path d="M512 64 l-3.5 -2.5 M512 64 l-3.5 2.5"/>
-      <path d="M580 82 L580 102 L100 102 L100 88" stroke-dasharray="4 3"/>
-      <path d="M100 88 l-2.5 4 M100 88 l2.5 4"/>
-    </g>
-    <text x="340" y="122" font-size="10" fill="#7e4630" text-anchor="middle" font-weight="bold">每一圈，内部模型 +1</text>
-  </g>
-  <line x1="26" y1="140" x2="654" y2="140" stroke="#d6d3cd" stroke-width="1"/>
-  <text x="26" y="166" font-size="12" fill="#44403c" font-weight="bold">AI 代替写：循环长在它身上</text>
-  <g>
-    <rect x="36" y="182" width="136" height="64" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="104" y="210" font-size="13" fill="#44403c" text-anchor="middle" font-weight="bold">你</text>
-    <text x="104" y="232" font-size="10" fill="#78716c" text-anchor="middle">说「行」或「不行」</text>
-    <g stroke="#a8a29e" stroke-width="1" fill="none">
-      <line x1="172" y1="204" x2="206" y2="204"/><path d="M206 204 l-3.5 -2.5 M206 204 l-3.5 2.5"/>
-      <text x="190" y="196" font-size="9" fill="#a8a29e" text-anchor="middle" stroke="none">需求</text>
-      <line x1="206" y1="232" x2="172" y2="232" stroke-dasharray="3 2"/><path d="M172 232 l3.5 -2.5 M172 232 l3.5 2.5"/>
-      <text x="190" y="246" font-size="9" fill="#a8a29e" text-anchor="middle" stroke="none">结果</text>
-    </g>
-    <rect x="216" y="182" width="428" height="64" rx="6" fill="#f2e7d2" stroke="#c26d4f"/>
-    <rect x="406" y="172" width="40" height="20" rx="10" fill="#7e4630"/>
-    <text x="426" y="186" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">AI</text>
-    <g font-size="11">
-      <rect x="244" y="204" width="92" height="28" rx="14" fill="#ffffff" stroke="#c26d4f"/>
-      <text x="290" y="222" fill="#7e4630" text-anchor="middle">预测</text>
-      <rect x="356" y="204" width="92" height="28" rx="14" fill="#ffffff" stroke="#c26d4f"/>
-      <text x="402" y="222" fill="#7e4630" text-anchor="middle">犯错</text>
-      <rect x="468" y="204" width="116" height="28" rx="14" fill="#ffffff" stroke="#c26d4f"/>
-      <text x="526" y="222" fill="#7e4630" text-anchor="middle">自己修正</text>
-    </g>
-    <g stroke="#c26d4f" stroke-width="1" fill="none">
-      <line x1="336" y1="218" x2="352" y2="218"/><path d="M352 218 l-3.5 -2.5 M352 218 l-3.5 2.5"/>
-      <line x1="448" y1="218" x2="464" y2="218"/><path d="M464 218 l-3.5 -2.5 M464 218 l-3.5 2.5"/>
-      <path d="M526 232 L526 240 L290 240 L290 234" stroke-dasharray="3 2"/>
-      <path d="M290 234 l-2.5 3.5 M290 234 l2.5 3.5"/>
-    </g>
-  </g>
-  <text x="430" y="270" font-size="10" fill="#a8a29e" text-anchor="middle">整个循环在黑盒里跑完，你只收到结果</text>
-  <text x="340" y="296" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">错误发生在谁手上，手感就长在谁的脑子里</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">两种写法，循环长在谁身上</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>徒手写：循环长在你身上</strong><span>预测 → 动手写 → 犯错 → 修正，错误发生在你手上，每一圈内部模型 +1</span></div>
+<div class="fig-flow-card is-hot"><strong>AI 代替写：循环长在它身上</strong><span>你只说「行」或「不行」；预测、犯错、修正整个循环在 AI 黑盒里跑完，你只收到结果</span></div>
+</div>
+<p class="fig-flow-note">错误发生在谁手上，手感就长在谁的脑子里</p>
 </div>
 
 用 AI 的过程还会让你以为自己还在成长。你保留了<mark>评价力</mark>——看得懂代码好坏、能判断方案对错；萎缩的是<mark>生成力</mark>——徒手做出来的能力。多数人感觉不到这个替换，因为评价力一直在工作，它每天都在给你「我还行」的信号。
@@ -172,48 +92,16 @@ AI 的胃口要分三层看：
 | 架构判断 | **8** | 有明确的「避过度工程」口味，AI 给的方案偏重会要求砍掉重来 |
 | 输出倒逼 | **9** | 读过的东西必写笔记，几十篇精读攒成了一张融合总纲——这项是保底 |
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="261" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="26" y="34" font-size="13" fill="#44403c" font-weight="bold">手感体检表——作者成绩单</text>
-  <text x="616" y="34" font-size="10" fill="#a8a29e" text-anchor="end">按最近一个月行为证据自评</text>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="48" width="628" height="32" rx="6" fill="#fdece4" stroke="#c26d4f"/>
-    <text x="42" y="68" font-weight="bold" fill="#7e4630">徒手写</text>
-    <text x="118" y="68" font-size="10" fill="#78716c">近月几乎全部代码经 AI，徒手只有几行一次性命令</text>
-    <rect x="596" y="54" width="42" height="20" rx="10" fill="#c26d4f"/>
-    <text x="617" y="68" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="88" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="108">先预测再对照</text>
-    <text x="118" y="108" font-size="10" fill="#78716c">有习惯，但赶进度时退化成扫一眼就收</text>
-    <rect x="596" y="94" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="108" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">6</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="128" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="148">独立调试</text>
-    <text x="118" y="148" font-size="10" fill="#78716c">自检脚本、时间探针、五轮止损已成文</text>
-    <rect x="596" y="134" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="148" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">7</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="168" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="188">架构判断</text>
-    <text x="118" y="188" font-size="10" fill="#78716c">避过度工程口味明确，偏重方案会砍掉重来</text>
-    <rect x="596" y="174" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="188" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">8</text>
-  </g>
-  <g font-size="11" fill="#44403c">
-    <rect x="26" y="208" width="628" height="32" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="42" y="228">输出倒逼</text>
-    <text x="118" y="228" font-size="10" fill="#78716c">读过的必写笔记，几十篇精读攒成一张总纲</text>
-    <rect x="596" y="214" width="42" height="20" rx="10" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="617" y="228" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">9</text>
-  </g>
-  <text x="340" y="256" font-size="10" fill="#a8a29e" text-anchor="middle">难看的是 3 分——救命的是，徒手一测就摸得到</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">手感体检表——作者成绩单 <span>按最近一个月行为证据自评</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split is-hot"><strong>徒手写</strong><div class="fig-flow-card"><strong>3 分——这项最难看</strong><span>近月几乎全部代码经 AI，徒手只有几行一次性命令</span></div></li>
+<li class="fig-flow-split"><strong>先预测再对照</strong><div class="fig-flow-card"><strong>6 分</strong><span>有习惯，但赶进度时退化成扫一眼就收</span></div></li>
+<li class="fig-flow-split"><strong>独立调试</strong><div class="fig-flow-card"><strong>7 分</strong><span>自检脚本、时间探针、五轮止损已成文</span></div></li>
+<li class="fig-flow-split"><strong>架构判断</strong><div class="fig-flow-card"><strong>8 分</strong><span>避过度工程口味明确，偏重方案会砍掉重来</span></div></li>
+<li class="fig-flow-split"><strong>输出倒逼</strong><div class="fig-flow-card"><strong>9 分</strong><span>读过的必写笔记，几十篇精读攒成一张总纲</span></div></li>
+</ol>
+<p class="fig-flow-note">难看的是 3 分——救命的是，徒手一测就摸得到</p>
 </div>
 
 揭晓那个难看项：徒手写，<span class="hl-data">3 分</span>。十几年代码写下来，现在让我不开 AI 从零写一段稍有逻辑的代码，我大概率要停下来想 API 名字、想语法细节——手感还在，但已经钝了，这个钝只有真徒手写一次才摸得到。
@@ -234,43 +122,15 @@ AI 的胃口要分三层看：
 
 四条的共同点：都不要求你停用 AI，只要求你在 AI 的循环里**重新插回自己的一步**。摩擦恢复，预测→犯错→修正的循环就还在转——哪怕转得比以前慢。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="223" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g>
-    <rect x="14" y="18" width="318" height="82" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="26" y="30" width="30" height="16" rx="8" fill="#7e4630"/>
-    <text x="41" y="41.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">壹</text>
-    <text x="66" y="41.5" font-size="13" fill="#44403c" font-weight="bold">先预测再对照</text>
-    <text x="26" y="66" font-size="10" fill="#78716c">AI 给方案前，先想自己会怎么写</text>
-    <text x="26" y="86" font-size="10" fill="#c26d4f">断点信号：拿到方案直接往下读</text>
-  </g>
-  <g>
-    <rect x="348" y="18" width="318" height="82" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="360" y="30" width="30" height="16" rx="8" fill="#7e4630"/>
-    <text x="375" y="41.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">贰</text>
-    <text x="400" y="41.5" font-size="13" fill="#44403c" font-weight="bold">bug 先立假设</text>
-    <text x="360" y="66" font-size="10" fill="#78716c">先猜「是哪里的问题」，再让 AI 查</text>
-    <text x="360" y="86" font-size="10" fill="#c26d4f">断点信号：报错直接粘出去等答案</text>
-  </g>
-  <g>
-    <rect x="14" y="114" width="318" height="82" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="26" y="126" width="30" height="16" rx="8" fill="#7e4630"/>
-    <text x="41" y="137.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">叁</text>
-    <text x="66" y="137.5" font-size="13" fill="#44403c" font-weight="bold">定期徒手一小块</text>
-    <text x="26" y="162" font-size="10" fill="#78716c">每周一小段不开辅助，摸自己钝到哪</text>
-    <text x="26" y="182" font-size="10" fill="#c26d4f">断点信号：想不起上次徒手是什么时候</text>
-  </g>
-  <g>
-    <rect x="348" y="114" width="318" height="82" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="360" y="126" width="30" height="16" rx="8" fill="#7e4630"/>
-    <text x="375" y="137.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">肆</text>
-    <text x="400" y="137.5" font-size="13" fill="#44403c" font-weight="bold">输出倒逼理解</text>
-    <text x="360" y="162" font-size="10" fill="#78716c">读完必写——输出是骗不过自己的评价</text>
-    <text x="360" y="182" font-size="10" fill="#c26d4f">断点信号：收藏夹变长，输出清单不动</text>
-  </g>
-  <text x="340" y="216" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">四条都是同一件事：在 AI 的循环里，插回自己的一步</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">四条带摩擦的习惯 <span>每条附一个断点信号，断了就是该修的时候</span></p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>壹 · 先预测再对照</strong><span>AI 给方案前，先想自己会怎么写。断点信号：拿到方案直接往下读</span></div>
+<div class="fig-flow-card"><strong>贰 · bug 先立假设</strong><span>先猜「是哪里的问题」，再让 AI 查。断点信号：报错直接粘出去等答案</span></div>
+<div class="fig-flow-card"><strong>叁 · 定期徒手一小块</strong><span>每周一小段不开辅助，摸自己钝到哪。断点信号：想不起上次徒手是什么时候</span></div>
+<div class="fig-flow-card"><strong>肆 · 输出倒逼理解</strong><span>读完必写——输出是骗不过自己的评价。断点信号：收藏夹变长，输出清单不动</span></div>
+</div>
+<p class="fig-flow-note">四条都是同一件事：在 AI 的循环里，插回自己的一步</p>
 </div>
 
 ## 六、两条帖子，一个公式
@@ -279,29 +139,9 @@ AI 的胃口要分三层看：
 
 读的书是**认知**，下场实践是**摩擦**。「懂了一堆道理，却依然过不好这一生」，翻译过来就是认知有、摩擦为零——乘起来还是零。反过来，光实践不看书，摩擦有了，认知没跟上，错也犯了但不知道为什么错，修正无从谈起。两条腿的螺旋，缺一条就趴下。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="171" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g>
-    <rect x="46" y="52" width="150" height="52" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="121" y="76" font-size="13" fill="#44403c" text-anchor="middle" font-weight="bold">认知</text>
-    <text x="121" y="96" font-size="10" fill="#78716c" text-anchor="middle">读书 · 输入 · 别人的教训</text>
-  </g>
-  <text x="216" y="84" font-size="20" fill="#7e4630" text-anchor="middle" font-weight="bold">×</text>
-  <g>
-    <rect x="238" y="52" width="150" height="52" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="313" y="76" font-size="13" fill="#44403c" text-anchor="middle" font-weight="bold">摩擦</text>
-    <text x="313" y="96" font-size="10" fill="#78716c" text-anchor="middle">实践 · 犯错 · 亲手修正</text>
-  </g>
-  <text x="408" y="84" font-size="20" fill="#7e4630" text-anchor="middle" font-weight="bold">=</text>
-  <g>
-    <rect x="430" y="44" width="204" height="68" rx="6" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="532" y="74" font-size="15" fill="#7e4630" text-anchor="middle" font-weight="bold">能力</text>
-    <text x="532" y="94" font-size="10" fill="#78716c" text-anchor="middle">手感 · 判断 · 随时接管系统</text>
-  </g>
-  <text x="340" y="136" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">乘法的一个性质：任何一项为零，乘积为零</text>
-  <text x="340" y="156" font-size="10" fill="#a8a29e" text-anchor="middle">AI 把乘法变得飞快——被乘数是你的，它替你乘不了</text>
-</svg>
+<div class="fig-flow">
+<div class="fig-flow-card is-center is-hot"><strong>能力 = 认知 × 摩擦</strong><span>认知 = 读书 · 输入 · 别人的教训　·　摩擦 = 实践 · 犯错 · 亲手修正</span><span>能力 = 手感 · 判断 · 随时接管系统</span></div>
+<p class="fig-flow-note">乘法的一个性质：任何一项为零，乘积为零。AI 把乘法变得飞快——被乘数是你的，它替你乘不了</p>
 </div>
 
 所以以后拉开差距的，不会是把所有事都甩给 AI 的人——也不是拒绝 AI 的人。是最清楚哪些手感必须自己留着、并且**刻意给自己保留摩擦**的人。AI 是乘法，你的能力是被乘数：它替你跑得再快，也替不了你长被乘数。
