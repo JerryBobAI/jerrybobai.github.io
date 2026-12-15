@@ -35,12 +35,12 @@ Anthropic 给过一个典型案例：日历助手要「创建事件、发邀请�
 
 工具结果会拼进 02 说的上下文账本——回传什么，模型就只能基于什么思考。<span class="u-sketch"><strong>低信号回传迫使模型猜，猜就是幻觉的温床</strong></span>。Anthropic 的实测案例：把返回值里的 uuid 换成自然语言名字（用户真名），幻觉率显著下降——模型拿到 <code>u_8f3a91c2</code> 这种字段，只能靠脑补，拿到「张三」就不用猜。同一份数据，两种回传，差别一眼见底：
 
-| 维度 | 低信号回传（raw） | 高信号回传（friendly） |
-|---|---|---|
-| 标识 | <code>uid: u_8f3a91c2</code> | 张三 |
-| 状态 | <code>status: st_x7</code> | 已发货，预计 12 月 11 日送达 |
-| 金额 | <code>amount_cents: 15990</code> | 159.90 元（分转元都替模型算好） |
-| 时间 | <code>2026-12-08T14:23:00Z</code> | 12 月 8 日 14:23 下单 |
+| 低信号回传（raw） | 高信号回传（friendly） |
+|---|---|
+| 标识：<code>uid: u_8f3a91c2</code> | 标识：张三 |
+| 状态：<code>status: st_x7</code> | 状态：已发货，预计 12 月 11 日送达 |
+| 金额：<code>amount_cents: 15990</code> | 金额：159.90 元（分转元都替模型算好） |
+| 时间：<code>2026-12-08T14:23:00Z</code> | 时间：12 月 8 日 14:23 下单 |
 
 补一个真实观察（你跑实验 2 会亲眼看到）：低信号的失败姿势因模型而异——<strong>弱模型猜（编个状态、金额换算错），强模型弃权（「该状态代码无法解读，建议转人工」）</strong>。弃权看似诚实，代价没有消失，只是从「错误答案」变成了「把成本推给人工」——<span class="hl-data">低信号的账，两种模型两种付法，账单都寄到你这里</span>。
 
@@ -69,7 +69,7 @@ MCP（Model Context Protocol）是连接 Agent 与外部系统的开放标准—
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次工具调用的解剖：模型读菜单和描述，选工具填参数，你的代码执行，高信号结果回传进账本，模型继续；三个设计杠杆标注在对应环节上">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次工具调用的解剖：模型读菜单和描述，选工具填参数，你的代码执行，高信号结果回传进账本，模型继续；三个设计杠杆标注在对应环节上">
   <rect width="760" height="310" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
