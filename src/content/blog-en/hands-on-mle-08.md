@@ -45,7 +45,7 @@ Three procedures run, the 12 candidates' destinations:
   <text x="90" y="118" font-size="10.5" fill="#78716c">(1) Retrieval probe</text>
   <text x="90" y="132" font-size="10.5" fill="#78716c">(run through hybrid retrieval)</text>
   <text x="640" y="118" font-size="10.5" fill="#78716c">(2) Positive control</text>
-  <text x="640" y="132" font-size="10.5" fill="#78716c">(pattern-checked against the known 4 H questions)</text>
+  <text x="640" y="132" font-size="10.5" fill="#78716c">(pattern-checked vs the known 4 H)</text>
   <rect x="200" y="136" width="460" height="30" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
   <text x="430" y="156" font-size="12" fill="#44403c" text-anchor="middle">(3) Full-text adjudication (grep the KB + read each rule)</text>
   <path d="M 250 172 L 250 210 L 200 210 L 200 226" fill="none" stroke="#d6d3cd" stroke-width="1.5"/>
@@ -109,16 +109,16 @@ I dissected the three live specimens: locating the target document's position at
   <text x="60" y="98" font-size="12" fill="#44403c" font-weight="600">Deposit policy</text>
   <rect x="170" y="84" width="620" height="22" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
   <rect x="170" y="84" width="86" height="22" fill="#f2e7d2" rx="6"/>
-  <text x="176" y="99" font-size="10" fill="#7e4630">vector route: missed</text>
+  <text x="176" y="99" font-size="10" fill="#7e4630">vector: missed</text>
   <rect x="262" y="84" width="120" height="22" fill="#f2e7d2" rx="6"/>
   <text x="268" y="99" font-size="10" fill="#7e4630">BM25 route: ranked 6 ✓</text>
   <text x="392" y="99" font-size="10" fill="#78716c">ranked 12 after fusion — squeaked into the rerank pool; the reranker didn't pick it</text>
-  <text x="60" y="148" font-size="12" fill="#44403c" font-weight="600">Cancellation refund rules</text>
+  <text x="60" y="148" font-size="12" fill="#44403c" font-weight="600">Refund rules</text>
   <rect x="170" y="134" width="620" height="22" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
   <rect x="170" y="134" width="230" height="22" fill="#f2e7d2" rx="6"/>
   <text x="176" y="149" font-size="10" fill="#7e4630">vector route: missed | BM25 route: missed</text>
   <text x="408" y="149" font-size="10" fill="#78716c">ranked 16 after fusion — out of the pool; rerank never sees it</text>
-  <text x="60" y="198" font-size="12" fill="#44403c" font-weight="600">Description-mismatch policy</text>
+  <text x="60" y="198" font-size="12" fill="#44403c" font-weight="600">Mismatch policy</text>
   <rect x="170" y="184" width="620" height="22" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
   <rect x="170" y="184" width="330" height="22" fill="#f2e7d2" rx="6"/>
   <text x="176" y="199" font-size="10" fill="#7e4630">vector route: missed | BM25 route: missed</text>

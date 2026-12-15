@@ -46,7 +46,7 @@ Set that ruler against the workplace and you get the familiar contrast. One kind
   <polyline points="400,196 445,196 445,172 490,172 490,148 535,148 535,124 580,124 580,100 625,100 625,76 660,76" fill="none" stroke="#c26d4f" stroke-width="2.5"/>
   <text x="400" y="224" font-size="12" fill="#7e4630">Staircase: every loop lifts the floor one level</text>
   <rect x="36" y="196" width="648" height="40" rx="8" fill="#f2e7d2"/>
-  <text x="52" y="221" font-size="13.5" fill="#7e4630">Quarterly reviews = 4 per year; weekly experiments = 52 per year; three years: 12 vs. 156 loops — 13x</text>
+  <text x="52" y="221" font-size="13.5" fill="#7e4630">Quarterly 4/yr; weekly 52/yr; 12 vs 156 — 13x</text>
 </svg>
 </div>
 
