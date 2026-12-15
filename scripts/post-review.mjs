@@ -116,6 +116,46 @@ for (const m of body.matchAll(/<svg[\s\S]*?<\/svg>/g)) {
     .filter(a => !/stroke-dasharray/.test(a[0])).length; // 虚线=趋势/参考线，非连接线，豁免
   const polys = (svg.match(/<polygon/g) ?? []).length;
   if (longLines > 0 && polys === 0) issues.push(`SVG 有 ${longLines} 条斜连线但无 polygon 箭头（marker 兼容差，用 polygon）`);
+
+  // 9b. SVG 文字溢出：text 不自动换行，文案超长会越 viewBox 被裁 / 互穿进相邻格子
+  //     （2026-12-15 en glossary 2×2 矩阵实锤新增。估宽系数按渲染层实测校准：
+  //      汉字 1.0 / 中文标点 0.55 / 英文 0.52——但字宽随内容有 ±15% 波动（serif 标题 0.45、
+  //      窄字符行 0.44），故本层阈值放宽只拦明显事故（越界 >2.5% vw、互穿 >4% vw）防误报；
+  //      边缘案例与小重叠由渲染层脚本 scripts/svg-render-check.mjs 精确复核（getBoundingClientRect））
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!vb) continue;
+  const vw = parseFloat(vb[1]);
+  const estW = (s, fs) => {
+    let w = 0;
+    for (const ch of s) {
+      if (/[一-鿿]/.test(ch)) w += fs;                          // 汉字全宽
+      else if (/[，。：；？！、（）「」『』｜——…·－]/.test(ch)) w += fs * 0.55; // 中文标点窄于汉字
+      else w += fs * 0.52;                                      // 英文/空格/数字
+    }
+    return w;
+  };
+  const texts = [...svg.matchAll(/<text ([^>]*)>([\s\S]*?)<\/text>/g)].map(t => {
+    const at = t[1], content = t[2].replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+    const x = parseFloat(at.match(/x="([\d.]+)"/)?.[1] ?? 0);
+    const y = parseFloat(at.match(/y="([\d.]+)"/)?.[1] ?? 0);
+    const fs = parseFloat(at.match(/font-size="([\d.]+)"/)?.[1] ?? 12);
+    const anchor = at.match(/text-anchor="(\w+)"/)?.[1] ?? 'start';
+    const w = estW(content, fs);
+    const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return { content, y, fs, left, right: left + w };
+  });
+  for (const t of texts) {
+    if (t.left < -vw * 0.025 || t.right > vw * 1.025)
+      issues.push(`SVG 文字越画布：…${t.content.slice(0, 25)}…（估 [${t.left.toFixed(0)}..${t.right.toFixed(0)}] / ${vw}，缩图内文案）`);
+  }
+  for (let i = 0; i < texts.length; i++)
+    for (let j = i + 1; j < texts.length; j++) {
+      const a = texts[i], b = texts[j];
+      if (Math.abs(a.y - b.y) > Math.max(a.fs, b.fs) * 0.8) continue;
+      const ov = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      if (ov > vw * 0.04)
+        issues.push(`SVG 文字互穿 ~${ov.toFixed(0)}px：…${a.content.slice(0, 18)}… × …${b.content.slice(0, 18)}…（缩图内文案）`);
+    }
 }
 
 console.log('\n== post-review ==');
