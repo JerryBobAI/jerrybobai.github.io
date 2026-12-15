@@ -170,7 +170,7 @@ console.log(' The three jobs of barge-in: drop the queued audio, cancel the in-f
   <!-- The timeline spine -->
   <line x1="60" y1="250" x2="860" y2="250" stroke="#a89c88" stroke-width="1.5"/>
   <text x="60" y="272" font-size="11" fill="#7a6f5c">user stops speaking</text>
-  <text x="812" y="272" font-size="11" fill="#7a6f5c">user hears first audio</text>
+  <text x="812" y="272" font-size="11" fill="#7a6f5c">first audio</text>
   <!-- Five segment bars: endpointing 120 / ASR 80 / LLM 380 / TTS 90 / network 30 = 700ms -->
   <rect x="60" y="210" width="103" height="26" fill="#c9b99a" stroke="#8a7a5c"/>
   <rect x="163" y="210" width="68" height="26" fill="#d8cdb4" stroke="#8a7a5c"/>

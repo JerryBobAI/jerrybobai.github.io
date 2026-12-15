@@ -78,7 +78,7 @@ Look back at Ethan's enterprise agent architecture piece: from permission engine
 <rect x="582" y="96" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="112" font-size="11" fill="#78716c">order system · query runs</text>
 <rect x="582" y="126" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="142" font-size="11" fill="#78716c">order system · update runs</text>
 <text x="582" y="176" font-size="11" fill="#a8a29e">refund: never reached the system</text>
-<text x="582" y="200" font-size="10" fill="#a8a29e">guardrails live outside the model's writable area</text>
+<text x="582" y="200" font-size="10" fill="#a8a29e">guardrails: not model-writable</text>
 <line x1="206" y1="108" x2="284" y2="108" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw7)"/>
 <line x1="206" y1="138" x2="284" y2="138" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw7)"/>
 <line x1="206" y1="168" x2="262" y2="168" stroke="#c26d4f" stroke-width="1"/>
@@ -86,8 +86,8 @@ Look back at Ethan's enterprise agent architecture piece: from permission engine
 <path d="M494,135 L528,135 L528,138 L556,138" fill="none" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw7)"/>
 <circle cx="276" cy="168" r="9" fill="#faf9f6" stroke="#7e4630" stroke-width="1"/><line x1="270" y1="162" x2="282" y2="174" stroke="#7e4630" stroke-width="1"/><line x1="282" y1="162" x2="270" y2="174" stroke="#7e4630" stroke-width="1"/>
 <rect x="22" y="258" width="716" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="276" font-size="12" fill="#44403c" font-weight="bold">Blast radius + circuit breaking</text>
-<text x="160" y="276" font-size="11" fill="#78716c">isolate by asset: money, production data, primary keys never share a container with the workspace · Stuck-Cap: 2 straight failures on one error → halt, hand to a human</text>
+<text x="36" y="276" font-size="12" fill="#44403c" font-weight="bold">Blast radius</text>
+<text x="160" y="276" font-size="11" fill="#78716c">isolate by asset: money, prod data, keys ≠ workspace · Stuck-Cap: 2 straight fails → halt, escalate</text>
 <text x="36" y="292" font-size="10" fill="#a8a29e">hard budgets (amount / steps / timeout) — API rate-limit billing lags by minutes, no substitute for the emergency brake</text>
 </svg>
 </div>
