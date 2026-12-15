@@ -85,9 +85,26 @@ for (const p of pages) {
     r = await page.evaluate((vw) => {
       const doc = document.documentElement;
       const tables = [...document.querySelectorAll('.prose table')];
+      // 竖排检测（2026-12-15 naval 四问表/mle 变体表两次实锤）：窄列与长句列混排时 auto layout
+      // 按比例挤压，短词列被压到一字一行。信号=单元格渲染宽 <40px、多行高、内容 ≥2 字符。
+      // 页面级溢出抓不到它（容器内行为），必须逐格查
+      let squished = 0;
+      for (const t of tables) {
+        for (const c of t.querySelectorAll('th,td')) {
+          const r = c.getBoundingClientRect();
+          const fs = parseFloat(getComputedStyle(c).fontSize) || 16;
+          if (r.width < 40 && r.height > fs * 2.2 && c.textContent.trim().length >= 2) squished++;
+        }
+      }
       return {
         scrollW: doc.scrollWidth,
-        tableOverflow: tables.some((t) => t.getBoundingClientRect().right > doc.clientWidth + 1),
+        // wrapper 内的表被 .table-scroll 裁剪横滑（2026-12-15 起管道表格全走 wrapper），
+        // 表格元素超视口是期望行为，页面级溢出由 scrollW 兜底抓；无 wrapper 的表（组件模板）
+        // 仍按原口径——右缘超视口即破版
+        tableOverflow: tables.some(
+          (t) => !t.closest('.table-scroll') && t.getBoundingClientRect().right > doc.clientWidth + 1
+        ),
+        squished,
       };
     }, VIEW_W);
   } catch (e) {
@@ -95,8 +112,11 @@ for (const p of pages) {
     done++;
     continue;
   }
-  const bad = r.scrollW > VIEW_W || r.tableOverflow;
-  if (bad) failures.push(`${p} — scrollWidth=${r.scrollW} tableOverflow=${r.tableOverflow}`);
+  const bad = r.scrollW > VIEW_W || r.tableOverflow || r.squished > 0;
+  if (bad)
+    failures.push(
+      `${p} — scrollWidth=${r.scrollW} tableOverflow=${r.tableOverflow} 竖排格=${r.squished}`
+    );
   done++;
   if (done % 20 === 0) console.log(`  …${done}/${pages.length}`);
 }
