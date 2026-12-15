@@ -27,7 +27,7 @@ The whole eval flow is a three-step loop:
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eval loop diagram: exam questions, model answers, judge scoring against the official answers">
+<svg style="min-width:680px" viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eval loop diagram: exam questions, model answers, judge scoring against the official answers">
   <rect width="680" height="280" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -157,7 +157,7 @@ One diagram to make the terms stick:
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO balance diagram: left pan lifted by delta_good, right pan weighed down by delta_bad, margin is the difference, loss falls as the tilt grows">
+<svg style="min-width:680px" viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO balance diagram: left pan lifted by delta_good, right pan weighed down by delta_bad, margin is the difference, loss falls as the tilt grows">
   <rect width="680" height="320" fill="#faf9f6" rx="10"/>
   <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO's ledger: one balance</text>
   <g font-family="sans-serif">
@@ -205,7 +205,7 @@ The pre-training +150 also leaks an interesting truth: the model already leaned 
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO preference shift diagram: chosen pushed up, rejected pressed down">
+<svg style="min-width:680px" viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO preference shift diagram: chosen pushed up, rejected pressed down">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

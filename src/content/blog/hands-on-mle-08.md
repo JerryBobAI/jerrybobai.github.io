@@ -33,7 +33,7 @@ H 层的题从哪来？现有 4 道全是「变更异常场景」——改完服
 三道工序走完，12 道候选的归宿是：
 
 <div class="fig-scroll">
-<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="负验证漏斗" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
+<svg style="min-width:860px" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="负验证漏斗" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="299" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="40" font-size="16" font-weight="600" fill="#44403c">负验证三连：12 道候选的归宿</text>
   <rect x="200" y="56" width="460" height="34" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
@@ -101,7 +101,7 @@ P 层稳、H 层带内微动，唯独 C 层塌了。拆开看：新入库的 7 �
 对三道活样本做了一次解剖：把目标文档在检索管线每一层的位置全部查出来。目标是押金政策（支付透明度那篇）、取消退款规则、描述不符政策三篇文档。
 
 <div class="fig-scroll">
-<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="检索失败梯度三层图" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
+<svg style="min-width:860px" viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="检索失败梯度三层图" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="329" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="42" font-size="16" font-weight="600" fill="#44403c">三道活样本，卡在三个深度</text>
   <text x="30" y="62" font-size="11" fill="#78716c">目标文档在检索管线各层的位置（知识库 977 篇）</text>

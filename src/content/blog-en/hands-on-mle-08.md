@@ -34,7 +34,7 @@ Procedure one is the **retrieval probe**: run all 12 candidates through the exis
 Three procedures run, the 12 candidates' destinations:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negative validation funnel" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
+<svg style="min-width:860px" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negative validation funnel" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="299" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="40" font-size="16" font-weight="600" fill="#44403c">Negative validation, three procedures: where the 12 candidates landed</text>
   <rect x="200" y="56" width="460" height="34" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="6"/>
@@ -102,7 +102,7 @@ That last cause is not the model's problem but the instrument's — this post's 
 I dissected the three live specimens: locating the target document's position at every stage of the retrieval pipeline. The targets: the deposit policy (the payment-transparency article), the cancellation refund rules, and the description-mismatch policy.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrieval-failure gradient, three depths" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
+<svg style="min-width:860px" viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrieval-failure gradient, three depths" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="329" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="42" font-size="16" font-weight="600" fill="#44403c">Three live specimens, stuck at three depths</text>
   <text x="30" y="62" font-size="11" fill="#78716c">The target document's position at each stage of the retrieval pipeline (977-document KB)</text>

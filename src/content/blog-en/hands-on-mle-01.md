@@ -25,7 +25,7 @@ The whole process is one loop:
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Training loop diagram: corpus, guess the next word, compute loss, update parameters — four nodes cycling clockwise">
+<svg style="min-width:680px" viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Training loop diagram: corpus, guess the next word, compute loss, update parameters — four nodes cycling clockwise">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -98,7 +98,7 @@ For the training method I picked **LoRA**, the de facto standard of low-cost fin
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA diagram: sticky notes beside a frozen book, stacking on at inference time">
+<svg style="min-width:680px" viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA diagram: sticky notes beside a frozen book, stacking on at inference time">
   <rect width="680" height="270" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

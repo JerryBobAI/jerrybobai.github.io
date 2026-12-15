@@ -26,7 +26,7 @@ seoDescription: 偏好准确率 53% → 97%：先造 30 题考卷和 AI 判卷�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="评测流程示意：考题、模型作答、judge 对照官方答案打分">
+<svg style="min-width:680px" viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="评测流程示意：考题、模型作答、judge 对照官方答案打分">
   <rect width="680" height="280" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -156,7 +156,7 @@ def dpo_loss(question, good, bad):
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 天平示意：左盘 delta_good 推高，右盘 delta_bad 倒扣，margin 为差值，loss 随偏心程度下降">
+<svg style="min-width:680px" viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 天平示意：左盘 delta_good 推高，右盘 delta_bad 倒扣，margin 为差值，loss 随偏心程度下降">
   <rect width="680" height="320" fill="#faf9f6" rx="10"/>
   <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO 的一笔账：一架天平</text>
   <g font-family="sans-serif">
@@ -204,7 +204,7 @@ def dpo_loss(question, good, bad):
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 偏好推移示意：chosen 被推高，rejected 被压低">
+<svg style="min-width:680px" viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 偏好推移示意：chosen 被推高，rejected 被压低">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
