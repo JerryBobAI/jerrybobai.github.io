@@ -10,52 +10,12 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 translatedFrom: /blog/readiness-as-avoidance/
 ---
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="239" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="150" y="30" font-size="13" fill="#44403c" font-weight="bold" text-anchor="middle">Preparation loop</text>
-  <text x="520" y="30" font-size="13" fill="#7e4630" font-weight="bold" text-anchor="middle">Iteration loop</text>
-  <g>
-    <rect x="30" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="90" y="74" font-size="12" fill="#44403c" text-anchor="middle">Learn</text>
-    <rect x="180" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="240" y="74" font-size="12" fill="#44403c" text-anchor="middle">Prepare</text>
-    <rect x="180" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="240" y="154" font-size="12" fill="#44403c" text-anchor="middle">Anxiety</text>
-    <rect x="30" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="90" y="154" font-size="12" fill="#44403c" text-anchor="middle">Learn again</text>
-    <line x1="150" y1="70" x2="170" y2="70" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="177,70 169,66 169,74" fill="#a8a29e"/>
-    <line x1="240" y1="92" x2="240" y2="119" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="240,126 236,118 244,118" fill="#a8a29e"/>
-    <line x1="176" y1="150" x2="161" y2="150" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="154,150 162,146 162,154" fill="#a8a29e"/>
-    <line x1="90" y1="124" x2="90" y2="103" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="90,96 86,104 94,104" fill="#a8a29e"/>
-    <text x="165" y="196" font-size="11" fill="#c26d4f" text-anchor="middle">No exit — the only output is anxiety</text>
-  </g>
-  <line x1="340" y1="20" x2="340" y2="220" stroke="#d6d3cd" stroke-width="1" stroke-dasharray="4 4"/>
-  <g>
-    <rect x="370" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="430" y="74" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">Ship</text>
-    <rect x="520" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="580" y="74" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">Feedback</text>
-    <rect x="520" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="580" y="154" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">Revise</text>
-    <rect x="370" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="430" y="154" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">Ship again</text>
-    <line x1="490" y1="70" x2="510" y2="70" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="517,70 509,66 509,74" fill="#7e4630"/>
-    <line x1="580" y1="92" x2="580" y2="119" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="580,126 576,118 584,118" fill="#7e4630"/>
-    <line x1="516" y1="150" x2="501" y2="150" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="494,150 502,146 502,154" fill="#7e4630"/>
-    <line x1="430" y1="124" x2="430" y2="103" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="430,96 426,104 434,104" fill="#7e4630"/>
-    <text x="505" y="196" font-size="11" fill="#c26d4f" text-anchor="middle">Every cycle produces real data</text>
-    <text x="505" y="214" font-size="11" fill="#78716c" text-anchor="middle">"Love it &amp; good at it" emerges once the data pile up</text>
-  </g>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Two loops — the exit lives in only one</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>Preparation loop</strong><span>Learn → prepare → anxiety → learn again. No exit; the only output is anxiety</span></div>
+<div class="fig-flow-card is-hot"><strong>Iteration loop</strong><span>Ship → feedback → revise → ship again. Every cycle produces real data — "love it &amp; good at it" emerges once the data pile up</span></div>
+</div>
 </div>
 
 Dozens of products, dozens of skills, and $0 collected — this is not a capability problem. It's preparation disease: **using preparation to dodge the market's judgment**. This post uses my own ledger as case #1: why the market only rewards those who show up, how to start iterating with a minimum public action inside 48 hours, and why "love it &amp; good at it" is screened out, not thought up.
@@ -88,34 +48,13 @@ A recent breakdown of ten ways to make money with AI (Parker, translated by 蛋�
 
 Gefei, who does SEO for going-global products, has a blunter probability frame: of 10 sites only 2-3 gain traction, and inside each of those, 2-3 pages carry 90% of the traffic — <span class="u-sketch">launching is a probability event; ship fast, ship more — not chicken soup, iron law</span>. His community has watched too many people polish one site for three months and lose to someone who crudely shipped a dozen. He puts it straight: an imperfect solution doesn't matter; being at the table does.
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <rect x="40" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="76" y="52" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-  <rect x="112" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="148" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="184" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="40" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="76" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="112" y="90" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-  <rect x="148" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="184" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="126" y="148" font-size="12" fill="#44403c" text-anchor="middle">10 sites</text>
-  <text x="126" y="168" font-size="11" fill="#c26d4f" text-anchor="middle">2–3 gain traction</text>
-  <line x1="224" y1="88" x2="246" y2="88" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="254,88 246,84 246,92" fill="#a8a29e"/>
-  <text x="290" y="60" font-size="12" fill="#44403c" font-weight="bold">Inside a site with traction: page traffic</text>
-  <rect x="290" y="72" width="160" height="14" fill="#c26d4f"/>
-  <rect x="290" y="92" width="112" height="14" fill="#c26d4f"/>
-  <rect x="290" y="112" width="12" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="132" width="9" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="152" width="6" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="172" width="3" height="14" fill="#d6d3cd"/>
-  <text x="462" y="92" font-size="13" fill="#7e4630" font-weight="bold">2–3 pages</text>
-  <text x="462" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% of traffic</text>
-  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">Get on the table first; polish later</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">The probability frame for launching <span>from Gefei's community stats</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>10 sites</strong><div class="fig-flow-card"><strong>only 2-3 gain traction</strong><span>polishing one site for three months loses to crudely shipping a dozen</span></div></li>
+<li class="fig-flow-split"><strong>Inside a site with traction</strong><div class="fig-flow-card"><strong>2-3 pages ≈ 90% of traffic</strong><span>traffic concentrates hard — which page becomes the hit is decided by data, not by plan</span></div></li>
+</ol>
+<p class="fig-flow-note">Get on the table first; polish later</p>
 </div>
 
 <span class="u-sketch">The things you want — feedback, revenue, the feeling of being needed — live in the market, not in preparation.</span> There is no audience in the preparation room; practice never gets applause. The converse also holds: whether the market applauds you isn't in your control, but whether it gives you a **signal** depends only on whether you showed up.
@@ -142,46 +81,20 @@ But direction has a paradox: you cannot know what you love and are good at befor
 
 So the order inverts: not "figure it out → act → find the optimum," but "<span class="u-sketch">act → collect data → converge on a direction → compound</span>." The real use of high-frequency iteration is **as a sieve**: every ship adds a data point — which thing you don't tire of building, which one people will pay for, which one makes you lose track of time. Three or five data points show nothing; after twenty or thirty, the intersection of "love it &amp; good at it" surfaces on its own.
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g fill="#a8a29e">
-    <circle cx="60" cy="68" r="4"/><circle cx="78" cy="68" r="4"/><circle cx="96" cy="68" r="4"/><circle cx="114" cy="68" r="4"/><circle cx="132" cy="68" r="4"/><circle cx="150" cy="68" r="4"/>
-    <circle cx="60" cy="86" r="4"/><circle cx="78" cy="86" r="4"/><circle cx="96" cy="86" r="4"/><circle cx="114" cy="86" r="4"/><circle cx="132" cy="86" r="4"/><circle cx="150" cy="86" r="4"/>
-    <circle cx="60" cy="104" r="4"/><circle cx="78" cy="104" r="4"/><circle cx="96" cy="104" r="4"/><circle cx="114" cy="104" r="4"/><circle cx="132" cy="104" r="4"/><circle cx="150" cy="104" r="4"/>
-    <circle cx="60" cy="122" r="4"/><circle cx="78" cy="122" r="4"/><circle cx="96" cy="122" r="4"/><circle cx="114" cy="122" r="4"/><circle cx="132" cy="122" r="4"/><circle cx="150" cy="122" r="4"/>
-    <circle cx="60" cy="140" r="4"/><circle cx="78" cy="140" r="4"/><circle cx="96" cy="140" r="4"/><circle cx="114" cy="140" r="4"/><circle cx="132" cy="140" r="4"/><circle cx="150" cy="140" r="4"/>
-  </g>
-  <text x="105" y="48" font-size="12" fill="#44403c" text-anchor="middle">30 attempts</text>
-  <text x="105" y="170" font-size="10" fill="#78716c" text-anchor="middle">each ship = one data point</text>
-  <line x1="158" y1="105" x2="186" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="194,105 186,101 186,109" fill="#a8a29e"/>
-  <rect x="200" y="60" width="80" height="90" rx="8" fill="#ffffff" stroke="#c26d4f" stroke-width="1.5"/>
-  <line x1="200" y1="82" x2="280" y2="82" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="200" y1="104" x2="280" y2="104" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="200" y1="126" x2="280" y2="126" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="226" y1="60" x2="226" y2="150" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="253" y1="60" x2="253" y2="150" stroke="#ecdcd0" stroke-width="1"/>
-  <text x="240" y="170" font-size="11" fill="#c26d4f" text-anchor="middle">iteration as the sieve</text>
-  <line x1="286" y1="105" x2="306" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="314,105 306,101 306,109" fill="#a8a29e"/>
-  <rect x="320" y="58" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="78" font-size="12" fill="#44403c" text-anchor="middle">you don't tire of it</text>
-  <rect x="320" y="95" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="115" font-size="12" fill="#44403c" text-anchor="middle">people will pay</text>
-  <rect x="320" y="132" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="152" font-size="12" fill="#44403c" text-anchor="middle">you lose track of time</text>
-  <line x1="470" y1="73" x2="486" y2="73" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="470" y1="110" x2="486" y2="110" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="470" y1="147" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="486" y1="73" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="486" y1="110" x2="500" y2="110" stroke="#c26d4f" stroke-width="1.5"/>
-  <polygon points="508,110 500,106 500,114" fill="#c26d4f"/>
-  <rect x="512" y="86" width="140" height="48" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1.5"/>
-  <text x="582" y="107" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">Love it &amp; good at it</text>
-  <text x="582" y="124" font-size="10" fill="#78716c" text-anchor="middle">a by-product of iteration</text>
-  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">The intersection isn't thought up — it surfaces once the data pile up</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">30 attempts, iteration as the sieve <span>each ship = one data point</span></p>
+<div class="fig-flow-converge">
+<div class="fig-flow-source">
+<div class="fig-flow-card"><strong>you don't tire of it</strong></div>
+<div class="fig-flow-card"><strong>people will pay</strong></div>
+<div class="fig-flow-card"><strong>you lose track of time</strong></div>
+</div>
+<div class="fig-flow-arrow"></div>
+<div class="fig-flow-sink">
+<div class="fig-flow-card is-hot is-center"><strong>Love it &amp; good at it</strong><span>a by-product of iteration</span></div>
+</div>
+</div>
+<p class="fig-flow-note">The intersection isn't thought up — it surfaces once the data pile up</p>
 </div>
 
 Gefei's playbook has a concept that fits here perfectly: don't bet everything on one site's success; with every site, deposit **launch templates, payments, login flows** into your <mark>process assets</mark> — a single site can die, but process assets follow you. Iteration is the same: a single attempt can fail, but the templates, criteria, and channel knowledge each attempt leaves behind become the initial velocity of the next round. The compounding isn't in any one product; it's in your speed of iteration.

@@ -9,52 +9,12 @@ figure: sieve
 cover: /covers/blog-readiness-as-avoidance.jpg
 ---
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="239" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="150" y="30" font-size="13" fill="#44403c" font-weight="bold" text-anchor="middle">准备循环</text>
-  <text x="520" y="30" font-size="13" fill="#7e4630" font-weight="bold" text-anchor="middle">迭代循环</text>
-  <g>
-    <rect x="30" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="90" y="74" font-size="12" fill="#44403c" text-anchor="middle">学习</text>
-    <rect x="180" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="240" y="74" font-size="12" fill="#44403c" text-anchor="middle">准备</text>
-    <rect x="180" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="240" y="154" font-size="12" fill="#44403c" text-anchor="middle">焦虑</text>
-    <rect x="30" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="90" y="154" font-size="12" fill="#44403c" text-anchor="middle">再学习</text>
-    <line x1="150" y1="70" x2="170" y2="70" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="177,70 169,66 169,74" fill="#a8a29e"/>
-    <line x1="240" y1="92" x2="240" y2="119" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="240,126 236,118 244,118" fill="#a8a29e"/>
-    <line x1="176" y1="150" x2="161" y2="150" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="154,150 162,146 162,154" fill="#a8a29e"/>
-    <line x1="90" y1="124" x2="90" y2="103" stroke="#a8a29e" stroke-width="1.5"/>
-    <polygon points="90,96 86,104 94,104" fill="#a8a29e"/>
-    <text x="165" y="196" font-size="11" fill="#c26d4f" text-anchor="middle">闭环没有出口，产出只有焦虑</text>
-  </g>
-  <line x1="340" y1="20" x2="340" y2="220" stroke="#d6d3cd" stroke-width="1" stroke-dasharray="4 4"/>
-  <g>
-    <rect x="370" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="430" y="74" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">发布</text>
-    <rect x="520" y="48" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="580" y="74" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">反馈</text>
-    <rect x="520" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="580" y="154" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">修正</text>
-    <rect x="370" y="128" width="120" height="44" rx="6" fill="#ffffff" stroke="#7e4630"/>
-    <text x="430" y="154" font-size="12" fill="#7e4630" font-weight="bold" text-anchor="middle">再发布</text>
-    <line x1="490" y1="70" x2="510" y2="70" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="517,70 509,66 509,74" fill="#7e4630"/>
-    <line x1="580" y1="92" x2="580" y2="119" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="580,126 576,118 584,118" fill="#7e4630"/>
-    <line x1="516" y1="150" x2="501" y2="150" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="494,150 502,146 502,154" fill="#7e4630"/>
-    <line x1="430" y1="124" x2="430" y2="103" stroke="#7e4630" stroke-width="1.5"/>
-    <polygon points="430,96 426,104 434,104" fill="#7e4630"/>
-    <text x="505" y="196" font-size="11" fill="#c26d4f" text-anchor="middle">每圈都产出真实数据</text>
-    <text x="505" y="214" font-size="11" fill="#78716c" text-anchor="middle">「喜欢且擅长」是数据攒够后浮出来的</text>
-  </g>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">两种循环，出口只在一个里</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>准备循环</strong><span>学习 → 准备 → 焦虑 → 再学习。闭环没有出口，产出只有焦虑</span></div>
+<div class="fig-flow-card is-hot"><strong>迭代循环</strong><span>发布 → 反馈 → 修正 → 再发布。每圈都产出真实数据——「喜欢且擅长」是数据攒够后浮出来的</span></div>
+</div>
 </div>
 
 手握几十个产品、几十件技能，收到的钱是 0——这不是能力问题，是准备病：**用准备逃避市场的审判**。这篇用自己的账本当第一案例，讲清楚为什么市场只奖励在场的人、怎么用 48 小时内的最小公开动作启动迭代，以及为什么「喜欢且擅长」是筛出来的不是想出来的。
@@ -87,34 +47,13 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 
 做出海 SEO 的哥飞有个更狠的概率口径：10 个站只有 2-3 个有起色，有起色的站里又是 2-3 个页面撑起 90% 的流量——<span class="u-sketch">上站是概率事件，shipping fast、shipping more 不是鸡汤，是铁律</span>。他的社群里见过太多人单站精雕三个月，不如别人粗上一个季度。他说得直白：现在的解决方案不完美并不重要，重要的是先在牌桌上。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <rect x="40" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="76" y="52" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-  <rect x="112" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="148" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="184" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="40" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="76" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="112" y="90" width="28" height="28" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-  <rect x="148" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <rect x="184" y="90" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="126" y="148" font-size="12" fill="#44403c" text-anchor="middle">10 个站</text>
-  <text x="126" y="168" font-size="11" fill="#c26d4f" text-anchor="middle">2–3 个有起色</text>
-  <line x1="224" y1="88" x2="246" y2="88" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="254,88 246,84 246,92" fill="#a8a29e"/>
-  <text x="290" y="60" font-size="12" fill="#44403c" font-weight="bold">有起色的站内部：页面流量</text>
-  <rect x="290" y="72" width="160" height="14" fill="#c26d4f"/>
-  <rect x="290" y="92" width="112" height="14" fill="#c26d4f"/>
-  <rect x="290" y="112" width="12" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="132" width="9" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="152" width="6" height="14" fill="#d6d3cd"/>
-  <rect x="290" y="172" width="3" height="14" fill="#d6d3cd"/>
-  <text x="462" y="92" font-size="13" fill="#7e4630" font-weight="bold">2–3 个页面</text>
-  <text x="462" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% 流量</text>
-  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">先在牌桌上，再谈打磨</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">上站的概率口径 <span>哥飞社群的实战统计</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>10 个站</strong><div class="fig-flow-card"><strong>只有 2-3 个有起色</strong><span>单站精雕三个月，不如粗上一个季度</span></div></li>
+<li class="fig-flow-split"><strong>有起色的站内部</strong><div class="fig-flow-card"><strong>2-3 个页面 ≈ 90% 流量</strong><span>流量高度集中——哪页成爆款，数据说了算，不是计划说了算</span></div></li>
+</ol>
+<p class="fig-flow-note">先在牌桌上，再谈打磨</p>
 </div>
 
 <span class="u-sketch">你想要的东西——反馈、收入、被需要的感觉——只在市场里，不在准备里。</span>准备室里没有观众，练习永远没有掌声。这句话的反面也成立：市场给不给你掌声不由你控制，但给不给你**信号**，只取决于你在不在场。
@@ -141,46 +80,20 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 
 所以顺序应该倒过来：不是「想清楚 → 行动 → 找到最优解」，而是「<span class="u-sketch">行动 → 收集数据 → 收敛方向 → 持续复利</span>」。高频迭代的真正用途是**当筛子**：每发一个东西，你就多一个数据点——哪个做得不烦、哪个有人愿意付钱、哪个写着写着忘了时间。三五个数据点看不出什么，二三十个之后，「喜欢且擅长」的交集会自己浮出来。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g fill="#a8a29e">
-    <circle cx="60" cy="68" r="4"/><circle cx="78" cy="68" r="4"/><circle cx="96" cy="68" r="4"/><circle cx="114" cy="68" r="4"/><circle cx="132" cy="68" r="4"/><circle cx="150" cy="68" r="4"/>
-    <circle cx="60" cy="86" r="4"/><circle cx="78" cy="86" r="4"/><circle cx="96" cy="86" r="4"/><circle cx="114" cy="86" r="4"/><circle cx="132" cy="86" r="4"/><circle cx="150" cy="86" r="4"/>
-    <circle cx="60" cy="104" r="4"/><circle cx="78" cy="104" r="4"/><circle cx="96" cy="104" r="4"/><circle cx="114" cy="104" r="4"/><circle cx="132" cy="104" r="4"/><circle cx="150" cy="104" r="4"/>
-    <circle cx="60" cy="122" r="4"/><circle cx="78" cy="122" r="4"/><circle cx="96" cy="122" r="4"/><circle cx="114" cy="122" r="4"/><circle cx="132" cy="122" r="4"/><circle cx="150" cy="122" r="4"/>
-    <circle cx="60" cy="140" r="4"/><circle cx="78" cy="140" r="4"/><circle cx="96" cy="140" r="4"/><circle cx="114" cy="140" r="4"/><circle cx="132" cy="140" r="4"/><circle cx="150" cy="140" r="4"/>
-  </g>
-  <text x="105" y="48" font-size="12" fill="#44403c" text-anchor="middle">30 次尝试</text>
-  <text x="105" y="170" font-size="10" fill="#78716c" text-anchor="middle">每次发布 = 一个数据点</text>
-  <line x1="158" y1="105" x2="186" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="194,105 186,101 186,109" fill="#a8a29e"/>
-  <rect x="200" y="60" width="80" height="90" rx="8" fill="#ffffff" stroke="#c26d4f" stroke-width="1.5"/>
-  <line x1="200" y1="82" x2="280" y2="82" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="200" y1="104" x2="280" y2="104" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="200" y1="126" x2="280" y2="126" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="226" y1="60" x2="226" y2="150" stroke="#ecdcd0" stroke-width="1"/>
-  <line x1="253" y1="60" x2="253" y2="150" stroke="#ecdcd0" stroke-width="1"/>
-  <text x="240" y="170" font-size="11" fill="#c26d4f" text-anchor="middle">迭代当筛子</text>
-  <line x1="286" y1="105" x2="306" y2="105" stroke="#a8a29e" stroke-width="1.5"/>
-  <polygon points="314,105 306,101 306,109" fill="#a8a29e"/>
-  <rect x="320" y="58" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="78" font-size="12" fill="#44403c" text-anchor="middle">做得不烦</text>
-  <rect x="320" y="95" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="115" font-size="12" fill="#44403c" text-anchor="middle">有人愿意付钱</text>
-  <rect x="320" y="132" width="150" height="30" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="395" y="152" font-size="12" fill="#44403c" text-anchor="middle">写着忘了时间</text>
-  <line x1="470" y1="73" x2="486" y2="73" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="470" y1="110" x2="486" y2="110" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="470" y1="147" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="486" y1="73" x2="486" y2="147" stroke="#a8a29e" stroke-width="1.5"/>
-  <line x1="486" y1="110" x2="500" y2="110" stroke="#c26d4f" stroke-width="1.5"/>
-  <polygon points="508,110 500,106 500,114" fill="#c26d4f"/>
-  <rect x="512" y="86" width="140" height="48" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1.5"/>
-  <text x="582" y="107" font-size="13" fill="#7e4630" font-weight="bold" text-anchor="middle">喜欢且擅长</text>
-  <text x="582" y="124" font-size="10" fill="#78716c" text-anchor="middle">迭代出的副产品</text>
-  <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">交集不用想，数据点攒够自己浮出来</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">30 次尝试，迭代当筛子 <span>每次发布 = 一个数据点</span></p>
+<div class="fig-flow-converge">
+<div class="fig-flow-source">
+<div class="fig-flow-card"><strong>做得不烦</strong></div>
+<div class="fig-flow-card"><strong>有人愿意付钱</strong></div>
+<div class="fig-flow-card"><strong>写着忘了时间</strong></div>
+</div>
+<div class="fig-flow-arrow"></div>
+<div class="fig-flow-sink">
+<div class="fig-flow-card is-hot is-center"><strong>喜欢且擅长</strong><span>迭代出的副产品</span></div>
+</div>
+</div>
+<p class="fig-flow-note">交集不用想，数据点攒够自己浮出来</p>
 </div>
 
 哥飞那套出海方法论里有个概念特别适合放在这：别把宝押在单个站的成败上，每站沉淀**上站模板、支付、登录**这些<mark>流程资产</mark>——单站会死，流程资产跟着你走。迭代也一样：单次尝试可以失败，但每次尝试留下的模板、判据、渠道认知，是下一轮的初始速度。复利不在某一个产品上，在你迭代的速度上。
