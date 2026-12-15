@@ -2,7 +2,7 @@
 title: 二向箔小调：从管人到指挥 Agent 军团
 pubDate: 2026-12-11T23:30:00
 tags: [管理, Agent]
-summary: 管人教会我：管理是有损压缩。指挥 Agent 军团教会我：信道已经干净了——整个游戏上移一层。把这条曲线推到尽头，你会抵达一个奇怪的地方：一本科幻小说里的无名角色，哼着歌做完了他的日常。
+summary: 管人教会我：管理是有损压缩；指挥 Agent 军团教会我：信道已经干净了。把这条曲线推到尽头，是一本科幻小说里的无名角色哼着歌做完日常。
 seoDescription: 从管人到指挥 Agent 军团，再到歌者掷二向箔：意图压缩、三重损耗的消亡，与碳硅二重奏。
 origin: 翻译
 source: https://jerrybob.com/en/blog/foldsong/

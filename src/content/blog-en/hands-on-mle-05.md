@@ -4,7 +4,7 @@ pubDate: 2026-12-02
 cover: /covers/blog-hands-on-mle-05.jpg
 figure: stack
 tags: [MLE, production, system-design, evaluation, hands-on]
-summary: "Memorizing the six-layer map only buys admission; the real difficulty is going one level deeper on every layer: what makes a judge trustworthy, why simulated users lie, what happens when policy updates at midnight, and who answers for a fabricated policy. Four deep-water questions, each backed by real companies' production data and proven fixes — a list that works just as well on the interview table."
+summary: "Memorizing the six-layer map only buys admission: what makes a judge trustworthy, why simulated users lie, who answers for a fabricated policy. Four deep-water questions, each backed by real companies' production data and proven fixes — a list that works on the interview table too."
 seoDescription: "What makes a judge trustworthy? Why do simulated users lie? Policy updates at midnight — then what? Four deep-water questions, answered with production data."
 translatedFrom: /blog/hands-on-mle-05/
 ---

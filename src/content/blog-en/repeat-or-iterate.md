@@ -2,7 +2,7 @@
 title: "Ten Years Repeating or Iterating?"
 pubDate: 2026-12-06T09:00:00
 tags: [high agency, iteration, learning methods, AI, growth]
-summary: "On Farnam Street's Knowledge Project podcast, chess master Adam Robinson offers a brutal unit of measurement: what separates learners isn't IQ, but how many complete try-feedback-adjust loops they run per unit of time. This piece welds his metric to Dan Koe's case for high agency — why most people never get the loop moving, why AI is a loop compressor rather than an engine, and why George Pólya supplied the missing quality term back in 1945: a loop without review is just repetition. It closes with an audit of my own loops."
+summary: "What separates learners isn't IQ, but how many complete try-feedback-adjust loops they run per unit of time. AI is a loop compressor, not an engine — and a loop without review is just repetition. Closes with an audit of my own loops."
 seoDescription: "The learning gap isn't IQ — it's try-feedback-adjust loops per hour. Why most people never run the loop, and why AI compresses loops but can't start them."
 origin: 原创
 figure: patch

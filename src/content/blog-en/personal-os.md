@@ -2,7 +2,7 @@
 title: "Free Intelligence Still Needs an OS"
 pubDate: 2026-12-07T09:00:00
 tags: [AI era, personal assets, positioning, judgment system, makery]
-summary: "Over two weeks I killed one real project and two hypotheticals — an ancient-poetry SEO site that died in a headwind search ecosystem, a GPU-cloud comparison site that died on zero experience, and a Mac local-model benchmark table that died because vertical sites filled the gap first. All three point to the same root cause: projects started on intuition, with no judgment system for standing in the right place. Here is that system in full — the tollbooth ledger, five principles, three gates, the maker's three questions, four ledgers, and the master question: once intelligence is free, does the position still hold?"
+summary: "In two weeks I killed one real project and two hypotheticals — all three pointing to the same root cause: projects started on intuition, with no judgment system for standing in the right place. The more freely intelligence flows, the deadlier that gap. Here is that personal operating system in full."
 seoDescription: "Once intelligence is free, what keeps one person standing? A project and two ideas died on intuition; this is the judgment system that replaced it."
 origin: 原创
 figure: rail

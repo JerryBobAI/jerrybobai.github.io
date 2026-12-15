@@ -2,7 +2,7 @@
 title: 从 DieDaily 到 OTHERWORLD RIDE：一台摩托的两种压力哲学
 pubDate: 2026-11-25
 tags: [游戏, 独立开发]
-summary: 我第二款上线 itch.io 的网页游戏：POV 无尽骑行穿过 40+ 浮空世界，掉下去弹回来，没有失败画面。上一款把死亡做成奖励，这一款把失败改成弹跳——压力不从惩罚来，从金币串、每日串和一条命来。
+summary: 我第二款上线 itch.io 的网页游戏：POV 无尽骑行穿过 40+ 浮空世界，掉下去弹回来，没有失败画面——压力不从惩罚来，从金币串和一条命来。
 seoDescription: 掉下去弹回来，没有失败画面：40+ 浮空世界的 POV 无尽骑行——上一款把死亡做成奖励，这一款把失败改成弹跳。
 origin: 原创
 cover: /covers/blog-otherworld-ride.jpg

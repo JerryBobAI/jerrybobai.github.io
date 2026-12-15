@@ -2,7 +2,7 @@
 title: 照片纸飞机：一张照片的一次远行
 pubDate: 2026-11-25
 tags: [3D, 实验, 独立开发]
-summary: 把一张照片折成纸飞机的 three.js 实验：五道折痕来回 scrub、五种折法各有性格、蓄力放飞拖拽环视；折痕不是动画是状态机，照片纹理跟着纸面一起折。下一步想让它飞出去——带上寄言和解锁码，飞给另一个人。
+summary: 把一张照片折成纸飞机的 three.js 实验：五道折痕来回 scrub、五种折法各有性格——折痕不是动画，是状态机，照片纹理跟着纸面一起折。
 seoDescription: 把一张照片折成纸飞机：五道折痕来回 scrub、折痕不是动画是状态机、照片纹理跟着纸面一起折——three.js 实验。
 origin: 原创
 cover: /covers/blog-paper-plane.jpg

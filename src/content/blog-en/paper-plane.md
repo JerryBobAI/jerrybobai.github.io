@@ -2,7 +2,7 @@
 title: "Photo Paper Plane: A Photo's Journey"
 pubDate: 2026-11-25
 tags: [3D, experiments, indie dev]
-summary: "A three.js experiment that folds a photo into a paper plane: scrub five creases back and forth, five folds each with its own personality, charge up and launch, drag to look around. The creases aren't animation but a state machine, and the photo texture folds along with the paper. Next step: let it really fly — carrying a message and an unlock code, to another person."
+summary: "A three.js experiment that folds a photo into a paper plane: five creases you can scrub, five folds each with its own personality. The creases aren't animation but a state machine, and the photo texture folds along with the paper."
 seoDescription: "Fold a photo into a paper plane: five scrubbable creases, creases as a state machine, photo texture folding with the paper — a three.js experiment."
 figure: rail
 cover: /covers/blog-paper-plane.jpg
