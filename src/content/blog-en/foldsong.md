@@ -38,19 +38,19 @@ None of this is waste. With humans, the patches are most of the job — and that
 
 Last year I started directing agent fleets — ten, twenty parallel workers with a review queue in front of them — and the muscle memory all came back. Then it started misfiring. The same patches behave differently over silicon. Some die. Some get stronger. One inverts.
 
-**Encoding loss: gone.** An agent decodes literally. There is no negotiation, no polite nodding, no priors quietly bending your words toward what the listener already planned to do. The channel arrives clean — which means every remaining distortion has exactly one source: the encoder. You.
+**Encoding loss: gone.** An agent decodes literally. There is no negotiation, no polite nodding, no priors quietly bending your words toward what the listener already planned to do. The channel arrives clean — <span class="u-sketch">which means every remaining distortion has exactly one source: the encoder. You.</span>
 
 **Decay: gone, replaced by discipline.** Agents do not forget on a schedule. But nothing evaporates in the other direction either: <mark>whatever is not in the context does not exist</mark>. Decay does not disappear; it transmutes. The patch is no longer "check in often." It is "write the state down" — task lists, memory files, explicit handoffs between sessions.
 
-**The black box: moved.** Every action is traced and replayable; I can reconstruct any run from six logged fields and know exactly why the agent did what it did. Execution state went from unknowable to overwhelming. But the box did not fully open. Failures outside your evaluation set fail in absolute silence. A human engineer who suspects the plan is wrong feels uneasy and eventually says so. An agent feels nothing. Unease was the last sensor, and silicon does not ship with one.
+**The black box: moved.** Every action is traced and replayable; I can reconstruct any run from six logged fields and know exactly why the agent did what it did. Execution state went from unknowable to overwhelming. But the box did not fully open. Failures outside your evaluation set fail in absolute silence. A human engineer who suspects the plan is wrong feels uneasy and eventually says so. An agent feels nothing. Unease was the last sensor, and <mark>silicon does not ship with one</mark>.
 
-So the toolkit splits. Motivation, career growth, reading the room — gone, no longer part of the job. Small scopes, crisp acceptance criteria, verification loops — still here, now load-bearing. My own queue runs on the remainder: approvals capped at five a day, two finished items audited at random, because <mark>spot-checking is the only unease the system gets</mark>.
+So the toolkit splits. Motivation, career growth, reading the room — gone, no longer part of the job. Small scopes, crisp acceptance criteria, verification loops — still here, now load-bearing. My own queue runs on the remainder: <span class="hl-data">approvals capped at five a day, two finished items audited at random</span>, because <mark>spot-checking is the only unease the system gets</mark>.
 
 And underneath it all, the asymmetry the whole fleet runs on:
 
 <p><span class="u-sketch">Humans quietly repair your bad specs. Agents faithfully amplify them.</span></p>
 
-A bad spec under a good engineer produces a decent outcome and a quiet hallway conversation. A bad spec under an agent produces exactly what you asked for — at scale, at machine speed, with a straight face.
+A bad spec under a good engineer produces a decent outcome and a quiet hallway conversation. <span class="u-sketch">A bad spec under an agent produces exactly what you asked for — at scale, at machine speed, with a straight face.</span>
 
 <div class="takeaway">With people, spec quality is half the outcome. With agents, it is the whole outcome — management overhead does not vanish, it moves up a level.</div>
 
@@ -110,23 +110,23 @@ In Liu Cixin's *Death's End*, the final book of the *Three-Body Problem* trilogy
 
 Watch the three losses go quiet, one by one. No encoding loss — the intent and the act have merged into a single gesture; there is nothing left to mishear. No decay — the plan does not live in anyone's memory; it executes while it is being hummed. No black box — the result is written into the geometry of the system itself, permanent and legible to anyone who flies past. <strong><mark>Physics is the acceptance test</mark></strong>; verification as an activity has retired.
 
-At the limit, the two operations management has always been — compression and verification — collapse into one. That is the whole curve. The cleaner your channel, the less management remains, and at the end of the curve there is a being humming, and what it intends simply happens.
+<span class="u-sketch">At the limit, the two operations management has always been — compression and verification — collapse into one.</span> That is the whole curve. The cleaner your channel, the less management remains, and at the end of the curve there is a being humming, and what it intends simply happens.
 
-Which brings the discomfort. The Singer is not menacing. He is bored: this is routine work, the paper-pushing end of somebody else's grand strategy. Absolute execution breeds casualness. The scariest thing in the scene is not malice — it is that ending your world is somebody's Tuesday.
+Which brings the discomfort. The Singer is not menacing. He is bored: this is routine work, the paper-pushing end of somebody else's grand strategy. Absolute execution breeds casualness. <span class="u-sketch">The scariest thing in the scene is not malice — it is that ending your world is somebody's Tuesday.</span>
 
 <div class="takeaway">The end of the management curve: intent and execution merge into one gesture, and physics signs the acceptance test.</div>
 
 ### The Rules Don't Care
 
-Zoom out once more — past civilizations, past galaxies — and you find the universe has been running the extreme version of this style all along: <mark>rules without supervision</mark>. No one-on-ones. No appeals process. No performance reviews, no calibration meetings, no HR department. Just rules, running unsupervised, with selection doing the only work that matters: whatever survives, survives. The rules do not care why.
+Zoom out once more — past civilizations, past galaxies — and you find the universe has been running the extreme version of this style all along: <mark>rules without supervision</mark>. No one-on-ones. No appeals process. No performance reviews, no calibration meetings, no HR department. Just rules, running unsupervised, with selection doing the only work that matters: <span class="u-sketch">whatever survives, survives. The rules do not care why.</span>
 
 Which is why I no longer read the carbon-and-silicon question as a war with two endings. Look at where each side holds the irreversible advantage. The song stays carbon — intent, meaning, taste: the reasons anything is worth aiming at, and the only known source of the question *what should exist?* The foil goes silicon — execution, scale, speed, indifference to fatigue or fear. Neither side conquers the other. It is a **duet**: <span class="u-sketch">we keep the humming, they do the flattening</span>.
 
 I think about that on Monday mornings now. The one-on-one still runs; the patches still work. But the curve only goes one direction, and there has never been a meeting anywhere on it to vote on where it ends. This convergence is not a policy anyone chose, and there is no appeals process — there is no one to appeal to.
 
-The foil does not hate you. That was never on the table.
+<span class="u-sketch">The foil does not hate you. That was never on the table.</span>
 
-You were always the singer. The only question is what is in your hand.
+<span class="u-sketch">You were always the singer. The only question is what is in your hand.</span>
 
 <div class="takeaway">The song stays carbon; the foil goes silicon. A duet, not a replacement — we keep the humming, they do the flattening.</div>
 

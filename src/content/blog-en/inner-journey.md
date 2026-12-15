@@ -12,17 +12,17 @@ translatedFrom: /blog/inner-journey/
 
 Is your mind a radio that never stops chattering — or a concert hall where still waters run deep?
 
-I've returned to this question many times on this site. The picture of the radio goes like this: the dial never rests, leaping frantically between countless stations — yesterday's regrets, tomorrow's anxieties, other people's expectations, momentary cravings, all of it squeezed onto a single band, distorted and crosstalking, merging into one anxious hum of background noise (from *The Journey Within*). And what truly pins you down isn't the loudness. It's the misidentification: "We have lived inside this racket so long that we've come to believe we *are* the noise." (*Your Mind: Radio or Concert Hall?*)
+I've returned to this question many times on this site. The picture of the radio goes like this: the dial never rests, leaping frantically between countless stations — yesterday's regrets, tomorrow's anxieties, other people's expectations, momentary cravings, all of it squeezed onto a single band, distorted and crosstalking, merging into one anxious hum of background noise (from *The Journey Within*). And what truly pins you down isn't the loudness. It's the misidentification: "<span class="u-sketch">We have lived inside this racket so long that we've come to believe we *are* the noise.</span>" (*Your Mind: Radio or Concert Hall?*)
 
-Practice is waking up from that misidentification.
+<span class="u-sketch">Practice is waking up from that misidentification.</span>
 
 ### Not One Voice in the Noise Belongs to Now
 
-Take the noise apart first. Regret belongs to yesterday; anxiety belongs to tomorrow; other people's expectations happen inside other people's heads; momentary craving was engineered into you. Not one of these voices belongs to this moment. *The Higher Discipline* offers a diagnosis laid out along a timeline: "If you are depressed, you are living in the past. If you are anxious, you are living in the future. Only if you are at peace are you living in the present." The essence of <mark>noise</mark>, then, is the mind living at the wrong time.
+Take the noise apart first. Regret belongs to yesterday; anxiety belongs to tomorrow; other people's expectations happen inside other people's heads; momentary craving was engineered into you. Not one of these voices belongs to this moment. *The Higher Discipline* offers a diagnosis laid out along a timeline: "<span class="u-sketch">If you are depressed, you are living in the past. If you are anxious, you are living in the future. Only if you are at peace are you living in the present.</span>" The essence of <mark>noise</mark>, then, is the mind living at the wrong time.
 
 See if any of this sounds familiar: the endless scroll of short videos is momentary craving; the feed of updates is other people's expectations; replaying the day until you can't sleep is yesterday's regret; planning until your heart races is tomorrow's anxiety. The radio isn't broken. We're the ones plugging it in every day.
 
-The loudest station in the noise is other people's voices. *The Inner Fortress* pulls the rug out from under the whole problem: "When your inner life is strong enough, you can see the wound behind an accusation and the hunger for approval behind a flattery." Push one level deeper: "Once you realize that every relationship in this world carries a massive projection of fear, other people's judgments stop touching you." The tower broadcasting the station that attacks you stands inside the attacker's own chest. Seeing through this doesn't make you arrogant — it saves you effort. Read criticism as a distress signal, and you no longer have to practice self-improvement inside someone else's head (*The Higher Discipline*).
+The loudest station in the noise is other people's voices. *The Inner Fortress* pulls the rug out from under the whole problem: "<span class="u-sketch">When your inner life is strong enough, you can see the wound behind an accusation and the hunger for approval behind a flattery.</span>" Push one level deeper: "Once you realize that every relationship in this world carries a massive projection of fear, other people's judgments stop touching you." The tower broadcasting the station that attacks you stands inside the attacker's own chest. Seeing through this doesn't make you arrogant — it saves you effort. Read criticism as a distress signal, and you no longer have to practice self-improvement inside someone else's head (*The Higher Discipline*).
 
 ### The Button Was Always There
 
@@ -30,11 +30,11 @@ Diagnosis done. What's the cure? Sign up for a course, read more books, upgrade 
 
 <span class="u-sketch">The first move of practice is subtraction, not addition. It installs nothing new; it cuts an old current.</span>
 
-In practice, *The Essence of Meditation* compresses it to the bone: meditation is "interrupting autopilot," and the whole algorithm is two lines — notice your breath; when the mind wanders, gently return to step one. "There is no step three." I love the honesty of that. It refuses every wrapper of mysticism, and it is so simple you wonder how it could possibly work — and it works precisely because it depends on nothing outside you.
+In practice, *The Essence of Meditation* compresses it to the bone: meditation is "interrupting autopilot," and the whole algorithm is two lines — <span class="u-sketch">notice your breath; when the mind wanders, gently return to step one.</span> "There is no step three." I love the honesty of that. It refuses every wrapper of mysticism, and it is so simple you wonder how it could possibly work — and it works precisely because it depends on nothing outside you.
 
 But the mute button isn't the whole story. Two things have to be said alongside it.
 
-First, inward work cannot replace outward work. *The Complete Path Home* uses illness as the metaphor: medicine is your elite "external army," intention your toughest "internal resistance" — neither is optional. "So let your doctor treat your disease. And you, with your intention, heal your life." Practice is not slapping a good attitude over the real world.
+First, inward work cannot replace outward work. *The Complete Path Home* uses illness as the metaphor: medicine is your elite "external army," intention your toughest "internal resistance" — neither is optional. "<span class="u-sketch">So let your doctor treat your disease. And you, with your intention, heal your life.</span>" Practice is not slapping a good attitude over the real world.
 
 Second, a quiet mind isn't practiced into being; it grows. *Few Words, Diligent Hands, a Quiet Mind* puts it hard: stillness "is not the fruit of self-cultivation but grows out of a deep certainty about your own value, ability, and direction," and "becoming better for real comes not from adjusting moods or attitudes but from accumulating hard value." Press mute and the room goes quiet — but the house still has to be built, brick by brick.
 
@@ -44,9 +44,9 @@ After the mute, what do you hear? "When the clamor recedes, silence falls for th
 
 *The Silent Speaker* gives this music its name: <mark>the true self</mark>. The aim of practice is "to hear the song the noise had buried — the one called 'the true self' — and then, freely, to choose the next piece you want to play."
 
-Once you hear it, your identity changes — from a passive receiver of signals into "the owner of the concert hall within": "You can let the symphony of thought play, or let it fall silent again. You listen to the world without being drowned by it."
+Once you hear it, your identity changes — from a passive receiver of signals into "<mark>the owner of the concert hall within</mark>": "You can let the symphony of thought play, or let it fall silent again. You listen to the world without being drowned by it."
 
-In daily life, that identity splits into the two layers of *Two States of Being: Settling the Body, Housing the Soul*. Downward, it is making peace with the body: "The body is not a prison for desire but the only vessel we have for sailing this world." Upward, it is "keeping an open field inside you amid the clamor." Two lines I keep word for word: "Settling the body is living your days as warm, ordinary fire. Housing the soul is living that fire as poetry." "One roots downward, one grows skyward; together they make a person who stands tall between earth and heaven."
+In daily life, that identity splits into the two layers of *Two States of Being: Settling the Body, Housing the Soul*. Downward, it is making peace with the body: "The body is not a prison for desire but the only vessel we have for sailing this world." Upward, it is "keeping an open field inside you amid the clamor." Two lines I keep word for word: "<span class="u-sketch">Settling the body is living your days as warm, ordinary fire. Housing the soul is living that fire as poetry.</span>" "One roots downward, one grows skyward; together they make a person who stands tall between earth and heaven."
 
 Nor does the owner always stay in the crowd. *The Higher Discipline* even says the best way to live is to "vanish from view" — "solitude, it turns out, is remarkably free." This is not hard to understand: a concert hall sounds its clearest exactly when it goes quiet.
 
