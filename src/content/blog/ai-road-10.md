@@ -34,50 +34,14 @@ workshop 里最反直觉的教学点：云端的 session 持久化与服务端�
 
 入口收口了，出口也要收口。09 炼丹炉问的「审批卡片推到哪」，答案是一个双向模型：<strong>入口是你找它，出口是它找你</strong>。deferred tool call 的审批闭环在多端落地：Agent 要做高危动作 → 发审批请求（带原事件 ID）→ 暂停等批复 → 你的「同意/拒绝」作为新事件回来续上——08 的 deferred tool call 走完最后一公里。但通知本身也会翻车：告警、审批、日报全推到一个入口，第三天你就见推送就划——08 的输出克制在通知侧的镜像：<mark>通知要分型</mark>。紧急的走电话级（打断），审批的走卡片级（等交互），日报的走沉默级（攒着等你来读）——狼来了的不是推送太多，是所有推送长同一张脸。
 
-<div style="margin:2rem 0">
-<div class="fig-scroll">
-<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多端接入拓扑解剖图：左侧三路入口（微信/webhook/邮件）各过一道薄适配器只做翻译和鉴权，归一成事件落 inbox 表交给唯一 worker 大脑；右侧出口是通知分型三档——紧急电话级、审批卡片级、日报沉默级；回环箭头带原事件 ID；底部一行：凭据住服务端保管库，端丢了换一个凭据不动">
-<defs>
-<marker id="arwA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
-<marker id="arwgA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>
-</defs>
-<rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<rect x="22" y="46" width="150" height="188" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="70" font-size="13" fill="#44403c" font-weight="bold">入口（你找它）</text>
-<rect x="36" y="82" width="122" height="24" rx="4" fill="#f5f5f4"/><text x="46" y="98" font-size="11" fill="#78716c">微信 · webhook</text>
-<rect x="36" y="114" width="122" height="24" rx="4" fill="#f5f5f4"/><text x="46" y="130" font-size="11" fill="#78716c">邮件 · 定时器</text>
-<rect x="36" y="152" width="122" height="58" rx="6" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="46" y="172" font-size="11" fill="#7e4630" font-weight="bold">薄适配器</text>
-<text x="46" y="190" font-size="10" fill="#7e4630">只翻译+鉴权 · 不决策</text>
-<text x="36" y="228" font-size="10" fill="#a8a29e">统一事件格式落表</text>
-<rect x="300" y="46" width="180" height="188" rx="10" fill="#ffffff" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="314" y="70" font-size="13" fill="#7e4630" font-weight="bold">大脑（同一个）</text>
-<rect x="314" y="82" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="98" font-size="11" fill="#78716c">inbox 表 · 唯一 worker</text>
-<rect x="314" y="114" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="130" font-size="11" fill="#78716c">08 的铁律照旧管用</text>
-<rect x="314" y="146" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="162" font-size="11" fill="#78716c">高危动作 → 审批请求</text>
-<rect x="314" y="178" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="194" font-size="11" fill="#78716c">暂停等批复（deferred）</text>
-<text x="314" y="226" font-size="10" fill="#a8a29e">端是手 · execute 接口通吃</text>
-<rect x="608" y="46" width="130" height="188" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="620" y="70" font-size="13" fill="#44403c" font-weight="bold">出口（它找你）</text>
-<rect x="620" y="82" width="106" height="40" rx="4" fill="#fdf2f0" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="630" y="98" font-size="11" fill="#7e4630" font-weight="bold">电话级 · 打断</text>
-<text x="630" y="113" font-size="9" fill="#a8a29e">数据源挂了</text>
-<rect x="620" y="130" width="106" height="40" rx="4" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="630" y="146" font-size="11" fill="#7e4630" font-weight="bold">卡片级 · 等交互</text>
-<text x="630" y="161" font-size="9" fill="#a8a29e">退款审批</text>
-<rect x="620" y="178" width="106" height="40" rx="4" fill="#f5f5f4"/><text x="630" y="194" font-size="11" fill="#78716c">沉默级 · 攒着读</text>
-<text x="630" y="209" font-size="9" fill="#a8a29e">日报</text>
-<line x1="172" y1="140" x2="294" y2="140" stroke="#c26d4f" stroke-width="1" marker-end="url(#arwA)"/>
-<text x="176" y="132" font-size="10" fill="#a8a29e">落 inbox</text>
-<line x1="480" y1="140" x2="602" y2="140" stroke="#c26d4f" stroke-width="1" marker-end="url(#arwA)"/>
-<text x="486" y="132" font-size="10" fill="#a8a29e">通知分型</text>
-<path d="M 673 234 L 673 248 L 404 248" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arwgA)"/>
-<text x="430" y="243" font-size="10" fill="#78716c">批复作为新事件回来（带原事件 ID）</text>
-<rect x="22" y="256" width="716" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="274" font-size="12" fill="#44403c" font-weight="bold">凭据不进端</text>
-<text x="36" y="292" font-size="11" fill="#78716c">凭据住服务端保管库，端要动手由代理按会话凭证取用 · 手机丢了换一个，凭据不动 · 指令不是授权：权限落代码层</text>
-</svg>
-</div>
+<div class="fig-flow">
+<p class="fig-flow-head">多端接入拓扑解剖 <span>入口收口 → 一个大脑 → 出口分型</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>入口 · 你找它</strong><div class="fig-flow-card"><strong>微信 · webhook · 邮件 · 定时器，全走薄适配器</strong><span>适配器只翻译+鉴权，不决策——统一事件格式落 inbox 表</span></div></li>
+<li class="fig-flow-split is-hot"><strong>大脑 · 同一个</strong><div class="fig-flow-card"><strong>inbox 表 + 唯一 worker，execute 接口通吃所有端</strong><span>08 的铁律照旧管用：高危动作 → 审批请求，暂停等批复（deferred）；批复作为新事件回来，带原事件 ID</span></div></li>
+<li class="fig-flow-split"><strong>出口 · 它找你</strong><div class="fig-flow-card"><strong>通知分型：电话级打断 · 卡片级等交互 · 沉默级攒着读</strong><span>数据源挂了 → 电话；退款审批 → 卡片；日报 → 沉默</span></div></li>
+</ol>
+<p class="fig-flow-note">凭据不进端：住服务端保管库，端要动手由代理按会话凭证取用——手机丢了换一个，凭据不动；指令不是授权，权限落代码层</p>
 </div>
 
 <div class="takeaway">多端不是多份代码是多双手：大脑只认 execute 接口，端对它透明；所有通道只做翻译不做决策，归一成事件落 inbox；鉴权（你是谁）与授权（你能干什么）两层，「Markdown 指令不是授权机制」，调查与变更分开授权；凭据不进端（端会丢，凭据住服务端）；session 持久≠处理程序可用——断链是常态，保留 ID 查事件别乱开新会话；出口也要收口：通知分三型（电话级打断/卡片级等交互/沉默级攒着读），审批卡片带原事件 ID 回来续上。</div>
