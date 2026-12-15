@@ -76,9 +76,10 @@ stars.forEach((m, i) => {
   }
 });
 
-// 5. 中文后半角标点（豁免 YAML flow 数组行）
+// 5. 中文后半角标点（豁免 YAML flow 数组行；en 文豁免——正文是英文，
+//    CJK 只出现在品牌名/书名括注，其后接半角标点是英文排版惯例（「墨墨背单词, maimemo.com」实锤误报））
 body.split('\n').forEach((line, i) => {
-  if (/^\s*\w+:\s*\[/.test(line)) return;
+  if (isEn || /^\s*\w+:\s*\[/.test(line)) return;
   const m = line.match(/[一-鿿][,;:](?!\d)/);
   if (m) issues.push(`L${i + 1} 中文后半角标点「${m[0]}」`);
 });
@@ -107,9 +108,10 @@ for (const m of body.matchAll(/<svg[\s\S]*?<\/svg>/g)) {
   const svg = m[0];
   if (/<rect[^>]*x="0(\.0+)?"/.test(svg) && /<rect[^>]*x="0(\.0+)?"[^>]*stroke=/.test(svg))
     issues.push('SVG 外框 rect 未内缩半线宽（x 应为 0.5，否则圆角弧被裁毛糙）');
-  const longLines = [...svg.matchAll(/<line [^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)]
+  const longLines = [...svg.matchAll(/<line [^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"[^>]*/g)]
     .filter(a => Math.hypot(a[3] - a[1], a[4] - a[2]) >= 20)
-    .filter(a => !(Math.abs(a[3] - a[1]) < 0.01 || Math.abs(a[4] - a[2]) < 0.01)).length; // 纯水平/垂直线=轴/分隔线，豁免
+    .filter(a => !(Math.abs(a[3] - a[1]) < 0.01 || Math.abs(a[4] - a[2]) < 0.01)) // 纯水平/垂直线=轴/分隔线，豁免
+    .filter(a => !/stroke-dasharray/.test(a[0])).length; // 虚线=趋势/参考线，非连接线，豁免
   const polys = (svg.match(/<polygon/g) ?? []).length;
   if (longLines > 0 && polys === 0) issues.push(`SVG 有 ${longLines} 条斜连线但无 polygon 箭头（marker 兼容差，用 polygon）`);
 }
