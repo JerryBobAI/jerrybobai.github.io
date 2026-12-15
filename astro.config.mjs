@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { defineHastPlugin } from 'satteri';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -25,6 +27,26 @@ const scan = (dir, urlPrefix) => {
 scan('blog', '/blog/');
 scan('blog-en', '/en/blog/');
 scan('projects', '/projects/');
+
+// 管道表格包横滑 wrapper（2026-12-15）：单元素上「外盒钳制+滚动」与「内盒 max-content 排列」
+// 不可兼得（fit-content 钳制挤压短列竖排 → width:max-content 又撑破页面，两次实锤），
+// 正解是滚动职责移到 wrapper：表格列保持自然宽，超宽时 wrapper 出横滑条。
+// Sätteri hast 插件（Astro 7 默认管线，旧 markdown.rehypePlugins 已废）——ctx.wrapNode
+// 把 table 包成 div.table-scroll 的第一个孩子
+const rehypeTableScroll = defineHastPlugin({
+  name: 'table-scroll',
+  element: {
+    filter: ['table'],
+    visit(node, ctx) {
+      ctx.wrapNode(node, {
+        type: 'element',
+        tagName: 'div',
+        properties: { className: ['table-scroll'] },
+        children: [],
+      });
+    },
+  },
+});
 
 export default defineConfig({
   site: 'https://jerrybob.com',
@@ -50,5 +72,6 @@ export default defineConfig({
     locales: ['zh', 'en'],
     routing: { prefixDefaultLocale: false },
   },
+  markdown: { processor: satteri({ hastPlugins: [rehypeTableScroll] }) },
   vite: { plugins: [tailwindcss()] },
 });

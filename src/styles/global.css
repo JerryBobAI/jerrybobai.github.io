@@ -355,15 +355,26 @@ a {
   color: #a15c42;
 }
 
-/* 表格手机端适配（2026-12-15）：typography 默认把表格字压到 0.875em 且多列 min-content 挤压
-   溢出容器右侧（手机端「右边被裁切 + 字太小」同根因，375px 下 check-table 六列实测贴线撑破）。
-   窄屏整体转 block：不超宽的表照常占满行，超宽的表按内容宽出横滑条，字号恢复正文本号 */
+/* 表格手机端适配（2026-12-15，wrapper 终版）：typography 默认把表格字压到 0.875em 且
+   width:100% 的 auto layout 会把超宽表挤压溢出容器右缘（375px 下 check-table 六列实测撑破）。
+   astro.config 的 rehypeTableScroll（Sätteri hast 插件）给管道表格包 .table-scroll——
+   滚动职责在 wrapper，表格两态自适应：容器装得下→width:100% 占满换行；装不下（Σmin-content
+   超容器，即竖排灾难的必要条件）→min-width:min-content 撑出 wrapper 横滑，列保持词级宽。
+   两次实锤的失败方案留档：单元素 fit-content 钳制把短列压成一字一行竖排（naval 四问表）；
+   单元素 width:max-content 先让元素自身撑破页面，包 wrapper 后又把长句全铺单行滑不到头 */
+.prose .table-scroll {
+  overflow-x: auto;
+}
+
+.prose .table-scroll table {
+  width: 100%; /* 能占满就占满：长句列换行排（max-content 会把长句全铺单行，滑不到头） */
+  min-width: min-content; /* 各列词级最小宽之和 > 容器时表撑到 min-content，wrapper 出横滑——
+                             竖排灾难（列被压到一字）的必要条件 available < Σmin-content 被此堵死 */
+}
+
+/* 窄屏表格字号恢复正文本号（typography 默认 0.875em 手机端偏小） */
 @media (max-width: 639.9px) {
   .prose table {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    overflow-x: auto;
     font-size: 1em;
   }
 }

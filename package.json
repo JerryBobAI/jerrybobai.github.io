@@ -15,6 +15,7 @@
     "sync:vault": "node scripts/sync-vault-snippet.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
     "@lucasmarkes/hairline": "^0.5.1",
