@@ -30,7 +30,7 @@ First, the route map. The four stops start from evaluation — it is the foundat
   <rect x="40" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d97706"/>
   <text x="117" y="70" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">(1) Is the eval credible?</text>
   <text x="117" y="104" font-size="11" fill="#78716c" text-anchor="middle">DoorDash</text>
-  <text x="117" y="126" font-size="11" fill="#92400e" text-anchor="middle">Calibrated until P/R clears threshold</text>
+  <text x="117" y="126" font-size="11" fill="#92400e" text-anchor="middle">Calibrated to P/R threshold</text>
   <text x="117" y="148" font-size="11" fill="#92400e" text-anchor="middle">exit criteria set at 99.9%</text>
   <rect x="205" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="282" y="70" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(2) Offline ≠ online</text>
@@ -231,7 +231,7 @@ With the four stops done, step back and look at their shape — the four questio
   <text x="473" y="150" font-size="10.5" fill="#44403c" text-anchor="middle">+ two tiers</text>
   <rect x="550" y="116" width="137" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="618" y="135" font-size="10.5" fill="#44403c" text-anchor="middle">Defense in three layers:</text>
-  <text x="618" y="150" font-size="10.5" fill="#44403c" text-anchor="middle">context / detection / escalation</text>
+  <text x="618" y="150" font-size="10.5" fill="#44403c" text-anchor="middle">context/checks/handoff</text>
   <text x="83" y="186" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">Land the data</text>
   <text x="83" y="202" font-size="10" fill="#a8a29e" text-anchor="middle">Close with numbers</text>
   <rect x="115" y="168" width="137" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
@@ -239,12 +239,12 @@ With the four stops done, step back and look at their shape — the four questio
   <text x="183" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">exit at 99.9%</text>
   <rect x="260" y="168" width="137" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="328" y="187" font-size="10.5" fill="#92400e" text-anchor="middle">−90% offline,</text>
-  <text x="328" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">reproduced online; 13%→1%</text>
+  <text x="328" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">proven online; 13%→1%</text>
   <rect x="405" y="168" width="137" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
   <text x="473" y="187" font-size="10.5" fill="#92400e" text-anchor="middle">Knowledge updates</text>
   <text x="473" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">live within hours</text>
   <rect x="550" y="168" width="137" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="618" y="187" font-size="10.5" fill="#92400e" text-anchor="middle">Hallucination −90% verified;</text>
+  <text x="618" y="187" font-size="10.5" fill="#92400e" text-anchor="middle">Halluc. −90% verified;</text>
   <text x="618" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">handoff 8.56%→8.20%</text>
   <text x="60" y="228" font-size="11" fill="#a8a29e">Conceding isn't surrender — it shows the asker you see where the blade is; every data row carries a source.</text>
 </svg>
@@ -291,15 +291,15 @@ Compress the four-stop patrol's conclusions into one screenshot-able table:
   <rect x="166" y="40" width="512" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="182" y="63" font-size="11" fill="#44403c">Hand over the six-layer map in 30 seconds and let the interviewer pick a layer to press</text>
   <rect x="40" y="86" width="118" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="99" y="109" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(1) Conversation routing</text>
+  <text x="99" y="109" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(1) Intent routing</text>
   <rect x="166" y="86" width="512" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="182" y="109" font-size="11" fill="#44403c">supervisor hangs subgraphs; a mid-course reroute can go back to the router for re-planning</text>
   <rect x="40" y="132" width="118" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="99" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(2) Knowledge operations</text>
+  <text x="99" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(2) Knowledge</text>
   <rect x="166" y="132" width="512" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="182" y="155" font-size="11" fill="#44403c">hybrid retrieval + rerank; three freshness metrics (lag / stale hit / coverage gap)</text>
   <rect x="40" y="178" width="118" height="36" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="99" y="201" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">(3) Dual-track evaluation</text>
+  <text x="99" y="201" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle">(3) Dual-track</text>
   <rect x="166" y="178" width="512" height="36" rx="6" fill="#ffffff" stroke="#d97706"/>
   <text x="182" y="201" font-size="11" fill="#92400e">binary narrow judge + calibration to P/R threshold; simulated users calibrated too</text>
   <rect x="40" y="224" width="118" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
@@ -307,7 +307,7 @@ Compress the four-stop patrol's conclusions into one screenshot-able table:
   <rect x="166" y="224" width="512" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="182" y="247" font-size="11" fill="#44403c">context engineering treats the root; deterministic + faithfulness checks; handoff rubric</text>
   <rect x="40" y="270" width="118" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="99" y="293" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(5) Latency and cost</text>
+  <text x="99" y="293" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(5) Latency/cost</text>
   <rect x="166" y="270" width="512" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="182" y="293" font-size="11" fill="#44403c">semantic caching saves 30–70%; waste hides in single traces, invisible in aggregate</text>
   <rect x="40" y="316" width="118" height="36" rx="6" fill="#ffffff" stroke="#d97706" stroke-dasharray="4,3"/>
