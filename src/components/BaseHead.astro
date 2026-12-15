@@ -32,3 +32,16 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content={new URL(image, SITE.url).href} />
 <meta name="twitter:image:alt" content={title} />
+<!-- Cloudflare Web Analytics：访问 /noanalytics/ 种下 nan=1 cookie 后本浏览器不再上报 -->
+<script is:inline>
+(function () {
+  try {
+    if (/(?:^|;\s*)nan=1(?:;|$)/.test(document.cookie)) return;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "10bbb579121b4683b02071c3e6f5e3af"}');
+    document.head.appendChild(s);
+  } catch (e) { /* 静默 */ }
+})();
+</script>
