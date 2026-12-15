@@ -37,7 +37,7 @@ To be fair: stickers aren't evil. A good grade feels great. A compliment feels g
 
 What's poisonous is the Goblin's whisper:
 
-"More stickers, more you. Fewer stickers... less you."
+"<span class="u-sketch">More stickers, more you. Fewer stickers... less you.</span>"
 
 ![A kid's head in profile, a round orange goblin hugging a pile of stickers squatting by the ear, pointing at another kid's certificate far away](/images/love-powerbank/fig-1.jpg)
 
@@ -49,7 +49,7 @@ Why does listening to the Goblin wear you out? This is the most important chapte
 
 Because every sticker lives in <strong>someone else's hands</strong>.
 
-Your teacher hands out gold stars when she's in a good mood, forgets when she's busy. This test happens to be easy for you, that one isn't. Notice something? Who gets stickers, and how many — you don't get a vote.
+Your teacher hands out gold stars when she's in a good mood, forgets when she's busy. This test happens to be easy for you, that one isn't. Notice something? <span class="u-sketch">Who gets stickers, and how many — you don't get a vote.</span>
 
 The big kid finally saw why he was so tired, and he said it in a way worth memorizing. Translated for you:
 
@@ -82,7 +82,7 @@ Now, the single most important secret on this whole map. Most grown-ups get the 
 
 <span class="u-sketch">The battery lights the lamp. Knowing "even if I mess up, I'm loved" comes FIRST — bravery comes after.</span>
 
-It never works the other way. "Be brave first, then I'll love you" isn't a battery. It's a trade. And the lamp never lights.
+It never works the other way. <span class="u-sketch">"Be brave first, then I'll love you" isn't a battery. It's a trade.</span> And the lamp never lights.
 
 The big kid says that once the battery was in place, he could finally make peace with being scared. Scared still showed up — but when it did, he'd tell the scared little guy inside him, "It's okay. Even if you blow it, I've got you." And his whole body would go warm.
 
