@@ -35,50 +35,14 @@ The workshop's most counterintuitive teaching point: the cloud session persistin
 
 Entrances funneled, the exits need funneling too. Episode 09's crucible asked "where do approval cards get pushed?" — the answer is a two-way model: <strong>at the entrance you go find it; at the exit it comes to find you</strong>. The deferred-tool-call approval loop lands across devices: the agent wants a high-risk action → it sends an approval request (carrying the original event ID) → it pauses for a verdict → your approve/deny returns as a new event and picks the thread back up — Episode 08's deferred tool call finishes its last mile. But notifications fail on their own too: alerts, approvals, and the daily report pushed into one entry point means by day three you swipe every push away on sight — the notification-side mirror of Episode 08's output restraint: <mark>notifications must be sorted into tiers</mark>. Urgent items go phone-grade (interrupts you), approvals go card-grade (waits for a tap), and the daily report goes silent-grade (piles up until you come read) — the boy-who-cried-wolf problem isn't too many pushes; it's every push wearing the same face.
 
-<div style="margin:2rem 0">
-<div class="fig-scroll">
-<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the multi-device topology: on the left, three entry channels (WeChat / webhook / email) each pass through a thin adapter that only translates and authenticates, normalize into events that land in the inbox table and go to the one worker brain; on the right, the exit sorts notifications into three tiers — urgent phone-grade, approval card-grade, daily-report silent-grade; the return arrow carries the original event ID; the bottom row: credentials live in the server-side vault, lose a device and swap it, the credentials don't move">
-<defs>
-<marker id="arwA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
-<marker id="arwgA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>
-</defs>
-<rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<rect x="22" y="46" width="150" height="188" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="70" font-size="13" fill="#44403c" font-weight="bold">Entrance (you find it)</text>
-<rect x="36" y="82" width="122" height="24" rx="4" fill="#f5f5f4"/><text x="46" y="98" font-size="11" fill="#78716c">WeChat · webhook</text>
-<rect x="36" y="114" width="122" height="24" rx="4" fill="#f5f5f4"/><text x="46" y="130" font-size="11" fill="#78716c">email · timers</text>
-<rect x="36" y="152" width="122" height="58" rx="6" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="46" y="172" font-size="11" fill="#7e4630" font-weight="bold">Thin adapter</text>
-<text x="46" y="190" font-size="10" fill="#7e4630">translate + auth only · never decides</text>
-<text x="36" y="228" font-size="10" fill="#a8a29e">one event format, into the table</text>
-<rect x="300" y="46" width="180" height="188" rx="10" fill="#ffffff" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="314" y="70" font-size="13" fill="#7e4630" font-weight="bold">The brain (the same one)</text>
-<rect x="314" y="82" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="98" font-size="11" fill="#78716c">inbox table · one worker</text>
-<rect x="314" y="114" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="130" font-size="11" fill="#78716c">Episode 08's iron rules still hold</text>
-<rect x="314" y="146" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="162" font-size="11" fill="#78716c">high-risk action → approval request</text>
-<rect x="314" y="178" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="324" y="194" font-size="11" fill="#78716c">pause for the verdict (deferred)</text>
-<text x="314" y="226" font-size="10" fill="#a8a29e">devices are hands · the execute interface covers them all</text>
-<rect x="608" y="46" width="130" height="188" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="620" y="70" font-size="13" fill="#44403c" font-weight="bold">Exit (it finds you)</text>
-<rect x="620" y="82" width="106" height="40" rx="4" fill="#fdf2f0" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="630" y="98" font-size="11" fill="#7e4630" font-weight="bold">Phone-grade · interrupts</text>
-<text x="630" y="113" font-size="9" fill="#a8a29e">data source down</text>
-<rect x="620" y="130" width="106" height="40" rx="4" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="630" y="146" font-size="11" fill="#7e4630" font-weight="bold">Card-grade · waits for a tap</text>
-<text x="630" y="161" font-size="9" fill="#a8a29e">refund approval</text>
-<rect x="620" y="178" width="106" height="40" rx="4" fill="#f5f5f4"/><text x="630" y="194" font-size="11" fill="#78716c">Silent-grade · piles up to read</text>
-<text x="630" y="209" font-size="9" fill="#a8a29e">daily report</text>
-<line x1="172" y1="140" x2="294" y2="140" stroke="#c26d4f" stroke-width="1" marker-end="url(#arwA)"/>
-<text x="176" y="132" font-size="10" fill="#a8a29e">into the inbox</text>
-<line x1="480" y1="140" x2="602" y2="140" stroke="#c26d4f" stroke-width="1" marker-end="url(#arwA)"/>
-<text x="486" y="132" font-size="10" fill="#a8a29e">tiered notifications</text>
-<path d="M 673 234 L 673 248 L 404 248" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arwgA)"/>
-<text x="430" y="243" font-size="10" fill="#78716c">the verdict returns as a new event (with the original event ID)</text>
-<rect x="22" y="256" width="716" height="44" rx="6" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="274" font-size="12" fill="#44403c" font-weight="bold">Credentials never live on the device</text>
-<text x="36" y="292" font-size="11" fill="#78716c">credentials live in the server-side vault; when a device acts, a proxy fetches them under a session credential · lose the phone, swap it, the credentials don't move · an instruction is not authorization: permissions live in the code layer</text>
-</svg>
-</div>
+<div class="fig-flow">
+<p class="fig-flow-head">Anatomy of the multi-device topology <span>funnel the entrance → one brain → tiered exit</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>Entrance · you find it</strong><div class="fig-flow-card"><strong>WeChat · webhook · email · timers, all through one thin adapter</strong><span>translate + auth only, never decides — one event format, into the inbox table</span></div></li>
+<li class="fig-flow-split is-hot"><strong>The brain · the same one</strong><div class="fig-flow-card"><strong>inbox table + one worker; the execute interface covers every device</strong><span>Episode 08's iron rules still hold: high-risk action → approval request, pause for the verdict (deferred); the verdict returns as a new event, carrying the original event ID</span></div></li>
+<li class="fig-flow-split"><strong>Exit · it finds you</strong><div class="fig-flow-card"><strong>tiered notifications: phone-grade interrupts · card-grade waits · silent-grade piles up</strong><span>data source down → phone; refund approval → card; daily report → silent</span></div></li>
+</ol>
+<p class="fig-flow-note">Credentials never live on the device: they live in the server-side vault; when a device acts, a proxy fetches them under a session credential — lose the phone, swap it, the credentials don't move; an instruction is not authorization, permissions live in the code layer</p>
 </div>
 
 <div class="takeaway">Multi-device isn't more code, it's more pairs of hands: the brain recognizes only the execute interface and devices are transparent to it; every channel only translates, never decides, and normalizes into events landing in the inbox; authentication (who you are) and authorization (what you may do) are two layers — a Markdown instruction is not an authorization mechanism, and investigation and change are authorized separately; credentials never live on the device (devices get lost, credentials live server-side); session persistence ≠ handler availability — broken links are the normal state, so keep the ID and check the events before opening a new session; funnel the exit too: notifications sort into three tiers (phone-grade interrupts / card-grade waits for a tap / silent-grade piles up), and the approval card comes back carrying the original event ID.</div>
