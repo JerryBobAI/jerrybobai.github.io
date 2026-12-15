@@ -11,41 +11,41 @@ translatedFrom: /blog/ai-road-04/
 
 <!-- Opening: the alchemy narrative -->
 
-Last episode you built a ruler for the little agent in your hand. This one opens with a crash that ruler once measured for me: I organized every product document at my company into hundreds of bullet points and stuffed the lot into the system prompt, feeling very much like I was building an "all-knowing assistant." The eval set told another story — ask about details buried deep in the docs and the model started skimming, cross-reading, answering the wrong question; push further and it hit context length exceeded outright. The more I stuffed in, the worse it answered.
+Last episode you built a ruler for the little agent in your hand. This one opens with a crash that ruler once measured for me: I organized every product document at my company into hundreds of bullet points and stuffed the lot into the system prompt, feeling very much like I was building an "all-knowing assistant." The eval set told another story — ask about details buried deep in the docs and the model started skimming, cross-reading, answering the wrong question; push further and it hit <mark>context length exceeded</mark> outright. <span class="u-sketch">The more I stuffed in, the worse it answered.</span>
 
-Later I split the documents into small passages and spliced in only the two or three most relevant ones per question — the scores came right back. That move is this episode's protagonist: <strong>retrieval-augmented generation</strong> (RAG — first look up the relevant passages from your own material, then have the model answer based on them). The disease it treats is specific: <mark>the model has never seen your material</mark> — Episode 01 covered this: a knowledge gap gets retrieval, and fine-tuning knowledge in has been disproven in the field.
+Later I split the documents into small passages and spliced in only the two or three most relevant ones per question — the scores came right back. That move is this episode's protagonist: <strong><mark>retrieval-augmented generation</mark></strong> (RAG — first look up the relevant passages from your own material, then have the model answer based on them). The disease it treats is specific: <mark>the model has never seen your material</mark> — Episode 01 covered this: a knowledge gap gets retrieval, and fine-tuning knowledge in has been disproven in the field.
 
-But first carry away this episode's most expensive lesson — the number-one RAG incident in production: <strong><span class="u-sketch">bad RAG is worse than no RAG</span></strong>. With no RAG, users know the model doesn't know, and go look it up themselves; feed retrieval the wrong passage and the model will answer wrong, confidently, on the strength of bad sources — a few answers like that drive users back to manual search, and <strong>trust does not come back</strong>: users never return to check whether your system got better later.
+But first carry away this episode's most expensive lesson — the number-one RAG incident in production: <strong><span class="u-sketch">bad RAG is worse than no RAG</span></strong>. With no RAG, users know the model doesn't know, and go look it up themselves; feed retrieval the wrong passage and the model will answer wrong, confidently, on the strength of bad sources — a few answers like that drive users back to manual search, and <strong><mark>trust does not come back</mark></strong>: users never return to check whether your system got better later.
 
 ## The theory map: wiring look-it-up into the pipeline
 
 First, a piece of groundwork. The standard RAG pipeline is five steps:
 
-- **Chunking** — cut documents into small passages (chunks) of at most a few hundred characters; the unit retrieval operates on;
+- **Chunking** — cut documents into small passages (<mark>chunks</mark>) of at most a few hundred characters; the unit retrieval operates on;
 - **Indexing** — compute a "content fingerprint" for every chunk, so retrieval can compare quickly later;
 - **Retrieval** — a user question arrives; score it against every chunk's fingerprint and take the top few;
 - **Assembly** — wrap the selected passages in a tag (say <code>&lt;sources&gt;</code>) and splice them into the prompt;
-- **Generation** — the model answers from the material alone, so the answer carries its source naturally.
+- **Generation** — <span class="u-sketch">the model answers from the material alone, so the answer carries its source naturally</span>.
 
-How is retrieval's "relevance" computed? This episode's Experiment 2 scores it the bluntest possible way — literal overlap. It runs, and it is the starting point for understanding retrieval, but the production ladder climbs three rungs above it: <strong>BM25</strong> (the old warhorse of keyword search: scores by term frequency and term rarity, far steadier than verbatim overlap), <strong>embedding retrieval</strong> (turn text into vectors and measure similarity by vector distance — a question worded differently from the material still matches; the Experiment 3 crash is one it would not take), and <strong>rerank</strong> (re-sorting: a cheap retriever rough-selects a few dozen candidates, then a stronger model ranks them finely and you keep the best few). Lexical is fast but takes words literally; semantic is flexible but pricey and slow — production commonly runs <strong>hybrid retrieval</strong>: BM25 and vector search each nominate a batch of candidates, fuse the rankings, each covering the other's blind spots. The advanced ladder unfolds in M5.
+How is retrieval's "relevance" computed? This episode's Experiment 2 scores it the bluntest possible way — literal overlap. It runs, and it is the starting point for understanding retrieval, but the production ladder climbs three rungs above it: <strong>BM25</strong> (the old warhorse of keyword search: scores by term frequency and term rarity, far steadier than verbatim overlap), <strong>embedding retrieval</strong> (turn text into vectors and measure similarity by vector distance — a question worded differently from the material still matches; the Experiment 3 crash is one it would not take), and <strong>rerank</strong> (re-sorting: a cheap retriever rough-selects a few dozen candidates, then a stronger model ranks them finely and you keep the best few). <span class="u-sketch">Lexical is fast but takes words literally; semantic is flexible but pricey and slow</span> — production commonly runs <strong><mark>hybrid retrieval</mark></strong>: BM25 and vector search each nominate a batch of candidates, fuse the rankings, each covering the other's blind spots. The advanced ladder unfolds in M5.
 
-Now the question you cannot dodge: windows are at a million tokens — why not just stuff everything in? <strong>For a small knowledge base, stuffing really is the right call</strong> — Anthropic drew an honest boundary: with all your material inside 200k tokens (about five hundred pages), full-text stuffing with caching is the first choice — lower latency, lower cost, no RAG needed at all. RAG is for the "won't fit" case. Forcing RAG onto a case that fits is textbook over-engineering. When it won't fit, stuffing carries three bills you cannot pay:
+Now the question you cannot dodge: windows are at a million tokens — why not just stuff everything in? <strong>For a small knowledge base, stuffing really is the right call</strong> — Anthropic drew an honest boundary: <span class="hl-data">with all your material inside 200k tokens (about five hundred pages)</span>, full-text stuffing with caching is the first choice — lower latency, lower cost, no RAG needed at all. RAG is for the "won't fit" case. <span class="u-sketch">Forcing RAG onto a case that fits is textbook over-engineering</span>. When it won't fit, stuffing carries three bills you cannot pay:
 
 - **Money** — every call resends the entire material; token cost climbs linearly with corpus size;
-- **Attention** — Episode 01 covered context rot: the more tokens, the thinner the model's attention on any one of them — skimming and cross-reading come from exactly here;
+- **Attention** — Episode 01 covered <mark>context rot</mark>: <span class="u-sketch">the more tokens, the thinner the model's attention on any one of them</span> — skimming and cross-reading come from exactly here;
 - **Freshness** — change one policy and you re-edit the entire giant prompt; when you can't face that, it stays stale forever.
 
-Of the five pipeline steps, the one most likely to break is <strong>chunking</strong>. Cut badly and a chunk goes "locally fluent, globally meaningless": Anthropic's textbook example — a chunk holding only "revenue grew 3% quarter over quarter," naming no company, no quarter; retrieval struggles to match it, and even when retrieved, the model dare not use it. Missing the mark and fetching the wrong chunk are both symptoms of this; this episode's Experiment 3 makes you crash into it once, then repair it with your own hands.
+Of the five pipeline steps, the one most likely to break is <strong>chunking</strong>. Cut badly and a chunk goes "<mark>locally fluent, globally meaningless</mark>": Anthropic's textbook example — a chunk holding only "revenue grew 3% quarter over quarter," naming no company, no quarter; <span class="u-sketch">retrieval struggles to match it, and even when retrieved, the model dare not use it</span>. Missing the mark and fetching the wrong chunk are both symptoms of this; this episode's Experiment 3 makes you crash into it once, then repair it with your own hands.
 
 Cut it wrong — how to repair? Three layers, cheapest first:
 
 - **Don't cut carelessly in the first place** — cut on semantic boundaries (sections, paragraphs), not hard character counts; write "document title > section path" into every chunk as metadata. This makes chunks less orphaned, but a chunk still cannot know what the parts left out said — treats the symptom;
 - **Give every chunk its context (the cure)** — Anthropic's Contextual Retrieval: after chunking, have the model read the whole document and write each chunk a 50-100 token scene-setter ("this passage is from the vacation section of the employee handbook; it grants 5 days after one full year"), prepended before the chunk enters the store. <span class="hl-data">Retrieval failure rate fell 5.7%→3.7%, down to 2.9% with BM25 hybrid retrieval added, down to 1.9% with rerank — three steps of pressure relief at the cost of a one-time preprocessing pass</span>;
-- **Retrieve small, assemble big (small-to-big)** — the hit is a small chunk, but what gets spliced to the model carries its parent chunk or its neighbors: small chunks buy retrieval precision, big ones buy context completeness.
+- **Retrieve small, assemble big (small-to-big)** — the hit is a small chunk, but what gets spliced to the model carries its parent chunk or its neighbors: <span class="u-sketch">small chunks buy retrieval precision, big ones buy context completeness</span>.
 
-1+2 is the default; 3 depends on the scenario.
+<span class="u-sketch">1+2 is the default; 3 depends on the scenario</span>.
 
-And there is Episode 03's legacy to spend: a RAG system must answer <strong>two different questions</strong> — <strong>did we fetch right</strong> (retrieval hit rate: did the passage that should be found make the top few) and <strong>did we answer right</strong> (answer quality given the passages). Score the two separately: an answer is wrong — first check whether the right passage never got fetched (retrieval's fault) or it got fetched and the answer still went wrong (the model's fault). Merge them into one score and you cannot even tell which layer broke.
+And there is Episode 03's legacy to spend: a RAG system must answer <strong>two different questions</strong> — <strong><mark>did we fetch right</mark></strong> (retrieval hit rate: did the passage that should be found make the top few) and <strong><mark>did we answer right</mark></strong> (answer quality given the passages). Score the two separately: an answer is wrong — first check whether the right passage never got fetched (retrieval's fault) or it got fetched and the answer still went wrong (the model's fault). Merge them into one score and you cannot even tell which layer broke.
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -238,10 +238,10 @@ await answer(rw.trim());</textarea>
 
 Four pits every beginner falls into — cleared in advance:
 
-- **No layered evaluation** — the answer is wrong, so you blame the model. Check the retrieval hits first: did the passage that should be found make the top few? It didn't? Then the fault is chunking or retrieval, and a stronger model will not save you;
+- **No layered evaluation** — the answer is wrong, so you blame the model. Check the retrieval hits first: did the passage that should be found make the top few? It didn't? <span class="u-sketch">Then the fault is chunking or retrieval, and a stronger model will not save you</span>;
 - **Shredding the chunks** — cut on hard character counts and you get "locally fluent, globally meaningless": a chunk missing its "who, when" context bleeds on both ends, retrieval and answering alike. Self-check after cutting: read each chunk alone — do you know what it is about? The three-layer repair is up in the theory map;
 - **Forgetting the stuffing boundary** — under five hundred pages of material, stuff the full text and be done with it; forcing RAG in adds a retrieval layer, and what it adds is a new place to fail;
-- **Fetching wrong and answering anyway** — "question wording and material wording don't overlap" (Experiment 3's crash) is the norm; rewriting the question is the cheapest first repair, and upgrading to semantic retrieval (a vector store) comes next — not swapping in a stronger model.
+- **Fetching wrong and answering anyway** — "question wording and material wording don't overlap" (Experiment 3's crash) is the norm; <span class="u-sketch">rewriting the question is the cheapest first repair, and upgrading to semantic retrieval (a vector store) comes next — not swapping in a stronger model</span>.
 
 ### Checkpoint quiz (answer from memory)
 
@@ -255,13 +255,13 @@ Four pits every beginner falls into — cleared in advance:
 - **Where does lexical retrieval top out?** Experiment 2's word overlap only sees literals — "card stuck" will never find "troubleshooting". Semantic retrieval (embeddings: text turned into vectors whose similarity you can compute) is the fix; when it becomes worth introducing a vector store is the lead-in to M5 (tools);
 - **How do chunk scene-setters get maintained?** Giving every chunk its context means one extra model call per chunk — when the material updates, which chunks' descriptions need regenerating? The bill for incremental updates is the appetizer for M6 (memory);
 - **Material goes stale** — change one policy, and which chunks in the store need redoing? Vector-store updates and versioning are also an appetizer for M6 (memory);
-- **The context ledger only grows** (the old question Episode 02 left open) — this episode's retrieval settles "where the knowledge comes from"; compressing and trimming the ledger itself — which messages can be summarized away, which must be kept verbatim — is the main thread of M6 (memory).
+- **The <mark>context ledger</mark> only grows** (the old question Episode 02 left open) — this episode's retrieval settles "where the knowledge comes from"; compressing and trimming the ledger itself — which messages can be summarized away, which must be kept verbatim — is the main thread of M6 (memory).
 
 ### Checklist
 
 - Swap the KB array for your own real material (notes, docs, FAQs all work) and rerun the three experiments — answers right and sourced, and that is your first knowledge-base Q&A;
-- Build a ruler for your knowledge-base Q&A the Episode 03 way: three to five knowledge questions + "contains the ground-truth word" scoring, one run before and one after each change;
-- Count the token bill once: stuffing vs retrieval, how far apart per question — that number decides when you must adopt retrieval.
+- <span class="u-sketch">Build a ruler for your knowledge-base Q&A the Episode 03 way: three to five knowledge questions + "contains the ground-truth word" scoring, one run before and one after each change</span>;
+- Count the token bill once: stuffing vs retrieval, how far apart per question — <span class="u-sketch">that number decides when you must adopt retrieval</span>.
 
 ## Sources and further reading
 
