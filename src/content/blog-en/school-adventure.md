@@ -11,7 +11,7 @@ translatedFrom: /blog/school-adventure/
 
 We have a second-grader at home who does a few minutes of practice problems every day. The first thing to crack wasn't the kid — it was a detail that looked more wrong the longer I stared at it: she was getting faster at the problems, and faster at forgetting them.
 
-Then it clicked. The moment she got one wrong, the screen lit up with the right answer; she glanced at it, went "oh," moved on. The whole loop took under three seconds. What she was drilling was glide speed, not the problems. **Waiting for the answer beats thinking for yourself** — nobody had to teach that to an eight-year-old; she had it down in three rounds.
+Then it clicked. The moment she got one wrong, the screen lit up with the right answer; she glanced at it, went "oh," moved on. The whole loop took under three seconds. What she was drilling was <mark>glide speed</mark>, not the problems. **Waiting for the answer beats thinking for yourself** — nobody had to teach that to an eight-year-old; she had it down in three rounds.
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -66,17 +66,17 @@ Then it clicked. The moment she got one wrong, the screen lit up with the right 
 
 So the first rule I set for myself fights efficiency head-on: **on a wrong answer, don't reveal the answer.**
 
-First comes a hint and one more try; only after a second miss do I explain. Explained problems go into a mistake notebook, and they only get crossed off after two wins in a row. Hints have their own discipline too: never say what the answer is, just point in a direction.
+First comes a hint and one more try; only after a second miss do I explain. Explained problems go into a mistake notebook, and they only get crossed off after two wins in a row. <span class="u-sketch">Hints have their own discipline too: never say what the answer is, just point in a direction.</span>
 
 The first time she ran into this rule, she stared at the hint with a frown for ten seconds, then fixed the answer herself. Those ten seconds were worth more than a hundred glances at an answer key.
 
-The rule has a second half: three stars only when she nails it on the first try, no hints. Want to wing it from memory? Can't — the problems are generated on the spot. Same concept, but the numbers and the scenarios change from one day to the next. Memorizing gets you nothing; only understanding counts as knowing.
+The rule has a second half: three stars only when she nails it on the first try, no hints. Want to wing it from memory? Can't — the problems are generated on the spot. Same concept, but the numbers and the scenarios change from one day to the next. <span class="u-sketch">Memorizing gets you nothing; only understanding counts as knowing.</span>
 
 At first glance this looks like a scheme for making a kid's life harder. Really, every rule is aimed straight at how memory works.
 
-**Why not show the answer?** Because only answers she pulls up herself stick. Guessing first and then checking beats reading the answer outright — guessing means walking the path once inside her own head; reading the answer means watching someone else walk it. Ten viewings of someone else's route are worth less than getting lost once on your own.
+**Why not show the answer?** <span class="u-sketch">Because only answers she pulls up herself stick.</span> Guessing first and then checking beats reading the answer outright — guessing means walking the path once inside her own head; reading the answer means watching someone else walk it. Ten viewings of someone else's route are worth less than getting lost once on your own.
 
-**Why two straight wins to cross it off?** Because understanding an explanation isn't the same as knowing it. Nodding along hard in the moment, gone by the next day — that's memory's normal. A missed problem comes back a few days later, and only two wins in a row close it out — "fish it up one more time right as it's about to slip away" lands exactly when memory sets hardest. One win doesn't count, and what it guards against is the fake mastery of "we just went over this."
+**Why two straight wins to cross it off?** <span class="u-sketch">Because understanding an explanation isn't the same as knowing it.</span> Nodding along hard in the moment, gone by the next day — that's memory's normal. A missed problem comes back a few days later, and only two wins in a row close it out — "fish it up one more time right as it's about to slip away" lands exactly when memory sets hardest. One win doesn't count, and what it guards against is the <mark>fake mastery</mark> of "we just went over this."
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -116,9 +116,9 @@ At first glance this looks like a scheme for making a kid's life harder. Really,
 </div>
 </div>
 
-**Why generate problems on the spot?** Because memorizing answers is the laziest kind of fake learning. The numbers and scenarios change every time, so memorization fails, and only one road remains: actually understanding the idea. Testing is simple too — ask again with different numbers; if she still answers right, she truly knows it.
+**Why generate problems on the spot?** <span class="u-sketch">Because memorizing answers is the laziest kind of fake learning.</span> The numbers and scenarios change every time, so memorization fails, and only one road remains: actually understanding the idea. Testing is simple too — ask again with different numbers; if she still answers right, she truly knows it.
 
-Kids don't refuse to learn — people just take the path of least resistance. The rules' job isn't to push her to work harder; it's to block the easy path of waiting for answers, so that thinking for herself becomes the only convenient option.
+Kids don't refuse to learn — people just take the path of least resistance. <span class="u-sketch">The rules' job isn't to push her to work harder; it's to block the easy path of waiting for answers, so that thinking for herself becomes the only convenient option.</span>
 
 | Rule | The memory principle it targets |
 |---|---|
@@ -133,7 +133,7 @@ None of this costs a cent, and you can take it home today:
 - **Praise the behavior, not the speed.** "You figured that one out yourself" is worth more than "so fast."
 - **Test with a different number.** When your kid says they've got it, ask again with new numbers — it only counts if they still answer right.
 
-Later, these rules grew into a game called Learning Adventure: three subjects — math, Chinese, and English — 308 levels, every problem generated on the spot. Free, offline, no sign-up; open it and play. My daughter still does her few minutes of daily practice on it — she frowns more often than she taps "next question." That's the good sign.
+Later, these rules grew into a game called Learning Adventure: three subjects — math, Chinese, and English — <span class="hl-data">308 levels</span>, every problem generated on the spot. Free, offline, no sign-up; open it and play. My daughter still does her few minutes of daily practice on it — she frowns more often than she taps "next question." That's the good sign.
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">

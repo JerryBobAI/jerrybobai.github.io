@@ -31,10 +31,10 @@ The key is the dropped half. Neither decreed nor degreed — decreed means "hand
 **How do you measure "good"? As a product of five dimensions.**
 
 - <mark>Leverage</mark>: how much return per unit of input?
-- <mark>Ceiling</mark>: is the return capped?
+- Ceiling: is the return capped?
 - <mark>Sustainability</mark>: is the skill appreciating or depreciating?
-- <mark>Autonomy</mark>: who sets the terms of the exchange?
-- <mark>Defensibility</mark>: can others easily copy you?
+- Autonomy: who sets the terms of the exchange?
+- Defensibility: can others easily copy you?
 
 It's a product, not a sum, because <span class="u-sketch">if any one dimension collapses, the whole collapses with it</span> — in multiplication, one zero factor zeroes everything.
 
@@ -79,7 +79,7 @@ None of the three words is new; the chicken-soup feel comes from that — three 
 
 - **Remove free markets**, leaving learning plus expression → the <mark>knowledge hoarder</mark>: a pile of courses, no delivery, ability never price-tested, uniqueness a private feeling.
 - **Remove continuous learning**, leaving markets plus expression → the <mark>trend chaser</mark>: whatever's hot, gone to zero when the window closes — no compounding, so year-one talent is year-ten routine.
-- **Remove creative expression**, leaving learning plus markets → the <mark>premium employee</mark>: skills appreciating, returns uncapped, still trading time for money, ceiling at twenty-four hours a day.
+- **Remove creative expression**, leaving learning plus markets → the premium employee: skills appreciating, returns uncapped, still trading time for money, ceiling at twenty-four hours a day.
 
 Put all three together and you get a self-reinforcing machine — the loop looks like this:
 
@@ -120,7 +120,7 @@ Four questions, one line each, answered honestly:
 | Question | Where I stand |
 | --- | --- |
 | Over the past 12 months, has your core skill compounded, or repeated last year? (learning) | Compounding: <span class="hl-data">62 installments</span> of AI-engineering deep reads in a system, new stacks layered monthly |
-| Is your return set by supply and demand, or by a salary band? (market) | Half-free: surveyed <span class="hl-data">30+ sites</span>, pricing power not yet mine |
+| Is your return set by supply and demand, or by a salary band? (market) | Half-free: surveyed 30+ sites, pricing power not yet mine |
 | Can what you produce be distributed without you? (expression) | In progress: <span class="hl-data">72 artifacts</span> on the object site + business posts on this one — shelves stocked, traffic not yet wired in |
 | Do learning and creating power you on their own, or do you run on external rewards only? (energy source) | Yes: I write and build with nobody paying — this one passes first |
 
