@@ -2,7 +2,7 @@
 title: "Terence Tao: Veterans Fade First"
 pubDate: 2026-12-14T12:00:00
 tags: [AI, deskilling, engineering skills, methodology, cognition]
-summary: "Terence Tao warns that AI's most dangerous side effect is deskilling — and the collapse is most hidden in veterans, whose accumulated muscle memory manufactures the illusion of 'I've still got it'. This post turns the warning into a five-item hand-feel checkup, takes it myself on the spot — writing from scratch scores a 3 — and folds it into one formula: skill = cognition × friction."
+summary: "Terence Tao warns that AI's most dangerous side effect is deskilling — and the collapse is most hidden in veterans. A five-item hand-feel checkup, taken on the spot: writing from scratch scores a 3. Folded into one formula: skill = cognition × friction."
 seoDescription: "Terence Tao warns AI's most dangerous side effect is deskilling — and veterans fade first. A five-item hand-feel checkup, taken on the spot: I score 3/10."
 origin: 原创
 figure: sieve

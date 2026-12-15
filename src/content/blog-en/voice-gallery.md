@@ -2,7 +2,7 @@
 title: "I Built My Daughter a Voice Gallery"
 pubDate: 2026-11-30
 tags: [indie dev, learning, product thinking]
-summary: "Tools for kids learning English are everywhere, and most of them are task boards. I spent three days building my daughter a Voice Gallery instead: her own recordings collected into the museum, her sentences pasted up as a film wall, an otter peeking over the picture frame. This essay is how it grew from a read-along pipeline into a product world — and why it finally has to move into a real wall."
+summary: "I spent three days building my daughter a Voice Gallery: her own recordings collected into the museum, her sentences pasted up as a film wall. How it grew from a read-along pipeline into a product world."
 seoDescription: "Tools for kids learning English are everywhere; I built my daughter a Voice Gallery instead — her voice collected, her sentences a film wall."
 cover: /covers/blog-voice-gallery.jpg
 figure: cabinet

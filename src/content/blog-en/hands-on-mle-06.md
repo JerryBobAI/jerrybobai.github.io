@@ -4,7 +4,7 @@ pubDate: 2026-12-02T09:00:00
 cover: /covers/blog-hands-on-mle-06.jpg
 figure: cabinet
 tags: [MLE, production, evaluation, RAG, hands-on]
-summary: "Part 5 borrowed other people's maps; this one is all hands-on — blind calibration of the judge, a layered eval gate, stale-knowledge injection, a failure-trace flywheel: four sets of my own numbers. Others' methodology is only a map; your own system's numbers have to be stepped out by hand: what the judge is worth, why numbers carry information only at layer granularity, why stale knowledge outranks missing knowledge in danger, and how failures split into fixable versus structural."
+summary: "Part 5 borrowed other people's maps; this one is all hands-on — blind judge calibration, a layered eval gate, a failure-trace flywheel: four sets of my own numbers. Methodology is only a map; your system's numbers have to be stepped out by hand."
 seoDescription: "Others' methodology is only a map: judge calibration, layered gates, stale-knowledge injection, a failure-trace flywheel — four sets of my own numbers."
 translatedFrom: /blog/hands-on-mle-06/
 ---

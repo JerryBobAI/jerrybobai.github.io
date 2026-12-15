@@ -4,7 +4,7 @@ pubDate: 2026-11-30T09:01:00
 cover: /covers/blog-hands-on-mle-02.jpg
 figure: hub
 tags: [MLE, LoRA, DPO, 评测, 实战]
-summary: 评测先行——先造一张 30 题考卷和一个 AI 判卷人，再换上 Qwen3-0.6B 把政策、安抚、护栏三个 LoRA 一次训齐，最后手写 DPO 训练循环，把篇 1 全败的那场仗翻过来：偏好准确率 53% → 97%。
+summary: 评测先行——先造 30 题考卷和 AI 判卷人，再训齐三个 LoRA，最后手写 DPO 把篇 1 全败的仗翻过来：偏好准确率 53% → 97%。
 seoDescription: 偏好准确率 53% → 97%：先造 30 题考卷和 AI 判卷人，再三个 LoRA 一次训齐，手写 DPO 把篇 1 全败的仗翻过来。
 ---
 

@@ -4,7 +4,7 @@ pubDate: 2026-12-10T09:08:00
 figure: elevator
 cover: /covers/blog-ai-road-08.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 常驻系统]
-summary: 炼丹第八课：从你叫它才动，到它自己会醒——inbox、timers、失败模式全表（重试、降级、幂等、崩溃恢复）实测「无人值守干完活」；顺带看清为什么可靠性从来不靠模型自觉。
+summary: 炼丹第八课：从你叫它才动，到它自己会醒。inbox、timers、失败模式全表，实测「无人值守干完活」——可靠性从来不靠模型自觉。
 seoDescription: 从你叫它才动，到它自己会醒：inbox、timers、重试降级幂等崩溃恢复全表实测——可靠性从来不靠模型自觉。
 ---
 

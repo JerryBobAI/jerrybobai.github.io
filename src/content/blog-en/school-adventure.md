@@ -2,7 +2,7 @@
 title: "Get It Wrong, Don't Show the Answer"
 pubDate: 2026-12-12
 tags: [parenting, indie dev, web app]
-summary: "My daughter got faster at worksheets and faster at forgetting them — waiting for the answer is easier than thinking, and an eight-year-old learns that in three rounds. So I set three rules that fight efficiency: on a wrong answer, hint instead of revealing; a missed question clears after two straight wins; three stars takes a first-try answer. None of it is superstition — every rule is aimed at how memory works."
+summary: "My daughter got faster at worksheets and faster at forgetting them — waiting for the answer is easier than thinking. So I set three rules that fight efficiency; every rule is aimed at how memory works."
 seoDescription: "Answers fast, forgets fast — my second-grader. Three rules: hint on a miss; two straight wins clear it; three stars for a first try. All matched to memory."
 figure: terrain
 cover: /covers/blog-school-adventure.jpg

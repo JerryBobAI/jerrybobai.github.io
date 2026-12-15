@@ -4,7 +4,7 @@ pubDate: 2026-12-11T16:30:00
 figure: slow
 cover: /covers/blog-ai-road-11.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent, 语音交互]
-summary: 炼丹第十一课：语音不是换嗓子是换时间观——三世代架构、talking/thinking 分离、800ms 延迟预算、endpointing 与打断三件事；实测「静音计时器抢答犹豫句」「只停喇叭不修历史=模型引用你没听到的话」。
+summary: 炼丹第十一课：语音不是换嗓子，是换时间观。三世代架构、800ms 延迟预算、endpointing 与打断——实测「静音计时器抢答犹豫句」。
 seoDescription: 语音不是换嗓子是换时间观：800ms 延迟预算、endpointing、打断三件事——静音计时器为什么会抢答你的犹豫句。
 ---
 

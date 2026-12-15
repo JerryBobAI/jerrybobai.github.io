@@ -4,7 +4,7 @@ pubDate: 2026-12-02T09:00:00
 cover: /covers/blog-hands-on-mle-06.jpg
 figure: cabinet
 tags: [MLE, 生产化, 评测, RAG, 实战]
-summary: 篇 5 借了别人的地图，这篇全动手——judge 双盲校准、评测集分层闸门、过期知识注入、失败 trace 飞轮，四组自己的数字。别人的方法论只是地图，自己的系统要自己踩出数字：judge 值多少分、数字在层粒度才有信息量、过期知识比缺知识更危险、失败 case 分流成可修与结构性。
+summary: 篇 5 借了别人的地图，这篇全动手——judge 双盲校准、评测集分层闸门、失败 trace 飞轮，四组自己的数字。方法论是地图，数字要自己踩。
 seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集分层闸门、过期知识注入、失败 trace 飞轮——四组自己的数字亲手踩出来。
 ---
 

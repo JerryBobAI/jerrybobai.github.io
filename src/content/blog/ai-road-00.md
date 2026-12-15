@@ -4,7 +4,7 @@ pubDate: 2026-12-10T09:00:00
 figure: terrain
 cover: /covers/blog-ai-road-00.jpg
 tags: [炼丹之路, AI 工程, LLM, Agent]
-summary: 读了 53 篇 Agent 工程文章之后，我决定把它们变成一条能走的路：从一次裸调用，到造一个常驻 Personal Agent。理论地图与施工图二合一，每篇的代码就在文章里跑。
+summary: 读了 53 篇 Agent 工程文章，把它们变成一条能走的路：从一次裸调用，到造一个常驻 Personal Agent。理论地图与施工图二合一。
 seoDescription: 53 篇 Agent 文章读完后，我把它们压成一条能走的路：12 站连载，从裸调用到常驻 Personal Agent。这是地图，也是施工图。
 ---
 
