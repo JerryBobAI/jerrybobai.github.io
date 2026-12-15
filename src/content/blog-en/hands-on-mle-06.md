@@ -15,9 +15,9 @@ Part 5's four deep-water questions — what makes a judge credible, why simulate
 
 ## Experiment 1: What Is the Judge Worth?
 
-My judge is deepseek-chat grading on a 2/1/0 rubric: 2 = every key point covered with no errors; 1 = some points covered, or vague but directionally right; 0 = factual errors, fabrication, or answering the wrong question. Part 3 used it to settle the LoRA-versus-RAG accounting. Part 5 cited DoorDash's calibration protocol — the problem: **my judge has never been calibrated**.
+My judge is deepseek-chat grading on a 2/1/0 rubric: 2 = every key point covered with no errors; 1 = some points covered, or vague but directionally right; 0 = factual errors, fabrication, or answering the wrong question. Part 3 used it to settle the LoRA-versus-RAG accounting. Part 5 cited DoorDash's calibration protocol — the problem: <span class="u-sketch"><strong>my judge has never been calibrated</strong></span>.
 
-Calibration needs two things: a source of ground truth, and an agreement reading. No ready-made ground truth exists — a rubric is prose, and a different grader might differ by half a band — so I made "human grading" the truth: I re-labeled everything myself, independently, against the same rubric (consistent with the series' framing: the judge's grading is automation; the human is the scale's owner). The method is the dumbest possible double-blind regrade: 60 scoring records (30 questions × the flat/rag tracks), shuffled, with track origin and the judge's score hidden; I re-labeled each entry looking only at "question, reference answer, candidate answer"; then the judge's scores were revealed and compared pairwise — agreements recorded as agreements, disagreements logged by how many bands apart they fell (on the 2/1/0 three-band scale: off by 1 band, or off by 2).
+<span class="u-sketch">Calibration needs two things: a source of ground truth, and an agreement reading</span>. No ready-made ground truth exists — a rubric is prose, and a different grader might differ by half a band — so I made "human grading" the truth: I re-labeled everything myself, independently, against the same rubric (consistent with the series' framing: the judge's grading is automation; the human is the scale's owner). The method is the dumbest possible double-blind regrade: 60 scoring records (30 questions × the flat/rag tracks), shuffled, with track origin and the judge's score hidden; I re-labeled each entry looking only at "question, reference answer, candidate answer"; then the judge's scores were revealed and compared pairwise — agreements recorded as agreements, disagreements logged by how many bands apart they fell (on the 2/1/0 three-band scale: off by 1 band, or off by 2).
 
 <div class="fig-scroll">
 <svg style="min-width:720px" viewBox="0 0 720 170" role="img" aria-label="Double-blind calibration readings: exact agreement 85%, within ±1 band 100%, kappa 0.766, neutral in strictness">
@@ -41,7 +41,7 @@ Readings: exact agreement <span class="hl-data">51/60 = 85%</span>, 100% within 
 
 The 9 disagreements spread in both directions and fall into two nameable bias patterns. The judge has "<mark>strictness creep</mark>" — docking a band whenever the answer contains reasonable content beyond the reference, even when the new content is correct; I have "<mark>core exemption</mark>" — letting edge flaws slide when the core points are right, including one wrong date. Not one of the 9 disagreements exceeds 1 band: my judge agrees with me completely on "direction calls", and every disagreement lives on the edge of "docking severity".
 
-The gate's tolerance is measured from here, in a three-link derivation: (1) the judge's maximum error = 1 band — never once in 60 records did a 2-band gap appear; (2) fold "1 band" onto what the gate actually monitors (the layer average) — the P layer has 12 questions, so even if 4 questions in one layer were all judged 1 band off, the average would wobble only 4/12 ≈ 0.33; (3) take the noise band as <span class="hl-data">0.34 points</span>: a layer average falling more than 0.34 might not be grading noise, and is worth an alert.
+The gate's tolerance is measured from here, in a three-link derivation: (1) the judge's maximum error = 1 band — never once in 60 records did a 2-band gap appear; (2) fold "1 band" onto what the gate actually monitors (the layer average) — the P layer has 12 questions, so even if 4 questions in one layer were all judged 1 band off, the average would wobble only 4/12 ≈ 0.33; (3) take the noise band as <span class="hl-data">0.34 points</span>: <span class="u-sketch">a layer average falling more than 0.34 might not be grading noise, and is worth an alert</span>.
 
 <div class="term-card">
 
@@ -59,7 +59,7 @@ Calibration isn't a ritual; it sets the gate's tolerance — the noise band isn'
 
 ## Experiment 2: One Total Score Is a Liar
 
-With a credible measuring instrument in hand, step two is splitting one total score into readings that carry information. I divided the 30 questions into four layers by "the system capability being probed":
+<span class="u-sketch">With a credible measuring instrument in hand, step two is splitting one total score into readings that carry information</span>. I divided the 30 questions into four layers by "the system capability being probed":
 
 - **D, detail precision** — place names, fee figures; the layer most sensitive to retrieval
 - **P, procedure paths** — steps, settings
@@ -102,9 +102,9 @@ The layered baseline speaks immediately: D at 1.29 is nearly double flat (the mo
 </svg>
 </div>
 
-The gate logic hangs on layers too: only a fall below baseline past the noise band (0.34 points) counts as a real regression; in-band wobble is grading noise and stays silent. The zero-count (the number of questions scored 0) is a structural metric — average wobble can be tolerated within the noise band, but one new zero goes red immediately, because dropping from "partially right" to "flat wrong" is rarely jitter; it's structural degradation. I ran the self-test both ways: at baseline all four layers PASS; simulating degradation (two P-layer questions 2→0) flips FAIL/RED instantly.
+The gate logic hangs on layers too: only a fall below baseline past the noise band (0.34 points) counts as a real regression; in-band wobble is grading noise and stays silent. The zero-count (the number of questions scored 0) is a structural metric — <span class="u-sketch">average wobble can be tolerated within the noise band, but one new zero goes red immediately</span>, because dropping from "partially right" to "flat wrong" is rarely jitter; it's structural degradation. I ran the self-test both ways: at baseline all four layers PASS; simulating degradation (two P-layer questions 2→0) flips FAIL/RED instantly.
 
-This section also has a bug worth confessing: in the initial layered labeling only 19 questions were truly labeled; the other 11 fell through to the script's default and became C layer — 3 of them actually belong to P. The fake distribution looked perfectly plausible (C had the most questions, 11, with a middling baseline) and surfaced only on question-by-question review. Lesson: **a gate's classification layers must be genuinely covered; fallback defaults manufacture plausible-looking fake distributions**.
+This section also has a bug worth confessing: in the initial layered labeling only 19 questions were truly labeled; the other 11 fell through to the script's default and became C layer — 3 of them actually belong to P. The fake distribution looked perfectly plausible (C had the most questions, 11, with a middling baseline) and surfaced only on question-by-question review. Lesson: <span class="u-sketch"><strong>a gate's classification layers must be genuinely covered; fallback defaults manufacture plausible-looking fake distributions</strong></span>.
 
 <div class="takeaway">
 
@@ -133,7 +133,7 @@ Part 5's Deep Water 3 asked "policy updated at midnight — does your bot know?"
 
 Readings: the treated group fell <span class="hl-data">1.33 → 0.67</span>; the control held <span class="hl-data">1.33 → 1.33</span>, not a tremor. Worth more than the averages is the qualitative shift: the judge's attribution changed its disease. Same judge, same question — at baseline it ruled "key points missing" (right direction, numbers incomplete); after injection it ruled "the 4%-12% tax rate contradicts the reference answer; factual error present" — from "incomplete" to "wrong". The model's answer even carried the citation "per ICA 2334" — sourced, cited, well-formatted, and wrong. **Stale knowledge turns failure from "retrieval found nothing → suggest contacting a human" (a safe failure) into "retrieval found it → confidently output wrong numbers" (an unsafe failure)**.
 
-The retrieval layer is zero-aware of stale documents: vectors and BM25 rank it first as usual. <span class="u-sketch">Knowledge freshness is a content-governance problem; retrieval architecture can't solve it</span> — version markers or effective dates need to enter the retrieval protocol. The control's stillness also rules out the confound of "the experiment's own operations causing the wobble". And one counterexample worth keeping: in the treated group, the Breckenridge question held flat (the baseline answer already covered only the management-fee part) — a stale number can only do damage if the model actually consumes it.
+The retrieval layer is zero-aware of stale documents: vectors and BM25 rank it first as usual. <span class="u-sketch">Knowledge freshness is a content-governance problem; retrieval architecture can't solve it</span> — version markers or effective dates need to enter the retrieval protocol. The control's stillness also rules out the confound of "the experiment's own operations causing the wobble". And one counterexample worth keeping: in the treated group, the Breckenridge question held flat (the baseline answer already covered only the management-fee part) — <span class="u-sketch">a stale number can only do damage if the model actually consumes it</span>.
 
 <div class="term-card">
 
@@ -189,13 +189,13 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
 - **One structural reproduction** (v2c): it hit the monthly-stay policy document, and the model even quoted the correct rule text, but assembled the conclusion as "rent for the remaining days" (the rule is 30 days after the change) — the "<mark>KB hard-gap</mark>" type fails however you ask the variant; only new knowledge fixes it.
 - **One partial gain** (v2a): the core operating steps are right, one official point missing — with the anchor swapped, retrieval hits the correct document, but answer completeness isn't fully repaired. Together with v2c it shows the 1.50 average can't be read at face value: both are "short of 2", but v2a is on the way; v2c is at the wall.
 
-The flywheel's real output is a **failure taxonomy**: fixable failures (retrieval layer) versus structural failures (KB layer) — the variant set is the lowest-cost probe for telling them apart. The 4 variant questions, provenance chains attached, entered regression set v2 (34 questions): v1 detects a failure → the failure case is rewritten as a variant → the variant holds that failure line. If any future "retrieval improvement" moves v2c from 1 to 2, either the KB gained a document or the model is fabricating — the variants provide the sentinel.
+The flywheel's real output is a **<mark>failure taxonomy</mark>**: fixable failures (retrieval layer) versus structural failures (KB layer) — the variant set is the lowest-cost probe for telling them apart. The 4 variant questions, provenance chains attached, entered regression set v2 (34 questions): v1 detects a failure → the failure case is rewritten as a variant → the variant holds that failure line. If any future "retrieval improvement" moves v2c from 1 to 2, either the KB gained a document or the model is fabricating — the variants provide the sentinel.
 
 <div class="term-card">
 
 **Term in plain words: the failure taxonomy (fixable vs structural)**
 
-The same zero score, two diseases: knowledge in the store, phrasing dragging retrieval off it — **fixable** (change the wording, change the retrieval); knowledge not in the store at all — **structural** (only new knowledge fixes it). Telling them apart isn't guessing; it's re-sitting the failed case once with a swapped anchor — variant right means fixable; variant wrong the same way means structural. 4 variant questions are 4 probes.
+The same zero score, two diseases: knowledge in the store, phrasing dragging retrieval off it — **fixable** (change the wording, change the retrieval); knowledge not in the store at all — **structural** (only new knowledge fixes it). <span class="u-sketch">Telling them apart isn't guessing; it's re-sitting the failed case once with a swapped anchor — variant right means fixable; variant wrong the same way means structural</span>. 4 variant questions are 4 probes.
 
 </div>
 
@@ -218,7 +218,7 @@ Failure cases aren't garbage; they're ore — rewrite them as variants and re-si
 
 Three of the four deep-water questions are still untouched. But this isn't a uniform to-do list — each of the three comes with its own hook:
 
-- **The two fixable ones (v2b, v2d) aren't fixed yet** — "fixable" is a diagnosis, not construction. Which fix to use, whether it cashes in 0 → 2, whether the v2 sentinel holds the other 32 questions regression-free: that's Part 7's first entry in the ledger.
+- **The two fixable ones (v2b, v2d) aren't fixed yet** — <span class="u-sketch">"fixable" is a diagnosis, not construction</span>. Which fix to use, whether it cashes in 0 → 2, whether the v2 sentinel holds the other 32 questions regression-free: that's Part 7's first entry in the ledger.
 - **Why simulated users distort** (Part 5's Deep Water 2) — it strikes where this post spent the most effort: judge calibration rests on "treating the human as ground truth", while simulated users don't even have a real-human truth to anchor to; this post's method fails outright there.
 - **Attributing blame for fabricated policy** — Experiment 4 already planted the seed: if v2c ever moves from 1 to 2, either the KB gained a document or the model is fabricating. Adjudicating that "either, or" is the case Part 7 will try.
 - **The policy-update pipeline** — with the freshness experiment's readings, the pipeline now has a target to build toward.
@@ -227,7 +227,7 @@ Also: eval set v2 currently stands at 34 questions and is still expanding in the
 
 ## The Series So Far
 
-Part 1 stepped through training's pits on a 30M model; Part 2 trained the full support skill set; Part 3 settled the fine-tuning-versus-retrieval accounting; Part 4 drew the six-layer map; Part 5 listed the deep-water zones; Part 6 measured the evaluation layer's numbers by hand. The series' next step (Part 7) fights on two fronts: first settle the "fixable" account — the fix, the numbers after fixing, sentinel acceptance; then enter three deep-water zones — simulated users, the policy-update pipeline, fabrication blame. The evaluation layer now has an instrument, readings, a gate, and a flywheel: **the numbers have provenance; the red lines have grounds**.
+Part 1 stepped through training's pits on a 30M model; Part 2 trained the full support skill set; Part 3 settled the fine-tuning-versus-retrieval accounting; Part 4 drew the six-layer map; Part 5 listed the deep-water zones; Part 6 measured the evaluation layer's numbers by hand. The series' next step (Part 7) fights on two fronts: first settle the "fixable" account — the fix, the numbers after fixing, sentinel acceptance; then enter three deep-water zones — simulated users, the policy-update pipeline, fabrication blame. The evaluation layer now has an instrument, readings, a gate, and a flywheel: <span class="u-sketch"><strong>the numbers have provenance; the red lines have grounds</strong></span>.
 
 ## Sources & Further Reading
 

@@ -59,7 +59,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 ### Pretraining and priors: the out-of-the-box brain
 <div class="term-card">
 
-**In plain words**: Pretraining is feeding the model mountains of text to practice "guess the next sentence"; the common-sense ground left in its head afterwards is called the <mark>prior</mark>.
+**In plain words**: <mark>Pretraining</mark> is feeding the model mountains of text to practice "guess the next sentence"; the common-sense ground left in its head afterwards is called the <mark>prior</mark>.
 
 **The entrance story**: Part 1's 30M model couldn't memorize a single piece of policy knowledge — not because the training fell short, but because it had no prior at all: it didn't know what "city" or "refund" even referred to, so fine-tuning had nothing to work from. That failure set the whole swap-to-a-bigger-model path in motion.
 
@@ -72,7 +72,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 ### SFT: retake the whole class, or just patch up your notes
 <div class="term-card">
 
-**In plain words**: SFT (supervised fine-tuning) keeps training the model on "question + reference answer" data, teaching it how a specific task's answers should look.
+**In plain words**: <mark>SFT</mark> (supervised fine-tuning) keeps training the model on "question + reference answer" data, teaching it how a specific task's answers should look.
 
 **The entrance story**: Part 2 ran SFT on 5,349 policy QA pairs, and the 0.6B model learned to answer cancellation questions in the official voice — with the prior in place, SFT can hang the knowledge on.
 
@@ -117,11 +117,11 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 ### LoRA, rank, adapter: the capacity of one sticky note
 <div class="term-card">
 
-**In plain words**: LoRA freezes the original model and opens only a small block of low-rank matrices alongside it to train — the original weights are "the book", and what gets written on the sticky note is this book's "supplementary notes".
+**In plain words**: <mark>LoRA</mark> freezes the original model and opens only a small block of low-rank matrices alongside it to train — the original weights are "the book", and what gets written on the sticky note is this book's "supplementary notes".
 
 **The entrance story**: Part 3's flat dashed line, pinned at 0.6 the whole way, is exactly the capacity ceiling of the rank-8 note: swap the base up to 4B and it still can't punch through — the note is only so big, and full is full.
 
-**The analogy**: rank (the rank) is the sticky note's width — rank 8 is a narrow note, rank 64 is a wide one, and full fine-tuning is reprinting the entire book. The small file training produces (the adapter, a few MB to a few dozen MB) is the note itself — plug it in, pull it out, anytime.
+**The analogy**: <mark>rank</mark> (the rank) is the sticky note's width — rank 8 is a narrow note, rank 64 is a wide one, and full fine-tuning is reprinting the entire book. The small file training produces (the <mark>adapter</mark>, a few MB to a few dozen MB) is the note itself — plug it in, pull it out, anytime.
 
 **The common misconception**: Thinking LoRA moves "part of the original weights". What it opens is a side path of new parameters; the original weights don't change by a single byte — which is exactly why it can be attached on demand and removed at will.
 
@@ -164,7 +164,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 ### Alignment and DPO: training the tilt until it delivers
 <div class="term-card">
 
-**In plain words**: Alignment is making the model's behavior "lean toward" the kind of answers humans endorse — pretraining lets it see good and bad; alignment makes it prefer the good. DPO (Direct Preference Optimization) is the common alignment method: show the model pairs of good and bad answers so it learns to "endorse the good one more".
+**In plain words**: <mark>Alignment</mark> is making the model's behavior "lean toward" the kind of answers humans endorse — pretraining lets it see good and bad; alignment makes it prefer the good. <mark>DPO</mark> (Direct Preference Optimization) is the common alignment method: show the model pairs of good and bad answers so it learns to "endorse the good one more".
 
 **The entrance story**: The key design behind Part 2's DPO comeback (53%→97%) was <mark>rejected</mark> — the bad answers weren't gibberish, but **plausible-looking, wrong answers** brewed from "our own de-escalation LoRA + hallucinations". It was also the root cause of all three defeats on 30M: rejected quality was too poor, and the model could learn no preference signal from it. When Part 3 re-verified on 4B, the pattern surfaced: the stronger the base, the higher the preference baseline (starting at 53% → 90%), and DPO only needs to chew through the last stretch of gristle.
 
@@ -190,7 +190,7 @@ Memory hook: DPO is "grading two answers against each other"; the successors eac
 
 **The entrance story**: During Part 2's review I was asked "what do +150 and +310 mean, and what's the maximum" — the answer is there is no maximum, just as "magnitude 7 on the Richter scale" has no cap; the multiple is what carries meaning. In Part 3's comparison table (<span class="hl-data">0.6B: +150 → +310; 4B: +232.6 → +422.7</span>), even 4B's starting point sits nearly twice as high — a strong base ships with a high taste baseline.
 
-**The analogy**: The strength of the tilt. The bigger the margin, the more resolutely the model "picks a side" between good and bad.
+**The analogy**: The strength of the tilt. The bigger the <mark>margin</mark>, the more resolutely the model "picks a side" between good and bad.
 
 **The common misconception**: Reading it as a percentage score. "margin +310 — out of what maximum?" — doesn't hold; it's an uncapped log scale, so read the trend and the multiples, not the absolute value.
 
@@ -249,7 +249,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 
 **In plain words**: Use a strong-enough large model (here, deepseek) to score the model under test against a fixed standard, on three bands, 0/1/2 — 0 = answering the wrong question or fabricating, 1 = right direction but missing details, 2 = fully correct.
 
-**The entrance story**: Part 2 built the exam before training the model — the first step of <mark>evals first</mark> was standing the judge up. Its reliability got a dedicated verification in Part 3: the same set of answers judged independently in two rounds, 0.60 and 0.60, to the digit. Every number in the five experiment groups that follow came out of its hand.
+**The entrance story**: Part 2 built the exam before training the model — the first step of <mark>evals first</mark> was standing the <mark>judge</mark> up. Its reliability got a dedicated verification in Part 3: the same set of answers judged independently in two rounds, 0.60 and 0.60, to the digit. Every number in the five experiment groups that follow came out of its hand.
 
 **The analogy**: Hire a teacher who grades against the answer key. A human examiner tires and drifts; an AI grader's standard is constant, always on call, and the same paper can be retaken.
 
@@ -260,7 +260,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 ### flat and ICA: two ways to feed knowledge to a model
 <div class="term-card">
 
-**In plain words**: flat = flattening the knowledge base into "one question, one answer" pairs and training on them directly (closed-book memorization); ICA = organizing the knowledge into action guidance with conditional branches and training on that (a branching operations manual, followed case by case).
+**In plain words**: <mark>flat</mark> = flattening the knowledge base into "one question, one answer" pairs and training on them directly (closed-book memorization); <mark>ICA</mark> = organizing the knowledge into action guidance with conditional branches and training on that (a branching operations manual, followed case by case).
 
 **The entrance story**: In Part 2's controlled experiment flat beat ICA overall — which proves in reverse why the Airbnb paper put ICA in the retrieval layer rather than the training layer: long conditional branches stuffed into weights are less efficient than leaving them in retrieval documents, fetched on demand.
 
@@ -275,7 +275,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 
 **In plain words**: A rule-based routing layer: first decide which class a user's question belongs to (policy / de-escalation / out-of-bounds interception), then attach the matching LoRA adapter to the model to answer.
 
-**The entrance story**: In Part 2's orchestrator demo, policy questions, de-escalation requests, and out-of-bounds requests each landed where they belonged — all three routes hit correctly. It is the glue layer of "many small LoRAs working together".
+**The entrance story**: In Part 2's <mark>orchestrator</mark> demo, policy questions, de-escalation requests, and out-of-bounds requests each landed where they belonged — all three routes hit correctly. It is the glue layer of "many small LoRAs working together".
 
 **The analogy**: A hospital triage desk — triage first, then transfer you to the specialist (adapter) for your department.
 
@@ -315,9 +315,9 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 ### fuse and quantization: copy the note into the book, pack the book into your bag
 <div class="term-card">
 
-**In plain words**: fuse (merging) = merging the trained LoRA note back into the original model, producing one standalone complete model; quantization = compressing the model's weights down to lower numerical precision (say 4-bit), trading for a smaller memory footprint.
+**In plain words**: <mark>fuse</mark> (merging) = merging the trained LoRA note back into the original model, producing one standalone complete model; <mark>quantization</mark> = compressing the model's weights down to lower numerical precision (say 4-bit), trading for a smaller memory footprint.
 
-**The entrance story**: Part 2's DPO pipeline connected through fuse — the adapter from SFT got fused into the base model first, and DPO ran on top of it. Part 3's 4B ran the whole way on the 4-bit quantized version (2.26GB), which MacBook unified memory handles directly.
+**The entrance story**: Part 2's DPO pipeline connected through fuse — the adapter from SFT got fused into the base model first, and DPO ran on top of it. Part 3's 4B ran the whole way on the <span class="hl-data">4-bit quantized version (2.26GB)</span>, which MacBook unified memory handles directly.
 
 **The analogy**: fuse is transcribing the note's contents into the book (no more carrying the note around afterwards); quantization is pressing a hardcover into a pocket edition — portable, but the print is slightly blurry (precision traded for size).
 
@@ -338,7 +338,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 ### RAG and flat: the open-book exam and the closed-book exam
 <div class="term-card">
 
-**In plain words**: RAG (retrieval-augmented generation) = before answering, retrieve relevant documents from the knowledge base and stuff them into the prompt to "answer from them" (open-book); flat = the knowledge is already trained into the weights, answer directly (closed-book).
+**In plain words**: <mark>RAG</mark> (retrieval-augmented generation) = before answering, retrieve relevant documents from the knowledge base and stuff them into the prompt to "answer from them" (open-book); <mark>flat</mark> = the knowledge is already trained into the weights, answer directly (closed-book).
 
 **The entrance story**: The main-line duel running through all three posts. Part 2 ended in a tie and planted the hook; Part 3 pried the truth apart: the tie was an illusion of offsetting wins and losses; once retrieval quality rose, RAG led all the way to 1.27. The conclusion isn't "who won" but <strong><mark>a product</mark></strong> — model capability sets the closed-book starting point; retrieval quality sets the open-book slope.
 
@@ -391,7 +391,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 ### BM25 and top-k: literal matching, and the admission ticket
 <div class="term-card">
 
-**In plain words**: BM25 = the classic keyword-matching algorithm, scoring and ranking documents by "literal overlap"; top-k = taking the top k ranked documents each query and feeding them to the model; <mark>hit rate</mark> = the share of retrieval results that actually contain the answer document.
+**In plain words**: <mark>BM25</mark> = the classic keyword-matching algorithm, scoring and ranking documents by "literal overlap"; top-k = taking the top k ranked documents each query and feeding them to the model; <mark>hit rate</mark> = the share of retrieval results that actually contain the answer document.
 
 **The entrance story**: Part 3's first retrieval-quality cell was "BM25 top2 → top4" — pure window widening, <span class="hl-data">hit rate 30%→47%</span>, and the tie broke at once. BM25's shortboard also showed itself at this stop: the question asks "how do I calm a child throwing a tantrum", the library says "handling emotional behavior from child travelers" — zero letterform overlap and it goes blind.
 
@@ -451,7 +451,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 ### embedding and bge-small-zh: the translator
 <div class="term-card">
 
-**In plain words**: An embedding model translates a passage of text into a semantic vector (a string of numeric coordinates); the closer the meanings, the closer the coordinates — and retrieval becomes "find the documents with the nearest coordinates". bge-small-zh is BAAI's Chinese embedding model; we used its 95MB ONNX mini version.
+**In plain words**: An <mark>embedding</mark> model translates a passage of text into a semantic vector (a string of numeric coordinates); the closer the meanings, the closer the coordinates — and retrieval becomes "find the documents with the nearest coordinates". bge-small-zh is BAAI's Chinese embedding model; we used its <span class="hl-data">95MB ONNX mini version</span>.
 
 **The entrance story**: The protagonist of Part 3's second retrieval cell — swap it in and the hit rate jumped 47%→73%, because "a kid throwing a tantrum" and "handling emotional behavior from child travelers" really do sit close in coordinate space: it sees the layer of relationship BM25 cannot.
 
@@ -499,7 +499,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 ### FAISS and vector databases: the lookup accelerator (not a model)
 <div class="term-card">
 
-**In plain words**: FAISS is Meta's vector-retrieval library — build an index over a pile of vectors and find nearest neighbors at instant speed among oceans of coordinates. It sits downstream of the embedding model: bge handles translating, FAISS handles searching.
+**In plain words**: <mark>FAISS</mark> is Meta's vector-retrieval library — build an index over a pile of vectors and find nearest neighbors at instant speed among oceans of coordinates. It sits downstream of the embedding model: bge handles translating, FAISS handles searching.
 
 **The entrance story**: In Part 3 its screen time was "didn't appear" — 977 documents are just a small 977×512 matrix; one numpy matrix multiplication computes the exact answer across the whole library in milliseconds, and the dedicated accelerator has no stage to enter.
 
@@ -512,7 +512,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 ### RRF and hybrid: add the ranks, ignore the scores
 <div class="term-card">
 
-**In plain words**: hybrid (hybrid retrieval) = vector retrieval and BM25 both searching at once; RRF (Reciprocal Rank Fusion) = the method for merging the two lists — each document scores by "its rank on each list" (ranked 1st earns 1/61, 2nd earns 1/62...), the two lists' scores add and re-sort. Ranks only; raw scores never enter.
+**In plain words**: <mark>hybrid</mark> (hybrid retrieval) = vector retrieval and BM25 both searching at once; <mark>RRF</mark> (Reciprocal Rank Fusion) = the method for merging the two lists — each document scores by "its rank on each list" (ranked 1st earns 1/61, 2nd earns 1/62...), the two lists' scores add and re-sort. Ranks only; raw scores never enter.
 
 **The entrance story**: Part 3's closing cell — the two routes' lost questions happened to miss in different places (embedding dropped the letterform questions, BM25 dropped the semantic ones); after fusion the hit rate rose 73%→83%, and RAG surged to 1.27, a new high across the board — with not a single hand-tuned parameter anywhere.
 
@@ -586,7 +586,7 @@ In three-stop order, one table. When the definition won't stick, memorize the an
 
 ## A Word at the End
 
-Three main posts + this map, and the series officially wraps. If you came in through this post: terms are only signposts; what gives them real feeling is the main posts' failures — 30M that couldn't learn knowledge, DPO's three straight losses, the tie illusion, the dashed line pinned at 0.6. **Terms you can look up; understanding has no shortcut** — behind every word is one stepped-in pitfall.
+Three main posts + this map, and the series officially wraps. If you came in through this post: terms are only signposts; what gives them real feeling is the main posts' failures — 30M that couldn't learn knowledge, DPO's three straight losses, the tie illusion, the dashed line pinned at 0.6. <span class="u-sketch"><strong>Terms you can look up; understanding has no shortcut</strong></span> — behind every word is one stepped-in pitfall.
 
 This bonus's position is "the main posts' signpost collection"; read the main posts in order first, then come back and use it as a manual.
 
