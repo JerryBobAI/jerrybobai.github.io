@@ -23,6 +23,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
 整个过程就是一个循环：
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="训练循环示意：语料、猜下一词、算 loss、更新参数四个节点顺时针循环">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
@@ -50,6 +51,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
     <text x="340" y="170" text-anchor="middle" font-size="12" fill="#78716c">= 训练</text>
   </g>
 </svg>
+</div>
 </div>
 
 没有更高深的魔法。所谓「预训练」，就是把上面这个循环在海量文本上转到几十万圈，转出一个对语言规律了如指掌的参数集合。
@@ -94,6 +96,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
 训练方法选了 **LoRA**。它是低成本微调的事实标准，思路非常聪明：**原模型的参数全部冻结不动，只在旁边训练一小块「补丁」**——通常只有原模型百分之几的参数量，推理时叠加生效。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA 示意：冻结的大书旁贴便签，推理时叠加生效">
   <rect width="680" height="270" fill="#faf9f6" rx="10"/>
   <defs>
@@ -127,6 +130,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
     <text x="340" y="34" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">LoRA：印刷好的教材不能改版，但可以贴便签</text>
   </g>
 </svg>
+</div>
 </div>
 
 为什么这么做？因为完整微调（把 30M 参数全部重训）容易把预训练辛辛苦苦学来的语言能力冲掉，而 LoRA 只在旁边「抄小抄」，底子还在。参数量由一个叫 <strong><mark>rank（秩）</mark></strong> 的旋钮控制——rank 越大，便签越大，能装的东西越多。

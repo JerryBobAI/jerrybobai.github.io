@@ -56,6 +56,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
 
 对症的收尾修法：原查询一路、改写查询一路，各检索后融合取前 4——跑偏的改写会被原路名次稀释。run6 的读数验证了设计意图：v2-9 的检索第一从带偏文档修回正确文档。但生成侧在别处漏了分：4 道原本 1 分的题掉到 0（答案细节随上下文组合变化），zero 4→6，闸门第四次 RED。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 330" role="img" aria-label="六跑迭代表：run3 run4 层均分 FAIL，run5 run6 zero 红灯，闸门四拦">
   <rect width="720" height="330" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">六跑迭代：闸门四拦（层跌超 0.34 FAIL · zero 新增 RED）</text>
@@ -85,6 +86,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
   <text x="640" y="283" font-size="11" font-weight="600" fill="#9a3412" text-anchor="end">层全 OK · zero 4→6 RED</text>
   <text x="360" y="316" font-size="11" fill="#78716c" text-anchor="middle">无一跑过闸：run3/run4 会让线上变糟，run5/run6 的修复力是真的、代价也是真的</text>
 </svg>
+</div>
 
 ### 对账
 
@@ -114,6 +116,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
 
 实验照 Lyft 的方向反着做：取 6 道基线满分题（rag 判 2 分的稳题），用本地 4B 把问法按三类失真改写——**过度礼貌冗长**（铺垫绕弯，信息不变）、**口语破碎**（语序乱、能省则省、带错别字）、**中英混合**（关键名词英文）——共 18 个失真变体，同一管线、同一标准答案重考。基线均分 <span class="hl-data">1.83</span>，三类失真三种命运：
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 230" role="img" aria-label="三类失真问法的读数：polite 1.83 到 2.00 虚高，broken 1.83 持平，mixed 1.83 到 0.50 塌方">
   <rect width="720" height="230" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">18 个失真问法重考 6 道满分题（基线均分 1.83）</text>
@@ -130,6 +133,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
   <text x="245" y="173" font-size="11" fill="#9a3412">0.50（-1.33）检索断供，3 道直接 0 分</text>
   <text x="360" y="212" font-size="11" fill="#78716c" text-anchor="middle">礼貌让分数虚高 · 碎词无伤 · 中英混合塌方——乐观偏差有方向</text>
 </svg>
+</div>
 
 三个读数三个教训。**polite +0.17**：过度礼貌的问法反而全部满分——Lyft 的「虚高」在我的评测集上精确复刻，评测集朝礼貌方向偏，读数就朝乐观方向偏。**broken ±0.00**：语序乱、错别字、信息后置完全无伤——混合检索对碎词意外稳健，这一类失真不值得模拟。**mixed -1.33**：塌方。而塌方的机制比数字更有意思：我让改写器「关键名词用英文」，它执行成了**整句英文**（「I booked a rental in Maine, why do I have to pay extra tax?」）——中文 KB 对英文问句检索断供，全部「无相关信息，转人工」。失败形态倒是安全的（没编造），但 deflection 直接归零。
 
@@ -188,6 +192,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
 
 扫了手头全部 208 份答案（六个 run 的备份链 34 题 ×6 + 变体基线 4 题），读数：<strong><span class="hl-data">3 份带幽灵引用（1.4%）</span></strong>，形态分两种——「挂靠式」（「根据 ICA 987 **和 ICA 12** 的知识」，真文档混引幽灵文档，两例）和「兜底式」（结尾礼貌地写「其他问题请参考 ICA 206」，指向一个不存在的文档，一例）。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 250" role="img" aria-label="编造的两层哨兵与人工定责：引用核对层拦幽灵编号，judge 层拦真编号假内容，人拿两层证据定责">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">编造拦截的两层哨兵（208 份答案实测）</text>
@@ -206,6 +211,7 @@ run3 的死法最有教学价值：我给重排器的候选清单里只有文档
   <text x="300" y="208" font-size="11" fill="#78716c">拿两层哨兵的证据定责：模型编造，还是 KB 缺文档</text>
   <text x="640" y="208" font-size="11" fill="#44403c" text-anchor="end">自动化到归因为止</text>
 </svg>
+</div>
 
 但这个哨兵有一个抓不住的盲区，恰好是 run3 的原始案例：重跑核对，ICA 544、ICA 1370 **都在**那道题的检索上下文里——judge 判的「编造」不是编号编造，是**编号真实存在、条款内容是编的**（544 里没有它说的那个 C1 情形，1370 里没有 72 小时时限）。引用核对抓「幽灵编号」，抓不住「真编号假内容」。
 

@@ -30,6 +30,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
 
 <div class="takeaway">衡量成长的单位不是年头，是跑完了几次「尝试→反馈→调整」。同样三年，十二次和一百五十六次，是两条轨迹。</div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" role="img" aria-label="十年曲线：重复是水平线，迭代是阶梯。底部数据行：按季度复盘一年四次，按周实验一年五十二次，三年十二次对一百五十六次">
   <rect x="0.5" y="0.5" width="719" height="259" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">同一段十年，两种轨迹</text>
@@ -45,6 +46,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
   <rect x="36" y="196" width="648" height="40" rx="8" fill="#f2e7d2"/>
   <text x="52" y="221" font-size="13.5" fill="#7e4630">按季度复盘 = 一年 4 次；按周小实验 = 一年 52 次；三年：12 次 vs 156 次，13 倍</text>
 </svg>
+</div>
 
 ## 为什么多数人跑不动循环
 
@@ -70,6 +72,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
 
 <div class="takeaway">先有循环，再谈 AI。没有「尝试→反馈→调整」的人拿到 AI，等于给不转的齿轮上润滑油。</div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 184" role="img" aria-label="循环压缩器：同一假设验证，2015 年搭 Excel 模型约六十分钟，2026 年 AI 辅助五秒，约七百二十倍">
   <rect x="0.5" y="0.5" width="719" height="183" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="42" font-size="17" font-weight="bold" fill="#44403c">同一个验证循环，两代成本</text>
@@ -80,6 +83,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
   <text x="560" y="128" font-size="20" font-weight="bold" fill="#7e4630">720 倍</text>
   <text x="36" y="170" font-size="11" fill="#a8a29e">一小时之内能验证几十个想法：循环的产出租金，全在周转速度上</text>
 </svg>
+</div>
 
 ## 数量之外，还有一个质量项
 

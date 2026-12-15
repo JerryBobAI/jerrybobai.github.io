@@ -23,6 +23,7 @@ seoDescription: judge 凭什么可信？模拟用户为什么失真？政策半�
 
 先把路线图画出来。四站从评测出发——它是其他五层的地基，刻度不准，上面盖什么都歪：
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 232" role="img" aria-label="四道深水区问题的巡检路线：评测可信吗、线下全绿线上崩、政策半夜更新、编造政策谁负责，每站标注对应的真实公司与核心数据，底部标出统一的解剖路径">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">四站巡检，每站的解剖路径一致</text>
@@ -49,6 +50,7 @@ seoDescription: judge 凭什么可信？模拟用户为什么失真？政策半�
   <text x="360" y="196" font-size="11" fill="#78716c" text-anchor="middle">每站四步：尖锐问题 → 大多数团队的第一反应 → 真实公司的接法 → 数字砸实</text>
   <text x="360" y="216" font-size="11" fill="#a8a29e" text-anchor="middle">顺序按依赖排：评测的刻度不准，后面三站的「好」都无从谈起</text>
 </svg>
+</div>
 
 <p class="fig-note">图：巡检路线。①是其他三站的地基——judge 的刻度不准，②里「线下全绿」就是假象，③④的改进也测不出来。四站全部落在篇 4 六层图的深处。</p>
 
@@ -195,6 +197,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
 
 四站过完，回头看它们长什么样——四个问题的接法其实是同一副骨架：
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 236" role="img" aria-label="答法解剖：四个深水区问题共用三步骨架——承认边界、给出框架、砸出数据，每问在三步上的具体落点，数据行以琥珀色强调">
   <rect width="720" height="236" rx="10" fill="#faf9f6"/>
   <text x="183" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">① 评测可信吗</text>
@@ -245,6 +248,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
   <text x="618" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">转人工 8.56%→8.20%</text>
   <text x="60" y="228" font-size="11" fill="#a8a29e">承认不是认输，是告诉提问的人「刀口在哪我看得到」；数据行是最容易被记住的部分，全部带出处。</text>
 </svg>
+</div>
 
 <p class="fig-note">图：四问共用一副答法骨架。承认边界争取信任，给出框架展示结构化能力，砸出数据把答案钉住——三步各自可拆练，每一问都能单独预演。</p>
 
@@ -278,6 +282,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
 
 把四站巡检的结论压缩成一张可以截图的表：
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 380" role="img" aria-label="六层答题骨架速查表：开场加六层各一句话答法，评测层以琥珀色标为高频刀口">
   <rect width="720" height="380" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">六层答题骨架：每层一句话，面试前扫一眼</text>
@@ -311,6 +316,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
   <text x="182" y="339" font-size="11" fill="#44403c">失败 trace 进标注队列变数据集；成功轨迹回流成训练数据</text>
   <text x="60" y="372" font-size="11" fill="#a8a29e">砍层题预设答案：留评测 / 安全 / 知识，砍飞轮 / 延迟 / 路由——并给出每刀的最小版本。</text>
 </svg>
+</div>
 
 <p class="fig-note">图：六层答题骨架。每句话背后都挂着至少一个真实公司的生产数据——出处见下。面试官记住的从来不是形容词，是数字。</p>
 

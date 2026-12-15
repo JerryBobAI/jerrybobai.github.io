@@ -47,6 +47,7 @@ seoDescription: RAG 只要十行检索加一段拼接？让 Agent 先查再答�
 还有 03 的遗产要用：RAG 系统要回答<strong>两个不同的问题</strong>——<strong>拉对了吗</strong>（检索命中率：该找到的那条片段进没进前几名）和<strong>答对了吗</strong>（基于片段的回答质量）。两件事分开量：答错了，先看是没拉对（检索的锅）还是拉对了没答对（模型的锅）——混在一起评，坏了都不知道坏在哪层。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小 RAG 管线：用户问题先经检索从知识库挑出最相关的两三块，拼接成资料段塞进 prompt，模型只依据资料回答并附出处；全塞方案对照——整个知识库直接进 prompt，token 账和注意力账都贵">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -82,6 +83,7 @@ seoDescription: RAG 只要十行检索加一段拼接？让 Agent 先查再答�
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">答案带出处：模型只依据检索出的片段回答，说得出「依据哪条」</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">RAG = 切块 + 检索 + 拼接 + 生成——每次只带最相关的几条资料；小知识库全文直塞，塞不下才上检索；答案必须带出处，拉对了没答对要分开评。</div>

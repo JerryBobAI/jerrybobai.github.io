@@ -74,6 +74,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
 | 4B + 向量 top4 | 73% | 0.60 | 1.10 |
 | 4B + 向量 top6 | 80% | 0.60 | 1.23 |
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="检索命中率与答题分的单调曲线：RAG 随命中率爬升，flat 恒定不动">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 坐标轴 -->
@@ -124,6 +125,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
     <text x="525" y="73">单调爬升</text>
   </g>
 </svg>
+</div>
 
 这张图就是整篇的题眼：**RAG 分数是命中率的函数——命中率每抬一格，它就跟着爬一格，从 0.63 一路到 1.27；而 flat 那条虚线从头到尾纹丝不动，钉死在 0.6 附近**。4B 换底座时它涨过一次（0.43→0.63），之后就再也一动不动——rank 8 的 LoRA 便签，写满就是写满了。两个变量的贡献在这张图上被拆得干干净净：<span class="u-sketch"><strong>模型能力决定 flat 的起点，检索质量决定 RAG 的斜率</strong></span>。
 
@@ -152,6 +154,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
 
 但这恰恰是 BM25 的主场：它不懂语义，可它对**字面的精确匹配**近乎偏执——「注销」两个字出现在哪篇文档里，它一找一个准。也就是说，两条路线的失分题恰好错开：向量漏的字面题，BM25 能捞回来；BM25 漏的语义题，向量稳稳接住。**它们不是竞争关系，是互补关系。**
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="混合检索：向量与 BM25 各出一份榜单，RRF 融合排序">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
@@ -186,6 +189,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
   <!-- 侧注 -->
   <text x="360" y="30" font-size="11" fill="#a8a29e" text-anchor="middle">两个图书员：一个懂你想要什么，一个记得书名在哪一排</text>
 </svg>
+</div>
 
 融合用的是 RRF（Reciprocal Rank Fusion），听起来玄，做法土：让向量检索和 BM25 各自出一份排名榜单，然后按「倒数排名」给分——在某一路排第 1 的文档得 1/61 分，排第 2 得 1/62，两份榜单的得分相加重新排序。**两路都排前的文档稳居头部，只在一路上榜的也有机会留在名单里**。整个过程没有一个需要手调的权重——这也是它比「给两路打分加权平均」更受欢迎的原因，白捡的性能不欠调参的债。
 

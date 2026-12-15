@@ -9,6 +9,7 @@ figure: loupe
 cover: /covers/blog-tool-business-evidence.jpg
 translatedFrom: /blog/tool-business-evidence/
 ---
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="207" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="20" y="28" font-size="11" fill="#7e4630" font-weight="bold">Six most representative of 30+ sites</text>
@@ -63,6 +64,7 @@ translatedFrom: /blog/tool-business-evidence/
   </g>
   <text x="340" y="200" font-size="10" fill="#a8a29e" text-anchor="middle">Grades: A = founder-disclosed revenue; B = pricing page / acquisition; C = traffic verified, revenue inferred</text>
 </svg>
+</div>
 
 The real moat in the tool business isn't technology — it's <mark>positioning</mark>: getting there first, staking out the search terms, staking out a population's daily routine.
 
@@ -90,6 +92,7 @@ Beyond the isotope evidence, four questions, each with a one-line test:
 - **Where the money comes from**: the four-story monetization stack (chart below). For 0→1, plan to at least L2; L4 is the hidden floor that opens once you're known.
 - **The AI gap**: three cases are worth rebuilding with AI — old sites that won SEO but froze their UX; cases where AI brings a qualitative change, not a reskin; content-production costs crushed to zero. Two cases to leave alone — pure compute/conversion/detection (zero AI gain), and products with data or network-effect moats (Quizlet's card-set library).
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="169" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="20" y="26" font-size="11" fill="#7e4630" font-weight="bold">The four-story monetization stack — every floor has a real anchor</text>
@@ -117,6 +120,7 @@ Beyond the isotope evidence, four questions, each with a one-line test:
     <text x="580" y="160" font-size="9" fill="#78716c" text-anchor="middle">Wordwall school $308-464/yr</text>
   </g>
 </svg>
+</div>
 
 What does frozen UX look like in the wild? Super Teacher, a teacher-tool site at <span class="hl-data">2.62M visits/mo</span>, still takes payment by mailed check and opens memberships manually in 7-10 business days — the paying audience is large enough to tolerate that. Keep this detail; it comes back later.
 
@@ -157,6 +161,7 @@ Two shared logics run beneath these contrasts:
 
 The path has one governing principle: fast iteration isn't about moving fast — it's about <mark>driving the cost of each abandonment toward zero</mark>.
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="149" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g>
@@ -213,6 +218,7 @@ The path has one governing principle: fast iteration isn't about moving fast —
   </g>
   <text x="340" y="140" font-size="10" fill="#a8a29e" text-anchor="middle">Every abandonment costs near zero: one template reused; dead pages retired, no fight</text>
 </svg>
+</div>
 
 - **Step 0 (day 1): pick an audience, not a feature.** From the audience list, pick one you understand or hold assets in: teachers, parents, fitness, pets, baking, fishing, board games, Chinese festivals... The test: you or someone near you is a "live sample" you can observe.
 - **Step 1 (week 1): keyword validation + first MVP.** Verify that 5-10 long-tail "tool-name + audience-word" terms have volume and weak competition; AI-assisted development, front-end-only tool live within a week; landing pages copy the 123apps tactic — <mark>the domain/path is the keyword</mark> (`random-group-generator` matches the search term directly).

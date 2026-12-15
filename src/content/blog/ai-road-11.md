@@ -163,6 +163,7 @@ console.log(' 打断三件事：丢队列音频、取消在飞生成、把历史
 </div>
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语音级联管线延迟解剖图">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">一次语音回答的延迟解剖：钱花在哪，从哪省</text>
   <!-- 时间轴骨架 -->
@@ -195,6 +196,7 @@ console.log(' 打断三件事：丢队列音频、取消在飞生成、把历史
   <text x="28" y="312" font-size="11" fill="#7a6f5c">盯首音频时间，不是整轮总时长；盯 p95 不是 p50——一次 3 秒冷场就是用户记住的全部。</text>
   <text x="28" y="330" font-size="11" fill="#7a6f5c">全双工架构走得更极端：按 p999 设计，赌慢帧必然出现，把功夫花在快速恢复上。</text>
 </svg>
+</div>
 </div>
 
 ### 过站验收（徒手回答）

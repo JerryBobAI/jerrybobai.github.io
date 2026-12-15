@@ -18,6 +18,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
 
 校准要两样东西：真值来源，和一致率读数。真值没有现成的——rubric 是文字描述，换个人判就可能差半档，所以我把「人判」当真值：我自己按同一份 rubric 独立重标一遍（口径与系列一致：judge 判卷是自动化，人是标尺的 owner）。具体做法是最笨的双盲复判：60 份判分记录（30 题 × flat/rag 两赛道），打乱顺序、隐藏赛道来源与 judge 给的分，我逐条只看「问题、标准答案、考生答案」重标；标完揭晓 judge 的分，两两对照——一致记一致，分歧记下差了几档（2/1/0 三档量尺上，差 1 档还是差 2 档）。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 170" role="img" aria-label="双盲校准读数：完全一致 85%，±1 档内 100%，kappa 0.766，宽严中性">
   <rect width="720" height="170" rx="10" fill="#faf9f6"/>
   <text x="360" y="38" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">双盲校准读数（60 份判分）</text>
@@ -31,6 +32,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
   <text x="570" y="98" font-size="20" font-weight="600" fill="#92400e" text-anchor="middle">0.766</text>
   <text x="570" y="120" font-size="10" fill="#92400e" text-anchor="middle">kappa（substantial）</text>
 </svg>
+</div>
 
 读数：完全一致 <span class="hl-data">51/60 = 85%</span>，±1 档内 100%，Cohen's kappa <span class="hl-data">0.766</span>（substantial）。宽严中性——人工均分 0.95，judge 均分 0.93，judge 没有系统性偏严或偏宽。分赛道也无偏科（flat 赛道一致率 87%，rag 赛道 83%）。
 
@@ -76,6 +78,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
 
 分层基线立刻说话：D 层 1.29 是 flat（模型凭参数直答、不带检索——篇 3 里的对照组）的近两倍（0.71），<span class="hl-data">检索增益集中在 D 层</span>；P 层 1.33 全场最稳；C 层 1.43 不靠检索也高（模型推理参与多）；H 层 0.75 垫底——KB 没有的知识，检索帮不了。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 220" role="img" aria-label="四层基线：D 细节 1.29、P 操作 1.33、C 政策 1.43、H 硬缺 0.75（满分 2），D 层以琥珀色强调检索增益最大">
   <rect width="720" height="220" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">四层基线（rag 满分 2）</text>
@@ -96,6 +99,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
   <text x="450" y="213" font-size="9.5" fill="#a8a29e" text-anchor="middle">7 题 · 模型推理主导</text>
   <text x="630" y="213" font-size="9.5" fill="#a8a29e" text-anchor="middle">4 题 · 检索帮不了</text>
 </svg>
+</div>
 
 闸门逻辑也挂在层上：跌破基线超过噪声带（0.34 分）才算真回归，带内波动是判卷噪声不报警；zero 题数（判 0 分的题数）是结构性指标——均分波动可以用噪声带容忍，新增一个 0 分直接红灯，因为从「答对一点」掉到「彻底答错」往往不是抖动，是结构性劣化。我做了双向自验：基线态四层全 PASS，模拟退化（P 层两题 2→0）立即 FAIL/RED。
 
@@ -111,6 +115,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
 
 篇 5 深水区三问「政策半夜更新了，你的 bot 知道吗」——这篇把它做成实验。方法很直接：挑 D 层三道数字题的源文档，静默改数字（佛蒙特州税 9%→11%、伯灵顿市税 2-9%→4-12%、布雷肯里奇执照费 75-175→90-210 美元），不挂任何版本标记——就像真实世界里政策改了但知识库没同步。然后重算这三篇文档的嵌入向量（文档内容变了，向量坐标必须跟着重算，否则检索层等于没更新），重跑检索与生成；同时留三道同层题、文档一字不动，作对照组。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 200" role="img" aria-label="过期注入对照：处理组 1.33 降到 0.67，对照组 1.33 到 1.33 纹丝不动，处理组注入后以琥珀色警示">
   <rect width="720" height="200" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">过期注入前后（D 层 3 题，满分 2）</text>
@@ -123,6 +128,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
   <rect x="130" y="172" width="178" height="16" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="318" y="184" font-size="10.5" fill="#78716c">1.33 → 1.33 纹丝不动</text>
 </svg>
+</div>
 
 读数：处理组 <span class="hl-data">1.33 → 0.67</span>，对照组 <span class="hl-data">1.33 → 1.33</span> 纹丝不动。比均分更值得看的是质变：judge 的归因换了一种病。同一台 judge、同一道题，基线时判的是「要点遗漏」——方向对、数字没答全；注入后判的是「税率 4%-12% 与标准答案不符，存在事实错误」——从「不完整」变成了「错」。模型答案原文还带着「根据 ICA 2334」的出处引用——有出处、有引用、有格式，就是错的。**过期知识把失败从「检索不到 → 建议联系人工」（安全失败）变成「检索到了 → 自信输出错数字」（不安全失败）**。
 
@@ -155,6 +161,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
 | v2c | 月租的房子想缩短到 27 晚以内，会怎样？ | 月租住到一半想缩短到 20 晚，要付多少房费？ | 0 → 1 | 结构性 |
 | v2d | 之前写的当地规定内容有误，怎么修改？ | 房源页面上的当地规定罚款金额变了，怎么更新？ | 0 → 2 | 可修 |
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 250" role="img" aria-label="失败 trace 飞轮：v1 失败 case 改写变体题，重跑后分流为可修失败（检索措辞敏感，0 到 2）与结构性失败（KB 硬缺，复现），新样本回流进回归集 v2">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">失败 trace 飞轮（v1 四道 0 分题 → 变体均分 1.50 vs 源题 0.25）</text>
@@ -175,6 +182,7 @@ seoDescription: 别人的方法论只是地图：judge 双盲校准、评测集�
   <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">1 道命中文档仍答错，只能补知识</text>
   <text x="360" y="226" font-size="10.5" fill="#78716c" text-anchor="middle">变体题连来源追踪链进回归集 v2（34 题）——守住每一条失败线</text>
 </svg>
+</div>
 
 - **两道换措辞后 0 → 2**（v2b、v2d）：换措辞后检索命中了正确文档，答案立刻满分——源题的失败定性为「<mark>检索措辞敏感</mark>」，可修：知识在 KB，只是 v1 的问法把它带偏了。
 - **一道结构性复现**（v2c）：命中了月租政策文档、模型甚至引用了正确的规则文本，但结论组合成「剩余天数房费」（规则是更改后 30 天）——「<mark>KB 硬缺型</mark>」失败在变体上怎么问都失败，只能补知识。

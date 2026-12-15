@@ -36,6 +36,311 @@ a {
   margin-bottom: 1.5rem;
 }
 
+/* 信息图滚动壳：内联 SVG 信息图按 680px 设计宽横滚，窄屏不压成蚂蚁字；宽屏仍随容器拉满
+   （markdown 里 <div class="fig-scroll"> 包裹 svg 块；窄容器自动出横向滚动条） */
+.prose .fig-scroll {
+  overflow-x: auto;
+}
+.prose .fig-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 42.5rem; /* 680px = SVG 设计宽，小于它的容器横滚查看 */
+  height: auto;
+}
+
+/* @vault-sync-start —— 本段同步至 Obsidian vault snippet（仓库跑 npm run sync:vault 生成；此处是唯一真相，禁改 snippet 手抄） */
+/* 信息图 HTML 化（fig-flow）：SVG 信息图改写为响应式卡片族——窄屏自然堆叠、字随正文永不缩放，
+   是 fig-scroll 横滚的升级替代（2026-12-15 用户裁决；markdown 里 <div class="fig-flow"> 手工包裹） */
+.prose .fig-flow {
+  border: 1px solid #d6d3cd;
+  border-radius: 10px;
+  background: #faf9f6;
+  padding: 1rem 1.1rem;
+  margin: 1.4rem 0;
+}
+.prose .fig-flow-head {
+  font-weight: 700;
+  color: #44403c;
+  margin: 0;
+}
+.prose .fig-flow-head span {
+  margin-left: 0.5em;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #a8a29e;
+}
+.prose .fig-flow-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+/* 时间线变体：左圆点 + 串联竖线 */
+.prose .fig-flow-timeline li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.prose .fig-flow-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #78716c;
+}
+.prose .fig-flow-timeline li::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 2rem;
+  bottom: -0.8rem;
+  width: 1px;
+  background: #d6d3cd;
+}
+.prose .fig-flow-timeline li:last-child::after {
+  content: none;
+}
+.prose .fig-flow-timeline li.is-hot::before {
+  background: #c26d4f;
+}
+/* 高亮挂在 li 上时整行卡片跟随变陶土（图1 ④ 私域弯路行） */
+.prose .fig-flow-timeline li.is-hot .fig-flow-card {
+  background: #f2e7d2;
+  border-color: #c26d4f;
+  border-radius: 8px;
+}
+.prose .fig-flow-timeline li.is-hot .fig-flow-card strong,
+.prose .fig-flow-timeline li.is-hot .fig-flow-card span {
+  color: #7e4630;
+}
+/* 行卡片 */
+.prose .fig-flow-card {
+  border: 1px solid #d6d3cd;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0.4rem 0.75rem;
+}
+.prose .fig-flow-card strong {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #44403c;
+}
+.prose .fig-flow-card span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #78716c;
+  margin-top: 0.1rem;
+}
+.prose .fig-flow-card.is-center {
+  text-align: center;
+}
+/* 高亮行（陶土，语义 = 关键步骤/结论行） */
+.prose .fig-flow-card.is-hot {
+  background: #f2e7d2;
+  border-color: #c26d4f;
+  border-radius: 8px;
+}
+.prose .fig-flow-card.is-hot strong,
+.prose .fig-flow-card.is-hot span {
+  color: #7e4630;
+}
+.prose .fig-flow-split.is-hot .fig-flow-card {
+  background: #f2e7d2;
+  border-color: #c26d4f;
+  border-radius: 8px;
+}
+.prose .fig-flow-split.is-hot .fig-flow-card strong,
+.prose .fig-flow-split.is-hot .fig-flow-card span {
+  color: #7e4630;
+}
+/* 对照行：手机堆叠（步骤名卡在上、对照卡在下），sm+ 左名右卡中箭头 */
+.prose .fig-flow-split {
+  display: grid;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+/* 左列步骤名也是卡片壳（对应 SVG 版左列白卡） */
+.prose .fig-flow-split > strong {
+  align-self: center;
+  border: 1px solid #d6d3cd;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #44403c;
+}
+.prose .fig-flow-split.is-hot > strong {
+  background: #f2e7d2;
+  border-color: #c26d4f;
+  border-radius: 8px;
+  color: #7e4630;
+}
+@media (min-width: 640px) {
+  .prose .fig-flow-split {
+    grid-template-columns: 9rem auto 1fr;
+    gap: 0.9rem;
+  }
+  /* 三件套必须显式 grid-row:1——sparse 自动放置不回退游标，::before 占 row1col2 后
+     col1 的步骤名会被挤到 row2，箭头悬空在卡片上方（2026-12-15 实锤） */
+  .prose .fig-flow-split::before {
+    content: "▶";
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    color: #a8a29e;
+    font-size: 0.65rem;
+    line-height: 1;
+  }
+  .prose .fig-flow-split > strong {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .prose .fig-flow-split > .fig-flow-card {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .prose .fig-flow-split.is-hot::before {
+    color: #c26d4f;
+  }
+}
+/* 前后对比（Before 双卡横排 / After 单列） */
+.prose .fig-flow-grid {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  .prose .fig-flow-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.prose .fig-flow-stack {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  .prose .fig-flow-stack {
+    width: 76%;
+    margin-inline: auto;
+  }
+}
+/* 回路变体：桌面 2×2 环形 + 四向箭头（顺时针回路——环状结构本身是信息，线性化会丢）；
+   手机堆叠隐藏箭头与 (R)，卡片按 DOM 序 ①②③④ 竖排表序。
+   卡片位置必须显式 grid-area：DOM 序按手机堆叠序排（①②③④），与桌面环形位不同（2026-12-15） */
+.prose .fig-flow-loop {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem 0.6rem;
+  align-items: stretch;
+  margin-top: 0.75rem;
+}
+.prose .fig-flow-loop .fig-flow-card {
+  align-self: center;
+}
+.prose .fig-flow-loop > .fig-flow-card:nth-child(1) { grid-area: 1 / 1; }
+.prose .fig-flow-loop > .fig-flow-card:nth-child(3) { grid-area: 1 / 3; }
+.prose .fig-flow-loop > .fig-flow-card:nth-child(7) { grid-area: 3 / 3; }
+.prose .fig-flow-loop > .fig-flow-card:nth-child(9) { grid-area: 3 / 1; }
+.prose .fig-flow-arrow {
+  align-self: center;
+  justify-self: center;
+  color: #a8a29e;
+  font-size: 1rem;
+  line-height: 1;
+}
+.prose .fig-flow-loop > .fig-flow-arrow:nth-child(2) { grid-area: 1 / 2; }
+.prose .fig-flow-loop > .fig-flow-arrow:nth-child(4) { grid-area: 2 / 1; }
+.prose .fig-flow-loop > .fig-flow-arrow:nth-child(6) { grid-area: 2 / 3; }
+.prose .fig-flow-loop > .fig-flow-arrow:nth-child(8) { grid-area: 3 / 2; }
+.prose .fig-flow-loop-r {
+  align-self: center;
+  justify-self: center;
+  color: #a8a29e;
+  font-size: 0.75rem;
+}
+.prose .fig-flow-loop > .fig-flow-loop-r:nth-child(5) { grid-area: 2 / 2; }
+@media (max-width: 639.9px) {
+  .prose .fig-flow-loop {
+    grid-template-columns: 1fr;
+  }
+  .prose .fig-flow-loop > .fig-flow-arrow,
+  .prose .fig-flow-loop > .fig-flow-loop-r {
+    display: none;
+  }
+  /* 重置选择器须带同样的 :nth-child 压平 specificity，否则 grid-area 在单列 grid 里炸出隐式列 */
+  .prose .fig-flow-loop > .fig-flow-card:nth-child(1),
+  .prose .fig-flow-loop > .fig-flow-card:nth-child(3),
+  .prose .fig-flow-loop > .fig-flow-card:nth-child(7),
+  .prose .fig-flow-loop > .fig-flow-card:nth-child(9) {
+    grid-area: auto;
+  }
+}
+/* 汇聚流变体：桌面三段式——左列源卡 → 陶土连接符 → 高亮汇点（还原 SVG 斜汇聚线的流向感）；
+   整体收窄居中（SVG 构图尺度），宽屏不铺满。窄屏回落单列堆叠，连接符转 ↓ 提示汇入方向。
+   第一版双列并置被用户判「还不对」：无连接感、汇点孤立漂浮——改三段+收窄（2026-12-15） */
+.prose .fig-flow-converge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  gap: 0.5rem 0.9rem;
+  max-width: 42rem;
+  margin-top: 0.75rem;
+  margin-inline: auto;
+  align-items: center;
+}
+.prose .fig-flow-converge > .fig-flow-source {
+  display: grid;
+  gap: 0.5rem;
+}
+.prose .fig-flow-converge > .fig-flow-sink {
+  display: grid;
+  gap: 0.4rem;
+  align-content: center;
+}
+.prose .fig-flow-converge > .fig-flow-arrow {
+  justify-self: center;
+  color: #c26d4f;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.prose .fig-flow-converge > .fig-flow-arrow::after {
+  content: "→";
+}
+@media (max-width: 639.9px) {
+  .prose .fig-flow-converge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prose .fig-flow-converge > .fig-flow-arrow {
+    text-align: center;
+  }
+  .prose .fig-flow-converge > .fig-flow-arrow::after {
+    content: "↓";
+  }
+}
+.prose .fig-flow-label {
+  margin: 0.9rem 0 0;
+  font-size: 0.8125rem;
+  color: #a8a29e;
+}
+.prose .fig-flow-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: #7e4630;
+  text-align: center;
+}
+.prose .fig-flow-foot {
+  margin: 0.8rem 0 0;
+  font-size: 0.8125rem;
+  color: #a8a29e;
+}
+/* @vault-sync-end */
+
 /* 六层体检总表：表头淡 stone 底，「还差的」列 amber 缺口语（markdown 里 <table class="check-table"> 手工包裹） */
 .prose .check-table thead th {
   background: #f5f5f4;
@@ -50,6 +355,20 @@ a {
   color: #a15c42;
 }
 
+/* 表格手机端适配（2026-12-15）：typography 默认把表格字压到 0.875em 且多列 min-content 挤压
+   溢出容器右侧（手机端「右边被裁切 + 字太小」同根因，375px 下 check-table 六列实测贴线撑破）。
+   窄屏整体转 block：不超宽的表照常占满行，超宽的表按内容宽出横滑条，字号恢复正文本号 */
+@media (max-width: 639.9px) {
+  .prose table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 1em;
+  }
+}
+
+/* @vault-sync-start —— 行内标注三件套（mark/hl-data/u-sketch），同步机制同上 */
 /* 荧光笔高亮（借 looseleaf 手法：半透明黄 + 不规则圆角 + 换行 clone；markdown 里 <mark> 直接包裹关键词） */
 .prose mark {
   background: color-mix(in srgb, #f8dc4c 55%, transparent);
@@ -73,20 +392,31 @@ a {
 }
 
 /* 手绘划线关键句：amber 铅笔线平铺文字底部，波浪抖动模拟手绘（markdown 里 <span class="u-sketch"> 手工包裹） */
+/* 分端光栅化（2026-12-15 三轮实锤）：桌面默认原版参数——native 光栅化最锐利，3x 内在尺寸再 downscale 反而
+   软化线条显断续；触屏设备（iOS WebKit 对小 tile 低分辨率出图再放大致扭曲）单独走高分辨率 tile 分支 */
+/* 波形必须首尾周期化（起点终点同 y、铺满 0→60）：早期 path 跑在 x∈[1,59]，tile 间留空隙 + round cap
+   在边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤） */
 .prose .u-sketch {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 10 2.2 20 3.5 T 40 3.2 T 60 4' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: auto 0.32em;
   padding-bottom: 0.18em;
 }
+@media (hover: none) and (pointer: coarse) {
+  .prose .u-sketch {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='153' height='15' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 10 2.2 20 3.5 T 40 3.2 T 60 4' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
+    background-size: 51px 5px;
+  }
+}
 
-/* 嵌套：划线句内标黄——波浪线画进 mark 背景上层防被黄底盖断，padding-bottom 对齐父线（2026-12-14 抄认知篇 2 处） */
+/* 嵌套：划线句内标黄——mark 不自画波浪线，父线透过半透明黄自然显形（同一条线，相位/位置天然连续）。
+   曾在 mark 背景里再画一条「防被黄底盖断」，实为画蛇添足：黄底本就 55% 半透明，且 mark 与父的
+   平铺起点不同、相位错开，两条线叠成「划了 2 遍」（2026-12-15 测试用例句实锤） */
 .prose .u-sketch mark {
   padding-bottom: 0.18em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2 Q 12 2.4 24 3.6 T 46 3.2 T 59 3.8' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E") repeat-x 0 100% / auto 0.32em,
-              linear-gradient(color-mix(in srgb, #f8dc4c 55%, transparent), color-mix(in srgb, #f8dc4c 55%, transparent)) 0 0 / 100% 100% no-repeat;
 }
+/* @vault-sync-end */
 
 /* 对话块：去中文伪斜体与伪引号，纸底卡片+铅笔框，说话人更醒目（文章里 > 引用块即对话） */
 .prose blockquote {

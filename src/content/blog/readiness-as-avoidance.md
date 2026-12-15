@@ -9,6 +9,7 @@ figure: sieve
 cover: /covers/blog-readiness-as-avoidance.jpg
 ---
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="239" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="150" y="30" font-size="13" fill="#44403c" font-weight="bold" text-anchor="middle">准备循环</text>
@@ -54,6 +55,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
     <text x="505" y="214" font-size="11" fill="#78716c" text-anchor="middle">「喜欢且擅长」是数据攒够后浮出来的</text>
   </g>
 </svg>
+</div>
 
 手握几十个产品、几十件技能，收到的钱是 0——这不是能力问题，是准备病：**用准备逃避市场的审判**。这篇用自己的账本当第一案例，讲清楚为什么市场只奖励在场的人、怎么用 48 小时内的最小公开动作启动迭代，以及为什么「喜欢且擅长」是筛出来的不是想出来的。
 
@@ -85,6 +87,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 
 做出海 SEO 的哥飞有个更狠的概率口径：10 个站只有 2-3 个有起色，有起色的站里又是 2-3 个页面撑起 90% 的流量——<span class="u-sketch">上站是概率事件，shipping fast、shipping more 不是鸡汤，是铁律</span>。他的社群里见过太多人单站精雕三个月，不如别人粗上一个季度。他说得直白：现在的解决方案不完美并不重要，重要的是先在牌桌上。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <rect x="40" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
@@ -112,6 +115,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
   <text x="462" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% 流量</text>
   <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">先在牌桌上，再谈打磨</text>
 </svg>
+</div>
 
 <span class="u-sketch">你想要的东西——反馈、收入、被需要的感觉——只在市场里，不在准备里。</span>准备室里没有观众，练习永远没有掌声。这句话的反面也成立：市场给不给你掌声不由你控制，但给不给你**信号**，只取决于你在不在场。
 
@@ -137,6 +141,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 
 所以顺序应该倒过来：不是「想清楚 → 行动 → 找到最优解」，而是「<span class="u-sketch">行动 → 收集数据 → 收敛方向 → 持续复利</span>」。高频迭代的真正用途是**当筛子**：每发一个东西，你就多一个数据点——哪个做得不烦、哪个有人愿意付钱、哪个写着写着忘了时间。三五个数据点看不出什么，二三十个之后，「喜欢且擅长」的交集会自己浮出来。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g fill="#a8a29e">
@@ -176,6 +181,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
   <text x="582" y="124" font-size="10" fill="#78716c" text-anchor="middle">迭代出的副产品</text>
   <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">交集不用想，数据点攒够自己浮出来</text>
 </svg>
+</div>
 
 哥飞那套出海方法论里有个概念特别适合放在这：别把宝押在单个站的成败上，每站沉淀**上站模板、支付、登录**这些<mark>流程资产</mark>——单站会死，流程资产跟着你走。迭代也一样：单次尝试可以失败，但每次尝试留下的模板、判据、渠道认知，是下一轮的初始速度。复利不在某一个产品上，在你迭代的速度上。
 

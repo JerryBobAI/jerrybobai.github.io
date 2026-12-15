@@ -26,6 +26,7 @@ Writing the questions: pick 30 real questions from the 990 help articles (cancel
 The whole eval flow is a three-step loop:
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eval loop diagram: exam questions, model answers, judge scoring against the official answers">
   <rect width="680" height="280" fill="#faf9f6" rx="10"/>
   <defs>
@@ -49,6 +50,7 @@ The whole eval flow is a three-step loop:
     <text x="340" y="205" text-anchor="middle" font-size="12" fill="#78716c">Score sheet: change recipe → retake → the score swing says it all</text>
   </g>
 </svg>
+</div>
 </div>
 
 Nor do I trust just any model grabbed off the shelf as judge. A judge can wrong a good answer or go soft, so I wrote the grading standard as itemized, checkable rules like the ones above, and spot-checked its scores and rationales — when it judged wrong I fixed the rules, not the scores. **Once the exam is fixed, every experiment runs on the same paper under the same grading standard** — that's the entire point of "change the recipe, retake the exam": a score change can only come from your change.
@@ -154,6 +156,7 @@ def dpo_loss(question, good, bad):
 One diagram to make the terms stick:
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO balance diagram: left pan lifted by delta_good, right pan weighed down by delta_bad, margin is the difference, loss falls as the tilt grows">
   <rect width="680" height="320" fill="#faf9f6" rx="10"/>
   <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO's ledger: one balance</text>
@@ -179,6 +182,7 @@ One diagram to make the terms stick:
   </g>
 </svg>
 </div>
+</div>
 
 Tally the investment: one formula, about twenty lines of loss code, 300 pairs of data, 200 steps, 88 seconds. <span class="u-sketch"><strong>The barrier isn't the math, isn't the compute — it's designing rejected right</strong></span>, which is why the ink spent on data design above outweighs the training loop itself.
 
@@ -200,6 +204,7 @@ Answer the question that necessarily appears on seeing the number: what's the "m
 The pre-training +150 also leaks an interesting truth: the model already leaned slightly toward the official answers (remember Part 1 — pretraining let it **see** what good and bad look like), but the lean was so weak it worked only intermittently, hence 53%. After training it doubled: **not just choosing right, but choosing twice as decisively as before**. What DPO does is amplify that faint "this feels right" in the model's heart into a firm "this is the one".
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO preference shift diagram: chosen pushed up, rejected pressed down">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
@@ -238,6 +243,7 @@ The pre-training +150 also leaks an interesting truth: the model already leaned 
     <text x="662" y="258" text-anchor="end" font-size="11" fill="#a8a29e">Bar height ≈ tendency to be picked</text>
   </g>
 </svg>
+</div>
 </div>
 
 A teacher grading essays is the closest analogy: pretraining is having read a mountain of model essays — it has **seen** what good and bad essays look like, but no one ever trained it to "prefer the good"; SFT is practicing penmanship against those model essays; DPO is the teacher laying your two essays side by side and circling the better one. **Recognizing good ≠ preferring good** — only once it's been circled do you know which way to push.

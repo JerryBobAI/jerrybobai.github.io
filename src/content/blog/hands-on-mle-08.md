@@ -32,6 +32,7 @@ H 层的题从哪来？现有 4 道全是「变更异常场景」——改完服
 
 三道工序走完，12 道候选的归宿是：
 
+<div class="fig-scroll">
 <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="负验证漏斗" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="299" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="40" font-size="16" font-weight="600" fill="#44403c">负验证三连：12 道候选的归宿</text>
@@ -60,6 +61,7 @@ H 层的题从哪来？现有 4 道全是「变更异常场景」——改完服
   <text x="660" y="264" font-size="10" fill="#78716c" text-anchor="middle">进门 · 换房 · 订错日期</text>
   <text x="30" y="292" font-size="11" fill="#78716c">10/12 被知识库答掉——出题测出的是知识库的覆盖面</text>
 </svg>
+</div>
 
 | 归宿 | 题数 | 例子 |
 |---|---|---|
@@ -98,6 +100,7 @@ P 层稳、H 层带内微动，唯独 C 层塌了。拆开看：新入库的 7 �
 
 对三道活样本做了一次解剖：把目标文档在检索管线每一层的位置全部查出来。目标是押金政策（支付透明度那篇）、取消退款规则、描述不符政策三篇文档。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="检索失败梯度三层图" style="width:100%;height:auto;background:#faf9f6;border-radius:10px;shape-rendering:geometricPrecision">
   <rect x="0.5" y="0.5" width="859" height="329" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" rx="10"/>
   <text x="30" y="42" font-size="16" font-weight="600" fill="#44403c">三道活样本，卡在三个深度</text>
@@ -124,6 +127,7 @@ P 层稳、H 层带内微动，唯独 C 层塌了。拆开看：新入库的 7 �
   <text x="30" y="286" font-size="11.5" fill="#44403c">同样是「知识在库里」，有的卡在重排层（压线，重排器一念之差），有的卡在召回层</text>
   <text x="30" y="306" font-size="11.5" fill="#44403c">（池外，重排无能为力），有的两路检索全漏（彻底够不着）。</text>
 </svg>
+</div>
 
 <span class="u-sketch">「知识在库里」不等于「检索够得着」——而且够不着的方式不是一个，是一个梯度</span>：压线的、差一点进池的、两路全漏的。篇 7 把失败分成「可修」和「结构性」两层，这一篇把这个分类又往下钻了一层：<mark>检索失败本身还要再分——排序层的失败和召回层的失败，病根不同，药方也不同</mark>。
 

@@ -25,6 +25,7 @@ seoDescription: 偏好准确率 53% → 97%：先造 30 题考卷和 AI 判卷�
 整个评测流就是一个三步循环：
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="评测流程示意：考题、模型作答、judge 对照官方答案打分">
   <rect width="680" height="280" fill="#faf9f6" rx="10"/>
   <defs>
@@ -48,6 +49,7 @@ seoDescription: 偏好准确率 53% → 97%：先造 30 题考卷和 AI 判卷�
     <text x="340" y="205" text-anchor="middle" font-size="12" fill="#78716c">分数表：改了配方 → 重考一遍 → 分数变化说明一切</text>
   </g>
 </svg>
+</div>
 </div>
 
 judge 也不是随便抓一个模型来就信。判卷人会「冤枉」好答案或者「放水」，所以我把判卷标准写成了上面那样一条条可检查的规则，并抽查过它给出的分数和理由——发现判错了就修规则，而不是修分数。**考卷一旦定下，所有实验都用同一张卷、同一个判卷标准**，这就是「改了配方重考一遍」的全部意义：分数变化只可能来自你的改动。
@@ -153,6 +155,7 @@ def dpo_loss(question, good, bad):
 用一张图把这条款记牢：
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 天平示意：左盘 delta_good 推高，右盘 delta_bad 倒扣，margin 为差值，loss 随偏心程度下降">
   <rect width="680" height="320" fill="#faf9f6" rx="10"/>
   <text x="340" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">DPO 的一笔账：一架天平</text>
@@ -178,6 +181,7 @@ def dpo_loss(question, good, bad):
   </g>
 </svg>
 </div>
+</div>
 
 数一数投入：公式一条、损失代码二十来行、数据 300 对、训练 200 步 88 秒。<span class="u-sketch"><strong>门槛不在数学，也不在算力，在把 rejected 设计对</strong></span>——这也是为什么前面花在数据设计上的笔墨，比训练循环本身多。
 
@@ -199,6 +203,7 @@ def dpo_loss(question, good, bad):
 训练前的 +150 其实还透露了一个有趣的真相——模型心里早就微微偏向官方答案了（还记得篇 1 说的吗，预训练让它**见过**好坏的样子），但这点偏心弱到时灵时不灵，所以准确率只有 53%。训练后翻倍：**不只是选对了，而是选得比之前坚决一倍**。DPO 干的事，就是把模型心里那点微弱的「隐约觉得对」放大成坚定的「就是这个」。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DPO 偏好推移示意：chosen 被推高，rejected 被压低">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
@@ -237,6 +242,7 @@ def dpo_loss(question, good, bad):
     <text x="662" y="258" text-anchor="end" font-size="11" fill="#a8a29e">柱高≈模型选中它的倾向</text>
   </g>
 </svg>
+</div>
 </div>
 
 用老师批改作文来类比这套机制：预训练相当于读过海量范文——好作文坏作文都见过**长什么样**，但从没人训练它「偏向好」；SFT 相当于照着范文练笔；DPO 则是老师把你的两篇作文摆在一起，圈出更好的一篇。**识别好坏 ≠ 倾向好坏**——圈过，才知道往哪边使劲。

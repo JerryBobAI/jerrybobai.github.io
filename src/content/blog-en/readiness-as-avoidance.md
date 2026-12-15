@@ -10,6 +10,7 @@ cover: /covers/blog-readiness-as-avoidance.jpg
 translatedFrom: /blog/readiness-as-avoidance/
 ---
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="239" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="150" y="30" font-size="13" fill="#44403c" font-weight="bold" text-anchor="middle">Preparation loop</text>
@@ -55,6 +56,7 @@ translatedFrom: /blog/readiness-as-avoidance/
     <text x="505" y="214" font-size="11" fill="#78716c" text-anchor="middle">"Love it &amp; good at it" emerges once the data pile up</text>
   </g>
 </svg>
+</div>
 
 Dozens of products, dozens of skills, and $0 collected — this is not a capability problem. It's preparation disease: **using preparation to dodge the market's judgment**. This post uses my own ledger as case #1: why the market only rewards those who show up, how to start iterating with a minimum public action inside 48 hours, and why "love it &amp; good at it" is screened out, not thought up.
 
@@ -86,6 +88,7 @@ A recent breakdown of ten ways to make money with AI (Parker, translated by 蛋�
 
 Gefei, who does SEO for going-global products, has a blunter probability frame: of 10 sites only 2-3 gain traction, and inside each of those, 2-3 pages carry 90% of the traffic — <span class="u-sketch">launching is a probability event; ship fast, ship more — not chicken soup, iron law</span>. His community has watched too many people polish one site for three months and lose to someone who crudely shipped a dozen. He puts it straight: an imperfect solution doesn't matter; being at the table does.
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <rect x="40" y="52" width="28" height="28" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
@@ -113,6 +116,7 @@ Gefei, who does SEO for going-global products, has a blunter probability frame: 
   <text x="462" y="110" font-size="13" fill="#7e4630" font-weight="bold">≈ 90% of traffic</text>
   <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">Get on the table first; polish later</text>
 </svg>
+</div>
 
 <span class="u-sketch">The things you want — feedback, revenue, the feeling of being needed — live in the market, not in preparation.</span> There is no audience in the preparation room; practice never gets applause. The converse also holds: whether the market applauds you isn't in your control, but whether it gives you a **signal** depends only on whether you showed up.
 
@@ -138,6 +142,7 @@ But direction has a paradox: you cannot know what you love and are good at befor
 
 So the order inverts: not "figure it out → act → find the optimum," but "<span class="u-sketch">act → collect data → converge on a direction → compound</span>." The real use of high-frequency iteration is **as a sieve**: every ship adds a data point — which thing you don't tire of building, which one people will pay for, which one makes you lose track of time. Three or five data points show nothing; after twenty or thirty, the intersection of "love it &amp; good at it" surfaces on its own.
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" font-family="Helvetica, Arial, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="229" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g fill="#a8a29e">
@@ -177,6 +182,7 @@ So the order inverts: not "figure it out → act → find the optimum," but "<sp
   <text x="582" y="124" font-size="10" fill="#78716c" text-anchor="middle">a by-product of iteration</text>
   <text x="340" y="216" font-size="11" fill="#c26d4f" text-anchor="middle">The intersection isn't thought up — it surfaces once the data pile up</text>
 </svg>
+</div>
 
 Gefei's playbook has a concept that fits here perfectly: don't bet everything on one site's success; with every site, deposit **launch templates, payments, login flows** into your <mark>process assets</mark> — a single site can die, but process assets follow you. Iteration is the same: a single attempt can fail, but the templates, criteria, and channel knowledge each attempt leaves behind become the initial velocity of the next round. The compounding isn't in any one product; it's in your speed of iteration.
 

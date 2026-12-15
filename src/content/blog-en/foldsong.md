@@ -55,6 +55,7 @@ A bad spec under a good engineer produces a decent outcome and a quiet hallway c
 <div class="takeaway">With people, spec quality is half the outcome. With agents, it is the whole outcome — management overhead does not vanish, it moves up a level.</div>
 
 <figure role="img" aria-label="A three-by-three table titled Where the three losses die. Rows: encoding loss, memory decay, execution black box. Columns: people, agents, the Singer. People column: what you said is not what they heard; weeks bleed the message dry; status and risk stay unknown. Agents column: literal decoding, the encoder is you; context is existence, write the state down; full traces, evaluation-blind failures stay silent. Singer column: intent and act merge; executes while hummed; physics logs the result. Bottom note: management effort runs heavy, then load-bearing, then retired.">
+<div class="fig-scroll">
 <svg viewBox="0 0 720 452" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="720" height="452" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#44403c">Where the three losses die</text>
@@ -99,6 +100,7 @@ A bad spec under a good engineer produces a decent outcome and a quiet hallway c
   <line x1="442.5" y1="392.5" x2="560" y2="392.5" stroke="#c26d4f" stroke-width="0.75" stroke-linecap="round" opacity="0.4"/>
   <text x="360" y="418" text-anchor="middle" font-size="11" fill="#78716c">management effort along the curve: heavy, then load-bearing, then retired</text>
 </svg>
+</div>
 </figure>
 <p class="fig-note">The same three losses, tracked across the three levels of the essay. The People column is where all management pain lives; the Singer column is where the curve ends.</p>
 

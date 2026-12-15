@@ -100,7 +100,7 @@ const jsonLd = [
   alternates={{ zh: `/blog/${post.id}/`, en: `/en/blog/${post.id}/` }}
 >
   {/* Article + right rail (hairline figure / TOC) share one container as wide as the homepage; rail sticks on scroll */}
-  <div class="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
+  <div class="grid grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
     <article>
       <div class="mt-4 flex items-center gap-2.5">
         <BackLink href="/en/blog/" label="Back to all posts" />

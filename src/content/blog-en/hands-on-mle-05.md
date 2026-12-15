@@ -23,6 +23,7 @@ A note on method first: the expert's questions are simulated reasoning, but ever
 
 First, the route map. The four stops start from evaluation — it is the foundation of the other five layers; if the scale is off, everything built on top is crooked:
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 232" role="img" aria-label="Patrol route for the four deep-water questions: is the eval credible, all green offline yet crashing online, policy updating at midnight, who answers for a fabricated policy — each stop annotated with the real company and its core data, with the shared dissection path marked at the bottom">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">Four stops, one dissection path shared by all</text>
@@ -49,6 +50,7 @@ First, the route map. The four stops start from evaluation — it is the foundat
   <text x="360" y="196" font-size="11" fill="#78716c" text-anchor="middle">Each stop, four steps: sharp question → most teams' first reaction → the real-company fix → numbers to nail it</text>
   <text x="360" y="216" font-size="11" fill="#a8a29e" text-anchor="middle">Ordered by dependency: if evaluation's scale is off, "good" at the next three stops never gets off the ground</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the patrol route. Stop (1) is the foundation of the other three — if the judge's scale is off, the "all green offline" in stop (2) is an illusion, and the improvements in (3) and (4) can't be measured either. All four stops sit in the deep part of Part 4's six-layer map.</p>
 
@@ -195,6 +197,7 @@ Attribute first, then defend — the root cause is usually in the context, not t
 
 With the four stops done, step back and look at their shape — the four questions' fixes are actually one skeleton:
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 236" role="img" aria-label="Anatomy of the answer: four deep-water questions share a three-step skeleton — concede the boundary, give a framework, land the data; each question's concrete landing spot on the three steps, with data rows highlighted in amber">
   <rect width="720" height="236" rx="10" fill="#faf9f6"/>
   <text x="183" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(1) Is the eval credible?</text>
@@ -245,6 +248,7 @@ With the four stops done, step back and look at their shape — the four questio
   <text x="618" y="202" font-size="10.5" fill="#92400e" text-anchor="middle">handoff 8.56%→8.20%</text>
   <text x="60" y="228" font-size="11" fill="#a8a29e">Conceding isn't surrender; it tells the asker "I can see where the blade is." Data rows are the most memorable part, and every one carries a source.</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: four questions, one answer skeleton. Conceding the boundary earns trust, the framework shows structured thinking, landing data pins the answer down — each step is drillable on its own, and every question can be rehearsed solo.</p>
 
@@ -278,6 +282,7 @@ The patrol ends here. Looking back, this list has two identities: in engineering
 
 Compress the four-stop patrol's conclusions into one screenshot-able table:
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 380" role="img" aria-label="Six-layer answer skeleton cheat sheet: the opening plus a one-line answer per layer, with the evaluation layer marked amber as a high-frequency blade">
   <rect width="720" height="380" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">Six-layer answer skeleton: one line per layer; scan it before the interview</text>
@@ -311,6 +316,7 @@ Compress the four-stop patrol's conclusions into one screenshot-able table:
   <text x="182" y="339" font-size="11" fill="#44403c">failed traces enter the labeling queue and become datasets; successful trajectories flow back as training data</text>
   <text x="60" y="372" font-size="11" fill="#a8a29e">The cut-layer question's preset answer: keep evaluation / safety / knowledge; cut flywheel / latency / routing — and give each cut its minimal version.</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the six-layer answer skeleton. Behind every line hangs at least one real company's production number — sources below. What an interviewer remembers is never the adjectives; it's the numbers.</p>
 

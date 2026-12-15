@@ -45,6 +45,7 @@ Grok Bot's ten-recipe list gives the user-side version of the same thing — giv
 The most underrated failure of an always-on agent is <strong>talking too much</strong>: remind the user of the same thing repeatedly and they start ignoring it — trust is banked one silence at a time. A run can end three ways: send a message; decide nothing needs sending this time (most of the time that is the right choice); or stop and wait for a human (a deferred tool call — request permission or missing information, and the answer returns as a new event that continues the run). The tuning for send volume is homely: put "when in doubt, do not send" in the prompt, but the real gate is the <strong>ledger of messages already sent</strong> — date, source, stable ID, status, checked before every send, so the same thing is never flagged twice. And one honesty principle deserves its own law: <mark>a failed read is not "nothing happened"</mark> — if the data source could not be read, the briefing says so; a read failure must never be rendered as "no anomalies today". That is precisely the opening's third-night face-plant.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the always-on agent loop: three event classes land in the inbox table first; a single worker claims one and runs a short run (read memory, do the work, write state back), then sleeps until the next event — sleep costs zero tokens; along the bottom, the four-cell failure table: retry transient errors only, degrade to the backup path, idempotency against replay, crash recovery via external state">
 <defs>
 <marker id="arw8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -78,6 +79,7 @@ The most underrated failure of an always-on agent is <strong>talking too much</s
 <text x="36" y="274" font-size="12" fill="#44403c" font-weight="bold">The failure-mode table (Episode 07's IOU, redeemed)</text>
 <text x="36" y="292" font-size="11" fill="#78716c">retry · transient only, cap+backoff | degrade · failover, flag gaps | idempotency · stable-ID de-dupe | recovery · handover docs</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">Always-on is an experience, not an execution model: events land in the inbox, a single worker runs a short run, state lives outside, sleep costs zero tokens. All the reliability sits in the outer deterministic code — retry transient errors only, degrade while saying so, de-dupe with stable IDs, recover via shift handover; gatekeeping is a three-way call, external events are data not intent, and a failed read is not "nothing happened".</div>

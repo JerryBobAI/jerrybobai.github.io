@@ -58,6 +58,7 @@ cover: /covers/blog-foldsong.jpg
 <div class="takeaway">对人，spec 质量是一半的结局；对 Agent，是全部——管理开销不会消失，它只会上移一层。</div>
 
 <figure role="img" aria-label="三行三列表格，题为三重损耗消亡之地。行：编码损耗、记忆衰减、执行黑箱。列：人、Agent、歌者。人列：你说的不等于他听到的；几周把消息漏干；进度与风险无人知晓。Agent 列：逐字解码，编码器是你；上下文即存在，把状态写下来；全程留痕，评测盲区静默失败。歌者列：意图与动作合为一个手势；哼着歌就执行了；物理记录结果，永久。底注：沿曲线的管理投入，沉重、承重、卸任。">
+<div class="fig-scroll">
 <svg viewBox="0 0 720 452" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="720" height="452" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#44403c">三重损耗消亡之地</text>
@@ -102,6 +103,7 @@ cover: /covers/blog-foldsong.jpg
   <line x1="442.5" y1="392.5" x2="560" y2="392.5" stroke="#c26d4f" stroke-width="0.75" stroke-linecap="round" opacity="0.4"/>
   <text x="360" y="418" text-anchor="middle" font-size="11" fill="#78716c">沿曲线的管理投入：沉重，然后承重，然后卸任</text>
 </svg>
+</div>
 </figure>
 <p class="fig-note">同样三重损耗，贯穿全文三个层级。人那一列住着管理的全部痛；歌者那一列，是曲线的终点。</p>
 

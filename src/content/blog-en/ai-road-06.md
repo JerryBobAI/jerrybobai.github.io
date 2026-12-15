@@ -58,6 +58,7 @@ Time to redeem the IOU from Episode 05 — how to choose embeddings and build a 
 The ladder looks roughly like this: ten-ish memories, one markdown file is plenty; hundreds, one file per fact plus an index, and grep pins down any entry; only at thousands, when memories are semantically close and hard to name apart, does embedding retrieval take the stage. The rule of thumb is the same one as Episode 05's MCP boundary: <strong>ask scale before choosing the weapon</strong> — a dozen tools, plain tool calls; a few dozen memories, plain files. Don't pre-pay a heavy weapon's complexity for a scale you will never hit.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a memory system: the session ledger resets to zero when the session ends; valuable information passes through selective writes into the filing cabinet outside the window — the index card is read every session, drawers are pulled on demand; sessions are archived as logs, and every week the logs audit and revise old notes">
 <defs>
 <marker id="arw6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -95,6 +96,7 @@ The ladder looks roughly like this: ten-ish memories, one markdown file is plent
 <text x="340" y="266" font-size="12" fill="#7e4630" font-weight="bold">Weekly cleanup: audit notes against logs</text>
 <text x="340" y="292" font-size="10" fill="#78716c">fix the stale, drop the useless — uncleaned memory stays confidently wrong</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">Memory is files outside the window: the index is read every session so it must stay small, bodies are pulled on demand, and every week the logs audit the notes. One line on what to record — skip what the environment shows every turn.</div>

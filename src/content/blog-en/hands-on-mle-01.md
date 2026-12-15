@@ -24,6 +24,7 @@ The scorecard for guessing is called <strong><mark>loss</mark></strong>: the mor
 The whole process is one loop:
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Training loop diagram: corpus, guess the next word, compute loss, update parameters — four nodes cycling clockwise">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
@@ -51,6 +52,7 @@ The whole process is one loop:
     <text x="340" y="170" text-anchor="middle" font-size="12" fill="#78716c">= training</text>
   </g>
 </svg>
+</div>
 </div>
 
 There is no deeper magic. "Pretraining" means spinning the loop above across a mountain of text for hundreds of thousands of rounds, until it condenses into a set of parameters that knows the rules of language inside out.
@@ -95,6 +97,7 @@ The assignment: teach this model to answer customer-support questions. I scraped
 For the training method I picked **LoRA**, the de facto standard of low-cost fine-tuning, and a clever idea: **freeze every parameter of the original model and train only a small "patch" alongside it** — usually a few percent of the original parameter count — which stacks on at inference time.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA diagram: sticky notes beside a frozen book, stacking on at inference time">
   <rect width="680" height="270" fill="#faf9f6" rx="10"/>
   <defs>
@@ -128,6 +131,7 @@ For the training method I picked **LoRA**, the de facto standard of low-cost fin
     <text x="340" y="34" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">LoRA: the textbook can't be reprinted, but sticky notes are allowed</text>
   </g>
 </svg>
+</div>
 </div>
 
 Why do it this way? Because full fine-tuning (retraining all 30M parameters) tends to wash away the language ability pretraining worked so hard for, while LoRA only jots cheat notes in the margin and the foundation stays intact. Patch size is controlled by a knob called <strong><mark>rank</mark></strong> — the bigger the rank, the bigger the sticky note, the more it can hold.

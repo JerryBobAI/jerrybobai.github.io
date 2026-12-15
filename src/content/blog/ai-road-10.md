@@ -35,6 +35,7 @@ workshop 里最反直觉的教学点：云端的 session 持久化与服务端�
 入口收口了，出口也要收口。09 炼丹炉问的「审批卡片推到哪」，答案是一个双向模型：<strong>入口是你找它，出口是它找你</strong>。deferred tool call 的审批闭环在多端落地：Agent 要做高危动作 → 发审批请求（带原事件 ID）→ 暂停等批复 → 你的「同意/拒绝」作为新事件回来续上——08 的 deferred tool call 走完最后一公里。但通知本身也会翻车：告警、审批、日报全推到一个入口，第三天你就见推送就划——08 的输出克制在通知侧的镜像：<mark>通知要分型</mark>。紧急的走电话级（打断），审批的走卡片级（等交互），日报的走沉默级（攒着等你来读）——狼来了的不是推送太多，是所有推送长同一张脸。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多端接入拓扑解剖图：左侧三路入口（微信/webhook/邮件）各过一道薄适配器只做翻译和鉴权，归一成事件落 inbox 表交给唯一 worker 大脑；右侧出口是通知分型三档——紧急电话级、审批卡片级、日报沉默级；回环箭头带原事件 ID；底部一行：凭据住服务端保管库，端丢了换一个凭据不动">
 <defs>
 <marker id="arwA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -76,6 +77,7 @@ workshop 里最反直觉的教学点：云端的 session 持久化与服务端�
 <text x="36" y="274" font-size="12" fill="#44403c" font-weight="bold">凭据不进端</text>
 <text x="36" y="292" font-size="11" fill="#78716c">凭据住服务端保管库，端要动手由代理按会话凭证取用 · 手机丢了换一个，凭据不动 · 指令不是授权：权限落代码层</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">多端不是多份代码是多双手：大脑只认 execute 接口，端对它透明；所有通道只做翻译不做决策，归一成事件落 inbox；鉴权（你是谁）与授权（你能干什么）两层，「Markdown 指令不是授权机制」，调查与变更分开授权；凭据不进端（端会丢，凭据住服务端）；session 持久≠处理程序可用——断链是常态，保留 ID 查事件别乱开新会话；出口也要收口：通知分三型（电话级打断/卡片级等交互/沉默级攒着读），审批卡片带原事件 ID 回来续上。</div>

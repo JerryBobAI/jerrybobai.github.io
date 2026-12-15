@@ -25,6 +25,7 @@ seoDescription: 不装框架，浏览器里直接调 LLM——temperature 和 sy
 <mark>LLM</mark> 的全部生产流程，四句话讲完：
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM 四阶段：预训练产出 base model，SFT 产出 instruct model，RL 长出思考，部署变成一次调用">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -76,6 +77,7 @@ seoDescription: 不装框架，浏览器里直接调 LLM——temperature 和 sy
     <path d="M 667 191 L 667 209" fill="none" stroke="#a8a29e" stroke-width="1" marker-end="url(#arr1)"/>
   </g>
 </svg>
+</div>
 </div>
 
 <strong>预训练</strong>把整个互联网有损压缩进参数，产物叫 <strong><mark>base model</mark></strong>——它只是个「互联网 token 模拟器」，你问问题它只会接着你续写，不会回答。

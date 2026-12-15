@@ -57,6 +57,7 @@ Observability, attribution, routing — all three require "funneling model calls
 The night watchman is almost disappointingly simple. Episode 08 already externalized all state and made the worker freely replaceable — on this architecture, "it restarts when it dies" is just a supervisor loop: run the run; if it dies, log it, page a human, and start the next run; the event is still unacknowledged in the inbox, and the new worker claims it again — Episode 08's at-least-once plus idempotency catches the replay right there. Add Episode 09's two things: alerts carry the scene (the chain tail sampling preserved), and escalations pass regression (routing and prompt changes run the eval set before shipping) — <span class="u-sketch"><strong>it restarts when it dies, the bill reconciles, and every incident has a scene</strong></span>: that is the entire passing line for productionization.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trace anatomy of one night-shift call: the top-level invoke_agent carries a feature_name label, with three sub-calls beneath — execute_tool fetching ticket data at 3.2s over budget, chat generating the briefing with token and cost totals, execute_tool sending the webhook; each span logs duration and the six-field reproduction record; the bottom row lists the four alerts: hourly spend bucketed per feature, typed error rates, first-token p95, sudden cache hit-rate drop">
 <defs>
 <marker id="arw9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -92,6 +93,7 @@ The night watchman is almost disappointingly simple. Episode 08 already external
 <text x="46" y="274" font-size="10" fill="#78716c">top_p · seed · response id</text>
 <text x="46" y="292" font-size="10" fill="#a8a29e">rebuild the distribution, not the output</text>
 </svg>
+</div>
 </div>
 
 ## Hands-on milestone M9: three ledgers

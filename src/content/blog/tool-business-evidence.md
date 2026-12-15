@@ -8,6 +8,7 @@ origin: 原创
 figure: loupe
 cover: /covers/blog-tool-business-evidence.jpg
 ---
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="207" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="20" y="28" font-size="11" fill="#7e4630" font-weight="bold">30+ 站点里最有代表性的 6 个</text>
@@ -62,6 +63,7 @@ cover: /covers/blog-tool-business-evidence.jpg
   </g>
   <text x="340" y="200" font-size="10" fill="#a8a29e" text-anchor="middle">等级：A=创始人公开收入　B=定价页/收购实锤　C=流量已验证收入推算</text>
 </svg>
+</div>
 
 工具生意的真壁垒不是技术，是<mark>卡位</mark>——抢在别人前面，把搜索词占住，把一个人群的日常流程占住。
 
@@ -89,6 +91,7 @@ cover: /covers/blog-tool-business-evidence.jpg
 - **钱从哪来**：变现四层楼（见下图）。从 0 到 1 至少规划到 L2；L4 是做出名后的隐藏层。
 - **AI 代差**：三类值得 AI 重做——老站赢了 SEO 但体验停滞、AI 带来质变而非换皮、内容生产成本被打零；两类不碰——纯计算/转换/检测（AI 零增益），有数据或网络效应壁垒的（Quizlet 的卡组库）。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="169" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="20" y="26" font-size="11" fill="#7e4630" font-weight="bold">变现四层楼——每层都有实证锚点</text>
@@ -117,6 +120,7 @@ cover: /covers/blog-tool-business-evidence.jpg
   </g>
   <text x="340" y="20" font-size="10" fill="#a8a29e" text-anchor="middle"></text>
 </svg>
+</div>
 
 体验停滞的铁证长什么样？Super Teacher，<span class="hl-data">262 万/月</span>的教师工具站，至今收支票邮购付款，人工 7-10 个工作日开通会员——付费人群大到能容忍这种付款方式。这个细节后面还会用到。
 
@@ -157,6 +161,7 @@ Super Teacher 的会员 <span class="hl-data">$24.95/年</span>，K5 Learning �
 
 路径的原则只有一句：快速迭代试错的本质不是做得快，是<mark>让每次放弃的代价趋近于零</mark>。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="149" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g>
@@ -213,6 +218,7 @@ Super Teacher 的会员 <span class="hl-data">$24.95/年</span>，K5 Learning �
   </g>
   <text x="340" y="140" font-size="10" fill="#a8a29e" text-anchor="middle">每一步放弃的代价趋近于零：同一套模板复用，死页下架不恋战</text>
 </svg>
+</div>
 
 - **第 0 步（1 天）：选人群，不选功能。** 从人群清单挑一个你理解或有资产的：教师、家长、健身、宠物、烘焙、钓鱼、桌游、中文节庆……判据是你自己或身边有「活的样本」可观察。
 - **第 1 步（1 周）：关键词验证 + 首个 MVP。** 验证 5-10 个「工具名+人群词」长尾词有量且竞争弱；AI 辅助开发，纯前端工具一周内上线；落地页照抄 123apps 战术——<mark>域名/路径即关键词</mark>（`random-group-generator` 直接匹配搜索词）。

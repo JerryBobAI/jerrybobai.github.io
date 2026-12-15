@@ -20,43 +20,17 @@ X 上刷到一条视频：25 岁的知识付费博主复盘自己从 0 到月入
 
 先看完她的路径。按视频自述，五段：
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="351" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">她的五段路径</text>
-  <text x="128" y="30" font-size="10" fill="#a8a29e">全程自述口径——这篇不验数字，只验方法</text>
-  <line x1="40" y1="60" x2="40" y2="304" stroke="#d6d3cd" stroke-width="1"/>
-  <g>
-    <circle cx="40" cy="72" r="4" fill="#78716c"/>
-    <rect x="60" y="52" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="69" font-size="11.5" fill="#44403c" font-weight="bold">① 手工号起步</text>
-    <text x="76" y="85" font-size="9.5" fill="#78716c">改名「工作室主理人」，报价立涨——包装的第一次威力</text>
-  </g>
-  <g>
-    <circle cx="40" cy="122" r="4" fill="#78716c"/>
-    <rect x="60" y="102" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="119" font-size="11.5" fill="#44403c" font-weight="bold">② 知识付费 MVP</text>
-    <text x="76" y="135" font-size="9.5" fill="#78716c">有人问有没有课就开课，滚动开班——跑通最小闭环</text>
-  </g>
-  <g>
-    <circle cx="40" cy="172" r="4" fill="#78716c"/>
-    <rect x="60" y="152" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="169" font-size="11.5" fill="#44403c" font-weight="bold">③ 产品打架</text>
-    <text x="76" y="185" font-size="9.5" fill="#78716c">两个产品定位雷同，砍掉一个，引流品锚定 200 元以下</text>
-  </g>
-  <g>
-    <circle cx="40" cy="222" r="4" fill="#c26d4f"/>
-    <rect x="60" y="202" width="606" height="40" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="76" y="219" font-size="11.5" fill="#7e4630" font-weight="bold">④ 私域弯路（错误决策）</text>
-    <text x="76" y="235" font-size="9.5" fill="#7e4630">花几万块、三个月专门学私域，收入没放大——增长期的过早优化</text>
-  </g>
-  <g>
-    <circle cx="40" cy="272" r="4" fill="#78716c"/>
-    <rect x="60" y="252" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="269" font-size="11.5" fill="#44403c" font-weight="bold">⑤ AI 智能体</text>
-    <text x="76" y="285" font-size="9.5" fill="#78716c">第一次失败，场景先行重做，打磨三个月——199 元当天 200+ 单（自述）</text>
-  </g>
-  <text x="20" y="336" font-size="9.5" fill="#a8a29e">④⑤两段是她付学费买来的经验：一段花了几万块，一段废掉一个产品。</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">她的五段路径 <span>全程自述口径——这篇不验数字，只验方法</span></p>
+<ol class="fig-flow-list fig-flow-timeline">
+<li><div class="fig-flow-card"><strong>① 手工号起步</strong><span>改名「工作室主理人」，报价立涨——包装的第一次威力</span></div></li>
+<li><div class="fig-flow-card"><strong>② 知识付费 MVP</strong><span>有人问有没有课就开课，滚动开班——跑通最小闭环</span></div></li>
+<li><div class="fig-flow-card"><strong>③ 产品打架</strong><span>两个产品定位雷同，砍掉一个，引流品锚定 200 元以下</span></div></li>
+<li class="is-hot"><div class="fig-flow-card"><strong>④ 私域弯路（错误决策）</strong><span>花几万块、三个月专门学私域，收入没放大——增长期的过早优化</span></div></li>
+<li><div class="fig-flow-card"><strong>⑤ AI 智能体</strong><span>第一次失败，场景先行重做，打磨三个月——199 元当天 200+ 单（自述）</span></div></li>
+</ol>
+<p class="fig-flow-foot">④⑤两段是她付学费买来的经验：一段花了几万块，一段废掉一个产品。</p>
+</div>
 
 注意最后还有一个自指彩蛋：她说自己发现粉丝是「奔着工具来」而不是「奔着人来」，导致公域转化率上不去——所以这条复盘视频本身就是修复动作的一部分：展示商业思考，让你奔着人去。你正在看的这篇，也是同一个动作。
 
@@ -82,34 +56,21 @@ X 上刷到一条视频：25 岁的知识付费博主复盘自己从 0 到月入
 
 判定：**可迁移**。转化漏斗每一层只放一个入口，同一个层放两个入口 = 让用户替你做产品决策，而用户最不想做的就是决策。
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="275" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">产品结构改造：打架 → 分层</text>
-  <text x="20" y="54" font-size="10.5" fill="#a8a29e">改造前</text>
-  <g>
-    <rect x="30" y="62" width="280" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="170" y="79" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">录播课 + 一次诊断</text>
-    <text x="170" y="95" font-size="9.5" fill="#78716c" text-anchor="middle">价格四位数</text>
-  </g>
-  <g>
-    <rect x="370" y="62" width="280" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="510" y="79" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">俱乐部（带答疑群）</text>
-    <text x="510" y="95" font-size="9.5" fill="#78716c" text-anchor="middle">价格接近</text>
-  </g>
-  <text x="340" y="87" font-size="16" fill="#c26d4f" text-anchor="middle" font-weight="bold">✕</text>
-  <text x="340" y="122" font-size="9.5" fill="#7e4630" text-anchor="middle">定位雷同，用户下单就犹豫——犹豫就是流失</text>
-  <polygon points="335,130 345,130 340,140" fill="#a8a29e"/>
-  <text x="20" y="162" font-size="10.5" fill="#a8a29e">改造后（砍掉录播课，保留俱乐部作引流品）</text>
-  <g>
-    <rect x="110" y="170" width="460" height="38" rx="6" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="130" y="193" font-size="11" fill="#7e4630" font-weight="bold">利润品：定位高一档，价格高一档</text>
-  </g>
-  <g>
-    <rect x="110" y="214" width="460" height="38" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="130" y="237" font-size="11" fill="#44403c" font-weight="bold">引流品：200 元以下，主打公域首购转化</text>
-  </g>
-  <text x="20" y="268" font-size="9.5" fill="#a8a29e">只拉开价格是打折，只拉开定位是空话——两轴同时拉开，层与层才分得开。</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">产品结构改造：打架 → 分层</p>
+<p class="fig-flow-label">改造前</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card is-center"><strong>录播课 + 一次诊断</strong><span>价格四位数</span></div>
+<div class="fig-flow-card is-center"><strong>俱乐部（带答疑群）</strong><span>价格接近</span></div>
+</div>
+<p class="fig-flow-note">✕ 定位雷同，用户下单就犹豫——犹豫就是流失</p>
+<p class="fig-flow-label">改造后（砍掉录播课，保留俱乐部作引流品）</p>
+<div class="fig-flow-stack">
+<div class="fig-flow-card is-center is-hot"><strong>利润品：定位高一档，价格高一档</strong></div>
+<div class="fig-flow-card is-center"><strong>引流品：200 元以下，主打公域首购转化</strong></div>
+</div>
+<p class="fig-flow-foot">只拉开价格是打折，只拉开定位是空话——两轴同时拉开，层与层才分得开。</p>
+</div>
 
 ### 私域弯路：一次教科书级的过早优化
 
@@ -151,44 +112,16 @@ X 上刷到一条视频：25 岁的知识付费博主复盘自己从 0 到月入
 
 那把尺子，是她给「抄」定的四步：找、甄别、看懂、复刻。她自己说，第一步找最简单——只要你开始做生意，不可能不知道谁是你的友商；复刻反而最简单——看懂之后，照着做到效果一样即可，具体操作上的细微差别不重要。难的是中间两步，尤其是第三步。
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="267" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">「抄」的四步 × 工程翻译</text>
-  <text x="240" y="30" font-size="10" fill="#a8a29e">左列：视频原话；右列：工程里的同构物</text>
-  <g>
-    <rect x="14" y="46" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="72" font-size="12" fill="#44403c" font-weight="bold">① 找</text>
-    <polygon points="176,62 190,67 176,72" fill="#a8a29e"/>
-    <rect x="198" y="46" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="65" font-size="11" fill="#44403c">选基线</text>
-    <text x="214" y="81" font-size="9.5" fill="#78716c">做生意必然知道友商是谁，这一步零门槛</text>
-  </g>
-  <g>
-    <rect x="14" y="96" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="122" font-size="12" fill="#44403c" font-weight="bold">② 甄别</text>
-    <polygon points="176,112 190,117 176,122" fill="#a8a29e"/>
-    <rect x="198" y="96" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="115" font-size="11" fill="#44403c">选对照组</text>
-    <text x="214" y="131" font-size="9.5" fill="#78716c">控制变量：核心能力与你相近甚至不如你，结果却更好</text>
-  </g>
-  <g>
-    <rect x="14" y="146" width="150" height="42" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="28" y="172" font-size="12" fill="#7e4630" font-weight="bold">③ 看懂</text>
-    <polygon points="176,162 190,167 176,172" fill="#c26d4f"/>
-    <rect x="198" y="146" width="468" height="42" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="214" y="165" font-size="11" fill="#7e4630" font-weight="bold">归因分析</text>
-    <text x="214" y="181" font-size="9.5" fill="#7e4630">盯着他，找到那个你没识别出来的变量——看不懂就停下</text>
-  </g>
-  <g>
-    <rect x="14" y="196" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="222" font-size="12" fill="#44403c" font-weight="bold">④ 复刻</text>
-    <polygon points="176,212 190,217 176,222" fill="#a8a29e"/>
-    <rect x="198" y="196" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="215" font-size="11" fill="#44403c">最小可行复现</text>
-    <text x="214" y="231" font-size="9.5" fill="#78716c">效果一样即可，操作细节不重要（网盘发货换成小鹅通，不算变量）</text>
-  </g>
-  <text x="20" y="256" font-size="9.5" fill="#a8a29e">大多数人死在第③步：归因没做完就动手复刻，产出四不像，然后得出「抄没用」的结论。</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">「抄」的四步 × 工程翻译 <span>左列：视频原话；右列：工程里的同构物</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>① 找</strong><div class="fig-flow-card"><strong>选基线</strong><span>做生意必然知道友商是谁，这一步零门槛</span></div></li>
+<li class="fig-flow-split"><strong>② 甄别</strong><div class="fig-flow-card"><strong>选对照组</strong><span>控制变量：核心能力与你相近甚至不如你，结果却更好</span></div></li>
+<li class="fig-flow-split is-hot"><strong>③ 看懂</strong><div class="fig-flow-card"><strong>归因分析</strong><span>盯着他，找到那个你没识别出来的变量——看不懂就停下</span></div></li>
+<li class="fig-flow-split"><strong>④ 复刻</strong><div class="fig-flow-card"><strong>最小可行复现</strong><span>效果一样即可，操作细节不重要（网盘发货换成小鹅通，不算变量）</span></div></li>
+</ol>
+<p class="fig-flow-foot">大多数人死在第③步：归因没做完就动手复刻，产出四不像，然后得出「抄没用」的结论。</p>
+</div>
 
 把她的甄别标准翻译一下，会发现它就是**对照实验**的选组规则：找一个核心能力跟你差不多、甚至不如你的人，结果却比你好——这意味着方差不在能力上，只能在你还没识别出来的变量上。<mark>归因分析</mark>的任务就是把那个变量找出来。她举的例子：同行的内容挂在网页上，不是为了好看，是为了发货不走网盘；换成小鹅通效果一样——识别出「哪个是真变量、哪个是操作细节」，复刻就变得简单。
 

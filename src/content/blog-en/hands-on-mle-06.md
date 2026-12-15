@@ -19,6 +19,7 @@ My judge is deepseek-chat grading on a 2/1/0 rubric: 2 = every key point covered
 
 Calibration needs two things: a source of ground truth, and an agreement reading. No ready-made ground truth exists — a rubric is prose, and a different grader might differ by half a band — so I made "human grading" the truth: I re-labeled everything myself, independently, against the same rubric (consistent with the series' framing: the judge's grading is automation; the human is the scale's owner). The method is the dumbest possible double-blind regrade: 60 scoring records (30 questions × the flat/rag tracks), shuffled, with track origin and the judge's score hidden; I re-labeled each entry looking only at "question, reference answer, candidate answer"; then the judge's scores were revealed and compared pairwise — agreements recorded as agreements, disagreements logged by how many bands apart they fell (on the 2/1/0 three-band scale: off by 1 band, or off by 2).
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 170" role="img" aria-label="Double-blind calibration readings: exact agreement 85%, within ±1 band 100%, kappa 0.766, neutral in strictness">
   <rect width="720" height="170" rx="10" fill="#faf9f6"/>
   <text x="360" y="38" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Double-blind calibration readings (60 scoring records)</text>
@@ -32,6 +33,7 @@ Calibration needs two things: a source of ground truth, and an agreement reading
   <text x="570" y="98" font-size="20" font-weight="600" fill="#92400e" text-anchor="middle">0.766</text>
   <text x="570" y="120" font-size="10" fill="#92400e" text-anchor="middle">kappa (substantial)</text>
 </svg>
+</div>
 
 Readings: exact agreement <span class="hl-data">51/60 = 85%</span>, 100% within ±1 band, Cohen's kappa <span class="hl-data">0.766</span> (substantial). Neutral in strictness — human average 0.95, judge average 0.93; the judge has no systematic harshness or leniency. No track favoritism either (87% agreement on the flat track, 83% on rag).
 
@@ -77,6 +79,7 @@ One real question per layer, to feel what a "layer" is:
 
 The layered baseline speaks immediately: D at 1.29 is nearly double flat (the model answering straight from parameters, no retrieval — Part 3's control group) at 0.71 — <span class="hl-data">retrieval's gain concentrates in the D layer</span>. P at 1.33 is the steadiest of the four; C at 1.43 is high even without retrieval (model reasoning does much of the work); H at 0.75 is last — knowledge the KB doesn't have, retrieval can't help.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 220" role="img" aria-label="Four-layer baseline: D detail 1.29, P procedure 1.33, C policy 1.43, H hard gap 0.75 (out of 2), with the D layer highlighted amber for the largest retrieval gain">
   <rect width="720" height="220" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Four-layer baseline (rag, out of 2)</text>
@@ -97,6 +100,7 @@ The layered baseline speaks immediately: D at 1.29 is nearly double flat (the mo
   <text x="450" y="213" font-size="9.5" fill="#a8a29e" text-anchor="middle">7 questions · model reasoning leads</text>
   <text x="630" y="213" font-size="9.5" fill="#a8a29e" text-anchor="middle">4 questions · retrieval can't help</text>
 </svg>
+</div>
 
 The gate logic hangs on layers too: only a fall below baseline past the noise band (0.34 points) counts as a real regression; in-band wobble is grading noise and stays silent. The zero-count (the number of questions scored 0) is a structural metric — average wobble can be tolerated within the noise band, but one new zero goes red immediately, because dropping from "partially right" to "flat wrong" is rarely jitter; it's structural degradation. I ran the self-test both ways: at baseline all four layers PASS; simulating degradation (two P-layer questions 2→0) flips FAIL/RED instantly.
 
@@ -112,6 +116,7 @@ One total score can only tell you "did it change"; layered readings tell you "wh
 
 Part 5's Deep Water 3 asked "policy updated at midnight — does your bot know?" This post turns it into an experiment. The method is direct: pick the source documents of three D-layer number questions and silently change the numbers (Vermont state tax 9%→11%; Burlington city tax 2-9%→4-12%; Breckenridge license fee $75-175→$90-210), with no version marker attached — exactly like the real world, where policy changed but the knowledge base didn't sync. Then recompute the embeddings of those three documents (the content changed, so the vector coordinates must be recomputed with it, or the retrieval layer effectively never updated), and rerun retrieval and generation; meanwhile hold three same-layer questions with untouched documents as the control group.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 200" role="img" aria-label="Stale injection comparison: the treated group falls 1.33 to 0.67; the control holds 1.33 to 1.33, unmoved; the treated group flagged amber after injection">
   <rect width="720" height="200" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Before and after stale injection (D layer, 3 questions, out of 2)</text>
@@ -124,6 +129,7 @@ Part 5's Deep Water 3 asked "policy updated at midnight — does your bot know?"
   <rect x="130" y="172" width="178" height="16" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="318" y="184" font-size="10.5" fill="#78716c">1.33 → 1.33, not a tremor</text>
 </svg>
+</div>
 
 Readings: the treated group fell <span class="hl-data">1.33 → 0.67</span>; the control held <span class="hl-data">1.33 → 1.33</span>, not a tremor. Worth more than the averages is the qualitative shift: the judge's attribution changed its disease. Same judge, same question — at baseline it ruled "key points missing" (right direction, numbers incomplete); after injection it ruled "the 4%-12% tax rate contradicts the reference answer; factual error present" — from "incomplete" to "wrong". The model's answer even carried the citation "per ICA 2334" — sourced, cited, well-formatted, and wrong. **Stale knowledge turns failure from "retrieval found nothing → suggest contacting a human" (a safe failure) into "retrieval found it → confidently output wrong numbers" (an unsafe failure)**.
 
@@ -156,6 +162,7 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
 | v2c | What happens if I want to shorten a monthly stay to within 27 nights? | Halfway through a monthly stay, I want to shorten it to 20 nights — how much rent do I pay? | 0 → 1 | Structural |
 | v2d | The local regulations written on my listing are wrong — how do I fix them? | The fine amount in my listing's local regulations changed — how do I update it? | 0 → 2 | Fixable |
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 250" role="img" aria-label="Failure-trace flywheel: v1 failure cases rewritten as variant questions; on rerun they split into fixable failures (retrieval phrasing sensitivity, 0 to 2) and structural failures (KB hard gaps, reproduced); new samples flow back into regression set v2">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Failure-trace flywheel (v1's four zero-score questions → variant average 1.50 vs source 0.25)</text>
@@ -176,6 +183,7 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
   <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">1 question hits the document yet answers wrong; only new knowledge fixes it</text>
   <text x="360" y="226" font-size="10.5" fill="#78716c" text-anchor="middle">Variants enter regression set v2 (34 questions) with their provenance chains — holding every failure line</text>
 </svg>
+</div>
 
 - **Two went 0 → 2 after rephrasing** (v2b, v2d): rephrased, retrieval hit the correct document and the answers went full marks instantly — the source questions' failure is diagnosed as "<mark>retrieval phrasing sensitivity</mark>", fixable: the knowledge is in the KB; v1's phrasing just dragged retrieval off it.
 - **One structural reproduction** (v2c): it hit the monthly-stay policy document, and the model even quoted the correct rule text, but assembled the conclusion as "rent for the remaining days" (the rule is 30 days after the change) — the "<mark>KB hard-gap</mark>" type fails however you ask the variant; only new knowledge fixes it.

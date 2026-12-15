@@ -44,6 +44,7 @@ Grok Bot 那份 10 配方清单给了同一件事的用户侧版本——给每�
 常驻 Agent 最容易被低估的失败是<strong>话太多</strong>：同一件事反复提醒，用户就会开始忽略它——信任是一次一次沉默攒出来的。run 的三种结束方式：发一条消息出去；判断这次不需要发任何东西（大多数时候该选这个）；停下来等人（deferred tool call，请求许可或补充信息，答复作为新事件回来续上）。发送量的调法朴素得很：「拿不准就不写」写进提示词，但真正的闸门是<strong>已发消息台账（ledger）</strong>——日期、来源、稳定 ID、状态，发送前对照，同一件事绝不提醒第二次。还有一条诚实性原则值得单独立规：<mark>读失败不等于没事</mark>——数据源没读到就在简报里注明「没读到」，绝不能把读取失败渲染成「今日无异常」。开篇第三晚的翻车，翻的就是这条。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Agent 循环解剖：三类事件先落 inbox 表，唯一 worker 认领后跑一段短 run（读记忆、干活、写回状态），然后休眠等下一事件——休眠零 token；底部失败模式全表四格：重试只对瞬时错误、降级主路挂走备路、幂等防重放、崩溃恢复靠状态外置">
 <defs>
 <marker id="arw8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -77,6 +78,7 @@ Grok Bot 那份 10 配方清单给了同一件事的用户侧版本——给每�
 <text x="36" y="274" font-size="12" fill="#44403c" font-weight="bold">失败模式全表（兑现 07 的欠条）</text>
 <text x="36" y="292" font-size="11" fill="#78716c">重试 · 只对瞬时错误（超时/限流），上限+退避 ｜ 降级 · 主路挂走备路，注明残缺 ｜ 幂等 · 稳定 ID 查重防重放 ｜ 崩溃恢复 · 状态外置+换班交接</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">常驻是体验不是运行方式：事件落 inbox、唯一 worker 跑短 run、状态外置、休眠零 token。可靠性全在外层确定性代码里——重试只给瞬时错误、降级要注明残缺、幂等靠稳定 ID 查重、崩溃恢复靠换班交接；把关三选一，外部事件当数据不当意图，读失败不等于没事。</div>

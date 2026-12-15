@@ -57,6 +57,7 @@ Anthropic 拿 Claude 玩宝可梦做过一组对照：早期模型记了 <span c
 阶梯大概长这样：十条级，一个 md 文件就够；百条级，一事一文件加索引，grep 能精确定位；数千条、语义相近难以命名区分时，才轮到 embedding 检索出场。口诀和 05 的 MCP 边界是同一句：<strong>先问量级，再选武器</strong>——一二十个工具直接 tool call，几十条记忆直接文件，别把重武器的复杂度预支给用不到的规模。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="记忆系统解剖：会话账本结束即清零；有价值的信息经选择性写入进窗口外的文件柜——索引卡每会话必读，抽屉按需拉取；会话存档成日志，每周对照日志大扫除修订旧笔记">
 <defs>
 <marker id="arw6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -94,6 +95,7 @@ Anthropic 拿 Claude 玩宝可梦做过一组对照：早期模型记了 <span c
 <text x="340" y="266" font-size="12" fill="#7e4630" font-weight="bold">每周大扫除：对照日志纠错</text>
 <text x="340" y="292" font-size="10" fill="#78716c">改过时的、删没用的——不打扫的记忆自信地错着</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">记忆是窗口外的文件：索引每会话必读所以必须小，正文按需拉取，每周对照日志大扫除。记什么的判据一句话——环境每回合读得到的不记。</div>

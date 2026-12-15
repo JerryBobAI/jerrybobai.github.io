@@ -164,6 +164,7 @@ console.log(' The three jobs of barge-in: drop the queued audio, cancel the in-f
 </div>
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the latency in a voice cascade pipeline">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">The latency anatomy of one spoken answer: where the money goes, where you save</text>
   <!-- The timeline spine -->
@@ -196,6 +197,7 @@ console.log(' The three jobs of barge-in: drop the queued audio, cancel the in-f
   <text x="28" y="312" font-size="11" fill="#7a6f5c">Watch time-to-first-audio, not whole-turn duration; watch p95, not p50 — one 3-second dead patch is everything the user remembers.</text>
   <text x="28" y="330" font-size="11" fill="#7a6f5c">The full-duplex architecture goes further still: design for p999, assume slow frames will appear, and spend the effort on fast recovery.</text>
 </svg>
+</div>
 </div>
 
 ### Checkpoint quiz (answer from memory)

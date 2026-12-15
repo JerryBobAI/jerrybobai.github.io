@@ -68,6 +68,7 @@ MCP（Model Context Protocol）是连接 Agent 与外部系统的开放标准—
 最后兑现 04 的欠条：检索阶梯的进阶形态（embedding 语义检索、rerank、双路融合），落到工程上就是<strong>把更好的检索做成一个更好的工具</strong>。这里藏着契约稳定的好处：工具接口不变（<code>search(query) → top-k 条</code>），内部从 bigram 换成 BM25 再换 embedding，Agent 完全无感——菜单、描述、回传一个字都不用改。embedding 怎么选型、向量库怎么搭，是 M6（记忆）的地基，到那篇展开。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次工具调用的解剖：模型读菜单和描述，选工具填参数，你的代码执行，高信号结果回传进账本，模型继续；三个设计杠杆标注在对应环节上">
   <rect width="760" height="310" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -111,6 +112,7 @@ MCP（Model Context Protocol）是连接 Agent 与外部系统的开放标准—
     <text x="540" y="274" font-size="11" fill="#a8a29e">实验 2 实测</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">工具是确定性系统与非确定性 Agent 之间的契约——菜单宁缺毋滥、描述写成交接文档、回传只给高信号。工具越多越好是错觉，契约越清晰模型越稳。</div>

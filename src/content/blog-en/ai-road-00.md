@@ -49,6 +49,7 @@ Three things. Missing any one of them means you're not done:
 Start from the end point. The artifact waiting at the end of the series is an always-on Personal Agent — running on your own machine, collecting mail, doing work, and writing output for you every day, reachable from your laptop, your phone, and a smart speaker. Here is every component it's made of:
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture of an always-on Personal Agent: an inbox → loop → tools → outbox pipeline, with memory, guardrails, and timers hanging off it, and the human writing instructions and corrections at the bottom">
   <rect width="760" height="320" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -87,6 +88,7 @@ Start from the end point. The artifact waiting at the end of the series is an al
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">The inbox is your only way in: write instructions and corrections daily, and it runs the rest on its own</text>
   </g>
 </svg>
+</div>
 </div>
 
 It looks like a lot of parts, but taken apart it's really <strong><mark>five components</mark></strong>, and each one maps to a station in the series:

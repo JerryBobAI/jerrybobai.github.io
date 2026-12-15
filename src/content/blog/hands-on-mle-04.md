@@ -15,6 +15,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
 
 这篇就认真回答这个问题。方法是把视角整个掉个头：前三篇是从模型往外看（怎么把它变强），这篇从生产往里看——**假设明天就把这个 bot 推给真实用户，它会在哪漏水**。我把「实验室考卷」和「线上真实用户」之间的差距拆成六层，每层做一次体检：我的实验里已经有什么、生产还缺什么。六层是：**会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮**。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 396" role="img" aria-label="六层体检总览：一条用户请求从上往下依次经过会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮六层，前四层实验已搭出骨架，延迟层是本篇新实测，飞轮层已转过半圈，第六层的产出经右侧回流箭头回到第一层">
   <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
@@ -58,6 +59,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
   <path d="M 650 368 L 686 368 L 686 58 L 656 58" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4d2)"/>
   <text x="656" y="30" font-size="11" fill="#92400e" text-anchor="end">新能力上线</text>
 </svg>
+</div>
 
 <p class="fig-note">图：六层体检地图。一条请求从上往下过六层；右侧回流是第六层独有的特权——飞轮的产出变成新 adapter 上线，回到第一层，体检每转一圈，系统升一级。</p>
 
@@ -95,6 +97,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
 </div>
 
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 210" role="img" aria-label="同一句追问在两种视角下的命运：单轮视角没有历史，路由失败；会话视角先拼接历史改写成自包含问题，路由正常">
   <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
@@ -131,6 +134,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
   <text x="419" y="183" font-size="12" fill="#92400e">加拿大用户想退出，押金怎么退？</text>
   <text x="606" y="183" font-size="12" fill="#15803d">✓ 正常路由</text>
 </svg>
+</div>
 
 <p class="fig-note">图：同一句「那加拿大呢？」，单轮视角直接路由失败；会话视角先拼上历史做改写，变成自包含问题再分诊。</p>
 
@@ -189,6 +193,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 而把这俩世界连起来的动作，叫<strong><mark>离在线校准</mark></strong>：每次更新（换 adapter、动索引），同时记录离线分变化和在线指标变化，攒几轮看它们是否同步。
 
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 232" role="img" aria-label="离在线校准散点图：左图七个点沿对角线上扬说明校准成立，右下离群点离线涨在线反而跌，说明考卷出偏；右侧卡片列出改考卷的四个手法">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="70" y="20" font-size="12" fill="#78716c">在线 deflection 变化（百分点）</text>
@@ -222,6 +227,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <text x="430" y="194" font-size="12" font-weight="600" fill="#44403c">④ 留锚点题</text>
   <text x="444" y="210" font-size="11" fill="#78716c">一部分旧题永不改，新卷才纵向可比</text>
 </svg>
+</div>
 
 <p class="fig-note">图：离在线校准。多数更新里两个分数同步上扬，校准成立后敢只跑离线考卷快速迭代；一旦出现离群点（离线涨、在线跌），说明考卷出偏了，按右侧四手法改卷——改卷时留一部分锚点题不动，新旧版本才可比。</p>
 
@@ -248,6 +254,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 216" role="img" aria-label="幻觉审核分层漏斗：全量回答先过机器全审逐断言溯源，约百分之二被标红进入人工终审；左侧虚线表示人工定期抽核机器判定，考核机器审核员本身的准确率">
   <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
@@ -275,6 +282,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <text x="36" y="140" font-size="11" fill="#78716c">人工抽核</text>
   <text x="36" y="154" font-size="11" fill="#78716c">机器判定</text>
 </svg>
+</div>
 
 <p class="fig-note">图：幻觉审核漏斗。机器全审当过滤器，人工只看标红样本；虚线回路是「审核的审核」——人工定期抽核机器判定，漏判率计入质量红线，超标就调审核 prompt 或换更强模型。</p>
 
@@ -315,6 +323,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 | **合计** | **≈ 2.4 s** | 用户从提问到读完答案 |
 
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 186" role="img" aria-label="一条 RAG 请求 2.4 秒的延迟分解堆叠条：检索 320 毫秒、首 token 199 毫秒、生成 1.9 秒，总长落在 3 秒预算线内，生成段占约百分之七十八">
   <rect width="720" height="186" rx="10" fill="#faf9f6"/>
   <text x="70" y="24" font-size="12" fill="#44403c">一条 RAG 请求的 2.4 秒（M5 Pro 实测）</text>
@@ -337,6 +346,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <text x="70" y="152" font-size="11" fill="#78716c">BM25 全扫 977 篇要 329ms（教学实现线性扫描）；工程级倒排索引毫秒级，差的只是数据结构</text>
   <text x="70" y="172" font-size="11" fill="#78716c">2.4s 能进 3s 预算线，但余量只够吸收一次「检索抖动」——所以缓存和流式输出不是优化项，是必需品</text>
 </svg>
+</div>
 
 <p class="fig-note">图：实测延迟账本。2.4 秒落在 3 秒预算线内，但生成占 78%——优化优先级由账本决定，不由直觉决定。</p>
 
@@ -397,6 +407,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 - **幻觉审核的标红样本**（第四层的漏斗副产品）：每一条被标红的回答都是一个现成的 DPO rejected 候选——「这个回答不好」有了实体。
 
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 168" role="img" aria-label="数据飞轮循环：线上回答产生的标红与转人工对话经人工修订变成训练数据，DPO 训练新 adapter，fuse 合并后灰度上线，回到线上回答，循环往复">
   <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
@@ -428,6 +439,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
   <text x="158" y="94" font-size="11" fill="#92400e">下一版能力</text>
   <text x="280" y="92" font-size="11" fill="#92400e">全系统最贵的负样本，比合成数据值钱</text>
 </svg>
+</div>
 
 <p class="fig-note">图：数据飞轮。② 的转人工对话和审核标红是上线后才有的新燃料；③→⑥ 的半圈（修订→数据→DPO→fuse）前三篇已经打通。</p>
 

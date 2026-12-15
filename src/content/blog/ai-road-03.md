@@ -31,6 +31,7 @@ seoDescription: 「感觉变好了」不算数——十题回归集加三档判�
 还有 01 留的那个问题：「temp=0 输出都不完全确定，那评测怎么可复现？」答案是<strong>不看单次，看分布</strong>：同一套题跑三轮，分数在一个范围里晃——涨的幅度没超出这个范围，就当它是噪音。单次跑分会骗你，分布不会。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开发时循环：改动跑评测集判分对比基线，达标上线不达标回滚，02 的 loop 在线上跑这个 loop 在每次改动前跑">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -68,6 +69,7 @@ seoDescription: 「感觉变好了」不算数——十题回归集加三档判�
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">02 的 loop 在线上跑，这个 loop 在每次改动前跑——一个是运行时，一个是开发时</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">评测集 = 固定输入 + 判分函数，十题起步；改动前先跑基线，改动后再跑，涨了才上线——把「我觉得」换成「9/10 比 8/10 好」。</div>
