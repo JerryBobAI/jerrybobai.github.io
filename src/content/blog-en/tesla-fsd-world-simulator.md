@@ -9,11 +9,11 @@ cover: /covers/blog-tesla-fsd-world-simulator.jpg
 translatedFrom: /blog/tesla-fsd-world-simulator/
 ---
 
-Ashok Elluswamy, Tesla's VP of AI, gave the keynote "Building an Autonomous Future" (remotely) at the WDFM-AD workshop — the 2nd Workshop on Distillation of Foundation Models for Autonomous Driving — at ICCV 2025 in Honolulu. It's the first time Tesla has publicly walked through its end-to-end foundation-model stack in a structured way. This essay is a careful read of the full talk transcript, cross-checked against the official blog post from the workshop organizers; claims are attributed to the speaker throughout, and numbers that Tesla itself hasn't confirmed are flagged as such.
+Ashok Elluswamy, Tesla's VP of AI, gave the keynote "Building an Autonomous Future" (remotely) at the WDFM-AD workshop — the 2nd Workshop on Distillation of Foundation Models for Autonomous Driving — at ICCV 2025 in Honolulu. It's the first time Tesla has publicly walked through its <mark>end-to-end</mark> foundation-model stack in a structured way. This essay is a careful read of the full talk transcript, cross-checked against the official blog post from the workshop organizers; claims are attributed to the speaker throughout, and numbers that Tesla itself hasn't confirmed are flagged as such.
 
 ## 1. The one-line version
 
-Tesla's first public teardown: FSD (Full Self-Driving) and Robotaxi run on **one large end-to-end neural network** — camera pixels straight in, control actions straight out, no hand-drawn module boundaries in between. And the hardest part, according to Ashok, is <strong><mark>evaluation</mark></strong> — which is why Tesla built its own neural world simulator, moving evaluation into an interactive, generated environment.
+Tesla's first public teardown: FSD (Full Self-Driving) and Robotaxi run on **one large end-to-end neural network** — camera pixels straight in, control actions straight out, no hand-drawn module boundaries in between. And the hardest part, according to Ashok, is <strong><mark>evaluation</mark></strong> — which is why Tesla built its own neural <mark>world simulator</mark>, moving evaluation into an interactive, generated environment.
 
 ## 2. The scoreboard: where Robotaxi stands in 2025
 
@@ -25,15 +25,15 @@ The talk opens with three things that have "already happened" (all speaker's cla
 | Factory-to-door delivery | The first customer car drove itself from the Austin factory to the customer's home — 20–30 minutes covering highway, city streets, and a parking lot |
 | Fleet-wide self-logistics | Every Tesla built in the US now drives itself from the production line to the loading dock a few miles away |
 
-He's explicit that the delivery demo used a **production car, production cameras, and the same computer as every car on sale** — not a one-off test mule. The subtext of the whole segment: autonomous driving is no longer a lab capability. It's a factory-floor routine.
+He's explicit that the delivery demo used a **production car, production cameras, and the same computer as every car on sale** — not a one-off test mule. The subtext of the whole segment: <span class="u-sketch">autonomous driving is no longer a lab capability. It's a factory-floor routine.</span>
 
 ## 3. Why go all-in on end-to-end
 
-The stack's core: **a single large end-to-end neural network** taking raw pixels + navigation maps + vehicle kinematics + audio, and outputting control actions ("Photon In → Control Out", in the organizers' phrasing). The talk is explicit: the model **no longer performs explicit vehicle detection or road-boundary perception**. Such capabilities can exist implicitly, or be trained as auxiliary tasks — but what drives the car is the direct mapping from video stream to actions.
+The stack's core: **a single large end-to-end neural network** taking raw pixels + navigation maps + vehicle kinematics + audio, and outputting control actions ("Photon In → Control Out", in the organizers' phrasing). The talk is explicit: the model **no longer performs explicit vehicle detection or road-boundary perception**. Such capabilities can exist implicitly, or be trained as auxiliary tasks — but <span class="u-sketch">what drives the car is the direct mapping from video stream to actions</span>.
 
 Why abandon the modular pipeline (perception → prediction → planning, each optimized separately and stitched together)? He gives three reasons.
 
-<strong><mark>Reason one: human preferences can't be explicitly coded.</mark></strong> Obstacle ahead — slam the brakes or ease off? Brake too early and the ride feels bad; too late and it's unsafe, and the reasonable threshold at 15 mph is nothing like the one at 70. This isn't an engineering parameter with an objective optimum. It's the problem of aligning human values into code. "You can try to write it down, but you'll write it badly."
+<strong><mark>Reason one: human preferences can't be explicitly coded.</mark></strong> Obstacle ahead — slam the brakes or ease off? Brake too early and the ride feels bad; too late and it's unsafe, and the reasonable threshold at 15 mph is nothing like the one at 70. <span class="u-sketch">This isn't an engineering parameter with an objective optimum. It's the problem of aligning human values into code.</span> "You can try to write it down, but you'll write it badly."
 
 <details class="mt-3 mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
 <summary><strong>Deep dive | Why "when to brake" breaks the modular case</strong></summary>
@@ -46,7 +46,7 @@ Why abandon the modular pipeline (perception → prediction → planning, each o
 </ul>
 </details>
 
-**Reason two: module interfaces lose information.** Traditional perception outputs a list of objects (bounding boxes, semantic maps) — an "ill-defined" interface that throws information away. Rare scenes (an animal crossing the road) can't be expressed properly as an object list, and uncertainty can't propagate through the whole system.
+**Reason two: module interfaces lose information.** Traditional perception outputs a list of objects (bounding boxes, semantic maps) — an "ill-defined" interface that throws information away. <span class="u-sketch">Rare scenes (an animal crossing the road) can't be expressed properly as an object list, and uncertainty can't propagate through the whole system.</span>
 
 **Reason three: deterministic latency.** Branching computations make modular latency unpredictable; real-time systems need deterministic latency. A single network provides that guarantee.
 
@@ -76,19 +76,19 @@ Ashok calls building such a system "very hard," and the first difficulty is the 
 </ul>
 </details>
 
-Tesla's answer is the data engine: the fleet has accumulated "<span class="hl-data">500 years of driving</span>" (his figure) — far beyond what cluster storage can hold — so the system must distill data that covers the genealogy of driving. Three distillation mechanisms, per the talk:
+Tesla's answer is <mark>the data engine</mark>: the fleet has accumulated "<span class="hl-data">500 years of driving</span>" (his figure) — far beyond what cluster storage can hold — so the system must distill data that covers the genealogy of driving. Three distillation mechanisms, per the talk:
 
 1. **Explicit triggers** — footage auto-saved when a pre-set scenario condition fires;
 2. **Small dedicated neural networks** — mining for specific scenarios on purpose;
 3. **Prediction-minus-reality monitoring** — continuously comparing what the model predicted against what actually happened; any deviation is a high-value sample.
 
-He stressed this kind of rare data **cannot be staged**: "It requires a static scene, the state space of every vehicle in the scene — that's genuinely hard to fake." Only a whole fleet picks it up for free. It's Tesla's moat, and he named it: the "Niagara Falls of data."
+He stressed this kind of rare data **cannot be staged**: "It requires a static scene, the state space of every vehicle in the scene — that's genuinely hard to fake." Only a whole fleet picks it up for free. It's Tesla's moat, and he named it: the "<mark>Niagara Falls of data</mark>."
 
 <div class="takeaway">Two billion tokens in, two out: the tiny output picks the road — data quality and evaluation, not sample-and-select.</div>
 
 ## 5. Hard problem two: debugging a black box
 
-"It's end-to-end — so how do you debug it when it breaks?" His answer: <mark>the same model can be prompted to predict any intermediate quantity</mark>: 3D occupancy (the grid representation that chops space into cells and labels which ones are filled), traffic lights, curbs, object classes — even a natural-language explanation of its own decision. The car at runtime consumes only the control actions; everything else is auxiliary. But those outputs provide interpretability and internal supervision, which in turn push the model toward more correct control.
+"It's end-to-end — so how do you debug it when it breaks?" His answer: <mark>the same model can be prompted to predict any intermediate quantity</mark>: 3D occupancy (the grid representation that chops space into cells and labels which ones are filled), traffic lights, curbs, object classes — even a natural-language explanation of its own decision. The car at runtime consumes only the control actions; everything else is auxiliary. But <span class="u-sketch">those outputs provide interpretability and internal supervision, which in turn push the model toward more correct control</span>.
 
 ### 5.1 The Gaussian splatting variant
 
@@ -125,7 +125,7 @@ The purpose is debugging: you can tell whether the car was accelerating or braki
 
 Ashok's own ranking: evaluation is "**the hardest of these three problems**" (the three being dimensionality, interpretability, and evaluation). His opening is blunt: feed in masses of driver data, keep scaling, and <span class="u-sketch">open-loop metrics look great without necessarily translating into real driving performance</span>. He didn't unpack the mechanism ("many reasons — won't go into it"), only that fixing it takes serious investment.
 
-The second trap is **the evaluation set itself**. Sample the fleet at random and most of what you get is boring highway cruising — evaluating on that distribution means nothing. The fix, again, is the data engine: the same triggers and mining mechanisms build a **balanced, fully covering evaluation set**. He admits the work is "extremely important and very tedious."
+The second trap is **the evaluation set itself**. <span class="u-sketch">Sample the fleet at random and most of what you get is boring highway cruising — evaluating on that distribution means nothing.</span> The fix, again, is the data engine: the same triggers and mining mechanisms build a **balanced, fully covering evaluation set**. He admits the work is "extremely important and very tedious."
 
 One demo detail deserves unpacking — proactive safety, i.e. second-order reasoning:
 
@@ -148,7 +148,7 @@ This is the most technically loaded part of the talk, and the core insight is on
 
 ### 7.1 The training principle
 
-State-action pairs — a snapshot of the world at some moment, plus the action taken — are the cheapest thing in driving data. No human labels, no optimal driving required. Flip the training target: **given past states and an action, predict the next state**. Any trash driving becomes usable training data, because what a simulator needs is precisely the edge cases.
+<mark>State-action pairs</mark> — a snapshot of the world at some moment, plus the action taken — are the cheapest thing in driving data. No human labels, no optimal driving required. Flip the training target: **given past states and an action, predict the next state**. <span class="u-sketch">Any trash driving becomes usable training data, because what a simulator needs is precisely the edge cases.</span>
 
 <details class="mt-3 mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
 <summary><strong>Deep dive | Why the flipped pairs teach a world model</strong></summary>
@@ -166,7 +166,7 @@ State-action pairs — a snapshot of the world at some moment, plus the action t
 - **One network generating eight camera streams simultaneously** (front, side, rear-view mix), each 5 MP;
 - **Action-conditioned** — you can drive the simulator in real time; steering and braking both respond;
 - Continuous generation of 1–1.5 minutes with all eight 5 MP streams consistent; cross-camera consistency down to wheel rims and traffic lights;
-- Lowering test-time compute gets to **near-real-time rendering** — they demoed six straight minutes of interactive driving, deliberately driving up onto a curb to test generalization, and the image held.
+- Lowering test-time compute gets to **near-real-time rendering** — they demoed <span class="hl-data">six straight minutes of interactive driving</span>, deliberately driving up onto a curb to test generalization, and the image held.
 
 ### 7.3 Three ways to use it
 
@@ -176,7 +176,7 @@ State-action pairs — a snapshot of the world at some moment, plus the action t
 | Adversarial injection | Condition the car in the original video that was going straight to cut into your path; everything else stays identical | Synthesized corner-case evaluation sets: change one variable, hold the rest |
 | Closed-loop RL | Let the policy drive inside the simulator for hours without crashing | A training ground for closed-loop reinforcement learning |
 
-The third row is the real headroom: Ashok said outright that the tool is "not just for evaluation — it can also be used for closed-loop reinforcement learning." The simulator is the training ground.
+The third row is the real headroom: Ashok said outright that the tool is "not just for evaluation — it can also be used for closed-loop reinforcement learning." <span class="u-sketch">The simulator is the training ground.</span>
 
 <div class="takeaway">Flip the state-action pair and every mile of history becomes a free label — no staging, no annotation.</div>
 
@@ -208,7 +208,7 @@ The closing line: "Tesla is all in on robotics" — the entire company focused o
 
 **What transfers:**
 
-- **The end-to-end defense is the LLM paradigm, ported.** The strongest of Ashok's three reasons — "human preferences can't be explicitly coded" — is the same reason RLHF exists: rather than hand-writing rules, learn the preference distribution from human behavior. Autonomous driving today is language models yesterday; the modular-to-end-to-end playbook maps one to one.
+- **The end-to-end defense is the LLM paradigm, ported.** The strongest of Ashok's three reasons — "human preferences can't be explicitly coded" — is the same reason RLHF exists: rather than hand-writing rules, learn the preference distribution from human behavior. <span class="u-sketch">Autonomous driving today is language models yesterday</span>; the modular-to-end-to-end playbook maps one to one.
 - **"Two billion in, two out" is a constraint, not a flaw.** A tiny action space forces the right engineering direction: since you can't generate candidates and pick one, the only levers are input-side data quality and the evaluation loop. That's a fundamentally different road from LLMs' sample-and-select — worth filing under "problem shape determines method."
 - **The evaluation bottleneck resonates far beyond cars.** "Loss doesn't predict real performance; open-loop metrics lie" replays one to one in agent development: benchmark scores don't predict real-task success. Tesla's answer — build your own interactive environment — generalizes: <span class="u-sketch">build the environment before you brag about capability</span>. And the economics of flipped state-action pairs (the thing that was going to happen anyway, as a free label) is a paradigm-level trick for any domain that has historical behavior logs plus final outcomes.
 - **"Think on the hard cases, act on the easy ones"** is reasoning models' adaptive thinking landing in a real-time system — test-time compute allocated on demand is a general architecture pattern for real-time products.
