@@ -13,13 +13,13 @@ translatedFrom: /blog/ai-road-03/
 
 The previous episode ended by asking you to write down whether each FINAL was right. If you actually did, you are already holding a few lines of right-or-wrong records — the seed of an eval set. This episode turns them into a ruler.
 
-First, a pit I blew up by flying blind. Once I edited a support prompt, adding a "be more polite" requirement, spot-checked two cases on the fly, saw both improve, and shipped. The next day, format compliance in refund scenarios dropped thirty percent — the price of "more polite" was more words, and more words meant broken formats. In the days before I had an eval set, this happened to me more than once: every change's effect rested entirely on "I think so," and <strong>"I think so" is the least reliable instrument you can point at an LLM</strong> — Episode 01 covered how even temperature=0 is unstable, and the two cases you spot-checked are a gamble from the sampling alone.
+First, a pit I blew up by flying blind. Once I edited a support prompt, adding a "be more polite" requirement, spot-checked two cases on the fly, saw both improve, and shipped. The next day, <span class="hl-data">format compliance in refund scenarios dropped thirty percent</span> — the price of "more polite" was more words, and more words meant broken formats. In the days before I had an eval set, this happened to me more than once: every change's effect rested entirely on "I think so," and <span class="u-sketch"><strong>"I think so" is the least reliable instrument you can point at an LLM</strong></span> — Episode 01 covered how even temperature=0 is unstable, and the two cases you spot-checked are a gamble from the sampling alone.
 
 ## The theory map: evals turn feelings into numbers
 
-Many people are scared off by the word "evals," imagining some lab-scale project with hundreds of questions. A starting eval set is pitifully small: <span class="u-sketch"><strong>a fixed array of inputs plus a scoring function</strong></span> — ten cases are enough to open shop. Its value is not in volume; it is in being <strong>fixed</strong>. Run it today and it is these ten cases; retool your prompt next month, run it again, still these ten cases — only then are the two scores comparable. This is the <mark>regression testing</mark> mindset software engineering has used for decades, transplanted whole onto LLMs: run once before the change to take a baseline, run again after, compare pass rates. <span class="u-sketch"><strong>Run before you change — that is the line between AI engineering and voodoo</strong></span>.
+Many people are scared off by the word "evals," imagining some lab-scale project with hundreds of questions. A starting eval set is pitifully small: <strong>a fixed array of inputs plus a scoring function</strong> — ten cases are enough to open shop. Its value is not in volume; it is in being <strong>fixed</strong>. Run it today and it is these ten cases; retool your prompt next month, run it again, still these ten cases — only then are the two scores comparable. This is the <mark>regression testing</mark> mindset software engineering has used for decades, transplanted whole onto LLMs: run once before the change to take a baseline, run again after, compare pass rates. <span class="u-sketch"><strong>Run before you change — that is the line between AI engineering and voodoo</strong></span>.
 
-Graders (the code that decides "does this case pass") come in three tiers, each minding its own scenario:
+<mark>Graders</mark> (the code that decides "does this case pass") come in three tiers, each minding its own scenario:
 
 | Grader | What it judges | Cost and pitfalls |
 |---|---|---|
@@ -27,9 +27,9 @@ Graders (the code that decides "does this case pass") come in three tiers, each 
 | Rules / contains | Keywords, regex, length | Cheap and steady — the workhorse for classification-style outputs |
 | LLM-as-judge | Call the model once more to rule right / wrong | General (handles open-ended answers), but each case costs one more call, and the judge model carries its own bias |
 
-Pricier is not better — swap the grader and the verdict follows. When model outputs are clean (a category word only, every case), all three tiers score the same and exact match has no penalty to pay; the moment outputs turn messy, the tiers split apart: <span class="hl-data">add a prefix and exact match drops first; rephrase (same meaning, different words) and rules matching drops while the LLM judge holds steady</span>. Choosing a grader is a product decision, just like choosing a model.
+<span class="u-sketch">Pricier is not better — swap the grader and the verdict follows</span>. When model outputs are clean (a category word only, every case), all three tiers score the same and exact match has no penalty to pay; the moment outputs turn messy, the tiers split apart: <span class="hl-data">add a prefix and exact match drops first; rephrase (same meaning, different words) and rules matching drops while the LLM judge holds steady</span>. Choosing a grader is a product decision, just like choosing a model.
 
-And there is the question Episode 01 left open: "if temp=0 output is not fully determined, how can evals be reproducible?" The answer: <strong>do not look at a single run; look at the distribution</strong>. Run the same case set for three rounds and watch the scores wobble inside a range — if the gain stays inside that range, call it noise. A single run's score will lie to you; a distribution will not.
+And there is the question Episode 01 left open: "if temp=0 output is not fully determined, how can evals be reproducible?" The answer: <span class="u-sketch"><strong>do not look at a single run; look at the distribution</strong></span>. Run the same case set for three rounds and watch the scores wobble inside a range — if the gain stays inside that range, call it noise. <span class="u-sketch">A single run's score will lie to you; a distribution will not</span>.
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -77,7 +77,7 @@ And there is the question Episode 01 left open: "if temp=0 output is not fully d
 
 ## Hands-on milestone M3: build a ruler for your own task
 
-The endpoint reuses the previous two episodes' configuration. Three experiments climb the same case set one step at a time: first see how to pick a grader, then run "test before changing" with your own hands, and finally measure your own wobble range. The task is intent classification for e-commerce support (refund / exchange / inquiry / other) — nearly half the ten cases are deliberately nasty: emotional interference, rule questions, surface-word traps. An eval set everyone aces has no discriminating power, which is the same as having none.
+The endpoint reuses the previous two episodes' configuration. Three experiments climb the same case set one step at a time: first see how to pick a grader, then run "test before changing" with your own hands, and finally measure your own wobble range. The task is intent classification for e-commerce support (refund / exchange / inquiry / other) — nearly half the ten cases are deliberately nasty: emotional interference, rule questions, surface-word traps. <span class="u-sketch">An eval set everyone aces has no discriminating power, which is the same as having none</span>.
 
 <div class="lab">
 <div class="lab-head">Experiment 1 · One batch of outputs, three graders</div>
@@ -172,7 +172,7 @@ console.log('Spread: ' + Math.min(...scores) + '~' + Math.max(...scores) + ' —
 Four pits every beginner falls into — cleared in advance:
 
 - **Cases all too easy**, everyone scores 10/10 — <mark>an eval set with no discriminating power is no eval set</mark>; edge cases like emotional interference and rule questions are the markings on the ruler;
-- **Judge prompt written too loose** ("close enough counts") — inflated scores; the judge prompt itself must be governed by evals;
+- **Judge prompt written too loose** ("close enough counts") — inflated scores; <span class="u-sketch">the judge prompt itself must be governed by evals</span>;
 - **Eval cases reused as few-shot examples in system** — eval leakage into the prompt: pretty scores, ugly launch;
 - **Changing three things at once** — a rise has no one to credit, a drop no one to blame; the "one change at a time" line in Experiment 2's comments is discipline, not advice.
 
@@ -185,14 +185,14 @@ Four pits every beginner falls into — cleared in advance:
 
 ## The crucible: open questions and the next step
 
-- **Ten cases cannot cover the long tail** (the long tail = the rare but wildly varied cases real users produce) — what then? Cases that genuinely break in production should flow back into the eval set; an eval set is alive, and that thread unfolds in M6 (memory) and M9 (productionization).
+- **Ten cases cannot cover the long tail** (the long tail = the rare but wildly varied cases real users produce) — what then? <span class="u-sketch">Cases that genuinely break in production should flow back into the eval set; an eval set is alive</span>, and that thread unfolds in M6 (memory) and M9 (productionization).
 - **Should the judge use a stronger model?** More accurate but pricier per case — the cost-versus-bias trade-off is the hook for M9 (model routing).
 - **Does an eval set rot?** Product redesigns and updated phrasing retire old cases — how often to re-audit is an M9 agenda item.
 
 ### Checklist
 
 - Swap Experiment 1's ten cases for a real task from your own work, and accumulate the first ruler of your own;
-- Run one baseline and record the score in the same file as the eval set — a score apart from its cases means nothing;
+- Run one baseline and record the score in the same file as the eval set — <span class="u-sketch">a score apart from its cases means nothing</span>;
 - Next time you want to touch a prompt, force yourself to run the baseline first — from this episode on, "test before changing" becomes muscle memory.
 
 ## Sources and further reading

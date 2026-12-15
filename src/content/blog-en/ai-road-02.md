@@ -13,7 +13,7 @@ translatedFrom: /blog/ai-road-02/
 
 The previous episode ended by saying that between a bare call and the ability to "decide what to do next on its own" stands a loop. This episode builds that loop. The problem it solves is concrete: turning the model from "answering a question" into "doing a task" — the kind that spans several steps and demands lookups, calculations, and decisions along the way.
 
-The answer is suspiciously plain: <strong>put the model call inside a for loop, so each round's output becomes the next round's input</strong>. That single sentence is the entire secret of the agent. Yet almost everyone writing their first loop runs into the same three pits — I hit every one of them, no exceptions:
+The answer is suspiciously plain: <span class="u-sketch"><strong>put the model call inside a for loop, so each round's output becomes the next round's input</strong></span>. That single sentence is the entire secret of the agent. Yet almost everyone writing their first loop runs into the same three pits — I hit every one of them, no exceptions:
 
 - **The model ignores the protocol** — when it should send a tool request, it freestyles prose instead;
 - **Infinite loops** — the model requests the same tool over and over, or never wraps up;
@@ -23,11 +23,11 @@ I paid real tuition on all three. Tutorials usually compress them into one line 
 
 ## The theory map: what an agent actually is
 
-Anthropic, in *Building Effective Agents*, drew a distinction: a <strong>workflow</strong> calls the model step by step along code paths you hard-code, while an <strong><mark>agent</mark></strong> decides its own next step inside a loop. The difference is not technical sophistication — it is <strong>who decides</strong>. A workflow's flowchart is one you drew; an agent's flowchart is one the model draws as it works. The thing this series is building grows into the latter.
+Anthropic, in *Building Effective Agents*, drew a distinction: a <strong><mark>workflow</mark></strong> calls the model step by step along code paths you hard-code, while an <strong><mark>agent</mark></strong> decides its own next step inside a loop. The difference is not technical sophistication — it is <strong>who decides</strong>. A workflow's flowchart is one you drew; an agent's flowchart is one the model draws as it works. The thing this series is building grows into the latter.
 
-First, one piece of groundwork. The previous episode said "an LLM is a stateless function" — back then that was an insight; now it is an engineering constraint: the model has no memory of its own, <span class="u-sketch"><strong>every call must resend the entire history</strong></span>. So the <strong><mark>messages array is the agent's entire working memory</mark></strong> — I call it the <strong>context ledger</strong>. system is the job description, user is the task verbatim, assistant is what the model itself has said, and tool results get spliced in as messages too. Do not underestimate how fast it grows: in Experiment 2's task, <span class="hl-data">four tool calls pile the ledger from 2 messages to 11</span>, every round costlier than the last. The ledger keeps growing, tokens keep burning, and you approach the error the previous episode told you to remember — context length exceeded. From this episode on, you manage that ledger with your own hands.
+First, one piece of groundwork. The previous episode said "an LLM is a stateless function" — back then that was an insight; now it is an engineering constraint: the model has no memory of its own, <strong>every call must resend the entire history</strong>. So the <strong><mark>messages array is the agent's entire working memory</mark></strong> — I call it the <strong>context ledger</strong>. system is the job description, user is the task verbatim, assistant is what the model itself has said, and tool results get spliced in as messages too. Do not underestimate how fast it grows: in Experiment 2's task, <span class="hl-data">four tool calls pile the ledger from 2 messages to 11</span>, every round costlier than the last. The ledger keeps growing, tokens keep burning, and you approach the error the previous episode told you to remember — context length exceeded. From this episode on, you manage that ledger with your own hands.
 
-Now look at tools. Many people assume the model "executed" something — it did not. The model never executes anything; all it can do is emit text: "I want to check the weather in Beijing." What actually executes is <strong>your code</strong>: parse that line of text, really call the weather API, splice the result back into the ledger as a message — only when the model sees the result does it move on. <span class="u-sketch"><strong>Execution stays in your code from first line to last</strong></span>. That is not an implementation detail; it is the seed of the guardrails episode (M7) to come: what is dangerous has never been the model — it is the code that presses the button on the model's behalf.
+Now look at tools. Many people assume the model "executed" something — it did not. The model never executes anything; all it can do is emit text: "I want to check the weather in Beijing." What actually executes is <strong>your code</strong>: parse that line of text, really call the weather API, splice the result back into the ledger as a message — only when the model sees the result does it move on. <span class="u-sketch"><strong>Execution stays in your code from first line to last</strong></span>. That is not an implementation detail; it is the seed of the guardrails episode (M7) to come: <span class="u-sketch">what is dangerous has never been the model — it is the code that presses the button on the model's behalf</span>.
 
 
 <div style="margin:2rem 0">
@@ -186,18 +186,18 @@ if (!msgs[msgs.length - 1].content.includes('FINAL:')) {
 This thirty-line skeleton is the embryo of your product. Change three things and it crosses into another industry:
 
 - **Swap the job description in system** — it goes from arithmetic clerk to your support desk, your research assistant;
-- **Swap the toolbox in tools** — replace weather with a query endpoint from your own product (as long as it returns a string, neither the protocol nor the loop changes);
+- **Swap the toolbox in tools** — replace weather with a query endpoint from your own product (<span class="u-sketch">as long as it returns a string, neither the protocol nor the loop changes</span>);
 - **Swap the task you hand it** — that is the q variable in the code; go from "what time is it, where is it hotter" to the thing you actually want to delegate every day.
 
 The next ten episodes keep adding onto this skeleton, but the loop itself never changes again.
 
 Three pits every beginner falls into — cleared in advance:
 
-- The model breaks protocol (misspells TOOL_CALL, forgets FINAL) — the model is not broken; the protocol prompt is not firm enough. Adding a few-shot example, or a line like "output only one of these two formats", improves things dramatically;
+- The model breaks protocol (misspells TOOL_CALL, forgets FINAL) — <span class="u-sketch">the model is not broken; the protocol prompt is not firm enough</span>. Adding a few-shot example, or a line like "output only one of these two formats", improves things dramatically;
 - Occasional flakiness persists even at temperature=0 — rerun once more. That very instability is the hook for the next episode, on evals;
-- Wrong role in the ledger (tool results pushed as assistant) — the model starts asking and answering its own questions like two personalities sharing one head; to debug it, print the full ledger every round and read it.
+- Wrong role in the ledger (tool results pushed as assistant) — the model starts asking and answering its own questions like two personalities sharing one head; <span class="u-sketch">to debug it, print the full ledger every round and read it</span>.
 
-One subtler one I stepped on myself: when checking "has the model wrapped up?", I scanned the whole ledger for FINAL — except the word "FINAL:" appears in the protocol inside system, so the check was always true. **Check only the last assistant message**; nothing any other message says counts.
+One subtler one I stepped on myself: when checking "has the model wrapped up?", I scanned the whole ledger for FINAL — except the word "FINAL:" appears in the protocol inside system, so the check was always true. <span class="u-sketch"><strong>Check only the last assistant message</strong>; nothing any other message says counts</span>.
 
 ### Checkpoint quiz (answer from memory)
 
@@ -209,7 +209,7 @@ One subtler one I stepped on myself: when checking "has the model wrapped up?", 
 ## The crucible: open questions and the next step
 
 - **The loop got some answers right — how do you measure that?** The eyeballing era should end — that is the hook for M3 (evals).
-- **How many tools is the right number?** The more tools, the worse the model's picks — "menu design" unfolds in M5 (tools).
+- **How many tools is the right number?** <span class="u-sketch">The more tools, the worse the model's picks</span> — "menu design" unfolds in M5 (tools).
 - **The ledger only grows — what do you do before hitting the wall?** Compression, trimming, and external memory are the main thread of M4 (RAG) and M6 (memory).
 
 ### Checklist
