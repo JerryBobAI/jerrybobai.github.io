@@ -44,7 +44,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
   <polyline points="400,196 445,196 445,172 490,172 490,148 535,148 535,124 580,124 580,100 625,100 625,76 660,76" fill="none" stroke="#c26d4f" stroke-width="2.5"/>
   <text x="400" y="224" font-size="12" fill="#7e4630">台阶线：每次循环都垫高一层</text>
   <rect x="36" y="196" width="648" height="40" rx="8" fill="#f2e7d2"/>
-  <text x="52" y="221" font-size="13.5" fill="#7e4630">按季度复盘 = 一年 4 次；按周小实验 = 一年 52 次；三年：12 次 vs 156 次，13 倍</text>
+  <text x="52" y="221" font-size="13.5" fill="#7e4630">季度复盘年4次，周实验年52次；三年12/156，13倍</text>
 </svg>
 </div>
 

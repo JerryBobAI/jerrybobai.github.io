@@ -79,11 +79,11 @@ The symptom-matched closing fix: the original query on one route, the rewritten 
   <text x="640" y="199" font-size="11" font-weight="600" fill="#9a3412" text-anchor="end">C -0.71 FAIL · zero 4→8 RED</text>
   <rect x="60" y="220" width="26" height="34" rx="8" fill="#b45309"/>
   <text x="98" y="234" font-size="11.5" font-weight="600" fill="#44403c">run5 · query rewriting</text>
-  <text x="98" y="248" font-size="10.5" fill="#78716c">all four layers in-band for the first time; 3/4 source questions cashed; v2-9 led astray</text>
+  <text x="98" y="248" font-size="10.5" fill="#78716c">all four layers in-band; 3/4 source cashed; v2-9 led astray</text>
   <text x="640" y="241" font-size="11" font-weight="600" fill="#b45309" text-anchor="end">layers all OK · zero 4→5 RED</text>
   <rect x="60" y="262" width="26" height="34" rx="8" fill="#9a3412"/>
   <text x="98" y="276" font-size="11.5" font-weight="600" fill="#44403c">run6 · dual-route fusion</text>
-  <text x="98" y="290" font-size="10.5" fill="#78716c">v2-9's retrieval repaired, 4 questions leak points elsewhere — the cost moved house</text>
+  <text x="98" y="290" font-size="10.5" fill="#78716c">v2-9's retrieval repaired; 4 questions leak points elsewhere</text>
   <text x="640" y="283" font-size="11" font-weight="600" fill="#9a3412" text-anchor="end">layers all OK · zero 4→6 RED</text>
   <text x="360" y="316" font-size="11" fill="#78716c" text-anchor="middle">not one run passed the gate: run3/run4 would make production worse; run5/run6's repair power is real, and so is its cost</text>
 </svg>
@@ -199,17 +199,17 @@ Scanned all 208 answers on hand (the six-run backup chain, 34 questions ×6, plu
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Two sentinel layers against fabrication (measured on 208 answers)</text>
   <rect x="60" y="52" width="600" height="52" rx="6" fill="#ffffff" stroke="#44403c"/>
   <text x="80" y="73" font-size="12" font-weight="600" fill="#44403c">Layer one · citation check</text>
-  <text x="80" y="92" font-size="11" fill="#78716c">Is every ICA number in the answer present in that question's context? A set-membership lookup settles it</text>
+  <text x="80" y="92" font-size="11" fill="#78716c">every ICA number in the answer checked against the context</text>
   <text x="640" y="73" font-size="11" fill="#44403c" text-anchor="end">free · deterministic</text>
-  <text x="640" y="92" font-size="11" fill="#9a3412" text-anchor="end">catches: ghost numbers, 1.4% (piggyback / fallback)</text>
+  <text x="640" y="92" font-size="11" fill="#9a3412" text-anchor="end">catches: ghost numbers · 1.4%</text>
   <rect x="60" y="118" width="600" height="52" rx="6" fill="#ffffff" stroke="#44403c"/>
   <text x="80" y="139" font-size="12" font-weight="600" fill="#44403c">Layer two · the judge's semantic grading</text>
-  <text x="80" y="158" font-size="11" fill="#78716c">Answer content checked against the KB and reference answers — catches "the number is real, the clause content is invented"</text>
+  <text x="80" y="158" font-size="11" fill="#78716c">answer content checked against KB + refs</text>
   <text x="640" y="139" font-size="11" fill="#44403c" text-anchor="end">pay-per-call · nondeterministic</text>
   <text x="640" y="158" font-size="11" fill="#9a3412" text-anchor="end">catches: real number, invented content (run3 proven)</text>
   <rect x="60" y="184" width="600" height="40" rx="6" fill="#f5f5f4" stroke="#d6d3cd"/>
   <text x="80" y="208" font-size="12" font-weight="600" fill="#44403c">Layer three · humans</text>
-  <text x="300" y="208" font-size="11" fill="#78716c">assign accountability with both sentinels' evidence: model fabrication, or a missing KB document</text>
+  <text x="300" y="208" font-size="11" fill="#78716c">assign accountability</text>
   <text x="640" y="208" font-size="11" fill="#44403c" text-anchor="end">automate up to attribution</text>
 </svg>
 </div>

@@ -28,19 +28,19 @@ This post answers that question seriously, by flipping the viewpoint all the way
       <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="360" y="24" font-size="12" fill="#78716c" text-anchor="middle">One user request, passing the six-layer health check from top to bottom</text>
+  <text x="360" y="24" font-size="12" fill="#78716c" text-anchor="middle">One user request through the six layers</text>
   <rect x="70" y="40" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="86" y="63" font-size="12" font-weight="600" fill="#44403c">(1) Sessions and routing</text>
+  <text x="86" y="63" font-size="12" font-weight="600" fill="#44403c">(1) Session routing</text>
   <text x="210" y="63" font-size="11" fill="#78716c">How do multi-turn follow-ups get triaged?</text>
   <text x="634" y="63" font-size="11" fill="#a8a29e" text-anchor="end">skeleton in place</text>
   <line x1="360" y1="78" x2="360" y2="96" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
   <rect x="70" y="102" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="86" y="125" font-size="12" font-weight="600" fill="#44403c">(2) Knowledge operations</text>
+  <text x="86" y="125" font-size="12" font-weight="600" fill="#44403c">(2) Knowledge ops</text>
   <text x="210" y="125" font-size="11" fill="#78716c">What happens when a policy changes?</text>
   <text x="634" y="125" font-size="11" fill="#a8a29e" text-anchor="end">skeleton in place</text>
   <line x1="360" y1="140" x2="360" y2="158" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
   <rect x="70" y="164" width="580" height="36" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="86" y="187" font-size="12" font-weight="600" fill="#44403c">(3) Dual-track evaluation</text>
+  <text x="86" y="187" font-size="12" font-weight="600" fill="#44403c">(3) Dual-track evals</text>
   <text x="210" y="187" font-size="11" fill="#78716c">Offline scores rise — do users buy in?</text>
   <text x="634" y="187" font-size="11" fill="#a8a29e" text-anchor="end">skeleton in place</text>
   <line x1="360" y1="202" x2="360" y2="220" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4d1)"/>
@@ -223,7 +223,7 @@ And the move that connects the two worlds is called <strong><mark>offline-online
   <text x="430" y="156" font-size="12" font-weight="600" fill="#44403c">(3) Add a difficulty gradient</text>
   <text x="444" y="172" font-size="11" fill="#78716c">mix in vague phrasing, typos, follow-ups</text>
   <text x="430" y="194" font-size="12" font-weight="600" fill="#44403c">(4) Keep anchor questions</text>
-  <text x="444" y="210" font-size="11" fill="#78716c">some old questions never change; exams stay comparable</text>
+  <text x="444" y="210" font-size="11" fill="#78716c">some questions never change; exams comparable</text>
 </svg>
 </div>
 
@@ -262,8 +262,8 @@ But "to answer or not" only guards the entrance; "is what it answered actually t
   <text x="250" y="53" font-size="12" fill="#44403c">All live answers (illustrative: 3,000 a day)</text>
   <line x1="360" y1="64" x2="360" y2="80" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4b1)"/>
   <rect x="90" y="82" width="540" height="30" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>
-  <text x="170" y="101" font-size="12" fill="#44403c">(1) Machine reviews all: per-claim grounding + risk signals</text>
-  <text x="618" y="101" font-size="11" fill="#78716c" text-anchor="end">100% of answers, a fraction of a cent each</text>
+  <text x="170" y="101" font-size="12" fill="#44403c">(1) Machine reviews all: per-claim grounding</text>
+  <text x="618" y="101" font-size="11" fill="#78716c" text-anchor="end">a fraction of a cent</text>
   <line x1="360" y1="112" x2="360" y2="128" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4b1)"/>
   <text x="372" y="124" font-size="11" fill="#92400e">flagged: about 2%</text>
   <rect x="210" y="130" width="300" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
@@ -334,7 +334,7 @@ The first three posts never measured speed — the exam doesn't care how fast yo
   <text x="613" y="79" font-size="11" fill="#a8a29e" text-anchor="middle">headroom</text>
   <text x="70" y="128" font-size="12" fill="#44403c">generation takes <tspan font-weight="600">78%</tspan>, retrieval 13% — speed lives in generation; retrieval caps out at 0.3 s</text>
   <text x="70" y="152" font-size="11" fill="#78716c">BM25 full-scans 977 documents in 329ms (teaching build); engineering inverted indexes run in milliseconds</text>
-  <text x="70" y="172" font-size="11" fill="#78716c">2.4s fits the 3s budget line, but headroom absorbs one bout of retrieval jitter — caching and streaming are necessities</text>
+  <text x="70" y="172" font-size="11" fill="#78716c">2.4s fits the 3s budget; headroom absorbs retrieval jitter — caching and streaming are necessities</text>
 </svg>
 </div>
 

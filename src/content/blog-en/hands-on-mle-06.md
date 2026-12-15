@@ -177,10 +177,10 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
   <text x="590" y="98" font-size="10" fill="#78716c" text-anchor="middle">Is the failure pattern-level or chance?</text>
   <rect x="110" y="140" width="240" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
   <text x="230" y="164" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">Fixable: retrieval phrasing sensitivity</text>
-  <text x="230" y="182" font-size="10" fill="#92400e" text-anchor="middle">2 questions 0 → 2 after rephrasing, 1 question 0 → 1</text>
+  <text x="230" y="182" font-size="10" fill="#92400e" text-anchor="middle">2 questions 0 → 2, 1 question 0 → 1</text>
   <rect x="390" y="140" width="240" height="56" rx="8" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="510" y="164" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">Structural: KB hard gap</text>
-  <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">1 question hits the document yet answers wrong; only new knowledge fixes it</text>
+  <text x="510" y="182" font-size="10" fill="#78716c" text-anchor="middle">1 question hits doc, still wrong</text>
   <text x="360" y="226" font-size="10.5" fill="#78716c" text-anchor="middle">Variants enter regression set v2 (34 questions) with their provenance chains — holding every failure line</text>
 </svg>
 </div>
