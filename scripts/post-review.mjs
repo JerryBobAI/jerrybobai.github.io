@@ -32,20 +32,28 @@ if (!seo) issues.push('缺 seoDescription');
 else if (seo.length > 160) issues.push(`seoDescription ${seo.length} 字符超 160`);
 else ok.push(`seoDescription ${seo.length} 字符`);
 
-// 3. 行内标注：密度制（2026-12-14 修订）——每 8-18 行正文 1 处（en 文等比 5-12：同语义英文物理行数约为中文 2/3），绝对数不设上限；单段 ≤2；0 处仍报警
+// 3. 行内标注：密度制（2026-12-14 修订；2026-12-15 分母口径修正：只量正文渲染行，
+//    剔除 HTML 块行/表格行/标题行——fig-flow 一张卡 8-12 行 HTML 无标注位，按物理行算会把卡片多的新文误判成过密）
+//    带宽 8-18（en 等比 5-12），行 = 渲染视觉行折算：中文 ~40 字/行、英文 ~12 词/行
 const nested = (body.match(/<span class="u-sketch">[\s\S]*?<\/span>/g) ?? [])
   .reduce((n, seg) => n + (seg.match(/<mark>/g) ?? []).length, 0);
 const marks = (body.match(/<mark>/g) ?? []).length - nested; // 划线句内嵌套 mark 不重复计
 const hl = (body.match(/<span class="hl-data">/g) ?? []).length;
 const sk = (body.match(/<span class="u-sketch">/g) ?? []).length;
 const total = marks + hl + sk;
-const nonempty = body.split('\n').filter(l => l.trim() && !l.startsWith('<svg') && !l.startsWith('</svg')).length;
-const density = nonempty / Math.max(total, 1);
+const prose = body.split('\n').filter(l => {
+  const t = l.trim();
+  return t && !t.startsWith('<') && !t.startsWith('|') && !t.startsWith('#');
+});
+const proseLines = isEn
+  ? prose.join(' ').split(/\s+/).filter(Boolean).length / 12
+  : prose.join('').replace(/\s/g, '').length / 40;
+const density = proseLines / Math.max(total, 1);
 const dMin = isEn ? 5 : 8;
 const dMax = isEn ? 12 : 18;
 if (total === 0) issues.push('行内标注 0 处——规范未遵循事故重演');
-else if (density < dMin || density > dMax) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 行 1 处（带宽 ${dMin}-${dMax}${isEn ? '，en 等比' : ''}；短文按比例少标，绝对数不设限）`);
-else ok.push(`标注位 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}${nested ? `，嵌套 ${nested} 不重复计` : ''}），密度每 ${density.toFixed(1)} 行 1 处`);
+else if (density < dMin || density > dMax) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 渲染行 1 处（带宽 ${dMin}-${dMax}${isEn ? '，en 等比' : ''}；短文按比例少标，绝对数不设限）`);
+else ok.push(`标注位 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}${nested ? `，嵌套 ${nested} 不重复计` : ''}），密度每 ${density.toFixed(1)} 渲染行 1 处`);
 for (const para of body.split(/\n\n/)) {
   const n = (para.match(/<mark>|<span class="hl-data">|<span class="u-sketch">/g) ?? []).length;
   if (n > 2) issues.push(`单段标注 ${n} 处超 2：${para.slice(0, 40).replace(/\n/g, ' ')}…`);
