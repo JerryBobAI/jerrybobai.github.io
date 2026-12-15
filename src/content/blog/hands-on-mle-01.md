@@ -24,7 +24,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="训练循环示意：语料、猜下一词、算 loss、更新参数四个节点顺时针循环">
+<svg style="min-width:680px" viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="训练循环示意：语料、猜下一词、算 loss、更新参数四个节点顺时针循环">
   <rect width="680" height="300" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -97,7 +97,7 @@ seoDescription: 30M 的小模型学会了我的语气，却什么知识都教不
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA 示意：冻结的大书旁贴便签，推理时叠加生效">
+<svg style="min-width:680px" viewBox="0 0 680 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA 示意：冻结的大书旁贴便签，推理时叠加生效">
   <rect width="680" height="270" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
