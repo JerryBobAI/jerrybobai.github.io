@@ -5,7 +5,7 @@ figure: sieve
 cover: /covers/blog-ai-road-03.jpg
 tags: [alchemy road, AI engineering, LLM, agents, evals]
 summary: "Lesson three: turn a feeling of better into a number that got better. A ten-case regression set plus a three-tier grader — baseline before every change. That step is the line between AI engineering and voodoo."
-seoDescription: "Feels better doesn't count — ten fixed cases, three-tier grader, baseline before every change: the line between AI engineering and voodoo, and cheap insurance."
+seoDescription: "Feels better doesn't count — ten fixed cases, three-tier grader, baseline before every change: the line between AI engineering and voodoo, cheap insurance."
 translatedFrom: /blog/ai-road-03/
 ---
 
