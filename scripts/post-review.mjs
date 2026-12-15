@@ -156,6 +156,28 @@ for (const m of body.matchAll(/<svg[\s\S]*?<\/svg>/g)) {
       if (ov > vw * 0.04)
         issues.push(`SVG 文字互穿 ~${ov.toFixed(0)}px：…${a.content.slice(0, 18)}… × …${b.content.slice(0, 18)}…（缩图内文案）`);
     }
+
+  // 9c. text 越所属卡片 rect：文字比所在格子宽，两端伸出框线（2026-12-15 用户二截图实锤新增）
+  //     含 transform 的 SVG 坐标系不可靠，跳过（渲染层脚本兜底）；容差放宽 5% rect 宽防估宽误差
+  if (!/transform=/.test(svg)) {
+    const cardRects = [...svg.matchAll(/<rect ([^>]*)\/?>/g)]
+      .map(at => ({
+        x: parseFloat(at[1].match(/x="([-\d.]+)"/)?.[1] ?? 0),
+        y: parseFloat(at[1].match(/y="([-\d.]+)"/)?.[1] ?? 0),
+        w: parseFloat(at[1].match(/width="([-\d.]+)"/)?.[1] ?? 0),
+        h: parseFloat(at[1].match(/height="([-\d.]+)"/)?.[1] ?? 0),
+      }))
+      .filter(r => r.w > 50 && r.h > 25 && !isNaN(r.x));
+    for (const t of texts) {
+      const cx = (t.left + t.right) / 2, cy = t.y - t.fs * 0.35;
+      const hosts = cardRects.filter(r => cx >= r.x && cx <= r.x + r.w && cy >= r.y - t.fs && cy <= r.y + r.h + t.fs);
+      if (!hosts.length) continue;
+      const host = hosts.sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      const tol = host.w * 0.05;
+      if (t.left < host.x - tol || t.right > host.x + host.w + tol)
+        issues.push(`SVG 文字越卡片框：…${t.content.slice(0, 25)}…（估 [${t.left.toFixed(0)}..${t.right.toFixed(0)}] vs 框 [${host.x}..${host.x + host.w}]，缩图内文案）`);
+    }
+  }
 }
 
 console.log('\n== post-review ==');
