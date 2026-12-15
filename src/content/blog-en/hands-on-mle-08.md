@@ -53,13 +53,13 @@ Three procedures run, the 12 candidates' destinations:
   <path d="M 610 172 L 610 210 L 660 210 L 660 226" fill="none" stroke="#d6d3cd" stroke-width="1.5"/>
   <rect x="120" y="226" width="160" height="46" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" rx="8"/>
   <text x="200" y="246" font-size="13" fill="#7e4630" text-anchor="middle" font-weight="600">2 true hard misses (H)</text>
-  <text x="200" y="264" font-size="10" fill="#7e4630" text-anchor="middle">flight losses · kicked out mid-stay</text>
+  <text x="200" y="264" font-size="10" fill="#7e4630" text-anchor="middle">flight losses · kicked out</text>
   <rect x="350" y="226" width="160" height="46" fill="#f2e7d2" rx="8"/>
   <text x="430" y="246" font-size="13" fill="#7e4630" text-anchor="middle" font-weight="600">7 policy questions (C)</text>
-  <text x="430" y="264" font-size="10" fill="#7e4630" text-anchor="middle">includes 3 live retrieval-failure specimens</text>
+  <text x="430" y="264" font-size="10" fill="#7e4630" text-anchor="middle">3 live retrieval failures</text>
   <rect x="580" y="226" width="160" height="46" fill="#f5f5f4" stroke="#d6d3cd" stroke-width="1" rx="8"/>
-  <text x="660" y="246" font-size="13" fill="#44403c" text-anchor="middle" font-weight="600">3 procedural questions (P)</text>
-  <text x="660" y="264" font-size="10" fill="#78716c" text-anchor="middle">door access · switching listings · wrong dates</text>
+  <text x="660" y="246" font-size="13" fill="#44403c" text-anchor="middle" font-weight="600">3 procedural cases (P)</text>
+  <text x="660" y="264" font-size="10" fill="#78716c" text-anchor="middle">lockout · rebooking · dates</text>
   <text x="30" y="292" font-size="11" fill="#78716c">10/12 answered by the knowledge base — question-writing measures the KB's coverage</text>
 </svg>
 </div>

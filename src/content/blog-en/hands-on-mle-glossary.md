@@ -26,10 +26,10 @@ This bonus fills the gap. Still in three-stop order (concepts → pipeline → j
   <!-- Stop one -->
   <rect x="40" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="130" y="78" font-size="15" font-weight="600" fill="#44403c" text-anchor="middle">Stop One · 30M</text>
-  <text x="130" y="98" font-size="11" fill="#d97706" text-anchor="middle">Concepts layer: what gets trained</text>
+  <text x="130" y="98" font-size="11" fill="#d97706" text-anchor="middle">Concepts layer: what's trained</text>
   <text x="130" y="122" font-size="11" fill="#78716c" text-anchor="middle">pretraining / priors / SFT</text>
   <text x="130" y="140" font-size="11" fill="#78716c" text-anchor="middle">LoRA / DPO / margin</text>
-  <text x="130" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">Training a talking model from zero</text>
+  <text x="130" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">A talking model from zero</text>
   <!-- Stop two -->
   <rect x="270" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="360" y="78" font-size="15" font-weight="600" fill="#44403c" text-anchor="middle">Stop Two · 0.6B</text>
@@ -109,7 +109,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="270" y="246" font-size="11" fill="#d6d3cd" text-anchor="middle">Part 1 · failure kept on record</text>
   <rect x="400" y="176" width="220" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="510" y="204" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">4B LoRA DPO</text>
-  <text x="510" y="226" font-size="11" fill="#92400e" text-anchor="middle">90% → 100%, chewing the last tough bite</text>
+  <text x="510" y="226" font-size="11" fill="#92400e" text-anchor="middle">90% → 100%, chewing the last bite</text>
   <text x="510" y="246" font-size="11" fill="#d97706" text-anchor="middle">Part 3 · comeback re-verified</text>
 </svg>
 </div>
@@ -363,7 +363,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <path d="M 498 210 L 526 210" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm3a)"/>
   <!-- The question's start -->
   <rect x="16" y="122" width="120" height="56" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
-  <text x="76" y="156" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">The same question</text>
+  <text x="76" y="156" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">Same question</text>
   <!-- The closed-book route -->
   <text x="210" y="42" font-size="12" font-weight="600" fill="#78716c">Closed-book · flat</text>
   <rect x="210" y="52" width="170" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
@@ -375,10 +375,10 @@ The terms at this stop answer "how to compare two routes scientifically."
   <!-- The open-book route -->
   <text x="210" y="170" font-size="12" font-weight="600" fill="#92400e">Open-book · RAG</text>
   <rect x="210" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="275" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retriever: find book</text>
-  <text x="275" y="225" font-size="11" fill="#92400e" text-anchor="middle">BM25/embedding/hybrid</text>
+  <text x="275" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retriever: search</text>
+  <text x="275" y="225" font-size="11" fill="#92400e" text-anchor="middle">BM25/embed/hybrid</text>
   <rect x="368" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="433" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">KB: 977 documents</text>
+  <text x="433" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">KB: 977 docs</text>
   <text x="433" y="225" font-size="11" fill="#92400e" text-anchor="middle">Open-book "textbook"</text>
   <rect x="526" y="180" width="170" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="611" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Into prompt, answer</text>

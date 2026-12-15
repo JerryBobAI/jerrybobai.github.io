@@ -54,12 +54,12 @@ The most underrated failure of an always-on agent is <strong>talking too much</s
 <rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <rect x="22" y="56" width="140" height="170" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="36" y="80" font-size="13" fill="#44403c" font-weight="bold">Event sources</text>
-<rect x="36" y="92" width="112" height="26" rx="4" fill="#f5f5f4"/><text x="46" y="109" font-size="11" fill="#78716c">Customer messages</text>
+<rect x="36" y="92" width="112" height="26" rx="4" fill="#f5f5f4"/><text x="46" y="109" font-size="11" fill="#78716c">Customer msgs</text>
 <rect x="36" y="126" width="112" height="26" rx="4" fill="#f5f5f4"/><text x="46" y="143" font-size="11" fill="#78716c">Timer expires</text>
 <rect x="36" y="160" width="112" height="26" rx="4" fill="#f5f5f4"/><text x="46" y="177" font-size="11" fill="#78716c">Approval results</text>
 <text x="36" y="208" font-size="10" fill="#a8a29e">idle while you sleep</text>
 <rect x="228" y="56" width="150" height="170" rx="10" fill="#ffffff" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="242" y="80" font-size="13" fill="#7e4630" font-weight="bold">inbox: the event table</text>
+<text x="242" y="80" font-size="13" fill="#7e4630" font-weight="bold">inbox: event table</text>
 <rect x="242" y="92" width="122" height="26" rx="4" fill="#f5f5f4"/><text x="252" y="109" font-size="11" fill="#78716c">pending event</text>
 <rect x="242" y="126" width="122" height="26" rx="4" fill="#f5f5f4"/><text x="252" y="143" font-size="11" fill="#78716c">pending event</text>
 <rect x="242" y="160" width="122" height="26" rx="4" fill="#f5f5f4"/><text x="252" y="177" font-size="11" fill="#78716c">pending event</text>

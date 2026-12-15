@@ -66,12 +66,12 @@ The ladder looks roughly like this: ten-ish memories, one markdown file is plent
 </defs>
 <rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <rect x="22" y="66" width="192" height="152" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="90" font-size="13" fill="#44403c" font-weight="bold">Context ledger (in-session)</text>
+<text x="36" y="90" font-size="13" fill="#44403c" font-weight="bold">In-session context ledger</text>
 <rect x="36" y="100" width="164" height="17" rx="4" fill="#f5f5f4"/><text x="44" y="112" font-size="11" fill="#78716c">system · the job description</text>
 <rect x="36" y="121" width="164" height="17" rx="4" fill="#f5f5f4"/><text x="44" y="133" font-size="11" fill="#78716c">user · tasks and tool results</text>
 <rect x="36" y="142" width="164" height="17" rx="4" fill="#f5f5f4"/><text x="44" y="154" font-size="11" fill="#78716c">assistant · the model's words</text>
 <rect x="36" y="163" width="164" height="17" rx="4" fill="#f5f5f4"/><text x="44" y="175" font-size="11" fill="#78716c">... and longer every turn</text>
-<text x="36" y="205" font-size="12" fill="#c26d4f" font-weight="bold">Session ends → ledger resets</text>
+<text x="36" y="205" font-size="12" fill="#c26d4f" font-weight="bold">Session end → ledger reset</text>
 <rect x="546" y="46" width="192" height="196" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <rect x="558" y="58" width="168" height="44" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="568" y="76" font-size="13" fill="#7e4630" font-weight="bold">MEMORY.md · index</text>
@@ -90,7 +90,7 @@ The ladder looks roughly like this: ten-ish memories, one markdown file is plent
 <text x="252" y="178" font-size="12" fill="#7e4630" font-weight="bold">New session: read index → pull files</text>
 <rect x="60" y="252" width="150" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="72" y="269" font-size="12" fill="#44403c">Session log</text>
-<text x="72" y="284" font-size="10" fill="#a8a29e">transcript · session archive</text>
+<text x="72" y="284" font-size="10" fill="#a8a29e">transcript · archive</text>
 <line x1="135" y1="222" x2="135" y2="248" stroke="#a8a29e" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arwg6)"/>
 <path d="M222,272 L642,272 L642,248" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arwg6)"/>
 <text x="340" y="266" font-size="12" fill="#7e4630" font-weight="bold">Weekly cleanup: audit notes against logs</text>

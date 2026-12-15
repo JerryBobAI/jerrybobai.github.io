@@ -125,7 +125,7 @@ Run the experiment against Lyft's grain, only reversed: take 6 baseline full-mar
   <text x="605" y="46" font-size="10" fill="#78716c" text-anchor="middle">baseline 1.83</text>
   <rect x="120" y="58" width="460" height="30" rx="8" fill="#44403c"/>
   <text x="130" y="77" font-size="11" font-weight="600" fill="#faf9f6">polite — over-polite</text>
-  <text x="588" y="77" font-size="11" font-weight="600" fill="#44403c" text-anchor="end">2.00 (+0.17)</text>
+  <text x="584" y="77" font-size="11" font-weight="600" fill="#44403c">2.00 (+0.17)</text>
   <rect x="120" y="106" width="420" height="30" rx="8" fill="#78716c"/>
   <text x="130" y="125" font-size="11" font-weight="600" fill="#faf9f6">broken — broken colloquial</text>
   <text x="548" y="125" font-size="11" fill="#44403c">1.83 (±0.00)</text>

@@ -178,7 +178,7 @@ console.log(' The three jobs of barge-in: drop the queued audio, cancel the in-f
   <rect x="557" y="210" width="77" height="26" fill="#d8cdb4" stroke="#8a7a5c"/>
   <rect x="634" y="210" width="26" height="26" fill="#d8cdb4" stroke="#8a7a5c"/>
   <text x="60" y="196" font-size="11" fill="#4a4234">endpointing 120ms · ASR 80ms</text>
-  <text x="330" y="228" font-size="12" fill="#fff" font-weight="bold">LLM first token 380ms (the biggest share)</text>
+  <text x="330" y="228" font-size="12" fill="#fff" font-weight="bold">LLM first token 380ms (biggest)</text>
   <text x="548" y="196" font-size="11" fill="#4a4234">TTS first byte 90 · network 30</text>
   <!-- The 800ms budget line -->
   <line x1="758" y1="60" x2="758" y2="250" stroke="#b5654d" stroke-width="1.5" stroke-dasharray="6 4"/>

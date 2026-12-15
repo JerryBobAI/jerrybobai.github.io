@@ -168,13 +168,13 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Failure-trace flywheel (v1's four zero-score questions → variant average 1.50 vs source 0.25)</text>
   <rect x="40" y="56" width="180" height="56" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="130" y="80" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">v1 failure cases</text>
-  <text x="130" y="98" font-size="10" fill="#78716c" text-anchor="middle">A pattern distilled from 4 zero-score questions</text>
+  <text x="130" y="98" font-size="10" fill="#78716c" text-anchor="middle">One pattern from 4 zero scores</text>
   <rect x="270" y="56" width="180" height="56" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="360" y="80" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">Same pattern, anchor swapped</text>
-  <text x="360" y="98" font-size="10" fill="#78716c" text-anchor="middle">refs single-sourced from the real KB</text>
+  <text x="360" y="98" font-size="10" fill="#78716c" text-anchor="middle">refs single-sourced from real KB</text>
   <rect x="500" y="56" width="180" height="56" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="590" y="80" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">Rerun the probe</text>
-  <text x="590" y="98" font-size="10" fill="#78716c" text-anchor="middle">Is the failure pattern-level or chance?</text>
+  <text x="590" y="98" font-size="10" fill="#78716c" text-anchor="middle">Failure pattern-level or chance?</text>
   <rect x="110" y="140" width="240" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
   <text x="230" y="164" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">Fixable: retrieval phrasing sensitivity</text>
   <text x="230" y="182" font-size="10" fill="#92400e" text-anchor="middle">2 questions 0 → 2, 1 question 0 → 1</text>

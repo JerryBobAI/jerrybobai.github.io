@@ -38,10 +38,10 @@ First, the route map. The four stops start from evaluation — it is the foundat
   <text x="282" y="126" font-size="11" fill="#92400e" text-anchor="middle">Offline 90%+ inflated</text>
   <text x="282" y="148" font-size="11" fill="#92400e" text-anchor="middle">13%→1% via coverage</text>
   <rect x="370" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-  <text x="447" y="70" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(3) Midnight policy update</text>
+  <text x="447" y="70" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(3) Policy at midnight</text>
   <text x="447" y="104" font-size="11" fill="#78716c" text-anchor="middle">Vodafone · Atlan</text>
   <text x="447" y="126" font-size="11" fill="#92400e" text-anchor="middle">Three freshness metrics</text>
-  <text x="447" y="148" font-size="11" fill="#92400e" text-anchor="middle">Knowledge live within hours</text>
+  <text x="447" y="148" font-size="11" fill="#92400e" text-anchor="middle">Knowledge live in hours</text>
   <rect x="535" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="612" y="70" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">(4) Whose fault?</text>
   <text x="612" y="104" font-size="11" fill="#78716c" text-anchor="middle">DoorDash · Lyft</text>
@@ -202,7 +202,7 @@ With the four stops done, step back and look at their shape — the four questio
   <rect width="720" height="236" rx="10" fill="#faf9f6"/>
   <text x="183" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(1) Is the eval credible?</text>
   <text x="328" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(2) Offline ≠ online</text>
-  <text x="473" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(3) Midnight policy update</text>
+  <text x="473" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(3) Policy at midnight</text>
   <text x="618" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(4) Whose fault?</text>
   <text x="83" y="82" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Concede</text>
   <text x="83" y="98" font-size="10" fill="#a8a29e" text-anchor="middle">Name the gap</text>

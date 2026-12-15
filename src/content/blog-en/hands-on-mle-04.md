@@ -125,7 +125,7 @@ However fast single-turn routing is, it cannot see the previous turn — convers
   <text x="446" y="57" font-size="12" fill="#44403c">What about Canada?</text>
   <line x1="491" y1="66" x2="491" y2="82" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
   <rect x="421" y="84" width="140" height="24" rx="6" fill="#f5f5f4" stroke="#a8a29e" stroke-dasharray="4,3"/>
-  <text x="463" y="100" font-size="12" fill="#44403c">+ conversation history</text>
+  <text x="463" y="100" font-size="12" fill="#44403c">+ conv history</text>
   <line x1="491" y1="108" x2="491" y2="122" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
   <rect x="431" y="124" width="120" height="26" rx="6" fill="#ffffff" stroke="#d97706"/>
   <text x="457" y="141" font-size="12" fill="#44403c">query rewriting</text>
@@ -223,7 +223,7 @@ And the move that connects the two worlds is called <strong><mark>offline-online
   <text x="430" y="156" font-size="12" font-weight="600" fill="#44403c">(3) Add a difficulty gradient</text>
   <text x="444" y="172" font-size="11" fill="#78716c">mix in vague phrasing, typos, follow-ups</text>
   <text x="430" y="194" font-size="12" font-weight="600" fill="#44403c">(4) Keep anchor questions</text>
-  <text x="444" y="210" font-size="11" fill="#78716c">some questions never change; exams comparable</text>
+  <text x="444" y="210" font-size="11" fill="#78716c">anchors never change; exams comparable</text>
 </svg>
 </div>
 
@@ -270,7 +270,7 @@ But "to answer or not" only guards the entrance; "is what it answered actually t
   <text x="292" y="149" font-size="12" fill="#92400e">(2) Machine-flagged (about 60 a day)</text>
   <line x1="360" y1="160" x2="360" y2="176" stroke="#d97706" stroke-width="1.2" marker-end="url(#f4b1)"/>
   <rect x="240" y="178" width="240" height="30" rx="6" fill="#fde68a" stroke="#d97706"/>
-  <text x="304" y="197" font-size="12" fill="#92400e">(3) Human final review (dozens a day)</text>
+  <text x="304" y="197" font-size="12" fill="#92400e">(3) Human final review</text>
   <path d="M 240 193 L 150 193 L 150 114" fill="none" stroke="#a8a29e" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4b3)"/>
   <text x="36" y="140" font-size="11" fill="#78716c">humans spot-check</text>
   <text x="36" y="154" font-size="11" fill="#78716c">machine verdicts</text>
@@ -411,7 +411,7 @@ After launch, the flywheel gains two more fuel sources — both currently being 
   <rect x="510" y="40" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
   <text x="530" y="59" font-size="12" fill="#44403c">(3) Human revision</text>
   <rect x="510" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
-  <text x="532" y="123" font-size="12" fill="#44403c">(4) Training data (DPO pairs)</text>
+  <text x="532" y="123" font-size="12" fill="#44403c">(4) DPO training pairs</text>
   <rect x="280" y="104" width="190" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>
   <text x="296" y="123" font-size="12" fill="#44403c">(5) DPO training 90%→100%</text>
   <rect x="60" y="104" width="170" height="30" rx="6" fill="#ffffff" stroke="#a8a29e"/>

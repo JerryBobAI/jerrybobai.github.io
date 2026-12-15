@@ -58,11 +58,11 @@ Look back at Ethan's enterprise agent architecture piece: from permission engine
 </defs>
 <rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <rect x="22" y="60" width="180" height="160" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="36" y="84" font-size="13" fill="#44403c" font-weight="bold">Model (nondeterministic)</text>
+<text x="36" y="84" font-size="13" fill="#44403c" font-weight="bold">Model (stochastic)</text>
 <rect x="36" y="96" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="44" y="112" font-size="11" fill="#78716c">TOOL_CALL: query_order</text>
-<rect x="36" y="126" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="44" y="142" font-size="11" fill="#78716c">TOOL_CALL: update_order</text>
+<rect x="36" y="126" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="44" y="142" font-size="11" fill="#78716c">TOOL: update_order</text>
 <rect x="36" y="156" width="152" height="24" rx="4" fill="#f5f5f4"/><text x="44" y="172" font-size="11" fill="#78716c">TOOL_CALL: refund 2000</text>
-<text x="36" y="202" font-size="10" fill="#a8a29e">it only emits text, never executes</text>
+<text x="36" y="202" font-size="10" fill="#a8a29e">emits text; never executes</text>
 <rect x="290" y="46" width="200" height="204" rx="10" fill="#ffffff" stroke="#c26d4f" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="304" y="70" font-size="13" fill="#7e4630" font-weight="bold">Your code · the gate layer</text>
 <rect x="304" y="82" width="172" height="30" rx="8" fill="#f5f5f4"/><text x="316" y="101" font-size="12" fill="#44403c">Pass · read-only actions</text>
@@ -71,13 +71,13 @@ Look back at Ethan's enterprise agent architecture piece: from permission engine
 <rect x="304" y="158" width="172" height="30" rx="8" fill="#f2e7d2" stroke="#7e4630" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="316" y="177" font-size="12" fill="#7e4630" font-weight="bold">Deny · red-line actions</text>
 <rect x="304" y="196" width="172" height="26" rx="6" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-<text x="316" y="213" font-size="11" fill="#78716c">ticket → approval queue (human)</text>
-<text x="304" y="240" font-size="10" fill="#c26d4f">fail-closed: gate crashes = all closed</text>
+<text x="316" y="213" font-size="11" fill="#78716c">ticket → human approval</text>
+<text x="304" y="240" font-size="10" fill="#c26d4f">fail-closed: gate crash closes all</text>
 <rect x="568" y="60" width="170" height="160" rx="10" fill="#ffffff" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="582" y="84" font-size="13" fill="#44403c" font-weight="bold">Real world</text>
-<rect x="582" y="96" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="112" font-size="11" fill="#78716c">order system · query runs</text>
-<rect x="582" y="126" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="142" font-size="11" fill="#78716c">order system · update runs</text>
-<text x="582" y="176" font-size="11" fill="#a8a29e">refund: never reached the system</text>
+<rect x="582" y="96" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="112" font-size="11" fill="#78716c">orders · query runs</text>
+<rect x="582" y="126" width="142" height="24" rx="4" fill="#f5f5f4"/><text x="590" y="142" font-size="11" fill="#78716c">orders · update runs</text>
+<text x="582" y="176" font-size="11" fill="#a8a29e">refund: blocked at gate</text>
 <text x="582" y="200" font-size="10" fill="#a8a29e">guardrails: not model-writable</text>
 <line x1="206" y1="108" x2="284" y2="108" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw7)"/>
 <line x1="206" y1="138" x2="284" y2="138" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw7)"/>
