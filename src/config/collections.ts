@@ -125,7 +125,7 @@ export const COLLECTIONS: readonly CollectionDef[] = [
     summaryEn:
       'How does a one-person business get from idea to income without a team? Show up first, and let real revenue do the iterating.',
     order: 'manual',
-    ids: ['naval-missing-half', 'readiness-as-avoidance', 'tool-business-evidence', 'understand-before-copy', 'repeat-or-iterate'],
+    ids: ['naval-missing-half', 'readiness-as-avoidance', 'tool-business-evidence', 'open-mrr-807', 'understand-before-copy', 'repeat-or-iterate'],
   },
   {
     slug: 'thinking',

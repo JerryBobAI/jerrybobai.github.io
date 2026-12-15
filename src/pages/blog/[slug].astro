@@ -218,14 +218,16 @@ const jsonLd = [
           {seriesPrev && (
             <a
               href={`/blog/${seriesPrev.id}/`}
+              aria-label={`上一篇：${seriesPrev.data.title}`}
               class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
-            >← 上一篇：{shortTitle(seriesPrev.data.title)}</a>
+            >← {shortTitle(seriesPrev.data.title)}</a>
           )}
           {seriesNext && (
             <a
               href={`/blog/${seriesNext.id}/`}
+              aria-label={`下一篇：${seriesNext.data.title}`}
               class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
-            >下一篇：{shortTitle(seriesNext.data.title)} →</a>
+            >{shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
       </nav>

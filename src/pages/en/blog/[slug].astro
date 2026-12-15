@@ -176,14 +176,16 @@ const jsonLd = [
           {seriesPrev && (
             <a
               href={`/en/blog/${seriesPrev.id}/`}
+              aria-label={`Previous: ${seriesPrev.data.title}`}
               class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
-            >← Previous: {shortTitle(seriesPrev.data.title)}</a>
+            >← {shortTitle(seriesPrev.data.title)}</a>
           )}
           {seriesNext && (
             <a
               href={`/en/blog/${seriesNext.id}/`}
+              aria-label={`Next: ${seriesNext.data.title}`}
               class="inline-flex max-w-full min-w-0 items-center truncate rounded-xl border border-slate-200 px-4 py-3 text-sm leading-snug transition-colors hover:text-amber-700"
-            >Next: {shortTitle(seriesNext.data.title)} →</a>
+            >{shortTitle(seriesNext.data.title)} →</a>
           )}
         </div>
       </nav>
