@@ -81,7 +81,7 @@ Anthropic 拿 Claude 玩宝可梦做过一组对照：早期模型记了 413 个
 <text x="568" y="163" font-size="11" fill="#44403c">memory/user_prefs.md</text>
 <rect x="558" y="180" width="168" height="26" rx="6" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
 <text x="568" y="197" font-size="11" fill="#44403c">memory/pitfalls.md</text>
-<text x="568" y="228" font-size="10" fill="#a8a29e">一事一文件 · 按需读取 · 元数据即信号</text>
+<text x="568" y="228" font-size="10" fill="#a8a29e">一事一文件 · 元数据即信号</text>
 <line x1="220" y1="104" x2="538" y2="104" stroke="#c26d4f" stroke-width="1" marker-end="url(#arw6)"/>
 <text x="288" y="94" font-size="12" fill="#7e4630" font-weight="bold">选择性写入</text>
 <text x="288" y="122" font-size="10" fill="#78716c">判据：环境每回合读得到的不记</text>

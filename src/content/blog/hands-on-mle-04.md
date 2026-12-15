@@ -114,7 +114,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
   <rect x="60" y="40" width="170" height="26" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
   <text x="100" y="57" font-size="12" fill="#44403c">那加拿大呢？</text>
   <line x1="145" y1="66" x2="145" y2="82" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
-  <text x="156" y="78" font-size="11" fill="#a8a29e">没有上一轮可看</text>
+  <text x="156" y="78" font-size="11" fill="#a8a29e">无上一轮</text>
   <rect x="85" y="84" width="120" height="26" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>
   <text x="111" y="101" font-size="12" fill="#44403c">正则路由器</text>
   <line x1="145" y1="110" x2="145" y2="126" stroke="#78716c" stroke-width="1.2" marker-end="url(#f4a1)"/>
@@ -131,7 +131,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
   <text x="457" y="141" font-size="12" fill="#44403c">query 改写</text>
   <line x1="491" y1="150" x2="491" y2="164" stroke="#d97706" stroke-width="1.2" marker-end="url(#f4a2)"/>
   <rect x="406" y="166" width="190" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
-  <text x="419" y="183" font-size="12" fill="#92400e">加拿大用户想退出，押金怎么退？</text>
+  <text x="419" y="183" font-size="12" fill="#92400e">加拿大用户退出，押金怎么退？</text>
   <text x="606" y="183" font-size="12" fill="#15803d">✓ 正常路由</text>
 </svg>
 </div>
