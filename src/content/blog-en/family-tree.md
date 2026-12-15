@@ -16,11 +16,11 @@ And the fruit on that tree? That's you.
 
 Whether the leaves stay green, the branches grow strong, the trunk grows straight — it all depends on the roots and the soil underneath.
 
-This guide teaches you two things: how to read this tree, and how to become its **little gardener**.
+This guide teaches you two things: how to read this tree, and how to become its **<mark>little gardener</mark>**.
 
 ## Chapter 1: The Construction Crew in Your Head
 
-Here's a secret: every kid has a construction crew working inside their head.
+Here's a secret: every kid has a <mark>construction crew</mark> working inside their head.
 
 Scientists found that your brain works like a sports car, and two parts matter most:
 
@@ -42,13 +42,13 @@ In plain words: your brain is under construction. The crew works day and night, 
 
 Now look at your family tree. It has four parts, top to bottom:
 
-**Leaves** — the "problems" people can see on you: gaming too much, temper tantrums, lying, not wanting to study. A dry leaf is easy to spot, so grown-ups usually stare here.
+**<mark>Leaves</mark>** — the "problems" people can see on you: gaming too much, temper tantrums, lying, not wanting to study. A dry leaf is easy to spot, so grown-ups usually stare here.
 
-**Branches** — your real abilities: confidence ("I can do this"), making friends, handling big feelings, bouncing back after failing. When leaves go dry, it's usually because the branches couldn't carry enough nutrients up.
+**<mark>Branches</mark>** — your real abilities: confidence ("I can do this"), making friends, handling big feelings, bouncing back after failing. When leaves go dry, it's usually because the branches couldn't carry enough nutrients up.
 
-**Trunk** — the "pipeline" between you and your parents. How you talk to each other, whether they listen, how rules work at home — that's the trunk. When the pipeline flows, nutrients rise. When it's clogged, branches and leaves wilt together.
+**<mark>Trunk</mark>** — the "pipeline" between you and your parents. How you talk to each other, whether they listen, how rules work at home — that's the trunk. When the pipeline flows, nutrients rise. When it's clogged, branches and leaves wilt together.
 
-**Roots** — the invisible part underground: whether Mom and Dad get along well, how tired and stressed they are, and how their own parents raised them. The state of the roots and soil decides the life of the whole tree.
+**<mark>Roots</mark>** — the invisible part underground: whether Mom and Dad get along well, how tired and stressed they are, and how their own parents raised them. The state of the roots and soil decides the life of the whole tree.
 
 Try a thought experiment. Picture a kid who can't stop gaming. Grown-ups confiscate the phone, cut the Wi-Fi, have a huge fight — the leaf stays dry. What would a little gardener do? Look one level down.
 
@@ -106,7 +106,7 @@ Treasure four, **love flows**. Mom and Dad say thank you and sorry to each other
 
 ## Chapter 5: The Little Gardener's Move — Hand Your Parents a Soil Manual
 
-Now it's your turn. Remember one conclusion: when the soil changes, the tree changes. And improving soil can start with a manual that you hand over.
+Now it's your turn. Remember one conclusion: <span class="u-sketch">when the soil changes, the tree changes.</span> And improving soil can start with a manual that you hand over.
 
 Give this to your parents:
 

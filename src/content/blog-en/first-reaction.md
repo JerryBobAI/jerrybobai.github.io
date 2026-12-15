@@ -49,7 +49,7 @@ The list shelves these books under four headings — structured thinking, logica
 
 Symptom check: you take on a task and the first reaction is "where do I start," not "what problem is this, actually." Half an hour into a planning discussion, you realize everyone has been solving a different problem.
 
-The prescription is the four steps Pólya wrote down in 1945: understand the problem, devise a plan, carry out the plan, look back. The first three sound plain; the real weight sits on the fourth — <mark>can this result or method be used somewhere else?</mark> Skip it and a problem stays one problem; answer it and a problem becomes a class of problems. *The Thinker's Toolkit* and *Bulletproof Problem Solving* turn that step into procedure: break the problem into chunks you can verify independently, fill each chunk with assumptions and evidence, then reassemble.
+The prescription is the four steps Pólya wrote down in 1945: understand the problem, devise a plan, carry out the plan, look back. The first three sound plain; the real weight sits on the fourth — <mark>can this result or method be used somewhere else?</mark> <span class="u-sketch">Skip it and a problem stays one problem; answer it and a problem becomes a class of problems.</span> *The Thinker's Toolkit* and *Bulletproof Problem Solving* turn that step into procedure: break the problem into chunks you can verify independently, fill each chunk with assumptions and evidence, then reassemble.
 
 The move you can make today: next time a complex task lands on your desk, spend five minutes writing one sentence — <span class="u-sketch">what is the problem I'm actually solving, and what counts as solved?</span> If you can't write it, you haven't understood it yet, and you're not ready to touch the plan.
 
@@ -59,7 +59,7 @@ The move you can make today: next time a complex task lands on your desk, spend 
 
 Symptom check: when you read "studies show," do you stop and question the sample, or keep scrolling and hit share? When you quote a famous line, is your first reaction to check where it came from — or to assume a famous person can't be wrong? Like me, last week.
 
-Two prescriptions. Spiegelhalter's *The Art of Statistics* walks you through statistics' factory floor — how samples get picked, how averages lie, how base rates turn "tested positive" into a completely different probability. Pearl's *The Book of Why* hands you a sharper ruler: correlation is not causation, and correlation sits a full two rungs below causation on Pearl's ladder (intervention and counterfactuals). Weston's hundred-page booklet *A Rulebook for Arguments* supplies the third piece: an argument only stands when its premises are true and its logic is sound — you need both.
+Two prescriptions. Spiegelhalter's *The Art of Statistics* walks you through statistics' factory floor — how samples get picked, how averages lie, how base rates turn "tested positive" into a completely different probability. Pearl's *The Book of Why* hands you a sharper ruler: correlation is not causation, and correlation sits a full two rungs below causation on Pearl's ladder (intervention and counterfactuals). Weston's <span class="hl-data">hundred-page booklet</span> *A Rulebook for Arguments* supplies the third piece: <span class="u-sketch">an argument only stands when its premises are true and its logic is sound — you need both.</span>
 
 The move you can make today: when a number or a story grabs you, ask one question first — <span class="u-sketch">where does this claim come from, and would it still hold with a different sample, from a different angle?</span> That question is what saved me from the Shakespeare quote last week.
 
@@ -71,7 +71,7 @@ Symptom check: when the plan breaks, is your first reaction to put in overtime a
 
 Three books on systems thinking. *Thinking in Systems* gives you the vocabulary: stocks, flows, <mark>feedback loops</mark>. Without those words, all you ever see are isolated events; with them, you can finally see the reinforcing loop behind "the more I patch, the busier I get." *The Logic of Failure* is the brutal one. Dörner handed test subjects a simulated town to govern — every participant well-intentioned — and within a few simulated years they had steered it into a dead end. Not because they were stupid, but because <b>every decision was judged on its direct effect, and nobody asked about side effects or time delays</b>. *The Fifth Discipline* carries the medicine to organizations: the "limits to growth" and "shifting the burden" levers, built precisely for the reflex of patching wherever it hurts.
 
-The move you can make today: after any decision, add one question — what does this move trigger two steps out? Who will change their behavior because of it?
+The move you can make today: after any decision, add one question — <span class="u-sketch">what does this move trigger two steps out? Who will change their behavior because of it?</span>
 
 <div class="takeaway">Systems thinking's first lesson isn't seeing far; it's seeing the second move — the place you patch is rarely where the problem lives.</div>
 
@@ -79,7 +79,7 @@ The move you can make today: after any decision, add one question — what does 
 
 Symptom check: when the project ships, does the retro end up praising every call made along the way? When it dies, does the same retro roast every choice? — possibly the exact same decisions, twice.
 
-The prescription is Annie Duke's *Thinking in Bets*: professional poker players never grade a single decision by its result, because <b>no amount of skill outruns bad luck — decision quality and outcome quality keep separate ledgers</b>. *Superforecasting* picks up the second half: Tetlock's twenty-year tracking study found that ordinary forecasters, once trained, could reliably outpredict experts — not through raw brilliance, but through a routine: break big questions into small ones, speak in probabilities, keep updating as new information arrives. *How to Measure Anything* lands the most practical kick: "this can't be quantified" usually just means "I haven't figured out what it actually is."
+The prescription is Annie Duke's *Thinking in Bets*: professional poker players never grade a single decision by its result, because <b>no amount of skill outruns bad luck — decision quality and outcome quality keep separate ledgers</b>. *Superforecasting* picks up the second half: Tetlock's <span class="hl-data">twenty-year tracking study</span> found that ordinary forecasters, once trained, could reliably outpredict experts — not through raw brilliance, but through a routine: <span class="u-sketch">break big questions into small ones, speak in probabilities, keep updating as new information arrives.</span> *How to Measure Anything* lands the most practical kick: "this can't be quantified" usually just means "I haven't figured out what it actually is."
 
 The move you can make today: in your next retro, write two columns — <span class="u-sketch">this one holds the information and reasons you had at decision time; that one holds luck and everything you only learned afterward</span>. Only the first column earns a place in your playbook.
 
@@ -87,7 +87,7 @@ The move you can make today: in your next retro, write two columns — <span cla
 
 ## How to Start: Treat the Disease, Not the List
 
-The default way to read a list is book one through book twelve — the collector's read. The right way into these twelve is diagnosis first, prescription second. Replay your most recent judgment failure: did the problem never get taken apart? Did a number or a famous quote sweep you off your feet? Did patching one place break another? Did you read the decision backward from its ending? Whichever disease hurts most, read that shelf first — then immediately put the "move you can make today" to work.
+The default way to read a list is book one through book twelve — the collector's read. <span class="u-sketch">The right way into these twelve is diagnosis first, prescription second.</span> Replay your most recent judgment failure: did the problem never get taken apart? Did a number or a famous quote sweep you off your feet? Did patching one place break another? Did you read the decision backward from its ending? Whichever disease hurts most, read that shelf first — then immediately put the "move you can make today" to work.
 
 <div class="check-table">
 
@@ -100,7 +100,7 @@ The default way to read a list is book one through book twelve — the collector
 
 </div>
 
-And, as usual, an audit of my own chart. I finished these twelve books last month; only two prescriptions are actually running. Pólya's fourth step made it into my publishing pipeline — before any post goes out, I ask whether this framing could be reused somewhere else (the title formula for this very post was recycled from the last one). The other is the verification habit I picked up from the Shakespeare incident: <span class="hl-data">one casual source-check in a book-notes post stopped an unsourced meme from walking out the door</span>. Both are small doses, but the chart has two new lines on it. Checking was never a surgery — it's medication you keep refilling.
+And, as usual, an audit of my own chart. I finished these twelve books last month; only two prescriptions are actually running. Pólya's fourth step made it into my publishing pipeline — before any post goes out, I ask whether this framing could be reused somewhere else (the title formula for this very post was recycled from the last one). The other is the verification habit I picked up from the Shakespeare incident: <span class="hl-data">one casual source-check in a book-notes post stopped an unsourced meme from walking out the door</span>. Both are small doses, but the chart has two new lines on it. <span class="u-sketch">Checking was never a surgery — it's medication you keep refilling.</span>
 
 <div class="fig-flow">
 <p class="fig-flow-head">Four diseases, four prescriptions</p>
