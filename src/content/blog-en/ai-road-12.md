@@ -48,15 +48,15 @@ The night I fixed the granularity, I went back over everything I had personally 
   <text x="760" y="80" font-size="14" font-weight="bold" fill="#3d3529" text-anchor="middle">Human-owned</text>
   <!-- Examples inside each segment (small text below the bar) -->
   <text x="137" y="168" font-size="11" fill="#5a5040" text-anchor="middle">format checks · fact retrieval</text>
-  <text x="340" y="168" font-size="11" fill="#5a5040" text-anchor="middle">numeric reasoning · policy interpretation</text>
-  <text x="552" y="168" font-size="11" fill="#5a5040" text-anchor="middle">sending · spending · outward actions</text>
+  <text x="340" y="168" font-size="11" fill="#5a5040" text-anchor="middle">numeric reasoning · policy calls</text>
+  <text x="552" y="168" font-size="11" fill="#5a5040" text-anchor="middle">sending · spending · outward</text>
   <text x="760" y="168" font-size="11" fill="#5a5040" text-anchor="middle">signing · commitments · responsibility</text>
   <!-- The face-plant marker, pointing at the confirm tier -->
   <line x1="552" y1="196" x2="552" y2="222" stroke="#b3502e" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="552" y="240" font-size="12" font-weight="bold" fill="#b3502e" text-anchor="middle">Wednesday's email face-plant: confirmation used as a ritual</text>
   <!-- Two caption lines at the bottom -->
-  <text x="28" y="286" font-size="11" fill="#7a6f5c">Hand the left segment over entirely; yield nothing on the right. The middle two are calibration's main battlefield — spot-checks buy capture rate, the confirm tier governs granularity.</text>
-  <text x="28" y="308" font-size="11" fill="#7a6f5c">This week's fix: authorization granularity moved from action-level (send email → confirm) to object-level (new recipient → confirm, allowlisted → pass straight through). Same-class incidents: zero.</text>
+  <text x="28" y="286" font-size="11" fill="#7a6f5c">Left: hand over fully; right: yield nothing. The middle two are the main battlefield — spot-checks buy capture rate, confirm tier governs granularity.</text>
+  <text x="28" y="308" font-size="11" fill="#7a6f5c">Fix: authorization granularity, action-level (send email → confirm) → object-level (new recipient → confirm, allowlist → pass). Same-class incidents: 0.</text>
 </svg>
 </div>
 </div>
