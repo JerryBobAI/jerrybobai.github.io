@@ -24,7 +24,7 @@ seoDescription: judge 凭什么可信？模拟用户为什么失真？政策半�
 先把路线图画出来。四站从评测出发——它是其他五层的地基，刻度不准，上面盖什么都歪：
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 232" role="img" aria-label="四道深水区问题的巡检路线：评测可信吗、线下全绿线上崩、政策半夜更新、编造政策谁负责，每站标注对应的真实公司与核心数据，底部标出统一的解剖路径">
+<svg style="min-width:720px" viewBox="0 0 720 232" role="img" aria-label="四道深水区问题的巡检路线：评测可信吗、线下全绿线上崩、政策半夜更新、编造政策谁负责，每站标注对应的真实公司与核心数据，底部标出统一的解剖路径">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">四站巡检，每站的解剖路径一致</text>
   <rect x="40" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d97706"/>
@@ -198,7 +198,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
 四站过完，回头看它们长什么样——四个问题的接法其实是同一副骨架：
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 236" role="img" aria-label="答法解剖：四个深水区问题共用三步骨架——承认边界、给出框架、砸出数据，每问在三步上的具体落点，数据行以琥珀色强调">
+<svg style="min-width:720px" viewBox="0 0 720 236" role="img" aria-label="答法解剖：四个深水区问题共用三步骨架——承认边界、给出框架、砸出数据，每问在三步上的具体落点，数据行以琥珀色强调">
   <rect width="720" height="236" rx="10" fill="#faf9f6"/>
   <text x="183" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">① 评测可信吗</text>
   <text x="328" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">② 线下全绿线上崩</text>
@@ -283,7 +283,7 @@ judge 可信 = 窄验证（生成-验证鸿沟）× 校准闭环（对齐人工�
 把四站巡检的结论压缩成一张可以截图的表：
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 380" role="img" aria-label="六层答题骨架速查表：开场加六层各一句话答法，评测层以琥珀色标为高频刀口">
+<svg style="min-width:720px" viewBox="0 0 720 380" role="img" aria-label="六层答题骨架速查表：开场加六层各一句话答法，评测层以琥珀色标为高频刀口">
   <rect width="720" height="380" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">六层答题骨架：每层一句话，面试前扫一眼</text>
   <rect x="40" y="40" width="118" height="36" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>

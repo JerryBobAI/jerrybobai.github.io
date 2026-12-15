@@ -33,7 +33,7 @@ Set that ruler against the workplace and you get the familiar contrast. One kind
 <div class="takeaway">The unit that measures growth isn't tenure; it's completed loops of try → feedback → adjust. Same three years: 12 loops and 156 loops are two different trajectories.</div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" role="img" aria-label="Ten-year curves: repetition is a flat line, iteration is a staircase. Bottom data row: quarterly reviews = 4 per year, weekly experiments = 52 per year; three years, 12 versus 156 loops">
+<svg style="min-width:720px" viewBox="0 0 720 260" role="img" aria-label="Ten-year curves: repetition is a flat line, iteration is a staircase. Bottom data row: quarterly reviews = 4 per year, weekly experiments = 52 per year; three years, 12 versus 156 loops">
   <rect x="0.5" y="0.5" width="719" height="259" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">The same ten years, two trajectories</text>
   <text x="36" y="86" font-size="13" fill="#78716c">Repetition: year one, photocopied ten times</text>
@@ -75,7 +75,7 @@ So the real fault line of this era isn't whether you can use AI — knowing how 
 <div class="takeaway">Loops first, AI second. Hand AI to someone with no try-feedback-adjust loop and you've just lubricated a gear that isn't turning.</div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 184" role="img" aria-label="Loop compressor: validating one hypothesis took about sixty minutes with a hand-built Excel model in 2015; AI-assisted takes about five seconds in 2026 — roughly 720 times faster">
+<svg style="min-width:720px" viewBox="0 0 720 184" role="img" aria-label="Loop compressor: validating one hypothesis took about sixty minutes with a hand-built Excel model in 2015; AI-assisted takes about five seconds in 2026 — roughly 720 times faster">
   <rect x="0.5" y="0.5" width="719" height="183" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="42" font-size="17" font-weight="bold" fill="#44403c">The same validation loop, two generations of cost</text>
   <text x="36" y="74" font-size="12.5" fill="#78716c">2015: download forty years of data, build an Excel model — about 60 minutes per hypothesis</text>

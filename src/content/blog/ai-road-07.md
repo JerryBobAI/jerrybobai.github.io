@@ -50,7 +50,7 @@ seoDescription: 护栏为什么不能写在提示词里？权限三层、注入�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="权限闸门解剖：模型发出的每一类工具调用都先过你的代码闸门——只读直通、低危写确认、红线拒绝转审批队列；闸门 fail-closed 崩了全关；底部熔断器对连败停机">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="权限闸门解剖：模型发出的每一类工具调用都先过你的代码闸门——只读直通、低危写确认、红线拒绝转审批队列；闸门 fail-closed 崩了全关；底部熔断器对连败停机">
 <defs>
 <marker id="arw7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

@@ -50,7 +50,7 @@ Start from the end point. The artifact waiting at the end of the series is an al
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture of an always-on Personal Agent: an inbox → loop → tools → outbox pipeline, with memory, guardrails, and timers hanging off it, and the human writing instructions and corrections at the bottom">
+<svg style="min-width:760px" viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture of an always-on Personal Agent: an inbox → loop → tools → outbox pipeline, with memory, guardrails, and timers hanging off it, and the human writing instructions and corrections at the bottom">
   <rect width="760" height="320" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr0" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

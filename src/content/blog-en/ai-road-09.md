@@ -58,7 +58,7 @@ The night watchman is almost disappointingly simple. Episode 08 already external
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trace anatomy of one night-shift call: the top-level invoke_agent carries a feature_name label, with three sub-calls beneath — execute_tool fetching ticket data at 3.2s over budget, chat generating the briefing with token and cost totals, execute_tool sending the webhook; each span logs duration and the six-field reproduction record; the bottom row lists the four alerts: hourly spend bucketed per feature, typed error rates, first-token p95, sudden cache hit-rate drop">
+<svg style="min-width:760px" viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trace anatomy of one night-shift call: the top-level invoke_agent carries a feature_name label, with three sub-calls beneath — execute_tool fetching ticket data at 3.2s over budget, chat generating the briefing with token and cost totals, execute_tool sending the webhook; each span logs duration and the six-field reproduction record; the bottom row lists the four alerts: hourly spend bucketed per feature, typed error rates, first-token p95, sudden cache hit-rate drop">
 <defs>
 <marker id="arw9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

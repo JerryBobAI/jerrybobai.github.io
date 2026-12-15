@@ -16,7 +16,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
 这篇就认真回答这个问题。方法是把视角整个掉个头：前三篇是从模型往外看（怎么把它变强），这篇从生产往里看——**假设明天就把这个 bot 推给真实用户，它会在哪漏水**。我把「实验室考卷」和「线上真实用户」之间的差距拆成六层，每层做一次体检：我的实验里已经有什么、生产还缺什么。六层是：**会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮**。
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 396" role="img" aria-label="六层体检总览：一条用户请求从上往下依次经过会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮六层，前四层实验已搭出骨架，延迟层是本篇新实测，飞轮层已转过半圈，第六层的产出经右侧回流箭头回到第一层">
+<svg style="min-width:720px" viewBox="0 0 720 396" role="img" aria-label="六层体检总览：一条用户请求从上往下依次经过会话与路由、知识运营、评测双轨、安全兜底、延迟与成本、数据飞轮六层，前四层实验已搭出骨架，延迟层是本篇新实测，飞轮层已转过半圈，第六层的产出经右侧回流箭头回到第一层">
   <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4d1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -98,7 +98,7 @@ seoDescription: 考卷 1.27 分不等于能上线。假设明天推给真实用�
 
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 210" role="img" aria-label="同一句追问在两种视角下的命运：单轮视角没有历史，路由失败；会话视角先拼接历史改写成自包含问题，路由正常">
+<svg style="min-width:720px" viewBox="0 0 720 210" role="img" aria-label="同一句追问在两种视角下的命运：单轮视角没有历史，路由失败；会话视角先拼接历史改写成自包含问题，路由正常">
   <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4a1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -194,7 +194,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 232" role="img" aria-label="离在线校准散点图：左图七个点沿对角线上扬说明校准成立，右下离群点离线涨在线反而跌，说明考卷出偏；右侧卡片列出改考卷的四个手法">
+<svg style="min-width:720px" viewBox="0 0 720 232" role="img" aria-label="离在线校准散点图：左图七个点沿对角线上扬说明校准成立，右下离群点离线涨在线反而跌，说明考卷出偏；右侧卡片列出改考卷的四个手法">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="70" y="20" font-size="12" fill="#78716c">在线 deflection 变化（百分点）</text>
   <line x1="70" y1="190" x2="390" y2="190" stroke="#a8a29e"/>
@@ -255,7 +255,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 216" role="img" aria-label="幻觉审核分层漏斗：全量回答先过机器全审逐断言溯源，约百分之二被标红进入人工终审；左侧虚线表示人工定期抽核机器判定，考核机器审核员本身的准确率">
+<svg style="min-width:720px" viewBox="0 0 720 216" role="img" aria-label="幻觉审核分层漏斗：全量回答先过机器全审逐断言溯源，约百分之二被标红进入人工终审；左侧虚线表示人工定期抽核机器判定，考核机器审核员本身的准确率">
   <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4b1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -324,7 +324,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 186" role="img" aria-label="一条 RAG 请求 2.4 秒的延迟分解堆叠条：检索 320 毫秒、首 token 199 毫秒、生成 1.9 秒，总长落在 3 秒预算线内，生成段占约百分之七十八">
+<svg style="min-width:720px" viewBox="0 0 720 186" role="img" aria-label="一条 RAG 请求 2.4 秒的延迟分解堆叠条：检索 320 毫秒、首 token 199 毫秒、生成 1.9 秒，总长落在 3 秒预算线内，生成段占约百分之七十八">
   <rect width="720" height="186" rx="10" fill="#faf9f6"/>
   <text x="70" y="24" font-size="12" fill="#44403c">一条 RAG 请求的 2.4 秒（M5 Pro 实测）</text>
   <line x1="70" y1="56" x2="670" y2="56" stroke="#e7e5e4"/>
@@ -408,7 +408,7 @@ Customer Satisfaction，客服行业最通用的满意度指标：CSAT = 满意�
 
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 168" role="img" aria-label="数据飞轮循环：线上回答产生的标红与转人工对话经人工修订变成训练数据，DPO 训练新 adapter，fuse 合并后灰度上线，回到线上回答，循环往复">
+<svg style="min-width:720px" viewBox="0 0 720 168" role="img" aria-label="数据飞轮循环：线上回答产生的标红与转人工对话经人工修订变成训练数据，DPO 训练新 adapter，fuse 合并后灰度上线，回到线上回答，循环往复">
   <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4c1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

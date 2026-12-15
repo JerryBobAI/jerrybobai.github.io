@@ -26,7 +26,7 @@ seoDescription: 不装框架，浏览器里直接调 LLM——temperature 和 sy
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM 四阶段：预训练产出 base model，SFT 产出 instruct model，RL 长出思考，部署变成一次调用">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM 四阶段：预训练产出 base model，SFT 产出 instruct model，RL 长出思考，部署变成一次调用">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

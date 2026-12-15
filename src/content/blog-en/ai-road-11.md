@@ -165,7 +165,7 @@ console.log(' The three jobs of barge-in: drop the queued audio, cancel the in-f
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the latency in a voice cascade pipeline">
+<svg style="min-width:900px" viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the latency in a voice cascade pipeline">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">The latency anatomy of one spoken answer: where the money goes, where you save</text>
   <!-- The timeline spine -->
   <line x1="60" y1="250" x2="860" y2="250" stroke="#a89c88" stroke-width="1.5"/>

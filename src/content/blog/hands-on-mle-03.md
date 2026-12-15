@@ -75,7 +75,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
 | 4B + 向量 top6 | 80% | 0.60 | 1.23 |
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="检索命中率与答题分的单调曲线：RAG 随命中率爬升，flat 恒定不动">
+<svg style="min-width:720px" viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="检索命中率与答题分的单调曲线：RAG 随命中率爬升，flat 恒定不动">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 坐标轴 -->
   <line x1="90" y1="250" x2="660" y2="250" stroke="#44403c" stroke-width="1.5"/>
@@ -155,7 +155,7 @@ seoDescription: 微调还是检索？同一张考卷五组实验，把模型规�
 但这恰恰是 BM25 的主场：它不懂语义，可它对**字面的精确匹配**近乎偏执——「注销」两个字出现在哪篇文档里，它一找一个准。也就是说，两条路线的失分题恰好错开：向量漏的字面题，BM25 能捞回来；BM25 漏的语义题，向量稳稳接住。**它们不是竞争关系，是互补关系。**
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="混合检索：向量与 BM25 各出一份榜单，RRF 融合排序">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="混合检索：向量与 BM25 各出一份榜单，RRF 融合排序">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

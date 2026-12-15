@@ -46,7 +46,7 @@ The most underrated failure of an always-on agent is <strong>talking too much</s
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the always-on agent loop: three event classes land in the inbox table first; a single worker claims one and runs a short run (read memory, do the work, write state back), then sleeps until the next event — sleep costs zero tokens; along the bottom, the four-cell failure table: retry transient errors only, degrade to the backup path, idempotency against replay, crash recovery via external state">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the always-on agent loop: three event classes land in the inbox table first; a single worker claims one and runs a short run (read memory, do the work, write state back), then sleeps until the next event — sleep costs zero tokens; along the bottom, the four-cell failure table: retry transient errors only, degrade to the backup path, idempotency against replay, crash recovery via external state">
 <defs>
 <marker id="arw8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

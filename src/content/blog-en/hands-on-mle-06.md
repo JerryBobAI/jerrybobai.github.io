@@ -20,7 +20,7 @@ My judge is deepseek-chat grading on a 2/1/0 rubric: 2 = every key point covered
 Calibration needs two things: a source of ground truth, and an agreement reading. No ready-made ground truth exists — a rubric is prose, and a different grader might differ by half a band — so I made "human grading" the truth: I re-labeled everything myself, independently, against the same rubric (consistent with the series' framing: the judge's grading is automation; the human is the scale's owner). The method is the dumbest possible double-blind regrade: 60 scoring records (30 questions × the flat/rag tracks), shuffled, with track origin and the judge's score hidden; I re-labeled each entry looking only at "question, reference answer, candidate answer"; then the judge's scores were revealed and compared pairwise — agreements recorded as agreements, disagreements logged by how many bands apart they fell (on the 2/1/0 three-band scale: off by 1 band, or off by 2).
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 170" role="img" aria-label="Double-blind calibration readings: exact agreement 85%, within ±1 band 100%, kappa 0.766, neutral in strictness">
+<svg style="min-width:720px" viewBox="0 0 720 170" role="img" aria-label="Double-blind calibration readings: exact agreement 85%, within ±1 band 100%, kappa 0.766, neutral in strictness">
   <rect width="720" height="170" rx="10" fill="#faf9f6"/>
   <text x="360" y="38" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Double-blind calibration readings (60 scoring records)</text>
   <rect x="60" y="56" width="180" height="84" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
@@ -80,7 +80,7 @@ One real question per layer, to feel what a "layer" is:
 The layered baseline speaks immediately: D at 1.29 is nearly double flat (the model answering straight from parameters, no retrieval — Part 3's control group) at 0.71 — <span class="hl-data">retrieval's gain concentrates in the D layer</span>. P at 1.33 is the steadiest of the four; C at 1.43 is high even without retrieval (model reasoning does much of the work); H at 0.75 is last — knowledge the KB doesn't have, retrieval can't help.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 220" role="img" aria-label="Four-layer baseline: D detail 1.29, P procedure 1.33, C policy 1.43, H hard gap 0.75 (out of 2), with the D layer highlighted amber for the largest retrieval gain">
+<svg style="min-width:720px" viewBox="0 0 720 220" role="img" aria-label="Four-layer baseline: D detail 1.29, P procedure 1.33, C policy 1.43, H hard gap 0.75 (out of 2), with the D layer highlighted amber for the largest retrieval gain">
   <rect width="720" height="220" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Four-layer baseline (rag, out of 2)</text>
   <rect x="45" y="116" width="90" height="64" fill="#fef3c7" stroke="#d97706"/>
@@ -117,7 +117,7 @@ One total score can only tell you "did it change"; layered readings tell you "wh
 Part 5's Deep Water 3 asked "policy updated at midnight — does your bot know?" This post turns it into an experiment. The method is direct: pick the source documents of three D-layer number questions and silently change the numbers (Vermont state tax 9%→11%; Burlington city tax 2-9%→4-12%; Breckenridge license fee $75-175→$90-210), with no version marker attached — exactly like the real world, where policy changed but the knowledge base didn't sync. Then recompute the embeddings of those three documents (the content changed, so the vector coordinates must be recomputed with it, or the retrieval layer effectively never updated), and rerun retrieval and generation; meanwhile hold three same-layer questions with untouched documents as the control group.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 200" role="img" aria-label="Stale injection comparison: the treated group falls 1.33 to 0.67; the control holds 1.33 to 1.33, unmoved; the treated group flagged amber after injection">
+<svg style="min-width:720px" viewBox="0 0 720 200" role="img" aria-label="Stale injection comparison: the treated group falls 1.33 to 0.67; the control holds 1.33 to 1.33, unmoved; the treated group flagged amber after injection">
   <rect width="720" height="200" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Before and after stale injection (D layer, 3 questions, out of 2)</text>
   <text x="130" y="78" font-size="11" font-weight="600" fill="#44403c" text-anchor="start">Treated group (documents changed)</text>
@@ -163,7 +163,7 @@ Readings: variant average <span class="hl-data">1.50</span> vs source questions 
 | v2d | The local regulations written on my listing are wrong — how do I fix them? | The fine amount in my listing's local regulations changed — how do I update it? | 0 → 2 | Fixable |
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 250" role="img" aria-label="Failure-trace flywheel: v1 failure cases rewritten as variant questions; on rerun they split into fixable failures (retrieval phrasing sensitivity, 0 to 2) and structural failures (KB hard gaps, reproduced); new samples flow back into regression set v2">
+<svg style="min-width:720px" viewBox="0 0 720 250" role="img" aria-label="Failure-trace flywheel: v1 failure cases rewritten as variant questions; on rerun they split into fixable failures (retrieval phrasing sensitivity, 0 to 2) and structural failures (KB hard gaps, reproduced); new samples flow back into regression set v2">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Failure-trace flywheel (v1's four zero-score questions → variant average 1.50 vs source 0.25)</text>
   <rect x="40" y="56" width="180" height="56" rx="6" fill="#ffffff" stroke="#d6d3cd"/>

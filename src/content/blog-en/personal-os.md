@@ -144,7 +144,7 @@ Read the full inventory aloud and it's one chant: **one question, three gates, t
 **The flywheel has stage states.** Publish across the platform matrix (emotional hooks) → the Makery accumulates people and a portfolio → GEO/search brings in new readers → products (**pending activation**: a build spins off to charge only once it sees heavy repeat use) → revenue and trust feed back into making more. Generosity isn't an attitude; it's a production step for trust: content open by default, tools with a free tier by default, curation that sends traffic to the people it features.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 320" role="img" aria-label="Personal asset flywheel: publish on the platform matrix, the Makery accumulates people and a portfolio, GEO and search bring new readers, the product is pending activation, revenue and trust feed back into making more">
+<svg style="min-width:720px" viewBox="0 0 720 320" role="img" aria-label="Personal asset flywheel: publish on the platform matrix, the Makery accumulates people and a portfolio, GEO and search bring new readers, the product is pending activation, revenue and trust feed back into making more">
   <rect width="720" height="320" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Personal asset flywheel (stage states)</text>
   <rect x="40" y="60" width="150" height="64" rx="8" fill="#44403c"/>

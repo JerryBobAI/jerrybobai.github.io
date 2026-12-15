@@ -32,7 +32,7 @@ seoDescription: 「感觉变好了」不算数——十题回归集加三档判�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开发时循环：改动跑评测集判分对比基线，达标上线不达标回滚，02 的 loop 在线上跑这个 loop 在每次改动前跑">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开发时循环：改动跑评测集判分对比基线，达标上线不达标回滚，02 的 loop 在线上跑这个 loop 在每次改动前跑">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

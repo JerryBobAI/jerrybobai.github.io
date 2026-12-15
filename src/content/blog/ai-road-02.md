@@ -31,7 +31,7 @@ Anthropic 在《Building Effective Agents》里给过一组分辨：<strong>work
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent Loop：任务进入 LLM 推理，输出解析分两路，FINAL 直接给用户答案，TOOL_CALL 交给你的代码执行工具，结果拼回上下文账本再回到 LLM，maxSteps 是步数保险丝">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent Loop：任务进入 LLM 推理，输出解析分两路，FINAL 直接给用户答案，TOOL_CALL 交给你的代码执行工具，结果拼回上下文账本再回到 LLM，maxSteps 是步数保险丝">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

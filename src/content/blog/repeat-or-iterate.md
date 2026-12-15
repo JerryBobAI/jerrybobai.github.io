@@ -31,7 +31,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
 <div class="takeaway">衡量成长的单位不是年头，是跑完了几次「尝试→反馈→调整」。同样三年，十二次和一百五十六次，是两条轨迹。</div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" role="img" aria-label="十年曲线：重复是水平线，迭代是阶梯。底部数据行：按季度复盘一年四次，按周实验一年五十二次，三年十二次对一百五十六次">
+<svg style="min-width:720px" viewBox="0 0 720 260" role="img" aria-label="十年曲线：重复是水平线，迭代是阶梯。底部数据行：按季度复盘一年四次，按周实验一年五十二次，三年十二次对一百五十六次">
   <rect x="0.5" y="0.5" width="719" height="259" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">同一段十年，两种轨迹</text>
   <text x="36" y="86" font-size="13" fill="#78716c">重复：第一年的水平复印十份</text>
@@ -73,7 +73,7 @@ seoDescription: 拉开学习效率差距的不是智商，是单位时间里跑�
 <div class="takeaway">先有循环，再谈 AI。没有「尝试→反馈→调整」的人拿到 AI，等于给不转的齿轮上润滑油。</div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 184" role="img" aria-label="循环压缩器：同一假设验证，2015 年搭 Excel 模型约六十分钟，2026 年 AI 辅助五秒，约七百二十倍">
+<svg style="min-width:720px" viewBox="0 0 720 184" role="img" aria-label="循环压缩器：同一假设验证，2015 年搭 Excel 模型约六十分钟，2026 年 AI 辅助五秒，约七百二十倍">
   <rect x="0.5" y="0.5" width="719" height="183" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="42" font-size="17" font-weight="bold" fill="#44403c">同一个验证循环，两代成本</text>
   <text x="36" y="74" font-size="12.5" fill="#78716c">2015：下载四十年数据，搭 Excel 模型 —— 约 60 分钟/假设</text>

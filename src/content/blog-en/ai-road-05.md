@@ -70,7 +70,7 @@ Finally, settle Episode 04's IOU: the advanced forms of the retrieval ladder (em
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of one tool call: the model reads the menu and descriptions, picks a tool and fills parameters, your code executes, a high-signal result returns into the ledger, and the model carries on; the three design levers are annotated at their stages">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of one tool call: the model reads the menu and descriptions, picks a tool and fills parameters, your code executes, a high-signal result returns into the ledger, and the model carries on; the three design levers are annotated at their stages">
   <rect width="760" height="310" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

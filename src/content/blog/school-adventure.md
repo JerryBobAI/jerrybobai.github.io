@@ -15,7 +15,7 @@ cover: /covers/blog-school-adventure.jpg
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一个答错，两条路：以前屏幕马上亮出答案，看一眼哦一声下一题，全程不到三秒，过几天同样的题又错；现在答案被扣住，先给一条提示再想一次，皱眉十秒自己改对，这道题就长在她脑子里">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一个答错，两条路：以前屏幕马上亮出答案，看一眼哦一声下一题，全程不到三秒，过几天同样的题又错；现在答案被扣住，先给一条提示再想一次，皱眉十秒自己改对，这道题就长在她脑子里">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arrSA" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -80,7 +80,7 @@ cover: /covers/blog-school-adventure.jpg
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一道错题怎么翻篇：答错两次，讲一遍收进错题本，隔几天原样再战，赢一次还不算数，连赢两次才划掉；中途输了就回到再战重新数">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一道错题怎么翻篇：答错两次，讲一遍收进错题本，隔几天原样再战，赢一次还不算数，连赢两次才划掉；中途输了就回到再战重新数">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arrSB" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -137,7 +137,7 @@ cover: /covers/blog-school-adventure.jpg
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张地图共 308 关：数学 81 关一到六年级，语文 119 关六个册，英语 108 关六个册，每科一条蜿蜒的关卡路径通向终点小旗，每一关的题都是现场出的">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张地图共 308 关：数学 81 关一到六年级，语文 119 关六个册，英语 108 关六个册，每科一条蜿蜒的关卡路径通向终点小旗，每一关的题都是现场出的">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">三张地图，308 关</text>
   <g font-family="sans-serif">

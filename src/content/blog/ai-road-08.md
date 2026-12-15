@@ -45,7 +45,7 @@ Grok Bot 那份 10 配方清单给了同一件事的用户侧版本——给每�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Agent 循环解剖：三类事件先落 inbox 表，唯一 worker 认领后跑一段短 run（读记忆、干活、写回状态），然后休眠等下一事件——休眠零 token；底部失败模式全表四格：重试只对瞬时错误、降级主路挂走备路、幂等防重放、崩溃恢复靠状态外置">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Agent 循环解剖：三类事件先落 inbox 表，唯一 worker 认领后跑一段短 run（读记忆、干活、写回状态），然后休眠等下一事件——休眠零 token；底部失败模式全表四格：重试只对瞬时错误、降级主路挂走备路、幂等防重放、崩溃恢复靠状态外置">
 <defs>
 <marker id="arw8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>
