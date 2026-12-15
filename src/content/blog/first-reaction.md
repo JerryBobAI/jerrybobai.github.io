@@ -26,28 +26,22 @@ seoDescription: 12 本思维方法书治的是同一个病：第一反应从不�
 「拿结局的好坏反推决策的好坏。」赌赢了不等于牌打对了，项目成了不等于路线是对的。用它复盘，学到的是运气；用它追责，惩罚的是正确流程。
 </div>
 
-<svg viewBox="0 0 720 300" role="img" aria-label="同一个病根：名言直觉、数字轻信、局部视野、结果反推四种默认反应，汇入未经检查的第一反应，输出的是被接受或被反驳，而不是被检查">
-  <rect x="0.5" y="0.5" width="719" height="299" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-  <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">四个病区，同一个病</text>
-  <rect x="36" y="66" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="93" font-size="13.5" fill="#44403c">名言直觉：「名人说的对」</text>
-  <rect x="36" y="122" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="149" font-size="13.5" fill="#44403c">数字轻信：「写出来就有据」</text>
-  <rect x="36" y="178" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="205" font-size="13.5" fill="#44403c">局部视野：「眼前即全部」</text>
-  <rect x="36" y="234" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="261" font-size="13.5" fill="#44403c">结果反推：「成了就对」</text>
-  <line x1="236" y1="88" x2="300" y2="145" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="144" x2="300" y2="152" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="200" x2="300" y2="160" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="256" x2="300" y2="168" stroke="#a8a29e" stroke-width="0.9"/>
-  <rect x="300" y="112" width="180" height="88" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1.5"/>
-  <text x="316" y="148" font-size="14.5" font-weight="bold" fill="#7e4630">未经检查的</text>
-  <text x="316" y="172" font-size="14.5" font-weight="bold" fill="#7e4630">第一反应</text>
-  <line x1="480" y1="156" x2="545" y2="156" stroke="#c26d4f" stroke-width="2"/>
-  <text x="492" y="150" font-size="12" fill="#a15c42">直接采用</text>
-  <text x="540" y="162" font-size="13.5" fill="#44403c">「应该没问题吧」</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">四个病区，同一个病</p>
+<div class="fig-flow-converge">
+<div class="fig-flow-source">
+<div class="fig-flow-card"><strong>名言直觉</strong><span>「名人说的对」</span></div>
+<div class="fig-flow-card"><strong>数字轻信</strong><span>「写出来就有据」</span></div>
+<div class="fig-flow-card"><strong>局部视野</strong><span>「眼前即全部」</span></div>
+<div class="fig-flow-card"><strong>结果反推</strong><span>「成了就对」</span></div>
+</div>
+<div class="fig-flow-arrow"></div>
+<div class="fig-flow-sink">
+<div class="fig-flow-card is-hot is-center"><strong>未经检查的第一反应</strong><span>直接采用——「应该没问题吧」</span></div>
+</div>
+</div>
+<p class="fig-flow-note">输出的是被接受或被反驳，而不是被检查</p>
+</div>
 
 ## 病一：复杂问题一口吞
 
@@ -106,22 +100,15 @@ seoDescription: 12 本思维方法书治的是同一个病：第一反应从不�
 
 最后照惯例算一笔自己的账。这 12 本书我是上个月精读完的，真正跑起来的药方目前只有两副：波利亚的第四拍进了我的发布管线——每篇文章发出去之前，多问一句「这套写法能用别处吗」，这篇的标题公式就是从上一篇那里回收的；另一副是莎翁名言那次学来的核查动作，<span class="hl-data">一篇读书笔记里顺手查了一句名言，拦住了一个无出处的段子</span>。两副都是小药，但病历上确实多了两行记录——检查这个动作，本来就不是一次手术，是长期服药。
 
-<svg viewBox="0 0 720 180" role="img" aria-label="四种思考病与对应的药：复杂问题一口吞对结构化三本，数字故事照单收对逻辑三本，只看眼前对系统三本，结局反推对决策三本，十二本书按病配药">
-  <rect x="0.5" y="0.5" width="719" height="179" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-  <text x="36" y="40" font-size="17" font-weight="bold" fill="#44403c">四种病，四副药</text>
-  <rect x="36" y="58" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="80" font-size="13.5" font-weight="bold" fill="#44403c">复杂问题一口吞</text>
-  <text x="52" y="99" font-size="12" fill="#78716c">药：怎样解题 · Thinker's Toolkit · Bulletproof</text>
-  <rect x="372" y="58" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="388" y="80" font-size="13.5" font-weight="bold" fill="#44403c">数字和故事照单收</text>
-  <text x="388" y="99" font-size="12" fill="#78716c">药：Statistics · Book of Why · Rulebook</text>
-  <rect x="36" y="118" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="140" font-size="13.5" font-weight="bold" fill="#44403c">只看眼前这一块</text>
-  <text x="52" y="159" font-size="12" fill="#78716c">药：系统之美 · 失败的逻辑 · 第五项修炼</text>
-  <rect x="372" y="118" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="388" y="140" font-size="13.5" font-weight="bold" fill="#44403c">拿结局反推一切</text>
-  <text x="388" y="159" font-size="12" fill="#78716c">药：Thinking in Bets · 超预测 · Measure Anything</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">四种病，四副药</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>复杂问题一口吞</strong><span>药：怎样解题 · Thinker's Toolkit · Bulletproof</span></div>
+<div class="fig-flow-card"><strong>数字和故事照单收</strong><span>药：Statistics · Book of Why · Rulebook</span></div>
+<div class="fig-flow-card"><strong>只看眼前这一块</strong><span>药：系统之美 · 失败的逻辑 · 第五项修炼</span></div>
+<div class="fig-flow-card"><strong>拿结局反推一切</strong><span>药：Thinking in Bets · 超预测 · Measure Anything</span></div>
+</div>
+</div>
 
 <div class="takeaway">第一反应是大脑给的默认值，思考是主动检查这个默认值——12 本书教的其实是同一件事：在「接受」和「反驳」之间，加上第三个选项「检查」。</div>
 
