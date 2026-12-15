@@ -32,9 +32,10 @@ if (!seo) issues.push('缺 seoDescription');
 else if (seo.length > 160) issues.push(`seoDescription ${seo.length} 字符超 160`);
 else ok.push(`seoDescription ${seo.length} 字符`);
 
-// 3. 行内标注：密度制（2026-12-14 修订；2026-12-15 分母口径修正：只量正文渲染行，
-//    剔除 HTML 块行/表格行/标题行——fig-flow 一张卡 8-12 行 HTML 无标注位，按物理行算会把卡片多的新文误判成过密）
-//    带宽 8-18（en 等比 5-12），行 = 渲染视觉行折算：中文 ~40 字/行、英文 ~12 词/行
+// 3. 行内标注：密度制（2026-12-14 修订；2026-12-15 分母改正文渲染行折算 + 带宽重校 zh 3-10 / en 3-12——
+//    旧带宽 8-18 按物理行、且以过稀时代文章为基线标定，分母切渲染行时未重校，三重错位实锤；
+//    新带宽按全站 120 篇双口径实测：用户过目成稿 zh 2.9-7.7 / en 4.4-11.2 渲染行 1 处）
+//    行 = 渲染视觉行折算：中文 ~40 字/行、英文 ~12 词/行；<15 渲染行短文只查 0 处不卡带宽（按长度伸缩）
 const nested = (body.match(/<span class="u-sketch">[\s\S]*?<\/span>/g) ?? [])
   .reduce((n, seg) => n + (seg.match(/<mark>/g) ?? []).length, 0);
 const marks = (body.match(/<mark>/g) ?? []).length - nested; // 划线句内嵌套 mark 不重复计
@@ -49,9 +50,10 @@ const proseLines = isEn
   ? prose.join(' ').split(/\s+/).filter(Boolean).length / 12
   : prose.join('').replace(/\s/g, '').length / 40;
 const density = proseLines / Math.max(total, 1);
-const dMin = isEn ? 5 : 8;
-const dMax = isEn ? 12 : 18;
+const dMin = 3;
+const dMax = isEn ? 12 : 10;
 if (total === 0) issues.push('行内标注 0 处——规范未遵循事故重演');
+else if (proseLines < 15) ok.push(`标注位 ${total} 处，短文 ${proseLines.toFixed(1)} 渲染行按比例伸缩不卡带宽`);
 else if (density < dMin || density > dMax) issues.push(`标注密度越带宽：每 ${density.toFixed(1)} 渲染行 1 处（带宽 ${dMin}-${dMax}${isEn ? '，en 等比' : ''}；短文按比例少标，绝对数不设限）`);
 else ok.push(`标注位 ${total} 处（mark ${marks} / hl ${hl} / sketch ${sk}${nested ? `，嵌套 ${nested} 不重复计` : ''}），密度每 ${density.toFixed(1)} 渲染行 1 处`);
 for (const para of body.split(/\n\n/)) {
