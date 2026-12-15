@@ -74,7 +74,7 @@ hreflang 的搜索引擎语义、双语页面的收录与 canonical 口径，**�
 - **`localePath` 造 404**：对不存在英文版的路径拼 `/en` 前缀就是死链。规则：页面级链接（导航、切换器）用 `localePath` 没问题（目标都是入口页/真实存在的列表页）；**内容级链接（文章互链、造物卡）必须先判断对应版本存在**（hasEn / translatedFrom 机制），不存在就指中文版或入口页。
 - **en 漏 key 是静默的**：`t()` 回落中文不报错。验收英文页时扫一眼是否有中文残留；新页面上线前 `grep` 该页用到的 key 在 `UI.en` 里是否齐。
 - **双语栏目清单两处同步**：`NAV_ITEMS.locales`（导航显示）与实际存在的 `/en/` 页面（真实性）要一致——加了英文页忘配 locales，页面存在但导航不显示；配了 locales 忘建页面，点进 404。
-- **禁按 Accept-Language 自动跳转**（2026-12-11 定）：根据浏览器语言自动 301/JS 跳转是双语站公认反模式——Googlebot 渲染时会被带偏到错误版本（接近 cloaking），用户也会被困在错误语言里切不回来。正确姿势：可见的手动切换器 + **语言软引导轻提示**（2026-12-11 已落地：中英首页互认访客语言出提示条，提示不强制、可关闭且 `localStorage lang-hint=off` 记忆一次全站安静、GoatCounter 埋点 `lang-hint-en-*`/`lang-hint-zh-*` 三态 shown/go/off；与 one-mac 同模式）。以后谁想加「自动跳转到你的语言」，先回这行。
+- **浏览器语言自动跳转：条件允许**（2026-12-11 定禁 → 2026-12-15 用户裁决放开）：纯 Accept-Language 自动 301/JS 跳转仍是双语站反模式——Googlebot 渲染时会被带偏到错误版本（接近 cloaking）、用户会被困在错误语言里。现允许**带两必备件的 JS 首页协商**：① **爬虫 UA 一律不跳**（`bot|crawl|spider|slurp|bing|baidu|...` 正则过滤——Googlebot 语言 en-US 且渲染 JS，不滤会索引污染中文页）；② **手动切换写记忆键且记忆优先于协商**（`jerrybob-lang`，写入点 BaseLayout 全站 lang-switch 切换器——切一次永不再自动弹）。跳转只协商两个首页入口，深链尊重链接语言；hreflang 三行互指必备。埋点 `lang-auto-en`/`lang-auto-zh`。lang-hint 提示条已同日退役（EN 版 62/62 全量对译后提示条无存在必要）。one-mac 同口径（记忆键 `onemac-lang`）。
 - **`<script is:inline>` 会挡住 `+` 相邻兄弟选择器**（2026-12-11 软引导实锤）：Astro 把 is:inline 脚本**留在源码原位**，插在提示条 div 和 hero section 中间——`#lang-hint:not([hidden]) + section` 整条规则落空且构建不报错（视觉上「改了没生效」）。对后续元素的条件样式一律用 `~` 后续兄弟选择器。另：探针量间距时 `hint.nextElementSibling` 拿到的是 script 不是 section，取目标元素用语义选择器（`querySelector('main section')`）。
 
 ## 七、新双语页面 Checklist
