@@ -84,7 +84,7 @@ Maimemo (墨墨背单词, maimemo.com), a Chinese vocabulary app, sells the make
 
 ### Finding 4: Traffic isn't money — structure is
 
-Three contrasts. WorksheetWorks at <span class="hl-data">240K visits/mo</span> chooses not to monetize; Math-Drills at <span class="hl-data">1.28M/mo</span> runs pure ads. At roughly the same traffic, K5 Learning sells subscriptions — <span class="hl-data">4.01M/mo</span> on a "huge library + members-only" structure. Same traffic magnitude, revenues several times apart; the only difference is whether structure exists.
+Three contrasts. WorksheetWorks at <span class="hl-data">240K visits/mo</span> chooses not to monetize; Math-Drills at <span class="hl-data">1.28M/mo</span> runs pure ads. At roughly the same traffic, K5 Learning sells subscriptions — 4.01M/mo on a "huge library + members-only" structure. Same traffic magnitude, revenues several times apart; the only difference is whether structure exists.
 
 Remember the classroom wheel from section one? Wheel of Names at <span class="hl-data">31M/mo</span> lives comfortably on pure ads — but it stopped at L1 of the stack. Wordwall, working the same audience pool, built subscriptions plus a school tier and reached <span class="hl-data">42.88M/mo</span>. The ceiling isn't in the traffic; it's in the floors above.
 
