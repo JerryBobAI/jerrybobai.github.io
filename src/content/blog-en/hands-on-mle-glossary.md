@@ -97,11 +97,11 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <!-- The four cells -->
   <rect x="160" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="270" y="104" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">30M full-parameter SFT</text>
-  <text x="270" y="126" font-size="11" fill="#78716c" text-anchor="middle">Small model, no foundation worth preserving; everything moves</text>
+  <text x="270" y="126" font-size="11" fill="#78716c" text-anchor="middle">Small model, no prior; everything moves</text>
   <text x="270" y="146" font-size="11" fill="#a8a29e" text-anchor="middle">Part 1 · the foil of three straight losses</text>
   <rect x="400" y="76" width="220" height="86" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="510" y="104" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">4B policy LoRA</text>
-  <text x="510" y="126" font-size="11" fill="#78716c" text-anchor="middle">Anti-forgetting + notes attached on demand</text>
+  <text x="510" y="126" font-size="11" fill="#78716c" text-anchor="middle">Anti-forgetting + notes on demand</text>
   <text x="510" y="146" font-size="11" fill="#a8a29e" text-anchor="middle">Part 3 · starting at 0.63</text>
   <rect x="160" y="176" width="220" height="86" rx="8" fill="#ffffff" stroke="#d6d3cd" stroke-width="1.5" stroke-dasharray="4,3"/>
   <text x="270" y="204" font-size="13" font-weight="600" fill="#a8a29e" text-anchor="middle">30M full-parameter DPO</text>
@@ -157,7 +157,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="470" y="156" font-size="16" font-weight="600" fill="#44403c" text-anchor="middle">+</text>
   <rect x="520" y="126" width="160" height="48" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="600" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Answer out</text>
-  <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Training learns only the few words on the note (rank = the width of the narrow channel in the middle); the original book doesn't change a word — attaching or removing is just pulling out the note</text>
+  <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Training touches only the note; the book never changes — rank sets the note's width</text>
 </svg>
 </div>
 
@@ -308,7 +308,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
   <rect x="500" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   <text x="590" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">Guardrail LoRA</text>
   <text x="590" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"Add you on WeChat to chat?"</text>
-  <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The front desk sorts; the back office attaches on demand — small models run on division of labor, not on one universal large model</text>
+  <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Front desk sorts, back office attaches on demand — small models, not one universal giant</text>
 </svg>
 </div>
 
@@ -375,16 +375,16 @@ The terms at this stop answer "how to compare two routes scientifically."
   <!-- The open-book route -->
   <text x="210" y="170" font-size="12" font-weight="600" fill="#92400e">Open-book · RAG</text>
   <rect x="210" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="275" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retriever: finding the book</text>
+  <text x="275" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retriever: find book</text>
   <text x="275" y="225" font-size="11" fill="#92400e" text-anchor="middle">BM25 / embedding / hybrid</text>
   <rect x="368" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="433" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Knowledge base, 977 documents</text>
+  <text x="433" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">KB: 977 documents</text>
   <text x="433" y="225" font-size="11" fill="#92400e" text-anchor="middle">The open-book "textbook"</text>
   <rect x="526" y="180" width="170" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="611" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Into the prompt, answer from it</text>
+  <text x="611" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Into prompt, answer</text>
   <text x="611" y="225" font-size="11" fill="#92400e" text-anchor="middle">A retrieval hit is a full score</text>
   <!-- Bottom note -->
-  <text x="360" y="278" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Open-book score = speed of finding the book × ability to read it — Part 3's four-row matrix moves each factor separately</text>
+  <text x="360" y="278" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Open-book score = find speed × read ability — Part 3's four-row matrix moves each factor</text>
 </svg>
 </div>
 
@@ -444,7 +444,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="295" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">14 hit</text>
   <text x="425" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">22 hit</text>
   <text x="555" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">25 hit</text>
-  <text x="360" y="312" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The more precise the retrieval, the higher the open-book score: bars and line climb in step; closed-book flat holds constant at 0.60, pinned at the rank-8 capacity ceiling</text>
+  <text x="360" y="312" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retrieval up, score up — bars and line climb together; closed-book flat at 0.60 (rank-8 ceiling)</text>
 </svg>
 </div>
 
@@ -472,7 +472,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <path d="M 113 162 L 113 196" fill="none" stroke="#a8a29e" stroke-width="1.5" marker-end="url(#gm5b)"/>
   <path d="M 198 216 L 240 216" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#gm5)"/>
   <rect x="28" y="36" width="170" height="44" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
-  <text x="113" y="63" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">"How is the baggage allowance calculated?"</text>
+  <text x="113" y="63" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">"Baggage allowance?"</text>
   <rect x="28" y="114" width="170" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="113" y="134" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Translator bge</text>
   <text x="113" y="152" font-size="11" fill="#92400e" text-anchor="middle">text → coordinates</text>
@@ -492,7 +492,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="315" y="213" font-size="11" fill="#78716c" text-anchor="middle">refund policy</text>
   <circle cx="635" cy="208" r="6" fill="#a8a29e"/>
   <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">how to braise pork belly</text>
-  <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The closer the meaning, the closer the coordinates — retrieval is finding the few documents nearest to the question in this space</text>
+  <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Closer meaning, closer coordinates — retrieval finds the nearest documents to the question</text>
 </svg>
 </div>
 
@@ -550,7 +550,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="644" y="173" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
   <text x="458" y="199" font-size="12" fill="#78716c">2. Article B</text>
   <text x="644" y="199" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
-  <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Two "second places" together beat every "first place" — RRF rewards a nod from both routes, and no weights get tuned the whole way</text>
+  <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Two "second places" beat any "first place" — RRF rewards a nod from both routes; no tuning</text>
 </svg>
 </div>
 
