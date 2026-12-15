@@ -14,6 +14,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 番外补这个缺口。还是按三站顺序走（概念 → 流程 → 判断），但这次每个术语给足四样东西：**白话一句话、它在三篇里的登场故事、一个好记的类比、一个常见误解**。当回顾地图用，也可以当速查手册用。
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="三站路线图：30M 概念层、0.6B 流程层、4B 判断层">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
@@ -48,6 +49,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <!-- 底注 -->
   <text x="360" y="232" font-size="12" fill="#78716c" text-anchor="middle">模型在长大，问题在换层：概念 → 流程 → 判断</text>
 </svg>
+</div>
 
 ## 第一站：30M 的世界——概念层
 
@@ -79,6 +81,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="阶段与手段正交：纵轴 SFT 与对齐，横轴全参数与 LoRA，四格填我们的四个实验">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- 轴标签 -->
@@ -108,6 +111,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="510" y="226" font-size="11" fill="#92400e" text-anchor="middle">90% → 100%，啃最后硬骨头</text>
   <text x="510" y="246" font-size="11" fill="#d97706" text-anchor="middle">篇 3 · 翻盘复验</text>
 </svg>
+</div>
 
 ### LoRA、rank、adapter：一张便签的容量
 <div class="term-card">
@@ -122,6 +126,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="LoRA 旁路结构：问题进来后兵分两路，主路经过冻结的原权重，旁路经过 LoRA A、窄通道 rank、LoRA B，两路相加得到答案">
   <defs>
     <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -153,6 +158,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="600" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">答案出去</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">训练只学便签上那点字（rank = 中间窄通道的宽度），原书一个字不改——挂载、卸载都是抽便签的事</text>
 </svg>
+</div>
 
 ### 对齐与 DPO：把偏心练到说到做到
 <div class="term-card">
@@ -189,6 +195,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="margin 天平：训练前横梁轻微偏向好答案（+150），DPO 训练后倾斜明显加大（+310），对数刻度翻倍等于坚决一倍">
   <defs>
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -224,6 +231,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="510" y="196" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">坚决偏心</text>
   <text x="360" y="238" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">对数刻度不封顶：+310 ≈ 2×+150——读符号、读倍数，不读「满分」</text>
 </svg>
+</div>
 
 <div class="takeaway">
 
@@ -274,6 +282,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="编排器：规则路由器按问题类型，把请求路由到政策、安抚、护栏三张 LoRA 便签，按需挂载">
   <defs>
     <marker id="gm4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -300,6 +309,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="590" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">「加微信私聊？」</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">前台管分类，后台按需挂载——小模型靠分工，不靠一个万能大模型</text>
 </svg>
+</div>
 
 ### fuse 与量化：把便签抄进书里，把书装进书包
 <div class="term-card">
@@ -337,6 +347,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="同一道题的两条路：闭卷 flat 走权重记忆直接作答，开卷 RAG 走检索器、知识库、塞进提示词照着答">
   <defs>
     <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -374,6 +385,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <!-- 底注 -->
   <text x="360" y="278" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">开卷成绩 = 找书的速度 × 读书的能力——篇 3 的四行矩阵就是在分别搬这两个因子</text>
 </svg>
+</div>
 
 ### BM25 与 top-k：字面配对，和入场券
 <div class="term-card">
@@ -388,6 +400,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="命中率与 RAG 得分联动：BM25 top2 30%、BM25 top4 47%、向量 top4 73%、hybrid top4 83%，RAG 得分 0.63 到 1.27 同步爬升">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">命中率</text>
@@ -432,6 +445,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="555" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">命中 25 题</text>
   <text x="360" y="312" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">检索越准，开卷分越高：柱和线同步爬；闭卷 flat 恒定 0.60，卡在 rank8 的容量天花板</text>
 </svg>
+</div>
 
 ### embedding 与 bge-small-zh：翻译官
 <div class="term-card">
@@ -446,6 +460,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="embedding 翻译官：问题被 bge 翻译成一串坐标，落进语义空间；意思近的文档坐标也近，检索就是找近邻">
   <defs>
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -478,6 +493,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">怎么煮红烧肉</text>
   <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">意思越近，坐标越近——检索就是在这个空间里找离问题最近的几篇文档</text>
 </svg>
+</div>
 
 ### FAISS 与向量数据库：查找加速器（不是模型）
 <div class="term-card">
@@ -505,6 +521,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="RRF 数字例：BM25 榜与向量榜各取前三，每篇按 1/(60+名次) 得分相加重排，两个第二名的文章 C 合计 0.0323 拿融合第一">
   <defs>
     <marker id="gm6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -534,6 +551,7 @@ seoDescription: SFT、LoRA、DPO、judge、分层闸门……正传三篇的术�
   <text x="644" y="199" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
   <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">两个「第二名」合起来打败所有「第一名」——RRF 奖励两路都点头，全程不用调权重</text>
 </svg>
+</div>
 
 <div class="takeaway">
 

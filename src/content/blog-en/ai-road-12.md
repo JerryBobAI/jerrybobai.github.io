@@ -33,6 +33,7 @@ The fix took ten minutes: the authorization granularity for sending email moved 
 
 The night I fixed the granularity, I went back over everything I had personally approved that week and realized the real function of human-in-the-loop (a human wedged into the decision chain as the approval link) is not "supervising the machine" — it is <strong>calibrating human judgment</strong>: which judgments can be handed over with confidence, and which a human must carry. Addy Osmani's cognitive offloading spectrum — the continuous scale of how much cognitive work you hand to AI — gives an actionable split: format conversion and fact retrieval can be handed over entirely; numeric reasoning and policy interpretation get spot-checked; and decisions that carry responsibility — signing, sending, spending money, commitments made to the outside world — are carried by a human, always. <mark>Responsibility cannot be delegated: you can have the model write everything, but you cannot have the model be responsible for you.</mark> The reason Wednesday's "Confirm send?" failed to stop Zhang San is that I had turned "confirm" into a ritual — before tapping it, I was not actually looking at the recipient.
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The judgment spectrum diagram">
   <text x="28" y="30" font-size="15" font-weight="bold" fill="#3d3529">The judgment spectrum: the goal of calibration is putting yourself in the right segment</text>
   <!-- The four-segment spectrum bar -->
@@ -57,6 +58,7 @@ The night I fixed the granularity, I went back over everything I had personally 
   <text x="28" y="286" font-size="11" fill="#7a6f5c">Hand the left segment over entirely; yield nothing on the right. The middle two are calibration's main battlefield — spot-checks buy capture rate, the confirm tier governs granularity.</text>
   <text x="28" y="308" font-size="11" fill="#7a6f5c">This week's fix: authorization granularity moved from action-level (send email → confirm) to object-level (new recipient → confirm, allowlisted → pass straight through). Same-class incidents: zero.</text>
 </svg>
+</div>
 </div>
 
 

@@ -20,43 +20,17 @@ Nail down the basis first: the ¥150K month, the five-figure quotes, the 200+ or
 
 First, her path. Five stages, as she tells it:
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 352" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="351" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">Her path in five stages</text>
-  <text x="150" y="30" font-size="10" fill="#a8a29e">self-reported throughout — this post checks the method, not the digits</text>
-  <line x1="40" y1="60" x2="40" y2="304" stroke="#d6d3cd" stroke-width="1"/>
-  <g>
-    <circle cx="40" cy="72" r="4" fill="#78716c"/>
-    <rect x="60" y="52" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="69" font-size="11.5" fill="#44403c" font-weight="bold">① Handmade-craft account</text>
-    <text x="76" y="85" font-size="9.5" fill="#78716c">Renamed herself "studio founder," quotes jumped — packaging's first payoff</text>
-  </g>
-  <g>
-    <circle cx="40" cy="122" r="4" fill="#78716c"/>
-    <rect x="60" y="102" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="119" font-size="11.5" fill="#44403c" font-weight="bold">② Knowledge-product MVP</text>
-    <text x="76" y="135" font-size="9.5" fill="#78716c">Launched a course the moment someone asked, rolling cohorts — smallest loop closed</text>
-  </g>
-  <g>
-    <circle cx="40" cy="172" r="4" fill="#78716c"/>
-    <rect x="60" y="152" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="169" font-size="11.5" fill="#44403c" font-weight="bold">③ Products cannibalize</text>
-    <text x="76" y="185" font-size="9.5" fill="#78716c">Two products, near-identical positioning; cut one, lead magnet anchored under ¥200</text>
-  </g>
-  <g>
-    <circle cx="40" cy="222" r="4" fill="#c26d4f"/>
-    <rect x="60" y="202" width="606" height="40" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="76" y="219" font-size="11.5" fill="#7e4630" font-weight="bold">④ The private-traffic detour (a wrong call)</text>
-    <text x="76" y="235" font-size="9.5" fill="#7e4630">Tens of thousands and three months on private-traffic training; revenue flat — premature optimization</text>
-  </g>
-  <g>
-    <circle cx="40" cy="272" r="4" fill="#78716c"/>
-    <rect x="60" y="252" width="606" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="76" y="269" font-size="11.5" fill="#44403c" font-weight="bold">⑤ AI agents</text>
-    <text x="76" y="285" font-size="9.5" fill="#78716c">First try failed; redone scenario-first after three months of polish — ¥199, 200+ orders day one (self-reported)</text>
-  </g>
-  <text x="20" y="336" font-size="9.5" fill="#a8a29e">Stages ④ and ⑤ are tuition she paid: one cost tens of thousands, the other killed a product.</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Her path in five stages <span>self-reported throughout — this post checks the method, not the digits</span></p>
+<ol class="fig-flow-list fig-flow-timeline">
+<li><div class="fig-flow-card"><strong>① Handmade-craft account</strong><span>Renamed herself "studio founder," quotes jumped — packaging's first payoff</span></div></li>
+<li><div class="fig-flow-card"><strong>② Knowledge-product MVP</strong><span>Launched a course the moment someone asked, rolling cohorts — smallest loop closed</span></div></li>
+<li><div class="fig-flow-card"><strong>③ Products cannibalize</strong><span>Two products, near-identical positioning; cut one, lead magnet anchored under ¥200</span></div></li>
+<li class="is-hot"><div class="fig-flow-card"><strong>④ The private-traffic detour (a wrong call)</strong><span>Tens of thousands and three months on private-traffic training; revenue flat — premature optimization</span></div></li>
+<li><div class="fig-flow-card"><strong>⑤ AI agents</strong><span>First try failed; redone scenario-first after three months of polish — ¥199, 200+ orders day one (self-reported)</span></div></li>
+</ol>
+<p class="fig-flow-foot">Stages ④ and ⑤ are tuition she paid: one cost tens of thousands, the other killed a product.</p>
+</div>
 
 One Easter egg at the end: she noticed her followers were <mark>coming for the tools</mark>, not <mark>coming for the person</mark>, which capped her public-channel conversion — so this retrospective video is itself part of the fix: showing her business thinking so you come for the person. The post you're reading is the same move.
 
@@ -82,34 +56,21 @@ The principle she distilled is worth taking verbatim: product tiers only separat
 
 Verdict: <strong>transfers</strong>. Every funnel layer holds one entry point; two entries in one layer means making the user do product triage, and deciding is the last thing users want to do.
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="275" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">Product restructure: cannibalizing → tiered</text>
-  <text x="20" y="54" font-size="10.5" fill="#a8a29e">Before</text>
-  <g>
-    <rect x="30" y="62" width="280" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="170" y="79" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">Recorded course + one diagnosis</text>
-    <text x="170" y="95" font-size="9.5" fill="#78716c" text-anchor="middle">four-digit price</text>
-  </g>
-  <g>
-    <rect x="370" y="62" width="280" height="40" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="510" y="79" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">Club (with Q&amp;A group)</text>
-    <text x="510" y="95" font-size="9.5" fill="#78716c" text-anchor="middle">similar price</text>
-  </g>
-  <text x="340" y="87" font-size="16" fill="#c26d4f" text-anchor="middle" font-weight="bold">✕</text>
-  <text x="340" y="122" font-size="9.5" fill="#7e4630" text-anchor="middle">near-identical positioning — buyers hesitate at checkout, and hesitation is churn</text>
-  <polygon points="335,130 345,130 340,140" fill="#a8a29e"/>
-  <text x="20" y="162" font-size="10.5" fill="#a8a29e">After (course cut; the club stays as the lead magnet)</text>
-  <g>
-    <rect x="110" y="170" width="460" height="38" rx="6" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="130" y="193" font-size="11" fill="#7e4630" font-weight="bold">Profit product: one tier up in positioning, one tier up in price</text>
-  </g>
-  <g>
-    <rect x="110" y="214" width="460" height="38" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="130" y="237" font-size="11" fill="#44403c" font-weight="bold">Lead magnet: under ¥200, built for first-purchase conversion</text>
-  </g>
-  <text x="20" y="268" font-size="9.5" fill="#a8a29e">Price alone is a discount; positioning alone is empty talk — pull both axes or the tiers won't separate.</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Product restructure: cannibalizing → tiered</p>
+<p class="fig-flow-label">Before</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card is-center"><strong>Recorded course + one diagnosis</strong><span>four-digit price</span></div>
+<div class="fig-flow-card is-center"><strong>Club (with Q&amp;A group)</strong><span>similar price</span></div>
+</div>
+<p class="fig-flow-note">✕ near-identical positioning — buyers hesitate at checkout, and hesitation is churn</p>
+<p class="fig-flow-label">After (course cut; the club stays as the lead magnet)</p>
+<div class="fig-flow-stack">
+<div class="fig-flow-card is-center is-hot"><strong>Profit product: one tier up in positioning, one tier up in price</strong></div>
+<div class="fig-flow-card is-center"><strong>Lead magnet: under ¥200, built for first-purchase conversion</strong></div>
+</div>
+<p class="fig-flow-foot">Price alone is a discount; positioning alone is empty talk — pull both axes or the tiers won't separate.</p>
+</div>
 
 ### The Private-Traffic Detour: A Textbook Case of Premature Optimization
 
@@ -151,44 +112,16 @@ Four of five transfer — this methodology carries far more engineering density 
 
 That ruler is her four-step definition of copy: find, screen, understand, replicate. Step one, finding, is trivial — the moment you run a business, you can't not know who your competitors are. Replication, she says, is also easy: once you understand, just match the outcome; the fine mechanics don't matter. The hard parts are the middle two, especially the third.
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="267" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="30" font-size="12" fill="#44403c" font-weight="bold">Her four steps of copy × engineering translation</text>
-  <text x="270" y="30" font-size="10" fill="#a8a29e">left: her phrasing; right: the engineering counterpart</text>
-  <g>
-    <rect x="14" y="46" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="72" font-size="12" fill="#44403c" font-weight="bold">① Find</text>
-    <polygon points="176,62 190,67 176,72" fill="#a8a29e"/>
-    <rect x="198" y="46" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="65" font-size="11" fill="#44403c">Pick a baseline</text>
-    <text x="214" y="81" font-size="9.5" fill="#78716c">anyone running a business knows their competitors — zero barrier</text>
-  </g>
-  <g>
-    <rect x="14" y="96" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="122" font-size="12" fill="#44403c" font-weight="bold">② Screen</text>
-    <polygon points="176,112 190,117 176,122" fill="#a8a29e"/>
-    <rect x="198" y="96" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="115" font-size="11" fill="#44403c">Pick a control group</text>
-    <text x="214" y="131" font-size="9.5" fill="#78716c">control the variables: similar or lesser core skill, better results</text>
-  </g>
-  <g>
-    <rect x="14" y="146" width="150" height="42" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="28" y="172" font-size="12" fill="#7e4630" font-weight="bold">③ Understand</text>
-    <polygon points="176,162 190,167 176,172" fill="#c26d4f"/>
-    <rect x="198" y="146" width="468" height="42" rx="8" fill="#f2e7d2" stroke="#c26d4f"/>
-    <text x="214" y="165" font-size="11" fill="#7e4630" font-weight="bold">Attribution analysis</text>
-    <text x="214" y="181" font-size="9.5" fill="#7e4630">stare at them until you find the variable you missed — if you can't, stop</text>
-  </g>
-  <g>
-    <rect x="14" y="196" width="150" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="28" y="222" font-size="12" fill="#44403c" font-weight="bold">④ Replicate</text>
-    <polygon points="176,212 190,217 176,222" fill="#a8a29e"/>
-    <rect x="198" y="196" width="468" height="42" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <text x="214" y="215" font-size="11" fill="#44403c">Minimal viable reproduction</text>
-    <text x="214" y="231" font-size="9.5" fill="#78716c">match the outcome; the mechanics don't matter (web-drive delivery → course platform, not a variable)</text>
-  </g>
-  <text x="20" y="256" font-size="9.5" fill="#a8a29e">Most people die at step ③: replicating before attribution is done, shipping a mongrel, then concluding "copying doesn't work."</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Her four steps of copy × engineering translation <span>left: her phrasing; right: the engineering counterpart</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>① Find</strong><div class="fig-flow-card"><strong>Pick a baseline</strong><span>anyone running a business knows their competitors — zero barrier</span></div></li>
+<li class="fig-flow-split"><strong>② Screen</strong><div class="fig-flow-card"><strong>Pick a control group</strong><span>control the variables: similar or lesser core skill, better results</span></div></li>
+<li class="fig-flow-split is-hot"><strong>③ Understand</strong><div class="fig-flow-card"><strong>Attribution analysis</strong><span>stare at them until you find the variable you missed — if you can't, stop</span></div></li>
+<li class="fig-flow-split"><strong>④ Replicate</strong><div class="fig-flow-card"><strong>Minimal viable reproduction</strong><span>match the outcome; the mechanics don't matter (web-drive delivery → course platform, not a variable)</span></div></li>
+</ol>
+<p class="fig-flow-foot">Most people die at step ③: replicating before attribution is done, shipping a mongrel, then concluding "copying doesn't work."</p>
+</div>
 
 Translate her screening standard and you get the group-selection rule for a <mark>contrast experiment</mark>: find someone whose core skill matches yours or falls short, whose results are better — which means the variance isn't in ability; it's in a variable you haven't identified. <mark>Attribution analysis</mark> is the job of finding that variable. Her example: a peer keeps content on a web page not for looks but to skip web-drive delivery; switching to a course platform changes nothing — identify which factor is the real variable and which is mere mechanics, and replication becomes easy.
 

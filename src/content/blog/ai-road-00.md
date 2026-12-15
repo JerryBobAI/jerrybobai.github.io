@@ -48,6 +48,7 @@ seoDescription: 53 篇 Agent 文章读完后，我把它们压成一条能走的
 先看终点。连载结束时的造物是一个常驻的 Personal Agent——跑在你自己的机器上，天天替你收信、干活、写产出，电脑、手机、音箱都能调到它。它的全部组件长这样：
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Personal Agent 架构：inbox 到 loop 到 tools 到 outbox 流水线，memory 护栏 timers 三个挂件，底部是人写进去的指令与纠偏">
   <rect width="760" height="320" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -86,6 +87,7 @@ seoDescription: 53 篇 Agent 文章读完后，我把它们压成一条能走的
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">inbox 是你唯一的入口：每天写进指令与纠偏，剩下的它自己跑</text>
   </g>
 </svg>
+</div>
 </div>
 
 看起来部件不少，拆开其实是<strong><mark>五个组件</mark></strong>，每一个都对应连载里的一站：

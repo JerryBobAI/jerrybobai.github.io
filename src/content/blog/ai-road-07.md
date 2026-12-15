@@ -49,6 +49,7 @@ seoDescription: 护栏为什么不能写在提示词里？权限三层、注入�
 回看 Ethan 那篇《企业级 Agent 架构》：从权限引擎、审批队列一路画到审计日志，治理模块列了一整套——但他在文章收尾处自己踩了刹车：<strong>不能因为图上模块多，就给每个 Agent 全部署一遍</strong>。判断句是他给 AI 时代工程能力的定义：「知道哪些问题必须解决，哪些复杂度根本没有必要引入。」个人 Agent 不需要独立的审批微服务——一个 GATE 字典加三行 if 就是权限三层；不需要企业级审计日志——结构化的会话日志就是审计。这条和 05 的「先问量级」、06 的「先问量级再选武器」是同一家族的口诀，在护栏篇长成最终形态：<mark>先问爆炸半径，再配护栏规格</mark>。玩具阶段（自己用、无敏感数据）直通档可以占九成；一碰真实用户与钱，确认档和拒绝档立刻上架。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="权限闸门解剖：模型发出的每一类工具调用都先过你的代码闸门——只读直通、低危写确认、红线拒绝转审批队列；闸门 fail-closed 崩了全关；底部熔断器对连败停机">
 <defs>
 <marker id="arw7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -88,6 +89,7 @@ seoDescription: 护栏为什么不能写在提示词里？权限三层、注入�
 <text x="160" y="276" font-size="11" fill="#78716c">按资产隔离：钱、生产数据、主号私钥不与工作区同容器 · 卡死封顶：同一错误连败 2 次 → 停机转人工</text>
 <text x="36" y="292" font-size="10" fill="#a8a29e">预算硬顶（金额 / 步数 / timeout）——API 限额计费有延迟，不能单独当急刹车</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">护栏是代码不是提示词：权限三层（直通/确认/拒绝）加 fail-closed 闸门；致命三元组至少物理拆掉一角；爆炸半径按资产隔离，连败两次熔断停机。先问爆炸半径，再配护栏规格。</div>

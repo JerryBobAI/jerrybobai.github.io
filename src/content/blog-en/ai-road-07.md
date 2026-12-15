@@ -50,6 +50,7 @@ Isolation caps the ceiling; circuit breaking caps the floor — automatic shutdo
 Look back at Ethan's enterprise agent architecture piece: from permission engines to approval queues to audit logs, the governance modules fill a whole shelf — yet at the end of the article he stamps his own brake: <strong>a diagram full of modules is not a mandate to deploy all of them on every agent</strong>. The judgment call is his definition of engineering ability in the AI era: "knowing which problems must be solved, and which complexity is not worth introducing at all." A personal agent needs no standalone approval microservice — a GATE dictionary plus three lines of if is the three permission tiers; no enterprise audit log needed — structured session logs are the audit. This is the same family of rules of thumb as Episode 05's "ask scale first" and Episode 06's "ask scale before choosing the weapon," reaching final form in the guardrail installment: <mark>ask the blast radius first, then spec the guardrails</mark>. In the toy phase (just you, no sensitive data) the pass tier can be ninety percent of the menu; the moment real users and money show up, confirm and deny go on the shelf immediately.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the permission gate: every kind of tool call the model emits first passes through your code's gate — read-only passes, low-risk writes confirm, red lines deny into the approval queue; the gate is fail-closed, a crash closes everything; a breaker at the bottom halts on repeated failure">
 <defs>
 <marker id="arw7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
@@ -89,6 +90,7 @@ Look back at Ethan's enterprise agent architecture piece: from permission engine
 <text x="160" y="276" font-size="11" fill="#78716c">isolate by asset: money, production data, primary keys never share a container with the workspace · Stuck-Cap: 2 straight failures on one error → halt, hand to a human</text>
 <text x="36" y="292" font-size="10" fill="#a8a29e">hard budgets (amount / steps / timeout) — API rate-limit billing lags by minutes, no substitute for the emergency brake</text>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">Guardrails are code, not prompts: three permission tiers (pass / confirm / deny) behind a fail-closed gate; physically tear at least one corner off the lethal trifecta; isolate by asset to bound the blast radius, and trip the breaker after two straight failures. Ask the blast radius first, then spec the guardrails.</div>

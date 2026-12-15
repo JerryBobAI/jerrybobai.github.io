@@ -131,7 +131,7 @@ const jsonLd = [
   alternates={hasEn ? { zh: `/blog/${post.id}/`, en: `/en/blog/${post.id}/` } : undefined}
 >
   {/* 文章 + 右栏（hairline 图/目录）作为一个整体容器，总宽与首页一致；右栏 sticky 跟随滚动 */}
-  <div class="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
+  <div class="grid grid-cols-1 items-start gap-10 xl:grid-cols-[minmax(0,1fr)_11rem]">
     <article>
       <div class="mt-4 flex items-center gap-2.5">
         <BackLink href="/blog/" label="返回文章列表" />

@@ -31,6 +31,7 @@ Now look at tools. Many people assume the model "executed" something — it did 
 
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent loop: a task enters LLM reasoning, output parsing splits two ways — FINAL returns the answer to the user, TOOL_CALL hands off to your code to run the tool, the result is spliced back into the context ledger and control returns to the LLM; maxSteps is the step-count fuse">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -65,6 +66,7 @@ Now look at tools. Many people assume the model "executed" something — it did 
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">the maxSteps cap is the fuse: stop at the count — no infinite loops burning money</text>
   </g>
 </svg>
+</div>
 </div>
 
 The loop is one small part short: the fuse. An agent without a fuse is a money-burning machine — when the model gets stuck ping-ponging between two tool calls, what burns is your actual cash. The fuse takes one line: <code>for (let step = 1; step &lt;= 6; step++)</code> — stop at the cap and report honestly. This move is called <mark>circuit breaking</mark>. <span class="u-sketch"><strong>Even twenty lines of code get a fuse</strong></span> — it is one of the lines that separates an agent from a toy.

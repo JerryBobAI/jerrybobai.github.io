@@ -75,6 +75,7 @@ At this point, line up the five rounds of data and the matrix speaks for itself 
 | 4B + embedding top4 | 73% | 0.60 | 1.10 |
 | 4B + embedding top6 | 80% | 0.60 | 1.23 |
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Monotonic curve of retrieval hit rate against exam score: RAG climbs with the hit rate, flat stays constant">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- Axes -->
@@ -125,6 +126,7 @@ At this point, line up the five rounds of data and the matrix speaks for itself 
     <text x="525" y="73">monotonic climb</text>
   </g>
 </svg>
+</div>
 
 This chart is the hinge of the whole post: **the RAG score is a function of the hit rate — every notch the hit rate climbs, it climbs with it, from 0.63 all the way to 1.27; and flat's dashed line never moves from start to finish, pinned near 0.6**. It jumped once when the base became 4B (0.43→0.63) and after that never stirred again — the rank-8 LoRA sticky note is full, and full is full. The two variables' contributions get pulled completely apart on this chart: <span class="u-sketch"><strong>model capability sets flat's starting point; retrieval quality sets RAG's slope</strong></span>.
 
@@ -153,6 +155,7 @@ Embedding retrieval is not the endpoint. Look at the questions it still drops an
 
 But this is exactly BM25's home turf: it understands no semantics, yet it is near-obsessive about **exact matches on the page** — if the characters of "cancellation" appear in some document, it finds that document every single time. In other words, the two routes' dropped questions happen to be disjoint: the lexical questions embedding misses, BM25 fishes back; the semantic questions BM25 misses, embedding catches cleanly. **They are not rivals; they are complements.**
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hybrid retrieval: embeddings and BM25 each produce a ranked list, fused and re-ranked by RRF">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
@@ -187,6 +190,7 @@ But this is exactly BM25's home turf: it understands no semantics, yet it is nea
   <!-- Side note -->
   <text x="360" y="30" font-size="11" fill="#a8a29e" text-anchor="middle">Two librarians: one knows what you want, one remembers which row holds the book</text>
 </svg>
+</div>
 
 The fusion runs on RRF (Reciprocal Rank Fusion), which sounds arcane and works by an earthy recipe: let embedding retrieval and BM25 each produce a ranked list, then score by "reciprocal rank" — a document ranked 1st on either list earns 1/61 of a point, 2nd earns 1/62; add the two lists' scores together and re-sort. **A document that ranks high on both lists sits firmly at the top; one that shows up on only a single list still has a shot at staying on the roster**. Not a single hand-tuned weight in the whole process — which is exactly why it beats "take a weighted average of the two scores": the performance is free, and no tuning debt comes with it.
 

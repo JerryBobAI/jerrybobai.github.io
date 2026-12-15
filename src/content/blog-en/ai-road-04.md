@@ -48,6 +48,7 @@ Cut it wrong — how to repair? Three layers, cheapest first:
 And there is Episode 03's legacy to spend: a RAG system must answer <strong>two different questions</strong> — <strong>did we fetch right</strong> (retrieval hit rate: did the passage that should be found make the top few) and <strong>did we answer right</strong> (answer quality given the passages). Score the two separately: an answer is wrong — first check whether the right passage never got fetched (retrieval's fault) or it got fetched and the answer still went wrong (the model's fault). Merge them into one score and you cannot even tell which layer broke.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal RAG pipeline: a user question first goes through retrieval, which picks the two or three most relevant chunks from the knowledge base, they are spliced into a sources section inside the prompt, and the model answers from the sources only, citing them; the control — full stuffing — sends the entire knowledge base into the prompt, expensive in both tokens and attention">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -83,6 +84,7 @@ And there is Episode 03's legacy to spend: a RAG system must answer <strong>two 
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">Answers carry sources: the model answers only from retrieved passages and can name the one it relied on</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">RAG = chunk + retrieve + assemble + generate — carry only the few most relevant passages each time; a small knowledge base gets the full text, retrieval enters only when it won't fit; answers must carry sources, and "fetched right but answered wrong" gets scored separately.</div>

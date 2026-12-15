@@ -69,6 +69,7 @@ The fix is to have the MCP server present its tools as a code API (file tree + t
 Finally, settle Episode 04's IOU: the advanced forms of the retrieval ladder (embedding retrieval, rerank, hybrid fusion) land in engineering as <strong>a better retriever, packaged as a better tool</strong>. Contract stability is the hidden payoff here: the tool interface stays fixed (<code>search(query) → top-k entries</code>) while the insides go from bigram to BM25 to embedding, and the agent never notices — menu, description, payload, not one character changes. How to pick embeddings and build the vector store is the groundwork for M6 (memory); that episode unfolds it.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of one tool call: the model reads the menu and descriptions, picks a tool and fills parameters, your code executes, a high-signal result returns into the ledger, and the model carries on; the three design levers are annotated at their stages">
   <rect width="760" height="310" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -112,6 +113,7 @@ Finally, settle Episode 04's IOU: the advanced forms of the retrieval ladder (em
     <text x="540" y="274" font-size="11" fill="#a8a29e">tested in Experiment 2</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">A tool is the contract between a deterministic system and a non-deterministic agent — menus: fewer but better; descriptions: handover docs; payloads: high signal only. "More tools is better" is the illusion; the clearer the contract, the steadier the model.</div>

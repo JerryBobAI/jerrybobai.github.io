@@ -57,6 +57,7 @@ The same "shortening a monthly stay" scenario, two phrasings, and the rewriter p
 
 The symptom-matched closing fix: the original query on one route, the rewritten query on another, retrieve on both and fuse the top 4 — a runaway rewrite gets diluted by the original route's rankings. run6's readings verified the design intent: v2-9's top retrieval hit moved from the misleading document back to the correct one. But the generation side leaked points elsewhere: 4 questions that had scored 1 fell to 0 (answer details shift with the context combination), zero 4→6, the gate's fourth RED.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 330" role="img" aria-label="Six-run iteration table: run3 and run4 layer averages FAIL, run5 and run6 zero red, the gate blocked four times">
   <rect width="720" height="330" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Six runs: four gate blocks (layer drop over 0.34 FAIL · a new zero RED)</text>
@@ -86,6 +87,7 @@ The symptom-matched closing fix: the original query on one route, the rewritten 
   <text x="640" y="283" font-size="11" font-weight="600" fill="#9a3412" text-anchor="end">layers all OK · zero 4→6 RED</text>
   <text x="360" y="316" font-size="11" fill="#78716c" text-anchor="middle">not one run passed the gate: run3/run4 would make production worse; run5/run6's repair power is real, and so is its cost</text>
 </svg>
+</div>
 
 ### Reconciling the Account
 
@@ -115,6 +117,7 @@ Part 5 cited Lyft's lesson: their simulated users were too polite, inflating the
 
 Run the experiment against Lyft's grain, only reversed: take 6 baseline full-mark questions (steady ones the rag route scores 2 on) and use the local 4B to rewrite their phrasings into three classes of distortion — **over-polite verbosity** (winding build-up, same information), **broken colloquial** (scrambled word order, words dropped wherever possible, typos included), **mixed Chinese-English** (key nouns swapped to English) — 18 distorted variants in total, retaking the same pipeline against the same reference answers. Baseline average <span class="hl-data">1.83</span>; three classes, three fates:
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 230" role="img" aria-label="Readings for three classes of distorted phrasing: polite inflates 1.83 to 2.00, broken holds at 1.83, mixed collapses 1.83 to 0.50">
   <rect width="720" height="230" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">18 distorted phrasings retake 6 full-mark questions (baseline average 1.83)</text>
@@ -131,6 +134,7 @@ Run the experiment against Lyft's grain, only reversed: take 6 baseline full-mar
   <text x="245" y="173" font-size="11" fill="#9a3412">0.50 (-1.33) retrieval cut off, 3 questions straight to 0</text>
   <text x="360" y="212" font-size="11" fill="#78716c" text-anchor="middle">politeness inflates scores · broken words do no harm · mixed language collapses — the optimistic bias has a direction</text>
 </svg>
+</div>
 
 Three readings, three lessons. **polite +0.17**: the over-polite phrasings all scored full marks — Lyft's "inflation" reproduced precisely on my eval set: bias the eval set toward politeness and the readings bias toward optimism. **broken ±0.00**: scrambled order, typos, information moved to the end — completely unharmed; hybrid retrieval is unexpectedly robust to broken words, so this class of distortion is not worth simulating. **mixed -1.33**: collapse. And the collapse mechanism is more interesting than the number: I told the rewriter "key nouns in English," and it executed as **entire sentences in English** ("I booked a rental in Maine, why do I have to pay extra tax?") — the Chinese-language KB went blind to English queries, and everything came back "no relevant information, escalating to a human." The failure mode was at least safe (nothing fabricated), but deflection went straight to zero.
 
@@ -189,6 +193,7 @@ First, the cost of the judge catching fabrication: semantic judgment, pay-per-ca
 
 Scanned all 208 answers on hand (the six-run backup chain, 34 questions ×6, plus the 4 variant-baseline questions). The reading: <strong><span class="hl-data">3 answers carried hallucinated citations (1.4%)</span></strong>, in two shapes — "piggyback" ("based on the knowledge of ICA 987 **and ICA 12**," a real document citing alongside a ghost, two cases) and "fallback" (politely closing with "for other questions see ICA 206," pointing at a document that doesn't exist, one case).
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 250" role="img" aria-label="Two sentinel layers against fabrication plus human adjudication: the citation-check layer blocks ghost numbers, the judge layer blocks real numbers with made-up content, humans assign accountability with both layers' evidence">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Two sentinel layers against fabrication (measured on 208 answers)</text>
@@ -207,6 +212,7 @@ Scanned all 208 answers on hand (the six-run backup chain, 34 questions ×6, plu
   <text x="300" y="208" font-size="11" fill="#78716c">assign accountability with both sentinels' evidence: model fabrication, or a missing KB document</text>
   <text x="640" y="208" font-size="11" fill="#44403c" text-anchor="end">automate up to attribution</text>
 </svg>
+</div>
 
 But this sentinel has one blind spot it cannot catch, and it is exactly run3's original case: rerunning the check, ICA 544 and ICA 1370 **were both** in that question's retrieval context — the judge's "fabrication" wasn't a fabricated number but **a real number carrying invented content** (544 contains no such C1 scenario as claimed, 1370 has no 72-hour deadline). Citation check catches "ghost numbers"; it cannot catch "real numbers, invented content."
 

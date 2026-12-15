@@ -9,6 +9,7 @@ figure: sieve
 cover: /covers/blog-tao-deskilling.jpg
 ---
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="261" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="26" y="34" font-size="13" fill="#44403c" font-weight="bold">手感体检表（满分 10）</text>
@@ -50,6 +51,7 @@ cover: /covers/blog-tao-deskilling.jpg
   </g>
   <text x="340" y="256" font-size="10" fill="#a8a29e" text-anchor="middle">分数空着——文末揭晓作者自己的成绩，有一项很难看</text>
 </svg>
+</div>
 
 写了十几年代码的人，比新手废得更快——陶哲轩给这件事起了名字：<mark>去技能化</mark>。
 
@@ -67,6 +69,7 @@ cover: /covers/blog-tao-deskilling.jpg
 
 AI 把这个循环外包了。代码由 AI 生成，错误发生在 AI 那边，修正也由 AI 完成——整个过程你只做一件事：看结果，说「行」或「不行」。结果又快又漂亮，但那个费劲的循环你一次都没经历。<span class="u-sketch">摩擦没了，模型就不再生长</span>。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="309" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="26" y="32" font-size="12" fill="#44403c" font-weight="bold">徒手写：循环长在你身上</text>
@@ -121,6 +124,7 @@ AI 把这个循环外包了。代码由 AI 生成，错误发生在 AI 那边，
   <text x="430" y="270" font-size="10" fill="#a8a29e" text-anchor="middle">整个循环在黑盒里跑完，你只收到结果</text>
   <text x="340" y="296" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">错误发生在谁手上，手感就长在谁的脑子里</text>
 </svg>
+</div>
 
 用 AI 的过程还会让你以为自己还在成长。你保留了<mark>评价力</mark>——看得懂代码好坏、能判断方案对错；萎缩的是<mark>生成力</mark>——徒手做出来的能力。多数人感觉不到这个替换，因为评价力一直在工作，它每天都在给你「我还行」的信号。
 
@@ -168,6 +172,7 @@ AI 的胃口要分三层看：
 | 架构判断 | **8** | 有明确的「避过度工程」口味，AI 给的方案偏重会要求砍掉重来 |
 | 输出倒逼 | **9** | 读过的东西必写笔记，几十篇精读攒成了一张融合总纲——这项是保底 |
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="261" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <text x="26" y="34" font-size="13" fill="#44403c" font-weight="bold">手感体检表——作者成绩单</text>
@@ -209,6 +214,7 @@ AI 的胃口要分三层看：
   </g>
   <text x="340" y="256" font-size="10" fill="#a8a29e" text-anchor="middle">难看的是 3 分——救命的是，徒手一测就摸得到</text>
 </svg>
+</div>
 
 揭晓那个难看项：徒手写，<span class="hl-data">3 分</span>。十几年代码写下来，现在让我不开 AI 从零写一段稍有逻辑的代码，我大概率要停下来想 API 名字、想语法细节——手感还在，但已经钝了，这个钝只有真徒手写一次才摸得到。
 
@@ -228,6 +234,7 @@ AI 的胃口要分三层看：
 
 四条的共同点：都不要求你停用 AI，只要求你在 AI 的循环里**重新插回自己的一步**。摩擦恢复，预测→犯错→修正的循环就还在转——哪怕转得比以前慢。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 224" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="223" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g>
@@ -264,6 +271,7 @@ AI 的胃口要分三层看：
   </g>
   <text x="340" y="216" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">四条都是同一件事：在 AI 的循环里，插回自己的一步</text>
 </svg>
+</div>
 
 ## 六、两条帖子，一个公式
 
@@ -271,6 +279,7 @@ AI 的胃口要分三层看：
 
 读的书是**认知**，下场实践是**摩擦**。「懂了一堆道理，却依然过不好这一生」，翻译过来就是认知有、摩擦为零——乘起来还是零。反过来，光实践不看书，摩擦有了，认知没跟上，错也犯了但不知道为什么错，修正无从谈起。两条腿的螺旋，缺一条就趴下。
 
+<div class="fig-scroll">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172" font-family="PingFang SC, sans-serif">
   <rect x="0.5" y="0.5" width="679" height="171" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
   <g>
@@ -293,6 +302,7 @@ AI 的胃口要分三层看：
   <text x="340" y="136" font-size="11" fill="#44403c" text-anchor="middle" font-weight="bold">乘法的一个性质：任何一项为零，乘积为零</text>
   <text x="340" y="156" font-size="10" fill="#a8a29e" text-anchor="middle">AI 把乘法变得飞快——被乘数是你的，它替你乘不了</text>
 </svg>
+</div>
 
 所以以后拉开差距的，不会是把所有事都甩给 AI 的人——也不是拒绝 AI 的人。是最清楚哪些手感必须自己留着、并且**刻意给自己保留摩擦**的人。AI 是乘法，你的能力是被乘数：它替你跑得再快，也替不了你长被乘数。
 

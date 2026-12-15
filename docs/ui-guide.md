@@ -89,7 +89,7 @@
 
 | 类 | 用途 |
 |---|---|
-| `mark` / `hl-data` / `u-sketch` | 荧光笔黄 / 数据橘底 / 手绘波浪划线，三档强调递进 |
+| `mark` / `hl-data` / `u-sketch` | 荧光笔黄 / 数据橘底 / 手绘波浪划线，三档强调递进。`u-sketch` 坑两条：**① 波形 path 必须首尾周期化**（起点终点同 y、铺满 viewBox 0→60）——早期 path 跑在 x∈[1,59] 留空隙 + round cap 在 tile 边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤）；**② 划线句嵌 `<mark>` 时 mark 不自画波浪线**——黄底本就 55% 半透明，父线透出即可，mark 再画一条会因平铺起点不同、相位错开叠成「划了 2 遍」（2026-12-15 实锤）。分端光栅化：桌面默认参数（native 光栅化最锐），触屏分支走 153×15 内在尺寸高分辨率 tile（`hover:none and pointer:coarse`） |
 | `term-card` | 术语词条四件套纸卡 |
 | `check-table` | 体检表：stone 表头 + amber 缺口列 |
 | `takeaway` | 带走卡：淡 amber 边 + 书签 icon 前缀 |
@@ -98,9 +98,15 @@
 | `lab` | 可运行实验卡：纸底代码区（textarea 透明叠高亮层）+ 陶土 Run + 输出面板 + 端点 dialog |
 | `blockquote` | 对话块：去伪斜体伪引号，stone 纸卡 |
 | `fig-note` | 图注：小一号 stone 灰 |
+| `fig-flow` | **信息图首选**：响应式 HTML 卡片族替代 SVG 信息图——窄屏自然堆叠、字随正文永不缩放（`fig-flow-head` 标题+副题 span / `fig-flow-list` 行列表 / `fig-flow-timeline` 圆点竖线变体 / `fig-flow-split` 左名右卡对照行（sm+ 三列带 ▶）/ `fig-flow-grid`+`fig-flow-stack` 前后对比 / `fig-flow-loop` 回路变体：桌面 2×2 环形+四向箭头还原 SVG 环状结构，窄屏堆叠隐藏箭头靠 DOM 序表序——卡片 grid-area 显式定位，DOM 序按手机堆叠序排（2026-12-15 纳瓦尔篇回路线性化被用户否掉后新增）/ `fig-flow-converge` 汇聚流变体：桌面左列源卡（`.fig-flow-source`）→ 右列高亮汇点（`.fig-flow-sink`，垂直居中），窄屏单列堆叠+CSS content 生成 ↓（桌面隐藏）（2026-12-15 first-reaction 篇纯竖排被判「不如 SVG 版」后新增——桌面的形态语义也是信息，同 loop 先例）/ `fig-flow-card` 行卡（`is-center` 居中、`is-hot` 陶土高亮）/ `fig-flow-label`+`fig-flow-note`+`fig-flow-foot` 辅助行）（2026-12-15 手机端 SVG 蚂蚁字实锤后用户裁决） |
+| `fig-scroll` | **SVG 信息图兜底**：`overflow-x:auto` 壳 + svg `min-width:42.5rem`（680px 设计宽）横滚——裸 svg 无 width 属性会拉到容器宽，字等比缩成蚂蚁字，且其 min-content 会撑破手机端隐式 grid 列致整页横向溢出（2026-12-15 实锤：两模板已补 `grid-cols-1` 收缩兜底，存量 140 块已批量包裹） |
 | 行内 code | GitHub 式浅底圆角 |
 
 以上块都在 markdown 里手工 `<div class="...">` 包裹，样式收口在 global.css，不改 typography 主题本体。
+
+**裸表格（markdown 管道表格）手机端口径（2026-12-15）**：typography 默认把表格字压到 0.875em，且多列 min-content 挤压会撑破容器右缘——手机端「右边被裁切 + 表格字太小」是同根因（check-table 六列在 375px 下实测贴线溢出）。修复两层：① global.css 窄屏（<640px）把 prose 表格转 `display:block` 横滑兜底 + 字号恢复 `1em`（不超宽的表照常占满行，超宽的出横滑条）；② **写作红线：表格 ≤4 列**，列数更多的对照/机制内容改写 `fig-flow-split`（对照行）或 `fig-flow-grid`（分组卡）——横滑是兜底不是目标，手机上滑着看表格的体验远差于卡片堆叠。长英文词/URL 不进表格（min-content 拉爆列宽）。
+
+**vault 渲染观感同步（2026-12-15 起，禁手抄）**：Obsidian 里看行内标注三件套与 fig-flow 的样式来自生成产物——global.css 的 `@vault-sync` 哨兵段（fig-flow 段 + 行内标注段）是唯一真相，vault 侧 `jerrybobai-mark.css` snippet 由 `npm run sync:vault` 生成（.prose 前缀换 :is(...) 三作用域、background/color 类加 !important、mark 规则并入源码模式 cm-highlight）。改 global.css 相关段后**跑一条命令即同步**，不再人工搬 CSS（实锤：手工搬运一天两轮 + 漏搬触屏分支；callout 配色与 cm-highlight 是 Obsidian 专属层，内置于脚本模板不受此流程管）。
 
 ## 八、内容与图片规范（SEO/GEO 另见 `docs/geo-seo-guide.md`）
 
@@ -159,7 +165,7 @@
 
 ## 十三、验证口径（改 UI 后怎么验）
 
-流程：`npm run build`（postbuild 自动跑 seo-check 闸门）→ `python3 -m http.server 4323` 伺服 `dist/`（**改 src 必先 build，伺服的是产物不是源码**）→ Playwright headless 断言/截图。
+流程：`npm run build`（postbuild 自动跑 seo-check 闸门）→ `python3 -m http.server 4323` 伺服 `dist/`（**改 src 必先 build，伺服的是产物不是源码**）→ Playwright headless 断言/截图。**手机端回归**：`npm run test:mobile`（build + 375×667 视口扫全站骨架页与全部文章，断言无横向溢出 + prose 表格不破容器右缘，2026-12-15 起）——发文前必跑，别再让用户真机当第一道防线（波形断口/表格挤压两次实锤）。
 
 - **Playwright 本机不在全局**：ESM 直接绝对路径 import 借用 `~/Workspace/Creation/cat-chores/node_modules/playwright/index.mjs`（NODE_PATH 对 ESM 无效）。
 - **模拟 hover 再断言样式**：`page.mouse.move(x, y, { steps: 8 })` 后等 `duration-300` 过完再读样式；多步移动先落在远处再移入，避免命中 transition 起点。

@@ -30,6 +30,7 @@ Anthropic 在《Building Effective Agents》里给过一组分辨：<strong>work
 
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent Loop：任务进入 LLM 推理，输出解析分两路，FINAL 直接给用户答案，TOOL_CALL 交给你的代码执行工具，结果拼回上下文账本再回到 LLM，maxSteps 是步数保险丝">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -64,6 +65,7 @@ Anthropic 在《Building Effective Agents》里给过一组分辨：<strong>work
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">maxSteps 步数上限是保险丝：到数即停——防死循环烧钱</text>
   </g>
 </svg>
+</div>
 </div>
 
 循环还差最后一件小事：保险丝。不加保险丝的 Agent 是烧钱机器——模型卡在两个工具调用之间来回横跳时，烧的是你的真金白银。保险丝只需一行：<code>for (let step = 1; step &lt;= 6; step++)</code>，到数就停、如实报错——这个动作叫 <mark>熔断</mark>。<span class="u-sketch"><strong>二十行的代码也要装保险丝</strong></span>，这是 Agent 和玩具的分界线之一。

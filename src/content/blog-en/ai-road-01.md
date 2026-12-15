@@ -26,6 +26,7 @@ A pitfall from the field notes: the first time I called the API, I set temperatu
 The entire production pipeline of an <mark>LLM</mark>, in four sentences:
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four stages of an LLM: pretraining yields the base model, SFT yields the instruct model, RL grows real reasoning, deployment becomes a single call">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -77,6 +78,7 @@ The entire production pipeline of an <mark>LLM</mark>, in four sentences:
     <path d="M 667 191 L 667 209" fill="none" stroke="#a8a29e" stroke-width="1" marker-end="url(#arr1)"/>
   </g>
 </svg>
+</div>
 </div>
 
 <strong>Pretraining</strong> compresses the entire internet, lossily, into its parameters; the product is called a <strong><mark>base model</mark></strong> — an "internet token simulator" that won't answer your question, only continue it.

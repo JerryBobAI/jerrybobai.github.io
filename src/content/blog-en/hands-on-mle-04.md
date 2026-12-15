@@ -17,6 +17,7 @@ At a score like that, one thought arrives on its own: **isn't it ready to launch
 
 This post answers that question seriously, by flipping the viewpoint all the way around: the first three posts looked outward from the model (how to make it stronger); this one looks inward from production — **assume the bot faces real users tomorrow: where does it leak?** I split the gap between "lab exam" and "live users" into six layers and ran a health check on each: what my experiment already has, what production still lacks. The six layers: **sessions and routing, knowledge operations, dual-track evaluation, safety netting, latency and cost, the data flywheel**.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 396" role="img" aria-label="Six-layer health check overview: a user request passes top to bottom through sessions and routing, knowledge operations, dual-track evaluation, safety netting, latency and cost, and the data flywheel; the first four layers already have skeletons from the experiment, the latency layer is newly measured in this post, the flywheel has turned half a circle, and the sixth layer's output returns to the first via the arrow on the right">
   <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
@@ -60,6 +61,7 @@ This post answers that question seriously, by flipping the viewpoint all the way
   <path d="M 650 368 L 686 368 L 686 58 L 656 58" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#f4d2)"/>
   <text x="656" y="30" font-size="11" fill="#92400e" text-anchor="end">new capability ships</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the map of the six-layer health check. A request passes through the six layers top to bottom; the return flow on the right is a privilege unique to layer six — the flywheel's output ships as a new adapter and re-enters at layer one. Each full turn of the checkup raises the system one level.</p>
 
@@ -95,6 +97,7 @@ However fast single-turn routing is, it cannot see the previous turn — convers
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 210" role="img" aria-label="The same follow-up under two viewpoints: the single-turn view has no history and routing fails; the conversation view attaches history first and rewrites into a self-contained question, and routing works">
   <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
@@ -131,6 +134,7 @@ However fast single-turn routing is, it cannot see the previous turn — convers
   <text x="419" y="183" font-size="12" fill="#92400e">Guest in Canada: deposit?</text>
   <text x="606" y="183" font-size="12" fill="#15803d">✓ routes fine</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the same "What about Canada?" — under the single-turn view, routing fails outright; under the conversation view, history is attached first and the query rewritten into a self-contained question before triage.</p>
 
@@ -187,6 +191,7 @@ Customer Satisfaction, the support industry's most universal satisfaction metric
 
 And the move that connects the two worlds is called <strong><mark>offline-online calibration</mark></strong>: on every update (adapter swap, index change), record the offline score delta and the online metric delta together, bank a few rounds, and check whether they move in sync.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 232" role="img" aria-label="Offline-online calibration scatter: in the left plot seven points rise along the diagonal, showing calibration holds, while the outlier at lower right — offline up, online down — shows the exam has gone biased; the card on the right lists four ways to fix the exam">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="70" y="20" font-size="12" fill="#78716c">Online deflection change (percentage points)</text>
@@ -220,6 +225,7 @@ And the move that connects the two worlds is called <strong><mark>offline-online
   <text x="430" y="194" font-size="12" font-weight="600" fill="#44403c">(4) Keep anchor questions</text>
   <text x="444" y="210" font-size="11" fill="#78716c">some old questions never change; exams stay comparable</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: offline-online calibration. In most updates the two scores rise in sync; once calibration holds, it is safe to iterate fast on the offline exam alone. The moment an outlier appears (offline up, online down), the exam has gone biased — rework it with the four fixes on the right, keeping a set of anchor questions untouched so old and new versions stay comparable.</p>
 
@@ -241,6 +247,7 @@ The closing stretch of Part 3 already brushed against the embryo of this problem
 
 But "to answer or not" only guards the entrance; "is what it answered actually trustworthy" still needs an owner — that is hallucination review. The difficulty is scale: a few thousand answers a day after launch, and humans checking each one against the KB source text by hand cannot keep up. The standard production answer is **human-machine tiering**:
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 216" role="img" aria-label="The tiered hallucination review funnel: every answer passes machine review with per-claim grounding first; about two percent get flagged into human final review; the dashed line on the left means humans periodically spot-check machine verdicts, grading the machine reviewer's own accuracy">
   <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
@@ -268,6 +275,7 @@ But "to answer or not" only guards the entrance; "is what it answered actually t
   <text x="36" y="140" font-size="11" fill="#78716c">humans spot-check</text>
   <text x="36" y="154" font-size="11" fill="#78716c">machine verdicts</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the hallucination review funnel. Machine review of everything acts as the filter; humans see only the flagged samples. The dashed return loop is "meta-review" — humans periodically spot-check machine verdicts, the miss rate counts against a quality red line, and breaching it means retuning the review prompt or switching to a stronger model.</p>
 
@@ -305,6 +313,7 @@ The first three posts never measured speed — the exam doesn't care how fast yo
 | Full generation | 1.9 s | 173 tokens at 90 tok/s |
 | **Total** | **≈ 2.4 s** | from question asked to answer read |
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 186" role="img" aria-label="A stacked bar breaking down the 2.4 seconds of one RAG request: retrieval 320 ms, first token 199 ms, generation 1.9 s; the total lands inside the 3-second budget line, with generation taking about 78%">
   <rect width="720" height="186" rx="10" fill="#faf9f6"/>
   <text x="70" y="24" font-size="12" fill="#44403c">2.4 seconds of one RAG request (measured on M5 Pro)</text>
@@ -327,6 +336,7 @@ The first three posts never measured speed — the exam doesn't care how fast yo
   <text x="70" y="152" font-size="11" fill="#78716c">BM25 full-scans 977 documents in 329ms (teaching build); engineering inverted indexes run in milliseconds</text>
   <text x="70" y="172" font-size="11" fill="#78716c">2.4s fits the 3s budget line, but headroom absorbs one bout of retrieval jitter — caching and streaming are necessities</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the measured latency ledger. 2.4 seconds lands inside the 3-second budget line, but generation takes 78% — priorities are set by the ledger, not by instinct.</p>
 
@@ -383,6 +393,7 @@ After launch, the flywheel gains two more fuel sources — both currently being 
 - **Escalated conversations**: at the moment a user gets dissatisfied enough to demand a human, the transcript says exactly what knowledge the AI lacks and what tone it got wrong. This is the most expensive negative sample in the whole system, worth more than any synthetic data.
 - **Flagged samples from hallucination review** (the funnel by-product of layer four): every flagged answer is a ready-made DPO rejected candidate — "this answer is bad" finally has a body.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 168" role="img" aria-label="The data flywheel: flagged answers and escalated conversations from live answering are turned by human revision into training data, DPO trains a new adapter, fuse merges it for canary rollout, and the loop returns to live answering">
   <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
@@ -414,6 +425,7 @@ After launch, the flywheel gains two more fuel sources — both currently being 
   <text x="158" y="94" font-size="11" fill="#92400e">next capability</text>
   <text x="280" y="92" font-size="11" fill="#92400e">the system's priciest negative sample, worth more than synthetic data</text>
 </svg>
+</div>
 
 <p class="fig-note">Figure: the data flywheel. Layer (2)'s escalations and review flags are new fuel that exists only after launch; the half circle from (3) to (6) (revision → data → DPO → fuse) is already proven across the first three posts.</p>
 

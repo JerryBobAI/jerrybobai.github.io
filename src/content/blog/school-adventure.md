@@ -14,6 +14,7 @@ cover: /covers/blog-school-adventure.jpg
 后来我看明白了。她答错的那一刻，屏幕马上亮出正确答案，她看一眼，「哦」，下一题。全程不到三秒。练的是滑行速度，不是题。**等答案，比自己想快**——一个八岁的人不用人教，三局就学会。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一个答错，两条路：以前屏幕马上亮出答案，看一眼哦一声下一题，全程不到三秒，过几天同样的题又错；现在答案被扣住，先给一条提示再想一次，皱眉十秒自己改对，这道题就长在她脑子里">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -61,6 +62,7 @@ cover: /covers/blog-school-adventure.jpg
   </g>
 </svg>
 </div>
+</div>
 
 所以给自己立的第一条规矩，就是跟效率打架：**答错，不公布答案。**
 
@@ -77,6 +79,7 @@ cover: /covers/blog-school-adventure.jpg
 **为什么连赢两次才划掉？** 因为讲懂不等于会。当时点头如捣蒜，隔天就忘，是记忆的常态。一道错题要隔几天再见面，连赢两次才算翻篇——「快忘没的时候再捞一次」，恰好是记忆长牢的时机。赢一次不算，防的就是「这题刚讲过」的假会。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一道错题怎么翻篇：答错两次，讲一遍收进错题本，隔几天原样再战，赢一次还不算数，连赢两次才划掉；中途输了就回到再战重新数">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -111,6 +114,7 @@ cover: /covers/blog-school-adventure.jpg
   </g>
 </svg>
 </div>
+</div>
 
 **为什么现场出题？** 因为背题是最省力的假学。数字和情境每次都变，背不下来，就只剩一条路：把道理本身想明白。检验也简单——换个数字再问一遍，还答得上，才是真会。
 
@@ -132,6 +136,7 @@ cover: /covers/blog-school-adventure.jpg
 后来，这套规矩长成了一个游戏，叫学习大冒险：数学语文英语三科，308 关，题都是现场出的。免费、不联网、不用注册，打开就能玩。女儿现在还在上面做每天那几分钟练习——皱眉头的次数，比按「下一题」的次数多。这是好事。
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张地图共 308 关：数学 81 关一到六年级，语文 119 关六个册，英语 108 关六个册，每科一条蜿蜒的关卡路径通向终点小旗，每一关的题都是现场出的">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">三张地图，308 关</text>
@@ -169,6 +174,7 @@ cover: /covers/blog-school-adventure.jpg
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">81 + 119 + 108 = 308 关 · 每一关的题都是现场出的</text>
   </g>
 </svg>
+</div>
 </div>
 
 回到开头那个细节：做题越来越快，是好事还是坏事？取决于省下的力气用在了哪。这套规矩给出的回答是——**答案晚一点出现，思考才有位置。**

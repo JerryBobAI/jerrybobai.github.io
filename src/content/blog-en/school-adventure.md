@@ -14,6 +14,7 @@ We have a second-grader at home who does a few minutes of practice problems ever
 Then it clicked. The moment she got one wrong, the screen lit up with the right answer; she glanced at it, went "oh," moved on. The whole loop took under three seconds. What she was drilling was glide speed, not the problems. **Waiting for the answer beats thinking for yourself** — nobody had to teach that to an eight-year-old; she had it down in three rounds.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same wrong answer, two paths: before, the screen flashed the answer at once — one glance, one 'oh,' next question, under three seconds total, and days later the same problem came back wrong; now, the answer is held back, a hint comes first and she thinks again, frowns for ten seconds and fixes it herself, and the problem is hers for good">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -61,6 +62,7 @@ Then it clicked. The moment she got one wrong, the screen lit up with the right 
   </g>
 </svg>
 </div>
+</div>
 
 So the first rule I set for myself fights efficiency head-on: **on a wrong answer, don't reveal the answer.**
 
@@ -77,6 +79,7 @@ At first glance this looks like a scheme for making a kid's life harder. Really,
 **Why two straight wins to cross it off?** Because understanding an explanation isn't the same as knowing it. Nodding along hard in the moment, gone by the next day — that's memory's normal. A missed problem comes back a few days later, and only two wins in a row close it out — "fish it up one more time right as it's about to slip away" lands exactly when memory sets hardest. One win doesn't count, and what it guards against is the fake mastery of "we just went over this."
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a missed problem finally clears: get it wrong twice, hear it explained once and into the mistake notebook, come back days later for a rematch, one win doesn't count, two straight wins cross it off; lose along the way and it's back to the rematch, count starts over">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -111,6 +114,7 @@ At first glance this looks like a scheme for making a kid's life harder. Really,
   </g>
 </svg>
 </div>
+</div>
 
 **Why generate problems on the spot?** Because memorizing answers is the laziest kind of fake learning. The numbers and scenarios change every time, so memorization fails, and only one road remains: actually understanding the idea. Testing is simple too — ask again with different numbers; if she still answers right, she truly knows it.
 
@@ -132,6 +136,7 @@ None of this costs a cent, and you can take it home today:
 Later, these rules grew into a game called Learning Adventure: three subjects — math, Chinese, and English — 308 levels, every problem generated on the spot. Free, offline, no sign-up; open it and play. My daughter still does her few minutes of daily practice on it — she frowns more often than she taps "next question." That's the good sign.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three maps, 308 levels in all: math 81 levels spanning grades 1 through 6, Chinese 119 levels across six volumes, English 108 levels across six volumes; each subject a winding level path toward a finish-line flag, every level's problems generated on the spot">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">Three maps, 308 levels</text>
@@ -169,6 +174,7 @@ Later, these rules grew into a game called Learning Adventure: three subjects �
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">81 + 119 + 108 = 308 levels · every problem generated on the spot</text>
   </g>
 </svg>
+</div>
 </div>
 
 Back to the detail we started with: getting faster at the problems — good sign or bad? Depends on where the saved effort goes. These rules are one answer to it: **the answer has to show up late for thinking to have room.**

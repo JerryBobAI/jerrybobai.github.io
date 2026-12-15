@@ -15,6 +15,7 @@ The three main posts were written with a deliberate device: a term only enters w
 
 This bonus fills the gap. Still in three-stop order (concepts → pipeline → judgment), but this time every term gets four things in full: **one plain-words line, its entrance story across the three parts, a memorable analogy, and a common misconception**. Use it as a review map, or as a quick-reference manual.
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three-stop route map: 30M concepts layer, 0.6B pipeline layer, 4B judgment layer">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
@@ -49,6 +50,7 @@ This bonus fills the gap. Still in three-stop order (concepts → pipeline → j
   <!-- Bottom note -->
   <text x="360" y="232" font-size="12" fill="#78716c" text-anchor="middle">The model grows up; the question changes layers: concepts → pipeline → judgment</text>
 </svg>
+</div>
 
 ## Stop One: The World of 30M — the Concepts Layer
 
@@ -80,6 +82,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Stages and methods are orthogonal: vertical axis SFT and alignment, horizontal axis full-parameter and LoRA, four cells holding our four experiments">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- Axis labels -->
@@ -109,6 +112,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="510" y="226" font-size="11" fill="#92400e" text-anchor="middle">90% → 100%, chewing the last tough bite</text>
   <text x="510" y="246" font-size="11" fill="#d97706" text-anchor="middle">Part 3 · comeback re-verified</text>
 </svg>
+</div>
 
 ### LoRA, rank, adapter: the capacity of one sticky note
 <div class="term-card">
@@ -123,6 +127,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The LoRA side path: a question splits into two routes — the main road through the frozen original weights, the side road through LoRA A, the narrow rank channel, LoRA B — and the two add up to the answer">
   <defs>
     <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -154,6 +159,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="600" y="155" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Answer out</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Training learns only the few words on the note (rank = the width of the narrow channel in the middle); the original book doesn't change a word — attaching or removing is just pulling out the note</text>
 </svg>
+</div>
 
 ### Alignment and DPO: training the tilt until it delivers
 <div class="term-card">
@@ -190,6 +196,7 @@ Memory hook: DPO is "grading two answers against each other"; the successors eac
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The margin balance: before training the beam leans slightly toward the good answer (+150); after DPO training the tilt clearly deepens (+310); on a log scale, doubling equals twice as resolute">
   <defs>
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -225,6 +232,7 @@ Memory hook: DPO is "grading two answers against each other"; the successors eac
   <text x="510" y="196" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle">A resolute tilt</text>
   <text x="360" y="238" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">A log scale with no ceiling: +310 ≈ 2×+150 — read the sign, read the multiple, don't look for a "maximum"</text>
 </svg>
+</div>
 
 <div class="takeaway">
 
@@ -275,6 +283,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The orchestrator: a rule router sorts by question type and routes requests to the policy, de-escalation, and guardrail LoRA notes, attached on demand">
   <defs>
     <marker id="gm4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -301,6 +310,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
   <text x="590" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"Add you on WeChat to chat?"</text>
   <text x="360" y="282" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The front desk sorts; the back office attaches on demand — small models run on division of labor, not on one universal large model</text>
 </svg>
+</div>
 
 ### fuse and quantization: copy the note into the book, pack the book into your bag
 <div class="term-card">
@@ -338,6 +348,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Two routes to the same question: closed-book flat answers straight from weight memory; open-book RAG goes through the retriever, the knowledge base, and into the prompt to answer from it">
   <defs>
     <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -375,6 +386,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <!-- Bottom note -->
   <text x="360" y="278" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Open-book score = speed of finding the book × ability to read it — Part 3's four-row matrix moves each factor separately</text>
 </svg>
+</div>
 
 ### BM25 and top-k: literal matching, and the admission ticket
 <div class="term-card">
@@ -389,6 +401,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hit rate and RAG score moving together: BM25 top2 30%, BM25 top4 47%, embedding top4 73%, hybrid top4 83%; the RAG score climbs from 0.63 to 1.27 in step">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">Hit rate</text>
@@ -433,6 +446,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="555" y="288" font-size="11" fill="#a8a29e" text-anchor="middle">25 hit</text>
   <text x="360" y="312" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The more precise the retrieval, the higher the open-book score: bars and line climb in step; closed-book flat holds constant at 0.60, pinned at the rank-8 capacity ceiling</text>
 </svg>
+</div>
 
 ### embedding and bge-small-zh: the translator
 <div class="term-card">
@@ -447,6 +461,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The embedding translator: the question gets translated by bge into a string of coordinates and lands in semantic space; documents with close meanings have close coordinates, and retrieval is finding the nearest neighbors">
   <defs>
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -479,6 +494,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">how to braise pork belly</text>
   <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">The closer the meaning, the closer the coordinates — retrieval is finding the few documents nearest to the question in this space</text>
 </svg>
+</div>
 
 ### FAISS and vector databases: the lookup accelerator (not a model)
 <div class="term-card">
@@ -506,6 +522,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 
 </div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="A worked RRF example: top three from the BM25 list and the embedding list; each document scores 1/(60+rank), scores add and re-sort — Article C, second on both lists, totals 0.0323 and takes fused first place">
   <defs>
     <marker id="gm6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -535,6 +552,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="644" y="199" font-size="12" fill="#78716c" text-anchor="end">0.0164</text>
   <text x="360" y="326" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Two "second places" together beat every "first place" — RRF rewards a nod from both routes, and no weights get tuned the whole way</text>
 </svg>
+</div>
 
 <div class="takeaway">
 

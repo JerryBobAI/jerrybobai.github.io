@@ -32,6 +32,7 @@ Set that ruler against the workplace and you get the familiar contrast. One kind
 
 <div class="takeaway">The unit that measures growth isn't tenure; it's completed loops of try → feedback → adjust. Same three years: 12 loops and 156 loops are two different trajectories.</div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 260" role="img" aria-label="Ten-year curves: repetition is a flat line, iteration is a staircase. Bottom data row: quarterly reviews = 4 per year, weekly experiments = 52 per year; three years, 12 versus 156 loops">
   <rect x="0.5" y="0.5" width="719" height="259" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">The same ten years, two trajectories</text>
@@ -47,6 +48,7 @@ Set that ruler against the workplace and you get the familiar contrast. One kind
   <rect x="36" y="196" width="648" height="40" rx="8" fill="#f2e7d2"/>
   <text x="52" y="221" font-size="13.5" fill="#7e4630">Quarterly reviews = 4 per year; weekly experiments = 52 per year; three years: 12 vs. 156 loops — 13x</text>
 </svg>
+</div>
 
 ## Why most people can't get the loop moving
 
@@ -72,6 +74,7 @@ So the real fault line of this era isn't whether you can use AI — knowing how 
 
 <div class="takeaway">Loops first, AI second. Hand AI to someone with no try-feedback-adjust loop and you've just lubricated a gear that isn't turning.</div>
 
+<div class="fig-scroll">
 <svg viewBox="0 0 720 184" role="img" aria-label="Loop compressor: validating one hypothesis took about sixty minutes with a hand-built Excel model in 2015; AI-assisted takes about five seconds in 2026 — roughly 720 times faster">
   <rect x="0.5" y="0.5" width="719" height="183" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
   <text x="36" y="42" font-size="17" font-weight="bold" fill="#44403c">The same validation loop, two generations of cost</text>
@@ -82,6 +85,7 @@ So the real fault line of this era isn't whether you can use AI — knowing how 
   <text x="560" y="128" font-size="20" font-weight="bold" fill="#7e4630">720x</text>
   <text x="36" y="170" font-size="11" fill="#a8a29e">Dozens of ideas validated per hour: a loop's yield rides entirely on its turnover speed</text>
 </svg>
+</div>
 
 ## Beyond quantity, a quality term
 

@@ -32,6 +32,7 @@ Pricier is not better — swap the grader and the verdict follows. When model ou
 And there is the question Episode 01 left open: "if temp=0 output is not fully determined, how can evals be reproducible?" The answer: <strong>do not look at a single run; look at the distribution</strong>. Run the same case set for three rounds and watch the scores wobble inside a range — if the gain stays inside that range, call it noise. A single run's score will lie to you; a distribution will not.
 
 <div style="margin:2rem 0">
+<div class="fig-scroll">
 <svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dev-time loop: make a change, run the eval set, score it, compare with the baseline; ship when it rises, roll back and re-edit when it falls — Episode 02's loop runs in production, this one runs before every change">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
@@ -69,6 +70,7 @@ And there is the question Episode 01 left open: "if temp=0 output is not fully d
     <text x="380" y="284" text-anchor="middle" font-size="12.5" fill="#78716c">Episode 02's loop runs in production, this loop runs before every change — one is runtime, the other is dev time</text>
   </g>
 </svg>
+</div>
 </div>
 
 <div class="takeaway">An eval set = fixed inputs + a scoring function; start with ten cases. Run a baseline before the change, run again after, ship only when the number rises — swap "I think so" for "9/10 beats 8/10".</div>
