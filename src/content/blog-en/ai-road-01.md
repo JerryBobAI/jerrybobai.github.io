@@ -95,7 +95,7 @@ Why do models hallucinate? Because the training objective is "predict the next t
 
 ## Three Levers for "Making the Model Better"
 
-"Make the model better" hides two different problems: a <strong>knowledge gap</strong> (the model doesn't know a fact — your product's prices, last week's meeting notes) and a <strong>behavior gap</strong> (it knows but behaves wrong — ignores your format, tone is off, a specialized skill underperforms). Two gaps, three levers, each covering its own ground:
+"Make the model better" hides two different problems: a <strong><mark>knowledge gap</mark></strong> (the model doesn't know a fact — your product's prices, last week's meeting notes) and a <strong><mark>behavior gap</mark></strong> (it knows but behaves wrong — ignores your format, tone is off, a specialized skill underperforms). Two gaps, three levers, each covering its own ground:
 
 | Lever | What it covers | The one-line test |
 |---|---|---|
@@ -112,7 +112,7 @@ The decision is a <strong>gated sequence</strong>, not a three-way fork. First d
 - structured output / code generation: low temperature (0-0.3);
 - creative divergence: high temperature (0.7-1.0);
 - <strong>don't move both at once</strong> — in production you usually pin top_p and tune only temperature; if you truly must move both, one at a time, or you'll never know which one did what;
-- <strong>retune the optimal temperature whenever you switch models</strong> — how sharply a distribution sharpens is a property of the model itself.
+- <span class="u-sketch"><strong>retune the optimal temperature whenever you switch models</strong> — how sharply a distribution sharpens is a property of the model itself</span>.
 
 **The VRAM bill** (alchemist's fundamentals — you must be able to do this by hand):
 
@@ -130,7 +130,7 @@ Three corollaries:
 
 - quantization at inference is nearly free and saves over half the VRAM;
 - for training, don't touch full fine-tuning: <span class="hl-data">LoRA (freeze the original model, train only an MB-sized bypass) cuts trainable parameters by roughly 250×</span>;
-- the true cost of long context lives in the KV cache, not the weights — the physical root of this road's claim that "context is the biggest system constraint."
+- <span class="u-sketch">the true cost of long context lives in the KV cache, not the weights — the physical root of this road's claim that "context is the biggest system constraint."</span>
 
 <div class="takeaway">Sampling governs how random the output is; VRAM governs whether the model fits at all. Both must be computable by hand — that's the line between an alchemist and a mere library-gluer.</div>
 
@@ -244,7 +244,7 @@ Three pits every newcomer falls into — cleared in advance:
 Three open questions to carry into the next post:
 
 - **temperature=0 output still isn't fully deterministic** — so how do you make evals reproducible? That's the lead-in to M3 (evals).
-- **is a longer system prompt always better** — compare a 2000-word one against a 100-word one and you'll collide early with the "attention budget."
+- **is a longer system prompt always better** — compare a 2000-word one against a 100-word one and you'll collide early with the "<mark>attention budget</mark>."
 - **add RAG to the inventory Q&A** — how do retrieved fragments get stitched into the prompt? That's the lead-in to M2 (the agent loop's ledger stitching).
 
 ### Action List
