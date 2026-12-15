@@ -11,20 +11,20 @@ translatedFrom: /blog/hands-on-mle-03/
 
 <!-- Opening -->
 
-This final post settles an argument that had been hanging for a while. The end of Part 2 left an ugly tie on the table: on the same 30-question exam, closed-book fine-tuning (flat LoRA) scored 0.43, and open-book retrieval (RAG) also scored 0.43. The question "which camp is stronger, **fine-tuning or retrieval**" could not be settled at the 0.6B size.
+This final post settles an argument that had been hanging for a while. The end of Part 2 left an ugly tie on the table: on the same 30-question exam, <span class="hl-data">closed-book fine-tuning (flat LoRA) scored 0.43, and open-book retrieval (RAG) also scored 0.43</span>. The question "which camp is stronger, **fine-tuning or retrieval**" could not be settled at the 0.6B size.
 
-This post ends the argument. The method sounds almost dumb in its simplicity: **separate the two variables, move them one at a time**. First move the model (0.6B swapped for 4B, retrieval untouched), then move retrieval (window doubled, then switched to embedding retrieval, model untouched), and finally combine the two retrieval routes (hybrid). Five experiment groups later, I had a monotonic curve almost too clean to believe, and a conclusion you could paste straight into a report.
+This post ends the argument. The method sounds almost dumb in its simplicity: <span class="u-sketch"><strong>separate the two variables, move them one at a time</strong></span>. First move the model (0.6B swapped for 4B, retrieval untouched), then move retrieval (window doubled, then switched to embedding retrieval, model untouched), and finally combine the two retrieval routes (hybrid). Five experiment groups later, I had a monotonic curve almost too clean to believe, and a conclusion you could paste straight into a report.
 
 ## First, Look the Tie in the Eye: Averages Lie
 
 My first reaction to 0.43 vs 0.43 was "the two routes tied" — I nearly wrote exactly that into the retrospective. Luckily I pulled the 30 questions apart and looked at them one by one, and **found a landmine buried under the tie**.
 
-- 6 questions where RAG won big: all of them "what is the tax-back fee rate for city XX" style **place-name-plus-number detail questions**. Once retrieval hits the right document, the answer gets copied verbatim and 2 points land in the bag; flat had nothing but guesses, 0 points.
+- 6 questions where RAG won big: all of them "what is the tax-back fee rate for city XX" style **<mark>place-name-plus-number detail questions</mark>**. Once retrieval hits the right document, the answer gets copied verbatim and 2 points land in the bag; flat had nothing but guesses, 0 points.
 - 10 questions where flat won small: BM25 retrieved off-target, the documents it fished back didn't answer the question, and RAG, confabulating from the wrong document, scored 0; flat leaned on generalization and salvaged 1 point.
 
-One side wins big, the other wins small, and the averages still come out identical. **The average smears two utterly different failure modes — "full marks when retrieval hits" and "collapse when retrieval misses" — into one number**. Make decisions on the mean alone and you conclude "either route will do," when the truth is that each route has its own fatal blind spot on a different class of question.
+One side wins big, the other wins small, and the averages still come out identical. <span class="u-sketch"><strong>The average smears two utterly different failure modes — "full marks when retrieval hits" and "collapse when retrieval misses" — into one number</strong></span>. Make decisions on the mean alone and you conclude "either route will do," when the truth is that each route has its own fatal blind spot on a different class of question.
 
-A word on the judge's reliability, since every number here came out of its hand: I had the grader score the same set of flat answers independently twice — 0.60 and 0.60, to the digit. Fixed grading standards plus a re-takeable exam: this evaluation infrastructure got recycled through every one of the five experiment groups that follow.
+A word on the judge's reliability, since every number here came out of its hand: I had the grader score the same set of flat answers independently twice — <span class="hl-data">0.60 and 0.60, to the digit</span>. Fixed grading standards plus a re-takeable exam: this evaluation infrastructure got recycled through every one of the five experiment groups that follow.
 
 <div class="takeaway">
 
@@ -34,16 +34,16 @@ Averages lie: pull 0.43 vs 0.43 apart question by question and one side wins big
 
 ## First Cut: Swap Only the Model, 0.6B for 4B
 
-The first cut of variable isolation goes at model scale. Qwen3-4B, 2.26GB after MLX 4-bit quantization — my MacBook still carries it fine. Training was the same 5,082 policy QA pairs and the same recipe as before, rank 8 / 16 layers / lr 1e-4; 1,500 steps in 25 minutes, loss converging from 5.585 to 1.371.
+The first cut of variable isolation goes at model scale. Qwen3-4B, <span class="hl-data">2.26GB after MLX 4-bit quantization</span> — my MacBook still carries it fine. Training was the same 5,082 policy QA pairs and the same recipe as before, rank 8 / 16 layers / lr 1e-4; 1,500 steps in 25 minutes, loss converging from 5.585 to 1.371.
 
-Retake the same exam, and the result is a little surprising: **flat 0.63, RAG 0.63 — still a tie**.
+Retake the same exam, and the result is a little surprising: **<span class="hl-data">flat 0.63, RAG 0.63</span> — still a tie**.
 
 Both 0.63s rose 0.20 over last time, but for completely different reasons — and that is the interesting part:
 
-- **flat's 0.63 is a gain in its own priors**: 4B carries richer conceptual priors, and with the LoRA stuck on top it holds policy details more firmly. But note that it has already pressed against the capacity ceiling of the rank-8 sticky note — you'll see below that it never moves again.
+- **flat's 0.63 is a gain in its own priors**: 4B carries richer conceptual priors, and with the LoRA stuck on top it holds policy details more firmly. But note that it has already pressed against the <mark>capacity ceiling</mark> of the rank-8 sticky note — you'll see below that it never moves again.
 - **RAG's 0.63 is a gain in reading comprehension**: the retrieval hit rate didn't budge (still that 30%); the entire gain came from 4B finally being able to read the documents retrieval fetched in — the 0.6B-era loss of "retrieval hits, but the reader can't digest it" got repaired. Yet for the remaining 70% of questions where retrieval never hit, no amount of model strength helps.
 
-**The same 0.63: one side ran into the sticky-note capacity wall, the other into the retrieval hit-rate wall.** The tie stands, but the two walls are now visible — the next cut goes at the retrieval one.
+<span class="u-sketch"><strong>The same 0.63: one side ran into the sticky-note capacity wall, the other into the retrieval hit-rate wall.</strong></span> The tie stands, but the two walls are now visible — the next cut goes at the retrieval one.
 
 <div class="takeaway">
 
@@ -53,7 +53,7 @@ Swapping the base lifted both sides by 0.20, for entirely different reasons: fla
 
 ## Second Cut: Retrieval Quality, Raised One Notch at a Time
 
-Before cutting at the retrieval wall, it has to be quantified. I wrote a small script to measure retrieval hit rate in isolation: 30 questions, checking one by one whether the documents the retriever fished back included the one that could actually answer. BM25 top2 (taking the top 2 ranked documents each query) hit on only <strong><span class="hl-data">30%</span></strong> — for seven in ten questions, retrieval had already lost before the model said a word.
+Before cutting at the retrieval wall, it has to be quantified. I wrote a small script to measure <mark>retrieval hit rate</mark> in isolation: 30 questions, checking one by one whether the documents the retriever fished back included the one that could actually answer. BM25 top2 (taking the top 2 ranked documents each query) hit on only <strong><span class="hl-data">30%</span></strong> — for seven in ten questions, retrieval had already lost before the model said a word.
 
 Now the notching begins. Each notch up, the model stays put; only retrieval moves:
 
@@ -136,8 +136,8 @@ Attentive readers may have noticed that the chart's last point (83%, 1.27) has n
 
 First, compress the five rounds into one conclusion: **"fine-tuning vs retrieval" is a pseudo-question — the two manage different links in the chain that produces answer quality, and the real relationship is <mark>multiplicative</mark>, not a pick between two**.
 
-- **Fine-tuning manages "reading well and answering in voice"**: in the 4B round, flat and RAG each gained 0.20 — the model got stronger, and both routes benefited at once. It decides how much you can squeeze out of a document once you hold it, and whether you can generalize well enough to fall back on when there is no document.
-- **Retrieval manages "getting hold of what should be gotten"**: at a 30% hit rate, even a 4B has readable material for only 30% of the questions; lift it to 73% and the same 4B instantly gains 0.47. It decides whether a question gets an admission ticket at all.
+- <span class="u-sketch"><strong>Fine-tuning manages "reading well and answering in voice"</strong></span>: in the 4B round, flat and RAG each gained 0.20 — the model got stronger, and both routes benefited at once. It decides how much you can squeeze out of a document once you hold it, and whether you can generalize well enough to fall back on when there is no document.
+- <span class="u-sketch"><strong>Retrieval manages "getting hold of what should be gotten"</strong></span>: at a 30% hit rate, even a 4B has readable material for only 30% of the questions; lift it to 73% and the same 4B instantly gains 0.47. It decides whether a question gets an admission ticket at all.
 
 Think back to the Airbnb paper from Part 2 — it said "RAG beats baking knowledge into the weights," we followed it, reproduced the tie, and doubted the conclusion. Only with this matrix in hand does the premise under which the paper holds become visible: **they ran a production-grade retriever**. In systems where the hit rate already sits at eight or nine out of ten, retrieval really is the first choice; if your retriever scores 30, fix retrieval first, then debate routes. Whether someone else's conclusion carries its premises matters more than the conclusion itself.
 
@@ -192,7 +192,7 @@ But this is exactly BM25's home turf: it understands no semantics, yet it is nea
 </svg>
 </div>
 
-The fusion runs on RRF (Reciprocal Rank Fusion), which sounds arcane and works by an earthy recipe: let embedding retrieval and BM25 each produce a ranked list, then score by "reciprocal rank" — a document ranked 1st on either list earns 1/61 of a point, 2nd earns 1/62; add the two lists' scores together and re-sort. **A document that ranks high on both lists sits firmly at the top; one that shows up on only a single list still has a shot at staying on the roster**. Not a single hand-tuned weight in the whole process — which is exactly why it beats "take a weighted average of the two scores": the performance is free, and no tuning debt comes with it.
+The fusion runs on <mark>RRF</mark> (Reciprocal Rank Fusion), which sounds arcane and works by an earthy recipe: let embedding retrieval and BM25 each produce a ranked list, then score by "reciprocal rank" — a document ranked 1st on either list earns 1/61 of a point, 2nd earns 1/62; add the two lists' scores together and re-sort. **A document that ranks high on both lists sits firmly at the top; one that shows up on only a single list still has a shot at staying on the roster**. Not a single hand-tuned weight in the whole process — which is exactly why it beats "take a weighted average of the two scores": the performance is free, and no tuning debt comes with it.
 
 Retake the same exam: hit rate at top4 rose from 73% to <strong><span class="hl-data">83%</span></strong> (top6 rose to 87%, with nothing lost at the top), and RAG surged to <strong><span class="hl-data">1.27</span></strong> — a new high across the board, and it did so with a smaller window than embedding top6 (top4), so the value for money is actually better. Zero-score questions dropped from 5 to 4.
 
@@ -213,7 +213,7 @@ Retrieval is wrapped up; on the way back I re-verified Part 2's other thread —
 | 0.6B (Part 2) | 53% → 97% | +150 → +310 |
 | **4B (this post)** | 90% → **100%** | +232.6 → **+422.7** |
 
-Put the two rows side by side and the pattern surfaces: **the stronger the base, the higher the preference baseline** — 0.6B shipped with a coin-flip sense of "good answer versus bad," while 4B ships with 90% judgment built in; even the margin starts nearly twice as high. So DPO's role at 4B has changed: not a comeback but **chewing through the last stretch of gristle** (90%→100%), grinding "mostly right" into "says it, does it." On the other flank, the division of labor — SFT shapes knowledge, DPO shapes the manner of speaking — reproduced unchanged at 4B: polish the speaking all you like, factual precision still leans on retrieval as the safety net. That is the boomerang Part 2 threw, and this post catches it with a matrix.
+Put the two rows side by side and the pattern surfaces: <span class="u-sketch"><strong>the stronger the base, the higher the preference baseline</strong></span> — 0.6B shipped with a coin-flip sense of "good answer versus bad," while 4B ships with 90% judgment built in; even the margin starts nearly twice as high. So DPO's role at 4B has changed: not a comeback but **chewing through the last stretch of gristle** (90%→100%), grinding "mostly right" into "says it, does it." On the other flank, the division of labor — SFT shapes knowledge, DPO shapes the manner of speaking — reproduced unchanged at 4B: polish the speaking all you like, factual precision still leans on retrieval as the safety net. That is the boomerang Part 2 threw, and this post catches it with a matrix.
 
 ## Series Finale: The Three Parts, Read Together
 

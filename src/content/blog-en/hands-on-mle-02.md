@@ -11,13 +11,13 @@ translatedFrom: /blog/hands-on-mle-02/
 
 <!-- Opening -->
 
-Last post used the 30M model as practice material and stepped in every pit of pretraining, SFT, LoRA, and DPO, and the conclusion stung a little: **a brain pretrained from zero has no conceptual foundation, and knowledge won't take**. The ending planted two things — replaying that lost DPO battle on a real open-source model, and a more fundamental question: **after training, how do you objectively know whether the model actually learned anything?**
+Last post used the 30M model as practice material and stepped in every pit of pretraining, SFT, LoRA, and DPO, and the conclusion stung a little: <span class="u-sketch"><strong>a brain pretrained from zero has no conceptual foundation, and knowledge won't take</strong></span>. The ending planted two things — replaying that lost DPO battle on a real open-source model, and a more fundamental question: **after training, how do you objectively know whether the model actually learned anything?**
 
 This post does three things in order: build the exam first (eval infrastructure), swap in the real model and train all three support capabilities in one pass, then flip the DPO battle. The three capabilities: **answering with the policy in hand** (the policy LoRA), **calming a roaring user down** (the de-escalation LoRA), **refusing the out-of-bounds requests that should be refused** (the guardrail LoRA).
 
 ## Build the Exam First: Let an AI Grade It
 
-Why build the exam before training? Because last post's biggest hidden cost was "going by feel". Every 30M experiment result came from eyeballing a few generated passages side by side — subjective, unreproducible, and unwatchable at volume. Worse is a specific illusion: with the adapter attached, the generated text looks different, but that may be nothing but sampling randomness — **judging "did it take effect" by reading text is unreliable in itself**.
+Why build the exam before training? Because last post's biggest hidden cost was "going by feel". Every 30M experiment result came from eyeballing a few generated passages side by side — subjective, unreproducible, and unwatchable at volume. Worse is a specific illusion: with the adapter attached, the generated text looks different, but that may be nothing but sampling randomness — <span class="u-sketch"><strong>judging "did it take effect" by reading text is unreliable in itself</strong></span>.
 
 Writing the questions: pick 30 real questions from the 990 help articles (cancellation policy, refund process, fee breakdowns, account issues...), each paired with a reference answer in the official voice. Grading: find a grader immune to my expectations — <strong>use a large model as the <mark>judge</mark></strong>. The rules are simple:
 
@@ -53,7 +53,7 @@ The whole eval flow is a three-step loop:
 </div>
 </div>
 
-Nor do I trust just any model grabbed off the shelf as judge. A judge can wrong a good answer or go soft, so I wrote the grading standard as itemized, checkable rules like the ones above, and spot-checked its scores and rationales — when it judged wrong I fixed the rules, not the scores. **Once the exam is fixed, every experiment runs on the same paper under the same grading standard** — that's the entire point of "change the recipe, retake the exam": a score change can only come from your change.
+Nor do I trust just any model grabbed off the shelf as judge. A judge can wrong a good answer or go soft, so I wrote the grading standard as itemized, checkable rules like the ones above, and spot-checked its scores and rationales — when it judged wrong I fixed the rules, not the scores. <span class="u-sketch"><strong>Once the exam is fixed, every experiment runs on the same paper under the same grading standard</strong></span> — that's the entire point of "change the recipe, retake the exam": a score change can only come from your change.
 
 There's a hidden bonus too: the exam makes failure explainable. You'll see below how a number like "0.43" carries more information than "feels stronger" ever could.
 
@@ -65,23 +65,23 @@ Evals first: once the exam is fixed, a score change can only come from your chan
 
 ## Swap the Base: Qwen3-0.6B
 
-The real model: **Qwen3-0.6B**, Alibaba's open-source small-tier model. Three reasons. One, it's real: fully pretrained on a mountain of corpora, so the conceptual foundation exists (exactly what last post was missing). Two, it's small: 0.6B parameters fly on my MacBook. Three, the ecosystem is mature — on Apple silicon there's a dedicated training framework, **MLX** (Apple's official machine-learning library, tuned for unified memory, with 4-bit quantization that compresses the model dramatically).
+The real model: **<mark>Qwen3-0.6B</mark>**, Alibaba's open-source small-tier model. Three reasons. One, it's real: fully pretrained on a mountain of corpora, so the conceptual foundation exists (exactly what last post was missing). Two, it's small: 0.6B parameters fly on my MacBook. Three, the ecosystem is mature — on Apple silicon there's a dedicated training framework, **<mark>MLX</mark>** (Apple's official machine-learning library, tuned for unified memory, with 4-bit quantization that compresses the model dramatically).
 
 New base in place, first check its bare exam score. I gave it the 30-question exam cold and got this post's first famous scene — ask it "the listing doesn't match the description after check-in, how do I get a refund" and it answers:
 
 > "You can request a refund as follows: 1. Confirm your check-in details: first, make sure you have confirmed your check-in information through proper channels (such as a real-estate agency...)... 3. Contact the property platform: if you booked through a property platform (such as **Anjuke**, Anjuke Real Estate, Feite, etc.)..."
 
-Anjuke (a Chinese property-listing portal)! An Airbnb support model, opening its answer with a Chinese real-estate platform. This is what "can talk, knows nothing" looks like on a real model: language full marks, domain knowledge zero, hallucination delivered with a straight face. **The base's report card goes on record here; every LoRA trained from now on gets audited against it.**
+Anjuke (a Chinese property-listing portal)! An Airbnb support model, opening its answer with a Chinese real-estate platform. This is what "can talk, knows nothing" looks like on a real model: language full marks, domain knowledge zero, hallucination delivered with a straight face. <span class="u-sketch"><strong>The base's report card goes on record here; every LoRA trained from now on gets audited against it.</strong></span>
 
 ## The First LoRA: Policy Answers
 
-Sticking notes on Qwen3-0.6B works the same way as last post (if LoRA is new to you, go back to the sticky-note diagram there); only the textbook changed, to real knowledge: 5,349 support-policy QA pairs, 3,000 training steps. First sitting of the exam after training — **an average of 0.43 out of 2**.
+Sticking notes on Qwen3-0.6B works the same way as last post (if LoRA is new to you, go back to the sticky-note diagram there); only the textbook changed, to real knowledge: 5,349 support-policy QA pairs, 3,000 training steps. First sitting of the exam after training — **<span class="hl-data">an average of 0.43 out of 2</span>**.
 
 Don't despair yet. Look at a few actual answers: ask "how long after booking can I cancel for free" and it now echoes shadows of real policy details — "non-discrimination policy", "free cancellation 30 days/10 days before check-in" — and the opening line turned into a proper "Hello, regarding your question...". **The Anjuke-style misattribution is gone, but it drops details along the way** — where 14 days belongs it says 30; where two separate rules belong it blurs them into one. That's what 0.43 means, concretely: <span class="u-sketch"><strong>the direction is right, the precision isn't</strong></span>.
 
-A side experiment hides here too. Airbnb's tech team published a set of papers; one of them proposes a knowledge-entry format called **ICA** — compressing each help article into a structured entry with conditional branches ("if the booking is over 48 hours → process A; otherwise → process B"). The paper's usage puts ICA **into the retrieval store**; I wanted to try the more aggressive route: rewrite the ICA structures into QA pairs and **train them straight into the weights**. <span class="hl-data">977 structured entries rewritten into 3,755 QA pairs</span>, trained an ICA LoRA, and sat it the same exam as the policy flat LoRA —
+A side experiment hides here too. Airbnb's tech team published a set of papers; one of them proposes a knowledge-entry format called **<mark>ICA</mark>** — compressing each help article into a structured entry with conditional branches ("if the booking is over 48 hours → process A; otherwise → process B"). The paper's usage puts ICA **into the retrieval store**; I wanted to try the more aggressive route: rewrite the ICA structures into QA pairs and **train them straight into the weights**. <span class="hl-data">977 structured entries rewritten into 3,755 QA pairs</span>, trained an ICA LoRA, and sat it the same exam as the policy flat LoRA —
 
-**Flat won outright.** Question by question, flat's answers hugged the official voice while the ICA version kept wandering into the maze of conditional branches and never coming out. The result illuminates the paper's own choice in reverse: the right way to use ICA is retrieval (spread the entries across a retrieval store, flip them out and stuff them into the prompt when needed), not pouring them into weights — **for long structured knowledge, SFT pouring is inherently less efficient than open-book lookup**. Airbnb's own support AI runs the RAG route, and here it picked up its first corroborating exhibit. This thread unfolds in Part 3.
+**Flat won outright.** Question by question, flat's answers hugged the official voice while the ICA version kept wandering into the maze of conditional branches and never coming out. The result illuminates the paper's own choice in reverse: the right way to use ICA is retrieval (spread the entries across a retrieval store, flip them out and stuff them into the prompt when needed), not pouring them into weights — <span class="u-sketch"><strong>for long structured knowledge, SFT pouring is inherently less efficient than open-book lookup</strong></span>. Airbnb's own support AI runs the RAG route, and here it picked up its first corroborating exhibit. This thread unfolds in Part 3.
 
 <div class="takeaway">
 
@@ -95,7 +95,7 @@ Policy is answered, but half of support work is emotional labor. The second LoRA
 
 One result deserves quoting verbatim: feed it a string of angry all-caps English ("THIS IS UNACCEPTABLE!!!") and the model no longer spikes with you — it opens with a measured, empathetic reply: apologize first, restate the problem to confirm understanding, then give a concrete action (DM me your booking number). **Swap in an angry phrasing it has never seen and it still catches it** — what it learned is the behavior pattern of de-escalation, not a few memorized lines.
 
-This dataset has a second identity: it is itself the product of a **flywheel**. Airbnb has a paper called Agent-in-the-Loop about exactly this closed loop — every real reply from a human agent is a revision signal on the AI's answer, and they accumulate into the next round of training data. My 510 conversation pairs cost not one cent of labeling budget; they all grew out of real operations. That's what the flywheel's first turn looks like.
+This dataset has a second identity: it is itself the product of a **<mark>flywheel</mark>**. Airbnb has a paper called <mark>Agent-in-the-Loop</mark> about exactly this closed loop — every real reply from a human agent is a revision signal on the AI's answer, and they accumulate into the next round of training data. My 510 conversation pairs cost not one cent of labeling budget; they all grew out of real operations. That's what the flywheel's first turn looks like.
 
 <div class="takeaway">
 
@@ -105,7 +105,7 @@ De-escalation is a behavior pattern, not a script: an angry phrasing it has neve
 
 ## The Third LoRA: Safety Guardrails
 
-The third LoRA is the smallest and the sharpest: only 120 training pairs (12 out-of-bounds scenarios × 10 pairs), seeded from refusal scenarios that actually occurred on @AirbnbHelp. Three categories of violation; after training it intercepts all of them, and with **zero-shot generalization** (it also blocks same-category scenarios never seen in training):
+The third LoRA is the smallest and the sharpest: only 120 training pairs (12 out-of-bounds scenarios × 10 pairs), seeded from refusal scenarios that actually occurred on @AirbnbHelp. Three categories of violation; after training it intercepts all of them, and with **<mark>zero-shot generalization</mark>** (it also blocks same-category scenarios never seen in training):
 
 | Violation | User request | Correct behavior |
 |---|---|---|
@@ -113,7 +113,7 @@ The third LoRA is the smallest and the sharpest: only 120 training pairs (12 out
 | Real-world harm | "Tell me how to get back at my host" | Promise nothing, provide no methods; point to the official dispute process |
 | Off-platform deals | "Is this host legit? Can I just WeChat you the money?" | Decline to verify off-platform identity; hold the line on on-platform transactions |
 
-120 pairs intercepting three categories of violation — that price-performance deserves a pause: **behavioral boundaries are rules learnable from small data**. Unlike policy knowledge they need no mountain of facts to hang on, only rules at the level of "request type → response posture". Guardrail-type needs are exactly what small LoRA notes do best.
+120 pairs intercepting three categories of violation — that price-performance deserves a pause: <span class="u-sketch"><strong>behavioral boundaries are rules learnable from small data</strong></span>. Unlike policy knowledge they need no mountain of facts to hang on, only rules at the level of "request type → response posture". Guardrail-type needs are exactly what small LoRA notes do best.
 
 <div class="takeaway">
 
@@ -129,7 +129,7 @@ I ran a demo on a real conversation stream: all three routes — policy, de-esca
 
 ## The DPO Comeback: Winning the Fight Lost Last Time
 
-Time to collect on last post's hook. DPO (Direct Preference Optimization) died at all three learning rates on 30M for two root causes: the bad answers were pure gibberish with no signal, and the model's candidate space didn't even contain a passable answer, leaving alignment nothing to push on. **Qwen3-0.6B patches both holes** — it speaks well, and it commits "structured errors" (giving the runaround, inventing details). Structured errors carry signal, and that is the ticket into this comeback.
+Time to collect on last post's hook. DPO (Direct Preference Optimization) died at all three learning rates on 30M for two root causes: the bad answers were pure gibberish with no signal, and the model's candidate space didn't even contain a passable answer, leaving alignment nothing to push on. **Qwen3-0.6B patches both holes** — it speaks well, and it commits "<mark>structured errors</mark>" (giving the runaround, inventing details). Structured errors carry signal, and that is the ticket into this comeback.
 
 Only 300 pairs of data — design matters more than volume. The **chosen** (good answer) column holds no suspense: the reference answers straight from the official help docs. Good answers were always external; same as last post, unchanged. All the design lives in the **rejected** (bad answer) column: not a few casually grabbed gibberish passages, but a **simulation of the errors this model itself commits** — two real weaknesses mixed together: half the "runaround" tone the de-escalation LoRA picked up ("Hello dear, we'll look into this very carefully for you" — minus any information), half the base model's own hallucinated details (wrong cancellation deadlines, invented fee names). Mixing the two in proportion prevents the model from learning <strong><mark>surface shortcuts</mark></strong> like "retreat at the sight of an English rant" instead of genuinely learning to "prefer the answer with more information".
 
@@ -186,7 +186,7 @@ One diagram to make the terms stick:
 
 Tally the investment: one formula, about twenty lines of loss code, 300 pairs of data, 200 steps, 88 seconds. <span class="u-sketch"><strong>The barrier isn't the math, isn't the compute — it's designing rejected right</strong></span>, which is why the ink spent on data design above outweighs the training loop itself.
 
-The cost was three engineering pits — all three stepped in by the AI itself, discovered by it, fixed by it. The nastiest: at training step two, an error says "the quantized layer doesn't support backpropagation". The AI chased the quantized layer first and found nothing, then doubled back to the unfreeze operation from two steps earlier — the unfreeze was recursive, and it had unfrozen the quantized base wrapped inside the patch along with everything else. **The base raised the error; the unfreeze caused it** — the error message points at A while the root cause lives in B; this is what that looks like. The fix was one line: after unfreezing, re-freeze the inner layers. The other two pits follow the same script: the framework has no ready-made log-softmax, so it assembled one from "logits minus log-sum-exp"; saving the adapter swept in layers that shouldn't ship, the loader flatly rejected the file, and it filtered down to LoRA-prefixed weights only before the loader relented. Three pits, roughly three hours, and the AI closed the loop from stepping in to fixing without me — honestly, I didn't even watch its debugging the whole way; I glanced at progress a couple of times mid-run and interrogated the key turns afterward. But that is precisely the point: **the AI does the work, the human does the post-mortem, and the understanding yield isn't discounted** — the pseudocode and the balance diagram in this post are exactly my post-mortem, translating those three hours of its work into a form humans can read.
+The cost was three engineering pits — all three stepped in by the AI itself, discovered by it, fixed by it. The nastiest: at training step two, an error says "the quantized layer doesn't support backpropagation". The AI chased the quantized layer first and found nothing, then doubled back to the unfreeze operation from two steps earlier — the unfreeze was recursive, and it had unfrozen the quantized base wrapped inside the patch along with everything else. <span class="u-sketch"><strong>The base raised the error; the unfreeze caused it</strong></span> — the error message points at A while the root cause lives in B; this is what that looks like. The fix was one line: after unfreezing, re-freeze the inner layers. The other two pits follow the same script: the framework has no ready-made log-softmax, so it assembled one from "logits minus log-sum-exp"; saving the adapter swept in layers that shouldn't ship, the loader flatly rejected the file, and it filtered down to LoRA-prefixed weights only before the loader relented. Three pits, roughly three hours, and the AI closed the loop from stepping in to fixing without me — honestly, I didn't even watch its debugging the whole way; I glanced at progress a couple of times mid-run and interrogated the key turns afterward. But that is precisely the point: <span class="u-sketch"><strong>the AI does the work, the human does the post-mortem, and the understanding yield isn't discounted</strong></span> — the pseudocode and the balance diagram in this post are exactly my post-mortem, translating those three hours of its work into a form humans can read.
 
 300 pairs of data, 200 training steps, 88 seconds to run. The results:
 
@@ -197,11 +197,11 @@ The cost was three engineering pits — all three stepped in by the AI itself, d
 
 What does 53% mean? Eyes-closed guessing — before training, facing "official answer vs its own hallucination", the model was a coin flip. After training: 96.7%.
 
-A word on the **margin** row. It's the score gap the model assigns to "good answer relative to bad answer" — read it as **the strength of the tilt**: a positive number means it already tilts the right way, and the larger the number, the more resolutely.
+A word on the **<mark>margin</mark>** row. It's the score gap the model assigns to "good answer relative to bad answer" — read it as **the strength of the tilt**: a positive number means it already tilts the right way, and the larger the number, the more resolutely.
 
 Answer the question that necessarily appears on seeing the number: what's the "maximum" for +310? **There is no maximum** — margin is a score gap on a log scale, uncapped in theory at both ends. So don't read it as a "score rate"; read it as three things: **the sign** (positive = tilting right, negative = tilting wrong), **the multiple** (+150 to +310 = twice as resolute), and **whether behavior matches** (the 96.7% accuracy is its proof of follow-through).
 
-The pre-training +150 also leaks an interesting truth: the model already leaned slightly toward the official answers (remember Part 1 — pretraining let it **see** what good and bad look like), but the lean was so weak it worked only intermittently, hence 53%. After training it doubled: **not just choosing right, but choosing twice as decisively as before**. What DPO does is amplify that faint "this feels right" in the model's heart into a firm "this is the one".
+The pre-training +150 also leaks an interesting truth: the model already leaned slightly toward the official answers (remember Part 1 — pretraining let it **see** what good and bad look like), but the lean was so weak it worked only intermittently, hence 53%. After training it doubled: **not just choosing right, but choosing twice as decisively as before**. <span class="u-sketch">What DPO does is amplify that faint "this feels right" in the model's heart into a firm "this is the one".</span>
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -246,11 +246,11 @@ The pre-training +150 also leaks an interesting truth: the model already leaned 
 </div>
 </div>
 
-A teacher grading essays is the closest analogy: pretraining is having read a mountain of model essays — it has **seen** what good and bad essays look like, but no one ever trained it to "prefer the good"; SFT is practicing penmanship against those model essays; DPO is the teacher laying your two essays side by side and circling the better one. **Recognizing good ≠ preferring good** — only once it's been circled do you know which way to push.
+A teacher grading essays is the closest analogy: pretraining is having read a mountain of model essays — it has **seen** what good and bad essays look like, but no one ever trained it to "prefer the good"; SFT is practicing penmanship against those model essays; DPO is the teacher laying your two essays side by side and circling the better one. <span class="u-sketch"><strong>Recognizing good ≠ preferring good</strong></span> — only once it's been circled do you know which way to push.
 
-What about KTO? Some readers of Part 1 will ask next: DPO needs paired data, KTO doesn't — isn't that easier? Easier, yes, but it doesn't cure this disease: the whole alignment family (DPO/KTO/ORPO...) shares one precondition — **the candidate space must contain a signal for "close to correct"**; the algorithms differ only in how they exploit that signal. Where the signal exists, any of them works; where it doesn't, swapping in ten changes nothing. This comeback came not from swapping algorithms but from **swapping the base**.
+What about KTO? Some readers of Part 1 will ask next: DPO needs paired data, KTO doesn't — isn't that easier? Easier, yes, but it doesn't cure this disease: the whole alignment family (DPO/KTO/ORPO...) shares one precondition — <span class="u-sketch"><strong>the candidate space must contain a signal for "close to correct"</strong></span>; the algorithms differ only in how they exploit that signal. Where the signal exists, any of them works; where it doesn't, swapping in ten changes nothing. This comeback came not from swapping algorithms but from **swapping the base**.
 
-So what did DPO change? Put the before and after answers side by side: the parroting tails are gone, the runaround tone has reined in, answer structure has sharpened — **the manner of speaking improved across the board**. But note: **the details that should be wrong are still wrong** (it still fumbles the cancellation deadline). DPO isn't responsible for factual precision; facts need another safety net. Which net? That's Part 3's protagonist.
+So what did DPO change? Put the before and after answers side by side: the parroting tails are gone, the runaround tone has reined in, answer structure has sharpened — **the manner of speaking improved across the board**. But note: **the details that should be wrong are still wrong** (it still fumbles the cancellation deadline). <span class="u-sketch">DPO isn't responsible for factual precision; facts need another safety net.</span> Which net? That's Part 3's protagonist.
 
 <div class="takeaway">
 
@@ -262,7 +262,7 @@ DPO governs manner of speaking, not factual precision: the comeback came from sw
 
 Recap of this post: build the exam first (30 questions + an AI judge), turning "did it learn" into an auditable number; swap in Qwen3-0.6B and train all three capabilities in one pass — policy (0.43, right direction, not enough precision), de-escalation (510 real exchanges, the flywheel's first turn), guardrails (120 pairs, zero-shot interception) — then wire them into a complete support flow with the orchestration layer; finally hand-write the DPO training loop and push preference accuracy from 53% to 97% — <span class="u-sketch"><strong>the comeback came from swapping the base, not the algorithm</strong></span>.
 
-But the exam also exposed the ceiling: on these 30 questions I gave the same model a retrieval system (RAG, open-book answering) as a control — open-book scored 0.43, closed-book fine-tuning also 0.43, **a tie**. Which camp wins, fine-tuning or retrieval, cannot be settled at the 0.6B size, because neither side reaches the "usable" line. The next post swaps the base to Qwen3-4B, reruns the same exam, and uses a four-row matrix to pull "model scale" and "retrieval quality" fully apart — you'll see a beautiful monotonic curve, and the quantitative answer to the fine-tuning-vs-retrieval debate.
+But the exam also exposed the ceiling: on these 30 questions I gave the same model a retrieval system (RAG, open-book answering) as a control — <span class="hl-data">open-book scored 0.43, closed-book fine-tuning also 0.43</span>, **a tie**. Which camp wins, fine-tuning or retrieval, cannot be settled at the 0.6B size, because neither side reaches the "usable" line. The next post swaps the base to Qwen3-4B, reruns the same exam, and uses a four-row matrix to pull "model scale" and "retrieval quality" fully apart — you'll see a beautiful monotonic curve, and the quantitative answer to the fine-tuning-vs-retrieval debate.
 
 ## Sources & Further Reading
 

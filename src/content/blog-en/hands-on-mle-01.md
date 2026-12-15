@@ -55,7 +55,7 @@ The whole process is one loop:
 </div>
 </div>
 
-There is no deeper magic. "Pretraining" means spinning the loop above across a mountain of text for hundreds of thousands of rounds, until it condenses into a set of parameters that knows the rules of language inside out.
+There is no deeper magic. "<mark>Pretraining</mark>" means spinning the loop above across a mountain of text for hundreds of thousands of rounds, until it condenses into a set of parameters that knows the rules of language inside out.
 
 ## Hands On: Training 30M From Zero
 
@@ -63,9 +63,9 @@ Warm-up over; time for the real specimen. Using the open-source minimind project
 
 When pretraining finished I eagerly chatted with it, and earned the project's first important insight:
 
-**It can talk — but does it know anything? No. It knows nothing.**
+<span class="u-sketch"><strong>It can talk — but does it know anything? No. It knows nothing.</strong></span>
 
-It could emit grammatical, correctly punctuated Chinese sentences and continue whatever you fed it with convincing aplomb. But ask it any factual question and it started hallucinating fluently. This isn't a bug — it's what pretraining fundamentally is: 39,695 loop rounds were enough to learn what Chinese sentences look like, nowhere near enough to memorize any fact. <span class="u-sketch"><strong>Pretraining teaches language, not knowledge</strong></span> — a 30M brain can't hold it, the same way you can't expect a kid who has only learned phonics to discuss corporate law.
+It could emit grammatical, correctly punctuated Chinese sentences and continue whatever you fed it with convincing aplomb. But ask it any factual question and it started hallucinating fluently. This isn't a bug — it's what pretraining fundamentally is: <span class="hl-data">39,695 loop rounds</span> were enough to learn what Chinese sentences look like, nowhere near enough to memorize any fact. <span class="u-sketch"><strong>Pretraining teaches language, not knowledge</strong></span> — a 30M brain can't hold it, the same way you can't expect a kid who has only learned phonics to discuss corporate law.
 
 <div class="takeaway">
 
@@ -75,7 +75,7 @@ Pretraining teaches language, not knowledge. Nearly 40,000 loop rounds are enoug
 
 ## Fine-Tuning It: Instruction Following Lights Up
 
-The next step is everyone's second act in this industry: **supervised fine-tuning (SFT)** — keep training on a batch of instruction-plus-reference-answer pairs, teaching the model to understand what people want and deliver it in format. minimind ships with 900,000 Chinese instruction samples; a full run takes 9 hours, so I randomly sampled 50,000, finished in 40 minutes, and watched loss converge from 2.06.
+The next step is everyone's second act in this industry: **<mark>supervised fine-tuning (SFT)</mark>** — keep training on a batch of instruction-plus-reference-answer pairs, teaching the model to understand what people want and deliver it in format. minimind ships with 900,000 Chinese instruction samples; a full run takes 9 hours, so I randomly sampled 50,000, finished in 40 minutes, and watched loss converge from 2.06.
 
 I graded the result with an 8-question automated test, and the split was crisp:
 
@@ -94,7 +94,7 @@ One fine-tune sliced ability into three layers: language (from pretraining), obe
 
 The assignment: teach this model to answer customer-support questions. I scraped 990 real help articles from the Airbnb Help Center (public, well-structured, covering everything from order cancellation to refund policy) and processed them into policy Q&A pairs as teaching material.
 
-For the training method I picked **LoRA**, the de facto standard of low-cost fine-tuning, and a clever idea: **freeze every parameter of the original model and train only a small "patch" alongside it** — usually a few percent of the original parameter count — which stacks on at inference time.
+For the training method I picked **<mark>LoRA</mark>**, the de facto standard of low-cost fine-tuning, and a clever idea: **freeze every parameter of the original model and train only a small "patch" alongside it** — usually a few percent of the original parameter count — which stacks on at inference time.
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
@@ -144,13 +144,13 @@ The experiments were properly designed: first suspect the note was too small, th
 | Full policy set × rank 64 | 6 epochs (4x capacity) | ❌ Same, ruling out "the note was too small" |
 | Refund-only, 835 entries × rank 64 | Narrow scope, 8 epochs | ❌ Answers missed the questions |
 
-Three losses in a row, and uniform ones: **every time it learned to talk like a support agent, and not one fact stuck.**
+Three losses in a row, and uniform ones: <span class="u-sketch"><strong>every time it learned to talk like a support agent, and not one fact stuck.</strong></span>
 
 ## Why It Failed: Sticky Notes on Thin Air
 
 Looking at that table, you probably have several objections forming already. Let me pre-answer them:
 
-**"Did the knowledge data get truncated?"** No. The 5,349 support QA pairs in the three losses ran on the full set; the "50,000 sampled" happened only in the earlier SFT stage, on different data (900,000 general-instruction samples, for obedience).
+**"Did the knowledge data get truncated?"** No. The <span class="hl-data">5,349 support QA pairs</span> in the three losses ran on the full set; the "50,000 sampled" happened only in the earlier SFT stage, on different data (900,000 general-instruction samples, for obedience).
 
 **"Does feeding SFT only 50,000 samples drag LoRA down?"** What SFT passes to LoRA is only "format ability" (understanding questions, answering in Q&A posture), and that gate had already cleared — instruction following was fully lit. The harder evidence comes in the next post: the Qwen3 control never touched our SFT data and still learned the knowledge by just attaching a LoRA. The variable can be skipped entirely and the result still holds, so it's not on the causal chain.
 
@@ -158,14 +158,14 @@ Looking at that table, you probably have several objections forming already. Let
 
 Objections pre-answered, one root cause remains — and the moment it clicked, I felt those three rounds of training had paid for themselves:
 
-**"Tone" and "knowledge" live on completely different layers inside a model.**
+<span class="u-sketch"><strong>"Tone" and "knowledge" live on completely different layers inside a model.</strong></span>
 
-- Tone is a **low-dimensional statistical pattern**: word habits, sentence lengths, levels of politeness — moving these takes only a gentle push on the output distribution, exactly what a small LoRA patch is good at;
-- Knowledge needs a **prior foundation**: the fact "refunds take 30 days" hangs on concepts like "refund", "order", "payment". The model has to have seen thousands of usages of those concepts during pretraining before it has hooks to hang details on.
+- Tone is a **<mark>low-dimensional statistical pattern</mark>**: word habits, sentence lengths, levels of politeness — moving these takes only a gentle push on the output distribution, exactly what a small LoRA patch is good at;
+- Knowledge needs a **<mark>prior foundation</mark>**: the fact "refunds take 30 days" hangs on concepts like "refund", "order", "payment". The model has to have seen thousands of usages of those concepts during pretraining before it has hooks to hang details on.
 
 And my 30M model was pretrained from zero: its entire life experience is the training corpus, and its brain has no foundation for the concept "refund" at all. Sticking a LoRA note at this point is like handing a kid who has only learned phonics a sheet of "corporate law highlights" — <span class="u-sketch"><strong>the note isn't too small; the page is still blank. LoRA is fine-tuning, not injection.</strong></span>
 
-The conclusion also explains the industry's choices: why did Airbnb and OpenAI both build support AI on retrieval augmentation (RAG, an open-book exam) instead of training knowledge into the weights? Because pouring knowledge into weights presupposes a model with enough conceptual priors to serve as foundation. When the foundation is missing, keeping the manual open beside you and flipping as you answer beats rote memorization by miles. This thread gets a quantitative payoff in Part 3, with one matrix.
+The conclusion also explains the industry's choices: why did Airbnb and OpenAI both build support AI on <mark>retrieval augmentation</mark> (RAG, an open-book exam) instead of training knowledge into the weights? Because pouring knowledge into weights presupposes a model with enough conceptual priors to serve as foundation. When the foundation is missing, keeping the manual open beside you and flipping as you answer beats rote memorization by miles. This thread gets a quantitative payoff in Part 3, with one matrix.
 
 <div class="takeaway">
 
@@ -175,7 +175,7 @@ LoRA is fine-tuning, not injection: tone is a low-dimensional statistical patter
 
 ## DPO Can't Save It Either
 
-Fine-tuning failed — what about switching to an alignment algorithm? **DPO** (Direct Preference Optimization) is the fashionable idea: feed the model pairs of good and bad answers so it learns to prefer the good one — it doesn't change what the model knows, only how it prefers to speak.
+Fine-tuning failed — what about switching to an alignment algorithm? **<mark>DPO</mark>** (Direct Preference Optimization) is the fashionable idea: feed the model pairs of good and bad answers so it learns to prefer the good one — it doesn't change what the model knows, only how it prefers to speak.
 
 I prepared three learning rates, conservative to aggressive. All dead:
 
@@ -183,11 +183,11 @@ I prepared three learning rates, conservative to aggressive. All dead:
 - lr 1e-6: trained the model into ruin — it forgot even how to introduce itself and collapsed into parroting;
 - lr 1e-7: parroted the same way.
 
-Post-mortem: the problem was in the "bad answers" I supplied. Bad answers generated by the 30M model itself were pure gibberish, and **a control group made entirely of gibberish carries no signal** — the model never needs a "preference"; avoiding at random is enough, so it learns no meaningful distinction. DPO teaches a preference in manner of speaking, which presupposes the model can already speak well.
+Post-mortem: the problem was in the "bad answers" I supplied. Bad answers generated by the 30M model itself were pure gibberish, and <span class="u-sketch"><strong>a control group made entirely of gibberish carries no signal</strong></span> — the model never needs a "preference"; avoiding at random is enough, so it learns no meaningful distinction. DPO teaches a preference in manner of speaking, which presupposes the model can already speak well.
 
-While we're here, let me lay the alignment paradigm's foundation bare: pretraining shows the model what good and bad answers **look like**, but never trains it to **prefer the good** — in pretraining's objective everything is text, with no good or bad. What DPO, KTO and their kin do is not teach new abilities; they adjust the tilt between good and bad on top of abilities the model already has as candidates. What isn't in the candidate space, no alignment algorithm can conjure. The 30M candidate space didn't even contain a passable answer, so alignment had nothing to push on.
+While we're here, let me lay the alignment paradigm's foundation bare: pretraining shows the model what good and bad answers **look like**, but never trains it to **prefer the good** — in pretraining's objective everything is text, with no good or bad. What DPO, KTO and their kin do is not teach new abilities; they adjust the tilt between good and bad on top of abilities the model already has as candidates. <span class="u-sketch">What isn't in the candidate space, no alignment algorithm can conjure.</span> The 30M candidate space didn't even contain a passable answer, so alignment had nothing to push on.
 
-Plant a hook here: the same DPO algorithm, the same 300 pairs, moved onto the next post's protagonist Qwen3, pushed preference accuracy from 53% to 97% in 200 training steps. **The algorithm didn't change; the brain underneath did — a brain that already spoke human.**
+Plant a hook here: the same DPO algorithm, the same 300 pairs, moved onto the next post's protagonist Qwen3, pushed preference accuracy <span class="hl-data">from 53% to 97%</span> in 200 training steps. **The algorithm didn't change; the brain underneath did — a brain that already spoke human.**
 
 <div class="takeaway">
 
@@ -199,11 +199,11 @@ Alignment algorithms adjust the tilt among existing candidates; they don't teach
 
 Looking back, the 30M "failure line" bought three insights money can't buy:
 
-**One: pretraining supplies the priors; fine-tuning only reshapes.** Language comes from pretraining, obedience from SFT, and knowledge — knowledge cannot be "given" at all; it can only be built on conceptual foundations the model already has. When picking a model, check whether its priors are sufficient first — not the parameter count, not the tutorial hype.
+<span class="u-sketch"><strong>One: pretraining supplies the priors; fine-tuning only reshapes.</strong></span> Language comes from pretraining, obedience from SFT, and knowledge — knowledge cannot be "given" at all; it can only be built on conceptual foundations the model already has. When picking a model, check whether its priors are sufficient first — not the parameter count, not the tutorial hype.
 
-**Two: classify your failures — wrong route, or not enough scale?** This post's failure was actually a "double weak": pretraining from zero (a route extreme) plus 30M (a scale extreme), two variables tangled together. Which one was the main cause? Unanswerable at the time — the answer waits for Part 3, where a four-row matrix pulls "scale" and "retrieval quality" apart. <span class="u-sketch"><strong>When you fail, first ask whether your variables are separated — that matters more than rushing to swap approaches.</strong></span>
+<span class="u-sketch"><strong>Two: classify your failures — wrong route, or not enough scale?</strong></span> This post's failure was actually a "double weak": pretraining from zero (a route extreme) plus 30M (a scale extreme), two variables tangled together. Which one was the main cause? Unanswerable at the time — the answer waits for Part 3, where a four-row matrix pulls "scale" and "retrieval quality" apart. <span class="u-sketch"><strong>When you fail, first ask whether your variables are separated — that matters more than rushing to swap approaches.</strong></span>
 
-**Three: for systemic problems, stop tuning knobs at the wrong layer.** This one cost four hours. On another experimental line (a poem-continuation model trained from zero on the nanoGPT framework), loss would always suddenly climb mid-run until it hit nan (numeric overflow). First I suspected the learning rate; changed it. Then batch size; changed it. Dropout, model size, warmup steps... five rounds, all useless. The truth: nanoGPT's adaptation path on Apple silicon runs on the bf16 precision format, and this hardware stack's bf16 numeric implementation has a bug — switch to fp32 and it converges steadily, only 30% slower. (Amusingly, the 30M main line ran straight through on fp16: fp16 breaks in the supporting components, bf16 breaks in the numeric implementation — one pit per branch, same chip.)
+<span class="u-sketch"><strong>Three: for systemic problems, stop tuning knobs at the wrong layer.</strong></span> This one cost four hours. On another experimental line (a poem-continuation model trained from zero on the nanoGPT framework), loss would always suddenly climb mid-run until it hit nan (numeric overflow). First I suspected the learning rate; changed it. Then batch size; changed it. Dropout, model size, warmup steps... five rounds, all useless. The truth: nanoGPT's adaptation path on Apple silicon runs on the bf16 precision format, and this hardware stack's bf16 numeric implementation has a bug — switch to fp32 and it converges steadily, only 30% slower. (Amusingly, the 30M main line ran straight through on fp16: fp16 breaks in the supporting components, bf16 breaks in the numeric implementation — one pit per branch, same chip.)
 
 <div style="margin:1.5rem 0; padding:1rem 1.25rem; background:#fffbeb; border-left:3px solid #d97706; border-radius:12px; font-size:0.95em">
 <strong>Pitfall card · loss climbing to nan mid-run</strong><br>
