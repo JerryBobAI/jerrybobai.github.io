@@ -33,17 +33,17 @@ This bonus fills the gap. Still in three-stop order (concepts → pipeline → j
   <!-- Stop two -->
   <rect x="270" y="50" width="180" height="150" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="360" y="78" font-size="15" font-weight="600" fill="#44403c" text-anchor="middle">Stop Two · 0.6B</text>
-  <text x="360" y="98" font-size="11" fill="#d97706" text-anchor="middle">Pipeline layer: the supporting engineering</text>
+  <text x="360" y="98" font-size="11" fill="#d97706" text-anchor="middle">Pipeline layer: support systems</text>
   <text x="360" y="122" font-size="11" fill="#78716c" text-anchor="middle">judge / flat / ICA</text>
   <text x="360" y="140" font-size="11" fill="#78716c" text-anchor="middle">orchestrator / fuse / quantization</text>
-  <text x="360" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">Evals first; multiple LoRAs in concert</text>
+  <text x="360" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">Evals first; LoRAs in concert</text>
   <!-- Stop three -->
   <rect x="500" y="50" width="180" height="150" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="590" y="78" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">Stop Three · 4B</text>
   <text x="590" y="98" font-size="11" fill="#d97706" text-anchor="middle">Judgment layer: how to compare</text>
   <text x="590" y="122" font-size="11" fill="#78716c" text-anchor="middle">RAG / BM25 / embedding</text>
   <text x="590" y="140" font-size="11" fill="#78716c" text-anchor="middle">FAISS / RRF / hybrid</text>
-  <text x="590" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">Split the variables; one matrix settles it</text>
+  <text x="590" y="172" font-size="11" fill="#a8a29e" text-anchor="middle">Split variables; matrix settles it</text>
   <!-- Connecting arrows -->
   <line x1="220" y1="125" x2="262" y2="125" stroke="#d97706" stroke-width="2" marker-end="url(#gm1)"/>
   <line x1="450" y1="125" x2="492" y2="125" stroke="#d97706" stroke-width="2" marker-end="url(#gm1)"/>
@@ -105,7 +105,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="510" y="146" font-size="11" fill="#a8a29e" text-anchor="middle">Part 3 · starting at 0.63</text>
   <rect x="160" y="176" width="220" height="86" rx="8" fill="#ffffff" stroke="#d6d3cd" stroke-width="1.5" stroke-dasharray="4,3"/>
   <text x="270" y="204" font-size="13" font-weight="600" fill="#a8a29e" text-anchor="middle">30M full-parameter DPO</text>
-  <text x="270" y="226" font-size="11" fill="#a8a29e" text-anchor="middle">All three learning rates dead (the specimen)</text>
+  <text x="270" y="226" font-size="11" fill="#a8a29e" text-anchor="middle">All three LRs dead (specimen)</text>
   <text x="270" y="246" font-size="11" fill="#d6d3cd" text-anchor="middle">Part 1 · failure kept on record</text>
   <rect x="400" y="176" width="220" height="86" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="510" y="204" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">4B LoRA DPO</text>
@@ -148,10 +148,10 @@ The terms at this stop answer "what exactly gets trained when you train a model.
   <text x="300" y="112" font-size="11" fill="#78716c" text-anchor="middle">Frozen: not one byte moves</text>
   <rect x="180" y="190" width="90" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="225" y="216" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">LoRA A</text>
-  <text x="225" y="236" font-size="11" fill="#92400e" text-anchor="middle">Top half of the note</text>
+  <text x="225" y="236" font-size="11" fill="#92400e" text-anchor="middle">Top of note</text>
   <rect x="330" y="190" width="90" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="375" y="216" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">LoRA B</text>
-  <text x="375" y="236" font-size="11" fill="#92400e" text-anchor="middle">Bottom half of the note</text>
+  <text x="375" y="236" font-size="11" fill="#92400e" text-anchor="middle">Bottom of note</text>
   <text x="300" y="206" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">rank</text>
   <circle cx="470" cy="150" r="16" fill="#ffffff" stroke="#44403c" stroke-width="1.5"/>
   <text x="470" y="156" font-size="16" font-weight="600" fill="#44403c" text-anchor="middle">+</text>
@@ -304,7 +304,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
   <text x="130" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"What if I can't return it?"</text>
   <rect x="270" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   <text x="360" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">De-escalation LoRA</text>
-  <text x="360" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"What on earth are you people doing?"</text>
+  <text x="360" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"What are you people doing?"</text>
   <rect x="500" y="196" width="180" height="64" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   <text x="590" y="222" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">Guardrail LoRA</text>
   <text x="590" y="244" font-size="11" fill="#a8a29e" text-anchor="middle">"Add you on WeChat to chat?"</text>
@@ -368,18 +368,18 @@ The terms at this stop answer "how to compare two routes scientifically."
   <text x="210" y="42" font-size="12" font-weight="600" fill="#78716c">Closed-book · flat</text>
   <rect x="210" y="52" width="170" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   <text x="295" y="77" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">Memory in the weights</text>
-  <text x="295" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">Generalization holds; details get invented</text>
+  <text x="295" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">Generalizes; details invented</text>
   <rect x="470" y="52" width="150" height="60" rx="8" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
   <text x="545" y="77" font-size="13" font-weight="600" fill="#44403c" text-anchor="middle">Answer directly</text>
-  <text x="545" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">The answer is all factory foundation</text>
+  <text x="545" y="97" font-size="11" fill="#a8a29e" text-anchor="middle">All factory foundation</text>
   <!-- The open-book route -->
   <text x="210" y="170" font-size="12" font-weight="600" fill="#92400e">Open-book · RAG</text>
   <rect x="210" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="275" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Retriever: find book</text>
-  <text x="275" y="225" font-size="11" fill="#92400e" text-anchor="middle">BM25 / embedding / hybrid</text>
+  <text x="275" y="225" font-size="11" fill="#92400e" text-anchor="middle">BM25/embedding/hybrid</text>
   <rect x="368" y="180" width="130" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="433" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">KB: 977 documents</text>
-  <text x="433" y="225" font-size="11" fill="#92400e" text-anchor="middle">The open-book "textbook"</text>
+  <text x="433" y="225" font-size="11" fill="#92400e" text-anchor="middle">Open-book "textbook"</text>
   <rect x="526" y="180" width="170" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="611" y="205" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Into prompt, answer</text>
   <text x="611" y="225" font-size="11" fill="#92400e" text-anchor="middle">A retrieval hit is a full score</text>
@@ -491,7 +491,7 @@ The terms at this stop answer "how to compare two routes scientifically."
   <circle cx="315" cy="196" r="6" fill="#a8a29e"/>
   <text x="315" y="213" font-size="11" fill="#78716c" text-anchor="middle">refund policy</text>
   <circle cx="635" cy="208" r="6" fill="#a8a29e"/>
-  <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">how to braise pork belly</text>
+  <text x="635" y="225" font-size="11" fill="#78716c" text-anchor="middle">braised pork belly</text>
   <text x="360" y="272" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Closer meaning, closer coordinates — retrieval finds the nearest documents to the question</text>
 </svg>
 </div>
