@@ -20,7 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       var HAS = new RegExp('(?:^|;\\s*)nan=1(?:;|$)');
       // 挂在 .jerrybob.com，apex 与子域读得到；HTTPS 站点可带 Secure
       var OPT = NAN + '; Domain=.jerrybob.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax';
-      var OUT = 'nan; Domain=.jerrybob.com; Path=/; Max-Age=0; Secure; SameSite=Lax';
+      var OUT = 'nan=; Domain=.jerrybob.com; Path=/; Max-Age=0; Secure; SameSite=Lax';
       var st = document.getElementById('st');
       var btn = document.getElementById('toggle');
       function excluded() { return HAS.test(document.cookie); }
