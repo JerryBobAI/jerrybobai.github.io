@@ -49,7 +49,7 @@ seoDescription: 53 篇 Agent 文章读完后，我把它们压成一条能走的
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Personal Agent 架构：inbox 到 loop 到 tools 到 outbox 流水线，memory 护栏 timers 三个挂件，底部是人写进去的指令与纠偏">
+<svg style="min-width:760px" viewBox="0 0 760 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常驻 Personal Agent 架构：inbox 到 loop 到 tools 到 outbox 流水线，memory 护栏 timers 三个挂件，底部是人写进去的指令与纠偏">
   <rect width="760" height="320" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr0" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

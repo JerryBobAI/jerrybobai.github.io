@@ -33,7 +33,7 @@ And there is the question Episode 01 left open: "if temp=0 output is not fully d
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dev-time loop: make a change, run the eval set, score it, compare with the baseline; ship when it rises, roll back and re-edit when it falls — Episode 02's loop runs in production, this one runs before every change">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dev-time loop: make a change, run the eval set, score it, compare with the baseline; ship when it rises, roll back and re-edit when it falls — Episode 02's loop runs in production, this one runs before every change">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

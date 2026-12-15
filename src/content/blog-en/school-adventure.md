@@ -15,7 +15,7 @@ Then it clicked. The moment she got one wrong, the screen lit up with the right 
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same wrong answer, two paths: before, the screen flashed the answer at once — one glance, one 'oh,' next question, under three seconds total, and days later the same problem came back wrong; now, the answer is held back, a hint comes first and she thinks again, frowns for ten seconds and fixes it herself, and the problem is hers for good">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same wrong answer, two paths: before, the screen flashed the answer at once — one glance, one 'oh,' next question, under three seconds total, and days later the same problem came back wrong; now, the answer is held back, a hint comes first and she thinks again, frowns for ten seconds and fixes it herself, and the problem is hers for good">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arrSA" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -80,7 +80,7 @@ At first glance this looks like a scheme for making a kid's life harder. Really,
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a missed problem finally clears: get it wrong twice, hear it explained once and into the mistake notebook, come back days later for a rematch, one win doesn't count, two straight wins cross it off; lose along the way and it's back to the rematch, count starts over">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a missed problem finally clears: get it wrong twice, hear it explained once and into the mistake notebook, come back days later for a rematch, one win doesn't count, two straight wins cross it off; lose along the way and it's back to the rematch, count starts over">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arrSB" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -137,7 +137,7 @@ Later, these rules grew into a game called Learning Adventure: three subjects �
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three maps, 308 levels in all: math 81 levels spanning grades 1 through 6, Chinese 119 levels across six volumes, English 108 levels across six volumes; each subject a winding level path toward a finish-line flag, every level's problems generated on the spot">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three maps, 308 levels in all: math 81 levels spanning grades 1 through 6, Chinese 119 levels across six volumes, English 108 levels across six volumes; each subject a winding level path toward a finish-line flag, every level's problems generated on the spot">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" fill="#44403c">Three maps, 308 levels</text>
   <g font-family="sans-serif">

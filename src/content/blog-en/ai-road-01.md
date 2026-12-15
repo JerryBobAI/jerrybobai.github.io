@@ -27,7 +27,7 @@ The entire production pipeline of an <mark>LLM</mark>, in four sentences:
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four stages of an LLM: pretraining yields the base model, SFT yields the instruct model, RL grows real reasoning, deployment becomes a single call">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four stages of an LLM: pretraining yields the base model, SFT yields the instruct model, RL grows real reasoning, deployment becomes a single call">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

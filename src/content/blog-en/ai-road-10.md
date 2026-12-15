@@ -37,7 +37,7 @@ Entrances funneled, the exits need funneling too. Episode 09's crucible asked "w
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the multi-device topology: on the left, three entry channels (WeChat / webhook / email) each pass through a thin adapter that only translates and authenticates, normalize into events that land in the inbox table and go to the one worker brain; on the right, the exit sorts notifications into three tiers — urgent phone-grade, approval card-grade, daily-report silent-grade; the return arrow carries the original event ID; the bottom row: credentials live in the server-side vault, lose a device and swap it, the credentials don't move">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of the multi-device topology: on the left, three entry channels (WeChat / webhook / email) each pass through a thin adapter that only translates and authenticates, normalize into events that land in the inbox table and go to the one worker brain; on the right, the exit sorts notifications into three tiers — urgent phone-grade, approval card-grade, daily-report silent-grade; the return arrow carries the original event ID; the bottom row: credentials live in the server-side vault, lose a device and swap it, the credentials don't move">
 <defs>
 <marker id="arwA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwgA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

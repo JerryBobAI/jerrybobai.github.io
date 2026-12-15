@@ -49,7 +49,7 @@ And there is Episode 03's legacy to spend: a RAG system must answer <strong>two 
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal RAG pipeline: a user question first goes through retrieval, which picks the two or three most relevant chunks from the knowledge base, they are spliced into a sources section inside the prompt, and the model answers from the sources only, citing them; the control — full stuffing — sends the entire knowledge base into the prompt, expensive in both tokens and attention">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal RAG pipeline: a user question first goes through retrieval, which picks the two or three most relevant chunks from the knowledge base, they are spliced into a sources section inside the prompt, and the model answers from the sources only, citing them; the control — full stuffing — sends the entire knowledge base into the prompt, expensive in both tokens and attention">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

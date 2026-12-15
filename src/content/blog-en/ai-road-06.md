@@ -59,7 +59,7 @@ The ladder looks roughly like this: ten-ish memories, one markdown file is plent
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a memory system: the session ledger resets to zero when the session ends; valuable information passes through selective writes into the filing cabinet outside the window — the index card is read every session, drawers are pulled on demand; sessions are archived as logs, and every week the logs audit and revise old notes">
+<svg style="min-width:760px" viewBox="0 0 760 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a memory system: the session ledger resets to zero when the session ends; valuable information passes through selective writes into the filing cabinet outside the window — the index card is read every session, drawers are pulled on demand; sessions are archived as logs, and every week the logs audit and revise old notes">
 <defs>
 <marker id="arw6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

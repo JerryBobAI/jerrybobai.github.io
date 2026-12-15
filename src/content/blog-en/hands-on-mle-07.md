@@ -58,7 +58,7 @@ The same "shortening a monthly stay" scenario, two phrasings, and the rewriter p
 The symptom-matched closing fix: the original query on one route, the rewritten query on another, retrieve on both and fuse the top 4 — a runaway rewrite gets diluted by the original route's rankings. run6's readings verified the design intent: v2-9's top retrieval hit moved from the misleading document back to the correct one. But the generation side leaked points elsewhere: 4 questions that had scored 1 fell to 0 (answer details shift with the context combination), zero 4→6, the gate's fourth RED.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 330" role="img" aria-label="Six-run iteration table: run3 and run4 layer averages FAIL, run5 and run6 zero red, the gate blocked four times">
+<svg style="min-width:720px" viewBox="0 0 720 330" role="img" aria-label="Six-run iteration table: run3 and run4 layer averages FAIL, run5 and run6 zero red, the gate blocked four times">
   <rect width="720" height="330" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Six runs: four gate blocks (layer drop over 0.34 FAIL · a new zero RED)</text>
   <rect x="60" y="52" width="26" height="34" rx="8" fill="#a8a29e"/>
@@ -118,7 +118,7 @@ Part 5 cited Lyft's lesson: their simulated users were too polite, inflating the
 Run the experiment against Lyft's grain, only reversed: take 6 baseline full-mark questions (steady ones the rag route scores 2 on) and use the local 4B to rewrite their phrasings into three classes of distortion — **over-polite verbosity** (winding build-up, same information), **broken colloquial** (scrambled word order, words dropped wherever possible, typos included), **mixed Chinese-English** (key nouns swapped to English) — 18 distorted variants in total, retaking the same pipeline against the same reference answers. Baseline average <span class="hl-data">1.83</span>; three classes, three fates:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 230" role="img" aria-label="Readings for three classes of distorted phrasing: polite inflates 1.83 to 2.00, broken holds at 1.83, mixed collapses 1.83 to 0.50">
+<svg style="min-width:720px" viewBox="0 0 720 230" role="img" aria-label="Readings for three classes of distorted phrasing: polite inflates 1.83 to 2.00, broken holds at 1.83, mixed collapses 1.83 to 0.50">
   <rect width="720" height="230" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">18 distorted phrasings retake 6 full-mark questions (baseline average 1.83)</text>
   <line x1="605" y1="50" x2="605" y2="192" stroke="#a8a29e" stroke-width="1" stroke-dasharray="4,3"/>
@@ -194,7 +194,7 @@ First, the cost of the judge catching fabrication: semantic judgment, pay-per-ca
 Scanned all 208 answers on hand (the six-run backup chain, 34 questions ×6, plus the 4 variant-baseline questions). The reading: <strong><span class="hl-data">3 answers carried hallucinated citations (1.4%)</span></strong>, in two shapes — "piggyback" ("based on the knowledge of ICA 987 **and ICA 12**," a real document citing alongside a ghost, two cases) and "fallback" (politely closing with "for other questions see ICA 206," pointing at a document that doesn't exist, one case).
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 250" role="img" aria-label="Two sentinel layers against fabrication plus human adjudication: the citation-check layer blocks ghost numbers, the judge layer blocks real numbers with made-up content, humans assign accountability with both layers' evidence">
+<svg style="min-width:720px" viewBox="0 0 720 250" role="img" aria-label="Two sentinel layers against fabrication plus human adjudication: the citation-check layer blocks ghost numbers, the judge layer blocks real numbers with made-up content, humans assign accountability with both layers' evidence">
   <rect width="720" height="250" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" font-size="12" font-weight="600" fill="#44403c" text-anchor="middle">Two sentinel layers against fabrication (measured on 208 answers)</text>
   <rect x="60" y="52" width="600" height="52" rx="6" fill="#ffffff" stroke="#44403c"/>

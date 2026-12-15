@@ -48,7 +48,7 @@ seoDescription: RAG 只要十行检索加一段拼接？让 Agent 先查再答�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小 RAG 管线：用户问题先经检索从知识库挑出最相关的两三块，拼接成资料段塞进 prompt，模型只依据资料回答并附出处；全塞方案对照——整个知识库直接进 prompt，token 账和注意力账都贵">
+<svg style="min-width:760px" viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小 RAG 管线：用户问题先经检索从知识库挑出最相关的两三块，拼接成资料段塞进 prompt，模型只依据资料回答并附出处；全塞方案对照——整个知识库直接进 prompt，token 账和注意力账都贵">
   <rect width="760" height="300" fill="#faf9f6" rx="10" shape-rendering="geometricPrecision"/>
   <defs>
     <marker id="arr4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

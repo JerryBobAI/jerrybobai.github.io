@@ -24,7 +24,7 @@ A note on method first: the expert's questions are simulated reasoning, but ever
 First, the route map. The four stops start from evaluation — it is the foundation of the other five layers; if the scale is off, everything built on top is crooked:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 232" role="img" aria-label="Patrol route for the four deep-water questions: is the eval credible, all green offline yet crashing online, policy updating at midnight, who answers for a fabricated policy — each stop annotated with the real company and its core data, with the shared dissection path marked at the bottom">
+<svg style="min-width:720px" viewBox="0 0 720 232" role="img" aria-label="Patrol route for the four deep-water questions: is the eval credible, all green offline yet crashing online, policy updating at midnight, who answers for a fabricated policy — each stop annotated with the real company and its core data, with the shared dissection path marked at the bottom">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">Four stops, one dissection path shared by all</text>
   <rect x="40" y="44" width="155" height="120" rx="6" fill="#ffffff" stroke="#d97706"/>
@@ -198,7 +198,7 @@ Attribute first, then defend — the root cause is usually in the context, not t
 With the four stops done, step back and look at their shape — the four questions' fixes are actually one skeleton:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 236" role="img" aria-label="Anatomy of the answer: four deep-water questions share a three-step skeleton — concede the boundary, give a framework, land the data; each question's concrete landing spot on the three steps, with data rows highlighted in amber">
+<svg style="min-width:720px" viewBox="0 0 720 236" role="img" aria-label="Anatomy of the answer: four deep-water questions share a three-step skeleton — concede the boundary, give a framework, land the data; each question's concrete landing spot on the three steps, with data rows highlighted in amber">
   <rect width="720" height="236" rx="10" fill="#faf9f6"/>
   <text x="183" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(1) Is the eval credible?</text>
   <text x="328" y="52" font-size="11" font-weight="600" fill="#44403c" text-anchor="middle">(2) Green offline, crash online</text>
@@ -283,7 +283,7 @@ The patrol ends here. Looking back, this list has two identities: in engineering
 Compress the four-stop patrol's conclusions into one screenshot-able table:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 380" role="img" aria-label="Six-layer answer skeleton cheat sheet: the opening plus a one-line answer per layer, with the evaluation layer marked amber as a high-frequency blade">
+<svg style="min-width:720px" viewBox="0 0 720 380" role="img" aria-label="Six-layer answer skeleton cheat sheet: the opening plus a one-line answer per layer, with the evaluation layer marked amber as a high-frequency blade">
   <rect width="720" height="380" rx="10" fill="#faf9f6"/>
   <text x="60" y="26" font-size="12" font-weight="600" fill="#44403c">Six-layer answer skeleton: one line per layer; scan it before the interview</text>
   <rect x="40" y="40" width="118" height="36" rx="6" fill="#f5f5f4" stroke="#a8a29e"/>

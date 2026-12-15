@@ -57,7 +57,7 @@ seoDescription: 上线不是终点。六字段复现记录加尾部采样，成�
 
 <div style="margin:2rem 0">
 <div class="fig-scroll">
-<svg viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次夜班调用的 trace 解剖图：顶层 invoke_agent 挂 feature_name 标签，下挂三个子调用——execute_tool 取工单数据耗时 3.2 秒超标、chat 生成简报消耗 token 与成本、execute_tool 发送 webhook；每个 span 记录耗时与六字段复现记录；底部一行报警四件：每小时花费按功能分桶、分型错误率、首字延迟 p95、缓存命中率骤降">
+<svg style="min-width:760px" viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次夜班调用的 trace 解剖图：顶层 invoke_agent 挂 feature_name 标签，下挂三个子调用——execute_tool 取工单数据耗时 3.2 秒超标、chat 生成简报消耗 token 与成本、execute_tool 发送 webhook；每个 span 记录耗时与六字段复现记录；底部一行报警四件：每小时花费按功能分桶、分型错误率、首字延迟 p95、缓存命中率骤降">
 <defs>
 <marker id="arw9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c26d4f"/></marker>
 <marker id="arwg9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a8a29e"/></marker>

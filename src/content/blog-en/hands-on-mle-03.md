@@ -76,7 +76,7 @@ At this point, line up the five rounds of data and the matrix speaks for itself 
 | 4B + embedding top6 | 80% | 0.60 | 1.23 |
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Monotonic curve of retrieval hit rate against exam score: RAG climbs with the hit rate, flat stays constant">
+<svg style="min-width:720px" viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Monotonic curve of retrieval hit rate against exam score: RAG climbs with the hit rate, flat stays constant">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- Axes -->
   <line x1="90" y1="250" x2="660" y2="250" stroke="#44403c" stroke-width="1.5"/>
@@ -156,7 +156,7 @@ Embedding retrieval is not the endpoint. Look at the questions it still drops an
 But this is exactly BM25's home turf: it understands no semantics, yet it is near-obsessive about **exact matches on the page** — if the characters of "cancellation" appear in some document, it finds that document every single time. In other words, the two routes' dropped questions happen to be disjoint: the lexical questions embedding misses, BM25 fishes back; the semantic questions BM25 misses, embedding catches cleanly. **They are not rivals; they are complements.**
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hybrid retrieval: embeddings and BM25 each produce a ranked list, fused and re-ranked by RRF">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hybrid retrieval: embeddings and BM25 each produce a ranked list, fused and re-ranked by RRF">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="arr3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

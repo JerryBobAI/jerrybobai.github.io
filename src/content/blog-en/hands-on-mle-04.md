@@ -18,7 +18,7 @@ At a score like that, one thought arrives on its own: **isn't it ready to launch
 This post answers that question seriously, by flipping the viewpoint all the way around: the first three posts looked outward from the model (how to make it stronger); this one looks inward from production — **assume the bot faces real users tomorrow: where does it leak?** I split the gap between "lab exam" and "live users" into six layers and ran a health check on each: what my experiment already has, what production still lacks. The six layers: **sessions and routing, knowledge operations, dual-track evaluation, safety netting, latency and cost, the data flywheel**.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 396" role="img" aria-label="Six-layer health check overview: a user request passes top to bottom through sessions and routing, knowledge operations, dual-track evaluation, safety netting, latency and cost, and the data flywheel; the first four layers already have skeletons from the experiment, the latency layer is newly measured in this post, the flywheel has turned half a circle, and the sixth layer's output returns to the first via the arrow on the right">
+<svg style="min-width:720px" viewBox="0 0 720 396" role="img" aria-label="Six-layer health check overview: a user request passes top to bottom through sessions and routing, knowledge operations, dual-track evaluation, safety netting, latency and cost, and the data flywheel; the first four layers already have skeletons from the experiment, the latency layer is newly measured in this post, the flywheel has turned half a circle, and the sixth layer's output returns to the first via the arrow on the right">
   <rect width="720" height="396" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4d1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -98,7 +98,7 @@ However fast single-turn routing is, it cannot see the previous turn — convers
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 210" role="img" aria-label="The same follow-up under two viewpoints: the single-turn view has no history and routing fails; the conversation view attaches history first and rewrites into a self-contained question, and routing works">
+<svg style="min-width:720px" viewBox="0 0 720 210" role="img" aria-label="The same follow-up under two viewpoints: the single-turn view has no history and routing fails; the conversation view attaches history first and rewrites into a self-contained question, and routing works">
   <rect width="720" height="210" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4a1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -192,7 +192,7 @@ Customer Satisfaction, the support industry's most universal satisfaction metric
 And the move that connects the two worlds is called <strong><mark>offline-online calibration</mark></strong>: on every update (adapter swap, index change), record the offline score delta and the online metric delta together, bank a few rounds, and check whether they move in sync.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 232" role="img" aria-label="Offline-online calibration scatter: in the left plot seven points rise along the diagonal, showing calibration holds, while the outlier at lower right — offline up, online down — shows the exam has gone biased; the card on the right lists four ways to fix the exam">
+<svg style="min-width:720px" viewBox="0 0 720 232" role="img" aria-label="Offline-online calibration scatter: in the left plot seven points rise along the diagonal, showing calibration holds, while the outlier at lower right — offline up, online down — shows the exam has gone biased; the card on the right lists four ways to fix the exam">
   <rect width="720" height="232" rx="10" fill="#faf9f6"/>
   <text x="70" y="20" font-size="12" fill="#78716c">Online deflection change (percentage points)</text>
   <line x1="70" y1="190" x2="390" y2="190" stroke="#a8a29e"/>
@@ -248,7 +248,7 @@ The closing stretch of Part 3 already brushed against the embryo of this problem
 But "to answer or not" only guards the entrance; "is what it answered actually trustworthy" still needs an owner — that is hallucination review. The difficulty is scale: a few thousand answers a day after launch, and humans checking each one against the KB source text by hand cannot keep up. The standard production answer is **human-machine tiering**:
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 216" role="img" aria-label="The tiered hallucination review funnel: every answer passes machine review with per-claim grounding first; about two percent get flagged into human final review; the dashed line on the left means humans periodically spot-check machine verdicts, grading the machine reviewer's own accuracy">
+<svg style="min-width:720px" viewBox="0 0 720 216" role="img" aria-label="The tiered hallucination review funnel: every answer passes machine review with per-claim grounding first; about two percent get flagged into human final review; the dashed line on the left means humans periodically spot-check machine verdicts, grading the machine reviewer's own accuracy">
   <rect width="720" height="216" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4b1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -314,7 +314,7 @@ The first three posts never measured speed — the exam doesn't care how fast yo
 | **Total** | **≈ 2.4 s** | from question asked to answer read |
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 186" role="img" aria-label="A stacked bar breaking down the 2.4 seconds of one RAG request: retrieval 320 ms, first token 199 ms, generation 1.9 s; the total lands inside the 3-second budget line, with generation taking about 78%">
+<svg style="min-width:720px" viewBox="0 0 720 186" role="img" aria-label="A stacked bar breaking down the 2.4 seconds of one RAG request: retrieval 320 ms, first token 199 ms, generation 1.9 s; the total lands inside the 3-second budget line, with generation taking about 78%">
   <rect width="720" height="186" rx="10" fill="#faf9f6"/>
   <text x="70" y="24" font-size="12" fill="#44403c">2.4 seconds of one RAG request (measured on M5 Pro)</text>
   <line x1="70" y1="56" x2="670" y2="56" stroke="#e7e5e4"/>
@@ -394,7 +394,7 @@ After launch, the flywheel gains two more fuel sources — both currently being 
 - **Flagged samples from hallucination review** (the funnel by-product of layer four): every flagged answer is a ready-made DPO rejected candidate — "this answer is bad" finally has a body.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 168" role="img" aria-label="The data flywheel: flagged answers and escalated conversations from live answering are turned by human revision into training data, DPO trains a new adapter, fuse merges it for canary rollout, and the loop returns to live answering">
+<svg style="min-width:720px" viewBox="0 0 720 168" role="img" aria-label="The data flywheel: flagged answers and escalated conversations from live answering are turned by human revision into training data, DPO trains a new adapter, fuse merges it for canary rollout, and the loop returns to live answering">
   <rect width="720" height="168" rx="10" fill="#faf9f6"/>
   <defs>
     <marker id="f4c1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

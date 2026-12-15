@@ -56,7 +56,7 @@ A bad spec under a good engineer produces a decent outcome and a quiet hallway c
 
 <figure role="img" aria-label="A three-by-three table titled Where the three losses die. Rows: encoding loss, memory decay, execution black box. Columns: people, agents, the Singer. People column: what you said is not what they heard; weeks bleed the message dry; status and risk stay unknown. Agents column: literal decoding, the encoder is you; context is existence, write the state down; full traces, evaluation-blind failures stay silent. Singer column: intent and act merge; executes while hummed; physics logs the result. Bottom note: management effort runs heavy, then load-bearing, then retired.">
 <div class="fig-scroll">
-<svg viewBox="0 0 720 452" xmlns="http://www.w3.org/2000/svg">
+<svg style="min-width:720px" viewBox="0 0 720 452" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="720" height="452" rx="10" fill="#faf9f6"/>
   <text x="360" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#44403c">Where the three losses die</text>
   <text x="248" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#7e4630">People</text>

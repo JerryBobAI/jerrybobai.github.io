@@ -16,7 +16,7 @@ The three main posts were written with a deliberate device: a term only enters w
 This bonus fills the gap. Still in three-stop order (concepts → pipeline → judgment), but this time every term gets four things in full: **one plain-words line, its entrance story across the three parts, a memorable analogy, and a common misconception**. Use it as a review map, or as a quick-reference manual.
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three-stop route map: 30M concepts layer, 0.6B pipeline layer, 4B judgment layer">
+<svg style="min-width:720px" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three-stop route map: 30M concepts layer, 0.6B pipeline layer, 4B judgment layer">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <defs>
     <marker id="gm1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -83,7 +83,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Stages and methods are orthogonal: vertical axis SFT and alignment, horizontal axis full-parameter and LoRA, four cells holding our four experiments">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Stages and methods are orthogonal: vertical axis SFT and alignment, horizontal axis full-parameter and LoRA, four cells holding our four experiments">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <!-- Axis labels -->
   <text x="90" y="40" font-size="13" font-weight="600" fill="#44403c">Stage (what gets practiced)</text>
@@ -128,7 +128,7 @@ The terms at this stop answer "what exactly gets trained when you train a model.
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The LoRA side path: a question splits into two routes — the main road through the frozen original weights, the side road through LoRA A, the narrow rank channel, LoRA B — and the two add up to the answer">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The LoRA side path: a question splits into two routes — the main road through the frozen original weights, the side road through LoRA A, the narrow rank channel, LoRA B — and the two add up to the answer">
   <defs>
     <marker id="gm7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm7a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -197,7 +197,7 @@ Memory hook: DPO is "grading two answers against each other"; the successors eac
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The margin balance: before training the beam leans slightly toward the good answer (+150); after DPO training the tilt clearly deepens (+310); on a log scale, doubling equals twice as resolute">
+<svg style="min-width:720px" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The margin balance: before training the beam leans slightly toward the good answer (+150); after DPO training the tilt clearly deepens (+310); on a log scale, doubling equals twice as resolute">
   <defs>
     <marker id="gm8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
@@ -284,7 +284,7 @@ The terms at this stop answer "what supporting engineering is needed beyond trai
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The orchestrator: a rule router sorts by question type and routes requests to the policy, de-escalation, and guardrail LoRA notes, attached on demand">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The orchestrator: a rule router sorts by question type and routes requests to the policy, de-escalation, and guardrail LoRA notes, attached on demand">
   <defs>
     <marker id="gm4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
@@ -349,7 +349,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Two routes to the same question: closed-book flat answers straight from weight memory; open-book RAG goes through the retriever, the knowledge base, and into the prompt to answer from it">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Two routes to the same question: closed-book flat answers straight from weight memory; open-book RAG goes through the retriever, the knowledge base, and into the prompt to answer from it">
   <defs>
     <marker id="gm3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
     <marker id="gm3a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
@@ -402,7 +402,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hit rate and RAG score moving together: BM25 top2 30%, BM25 top4 47%, embedding top4 73%, hybrid top4 83%; the RAG score climbs from 0.63 to 1.27 in step">
+<svg style="min-width:720px" viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Hit rate and RAG score moving together: BM25 top2 30%, BM25 top4 47%, embedding top4 73%, hybrid top4 83%; the RAG score climbs from 0.63 to 1.27 in step">
   <rect width="100%" height="100%" fill="#faf9f6" rx="10"/>
   <text x="90" y="28" font-size="12" font-weight="600" fill="#d97706">Hit rate</text>
   <text x="640" y="28" font-size="12" font-weight="600" fill="#44403c" text-anchor="end">RAG score</text>
@@ -462,7 +462,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The embedding translator: the question gets translated by bge into a string of coordinates and lands in semantic space; documents with close meanings have close coordinates, and retrieval is finding the nearest neighbors">
+<svg style="min-width:720px" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The embedding translator: the question gets translated by bge into a string of coordinates and lands in semantic space; documents with close meanings have close coordinates, and retrieval is finding the nearest neighbors">
   <defs>
     <marker id="gm5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
     <marker id="gm5b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8a29e"/></marker>
@@ -523,7 +523,7 @@ The terms at this stop answer "how to compare two routes scientifically."
 </div>
 
 <div class="fig-scroll">
-<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="A worked RRF example: top three from the BM25 list and the embedding list; each document scores 1/(60+rank), scores add and re-sort — Article C, second on both lists, totals 0.0323 and takes fused first place">
+<svg style="min-width:720px" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="A worked RRF example: top three from the BM25 list and the embedding list; each document scores 1/(60+rank), scores add and re-sort — Article C, second on both lists, totals 0.0323 and takes fused first place">
   <defs>
     <marker id="gm6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"/></marker>
   </defs>
