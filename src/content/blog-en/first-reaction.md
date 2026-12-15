@@ -28,28 +28,22 @@ The list shelves these books under four headings — structured thinking, logica
 "Judging a decision by how the story ended." Winning the hand doesn't mean you played it right, and a shipped project doesn't mean the roadmap was right. Review with it and you learn luck; assign blame with it and you punish a correct process.
 </div>
 
-<svg viewBox="0 0 720 300" role="img" aria-label="One disease, four wards: quote intuition, taking numbers on faith, tunnel vision, and outcome math — four default reactions feeding into the unchecked first reaction, whose output gets accepted or rebutted instead of checked">
-  <rect x="0.5" y="0.5" width="719" height="299" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-  <text x="36" y="44" font-size="17" font-weight="bold" fill="#44403c">Four wards, one disease</text>
-  <rect x="36" y="66" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="93" font-size="13.5" fill="#44403c">Quotes: "famous = right"</text>
-  <rect x="36" y="122" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="149" font-size="13.5" fill="#44403c">Numbers: "printed = true"</text>
-  <rect x="36" y="178" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="205" font-size="13.5" fill="#44403c">Vision: "this is all"</text>
-  <rect x="36" y="234" width="200" height="44" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="261" font-size="13.5" fill="#44403c">Outcome: "shipped = right"</text>
-  <line x1="236" y1="88" x2="300" y2="145" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="144" x2="300" y2="152" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="200" x2="300" y2="160" stroke="#a8a29e" stroke-width="0.9"/>
-  <line x1="236" y1="256" x2="300" y2="168" stroke="#a8a29e" stroke-width="0.9"/>
-  <rect x="300" y="112" width="180" height="88" rx="8" fill="#f2e7d2" stroke="#c26d4f" stroke-width="1.5"/>
-  <text x="316" y="148" font-size="14.5" font-weight="bold" fill="#7e4630">The unchecked</text>
-  <text x="316" y="172" font-size="14.5" font-weight="bold" fill="#7e4630">first reaction</text>
-  <line x1="480" y1="156" x2="545" y2="156" stroke="#c26d4f" stroke-width="2"/>
-  <text x="492" y="150" font-size="12" fill="#a15c42">adopt</text>
-  <text x="540" y="162" font-size="13.5" fill="#44403c">"should be fine"</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Four wards, one disease</p>
+<div class="fig-flow-converge">
+<div class="fig-flow-source">
+<div class="fig-flow-card"><strong>Quotes</strong><span>"famous = right"</span></div>
+<div class="fig-flow-card"><strong>Numbers</strong><span>"printed = true"</span></div>
+<div class="fig-flow-card"><strong>Vision</strong><span>"this is all"</span></div>
+<div class="fig-flow-card"><strong>Outcome</strong><span>"shipped = right"</span></div>
+</div>
+<div class="fig-flow-arrow"></div>
+<div class="fig-flow-sink">
+<div class="fig-flow-card is-hot is-center"><strong>The unchecked first reaction</strong><span>adopt — "should be fine"</span></div>
+</div>
+</div>
+<p class="fig-flow-note">Output gets accepted or rebutted — not checked</p>
+</div>
 
 ## Disease #1: Swallowing Complexity Whole
 
@@ -108,22 +102,15 @@ The default way to read a list is book one through book twelve — the collector
 
 And, as usual, an audit of my own chart. I finished these twelve books last month; only two prescriptions are actually running. Pólya's fourth step made it into my publishing pipeline — before any post goes out, I ask whether this framing could be reused somewhere else (the title formula for this very post was recycled from the last one). The other is the verification habit I picked up from the Shakespeare incident: <span class="hl-data">one casual source-check in a book-notes post stopped an unsourced meme from walking out the door</span>. Both are small doses, but the chart has two new lines on it. Checking was never a surgery — it's medication you keep refilling.
 
-<svg viewBox="0 0 720 180" role="img" aria-label="Four thinking diseases and their prescriptions: swallowing complexity whole maps to the three structured-thinking books, numbers and stories to the three logic books, seeing only the patch to the three systems books, outcome math to the three decision books — twelve books, prescribed by disease">
-  <rect x="0.5" y="0.5" width="719" height="179" rx="10" fill="#faf9f6" stroke="#d6d3cd" stroke-width="1" shape-rendering="geometricPrecision"/>
-  <text x="36" y="40" font-size="17" font-weight="bold" fill="#44403c">Four diseases, four prescriptions</text>
-  <rect x="36" y="58" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="80" font-size="13.5" font-weight="bold" fill="#44403c">Swallowing complexity whole</text>
-  <text x="52" y="99" font-size="12" fill="#78716c">Rx: How to Solve It · Toolkit · Bulletproof</text>
-  <rect x="372" y="58" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="388" y="80" font-size="13.5" font-weight="bold" fill="#44403c">Numbers and stories at face value</text>
-  <text x="388" y="99" font-size="12" fill="#78716c">Rx: Statistics · Book of Why · Rulebook</text>
-  <rect x="36" y="118" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="52" y="140" font-size="13.5" font-weight="bold" fill="#44403c">Seeing only the patch in front of you</text>
-  <text x="52" y="159" font-size="12" fill="#78716c">Rx: Systems · Logic of Failure · 5th Discipline</text>
-  <rect x="372" y="118" width="312" height="52" rx="8" fill="#f5f5f4" stroke="#d6d3cd"/>
-  <text x="388" y="140" font-size="13.5" font-weight="bold" fill="#44403c">Reading back from the outcome</text>
-  <text x="388" y="159" font-size="12" fill="#78716c">Rx: Thinking in Bets · Superforecasting · Measuring</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Four diseases, four prescriptions</p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>Swallowing complexity whole</strong><span>Rx: How to Solve It · Toolkit · Bulletproof</span></div>
+<div class="fig-flow-card"><strong>Numbers and stories at face value</strong><span>Rx: Statistics · Book of Why · Rulebook</span></div>
+<div class="fig-flow-card"><strong>Seeing only the patch in front of you</strong><span>Rx: Systems · Logic of Failure · 5th Discipline</span></div>
+<div class="fig-flow-card"><strong>Reading back from the outcome</strong><span>Rx: Thinking in Bets · Superforecasting · Measuring</span></div>
+</div>
+</div>
 
 <div class="takeaway">The first reaction is the brain's factory default; thinking is deliberately checking that default — all twelve books teach the same move: between "accept" and "reject," add a third option, "check."</div>
 
