@@ -8,61 +8,17 @@ origin: 原创
 figure: loupe
 cover: /covers/blog-tool-business-evidence.jpg
 ---
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="207" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="28" font-size="11" fill="#7e4630" font-weight="bold">30+ 站点里最有代表性的 6 个</text>
-  <text x="240" y="28" font-size="10" fill="#a8a29e">流量为 2026-11 Semrush 现场采集，收入按证据分级</text>
-  <g>
-    <rect x="14" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="196" y="50" width="20" height="14" rx="7" fill="#7e4630"/>
-    <text x="206" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
-    <text x="26" y="62" font-size="12" fill="#44403c" font-weight="bold">PhotoPea</text>
-    <text x="26" y="82" font-size="10" fill="#c26d4f" font-weight="bold">2185 万/月</text>
-    <text x="26" y="98" font-size="9" fill="#78716c">一人开发，广告+订阅，$300 万+/年（自述）</text>
-  </g>
-  <g>
-    <rect x="235" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="417" y="50" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="427" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="247" y="62" font-size="12" fill="#44403c" font-weight="bold">Wordwall</text>
-    <text x="247" y="82" font-size="10" fill="#c26d4f" font-weight="bold">4288 万/月</text>
-    <text x="247" y="98" font-size="9" fill="#78716c">freemium 订阅+学校版，9000+ 学校</text>
-  </g>
-  <g>
-    <rect x="456" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="638" y="50" width="20" height="14" rx="7" fill="#a8a29e"/>
-    <text x="648" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
-    <text x="468" y="62" font-size="12" fill="#44403c" font-weight="bold">Wheel of Names</text>
-    <text x="468" y="82" font-size="10" fill="#c26d4f" font-weight="bold">3100 万/月</text>
-    <text x="468" y="98" font-size="9" fill="#78716c">课堂转盘，纯广告，年转 4.6 亿次（自报）</text>
-  </g>
-  <g>
-    <rect x="14" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="196" y="126" width="20" height="14" rx="7" fill="#a8a29e"/>
-    <text x="206" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
-    <text x="26" y="138" font-size="12" fill="#44403c" font-weight="bold">Math-Drills</text>
-    <text x="26" y="158" font-size="10" fill="#c26d4f" font-weight="bold">128 万/月</text>
-    <text x="26" y="174" font-size="9" fill="#78716c">数学练习题库，纯 AdSense 活 10 年+</text>
-  </g>
-  <g>
-    <rect x="235" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="417" y="126" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="427" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="247" y="138" font-size="12" fill="#44403c" font-weight="bold">K5 Learning</text>
-    <text x="247" y="158" font-size="10" fill="#c26d4f" font-weight="bold">401 万/月</text>
-    <text x="247" y="174" font-size="9" fill="#78716c">printable 会员，$24/年锚价</text>
-  </g>
-  <g>
-    <rect x="456" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="638" y="126" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="648" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="468" y="138" font-size="12" fill="#44403c" font-weight="bold">墨墨背单词</text>
-    <text x="468" y="158" font-size="10" fill="#c26d4f" font-weight="bold">App 内购</text>
-    <text x="468" y="174" font-size="9" fill="#78716c">补签卡 ¥6/张，词量 ¥8-163 七档</text>
-  </g>
-  <text x="340" y="200" font-size="10" fill="#a8a29e" text-anchor="middle">等级：A=创始人公开收入　B=定价页/收购实锤　C=流量已验证收入推算</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">30+ 站点里最有代表性的 6 个 <span>流量为 2026-11 Semrush 现场采集，收入按证据分级</span></p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>PhotoPea · A · 2185 万/月</strong><span>一人开发，广告+订阅，$300 万+/年（自述）</span></div>
+<div class="fig-flow-card"><strong>Wordwall · B · 4288 万/月</strong><span>freemium 订阅+学校版，9000+ 学校</span></div>
+<div class="fig-flow-card"><strong>Wheel of Names · C · 3100 万/月</strong><span>课堂转盘，纯广告，年转 4.6 亿次（自报）</span></div>
+<div class="fig-flow-card"><strong>Math-Drills · C · 128 万/月</strong><span>数学练习题库，纯 AdSense 活 10 年+</span></div>
+<div class="fig-flow-card"><strong>K5 Learning · B · 401 万/月</strong><span>printable 会员，$24/年锚价</span></div>
+<div class="fig-flow-card"><strong>墨墨背单词 · B · App 内购</strong><span>补签卡 ¥6/张，词量 ¥8-163 七档</span></div>
+</div>
+<p class="fig-flow-note">等级：A=创始人公开收入　B=定价页/收购实锤　C=流量已验证收入推算</p>
 </div>
 
 工具生意的真壁垒不是技术，是<mark>卡位</mark>——抢在别人前面，把搜索词占住，把一个人群的日常流程占住。
@@ -91,35 +47,14 @@ cover: /covers/blog-tool-business-evidence.jpg
 - **钱从哪来**：变现四层楼（见下图）。从 0 到 1 至少规划到 L2；L4 是做出名后的隐藏层。
 - **AI 代差**：三类值得 AI 重做——老站赢了 SEO 但体验停滞、AI 带来质变而非换皮、内容生产成本被打零；两类不碰——纯计算/转换/检测（AI 零增益），有数据或网络效应壁垒的（Quizlet 的卡组库）。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="169" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="26" font-size="11" fill="#7e4630" font-weight="bold">变现四层楼——每层都有实证锚点</text>
-  <g>
-    <rect x="30" y="120" width="140" height="26" rx="6" fill="#f2e7d2"/>
-    <text x="100" y="137" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L1 广告</text>
-    <text x="100" y="160" font-size="9" fill="#78716c" text-anchor="middle">Wheel of Names 3100 万/月纯广告</text>
-  </g>
-  <g>
-    <rect x="190" y="94" width="140" height="52" rx="6" fill="#e9d5bd"/>
-    <text x="260" y="117" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L2 freemium</text>
-    <text x="260" y="132" font-size="9" fill="#7e4630" text-anchor="middle">订阅 $24-25/年锚价</text>
-    <text x="260" y="160" font-size="9" fill="#78716c" text-anchor="middle">K5 $24/年　Wordwall $7-11/月</text>
-  </g>
-  <g>
-    <rect x="350" y="68" width="140" height="78" rx="6" fill="#dfc2a4"/>
-    <text x="420" y="94" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L3 按结果付费</text>
-    <text x="420" y="109" font-size="9" fill="#7e4630" text-anchor="middle">按张/按件</text>
-    <text x="420" y="160" font-size="9" fill="#78716c" text-anchor="middle">PhotoAiD 证件照，1M+ 客户</text>
-  </g>
-  <g>
-    <rect x="510" y="42" width="140" height="104" rx="6" fill="#c26d4f"/>
-    <text x="580" y="72" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">L4 B2B 溢价</text>
-    <text x="580" y="87" font-size="9" fill="#ffffff" text-anchor="middle">整校/整楼 15 倍</text>
-    <text x="580" y="160" font-size="9" fill="#78716c" text-anchor="middle">Wordwall 整校 $308-464/年</text>
-  </g>
-  <text x="340" y="20" font-size="10" fill="#a8a29e" text-anchor="middle"></text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">变现四层楼 <span>每层都有实证锚点，从 0 到 1 至少规划到 L2</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>L1 广告</strong><div class="fig-flow-card"><strong>流量直接变现，零门槛起点</strong><span>Wheel of Names 3100 万/月纯广告</span></div></li>
+<li class="fig-flow-split"><strong>L2 freemium</strong><div class="fig-flow-card"><strong>订阅制，$24-25/年锚价</strong><span>K5 $24/年　Wordwall $7-11/月</span></div></li>
+<li class="fig-flow-split"><strong>L3 按结果付费</strong><div class="fig-flow-card"><strong>按张/按件，为具体产出掏钱</strong><span>PhotoAiD 证件照，1M+ 客户</span></div></li>
+<li class="fig-flow-split is-hot"><strong>L4 B2B 溢价</strong><div class="fig-flow-card"><strong>整校/整楼，15 倍溢价</strong><span>Wordwall 整校 $308-464/年——做出名后的隐藏层</span></div></li>
+</ol>
 </div>
 
 体验停滞的铁证长什么样？Super Teacher，<span class="hl-data">262 万/月</span>的教师工具站，至今收支票邮购付款，人工 7-10 个工作日开通会员——付费人群大到能容忍这种付款方式。这个细节后面还会用到。
@@ -161,63 +96,16 @@ Super Teacher 的会员 <span class="hl-data">$24.95/年</span>，K5 Learning �
 
 路径的原则只有一句：快速迭代试错的本质不是做得快，是<mark>让每次放弃的代价趋近于零</mark>。
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" font-family="PingFang SC, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="149" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g>
-    <rect x="14" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="26" y="42" width="40" height="16" rx="8" fill="#7e4630"/>
-    <text x="46" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">第 0 天</text>
-    <text x="26" y="80" font-size="12" fill="#44403c" font-weight="bold">选人群</text>
-    <text x="26" y="98" font-size="9" fill="#78716c">不选功能；身边有</text>
-    <text x="26" y="112" font-size="9" fill="#78716c">「活的样本」可观察</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="138" y1="76" x2="147" y2="76"/><path d="M147 76 l-3.5 -2.5 M147 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="149" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="161" y="42" width="40" height="16" rx="8" fill="#7e4630"/>
-    <text x="181" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">第 1 周</text>
-    <text x="161" y="80" font-size="12" fill="#44403c" font-weight="bold">首个 MVP</text>
-    <text x="161" y="98" font-size="9" fill="#78716c">长尾词验证，AI 辅助</text>
-    <text x="161" y="112" font-size="9" fill="#78716c">纯前端一周上线</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="273" y1="76" x2="282" y2="76"/><path d="M282 76 l-3.5 -2.5 M282 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="284" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="296" y="42" width="46" height="16" rx="8" fill="#7e4630"/>
-    <text x="319" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">第 2-6 周</text>
-    <text x="296" y="80" font-size="12" fill="#44403c" font-weight="bold">同池铺矩阵</text>
-    <text x="296" y="98" font-size="9" fill="#78716c">5-8 个工具共域</text>
-    <text x="296" y="112" font-size="9" fill="#78716c">GSC 收自然搜索数据</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="408" y1="76" x2="417" y2="76"/><path d="M417 76 l-3.5 -2.5 M417 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="419" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="431" y="42" width="46" height="16" rx="8" fill="#c26d4f"/>
-    <text x="454" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">第 2-3 月</text>
-    <text x="431" y="80" font-size="12" fill="#44403c" font-weight="bold">加付费层</text>
-    <text x="431" y="98" font-size="9" fill="#78716c">只投数据证明的页</text>
-    <text x="431" y="112" font-size="9" fill="#78716c">定价抄品类锚点</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="543" y1="76" x2="552" y2="76"/><path d="M552 76 l-3.5 -2.5 M552 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="554" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="566" y="42" width="46" height="16" rx="8" fill="#c26d4f"/>
-    <text x="589" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">第 4-6 月</text>
-    <text x="566" y="80" font-size="12" fill="#44403c" font-weight="bold">B2B+季节</text>
-    <text x="566" y="98" font-size="9" fill="#78716c">School 档 15 倍锚点</text>
-    <text x="566" y="112" font-size="9" fill="#78716c">季节品提前 2 月布局</text>
-  </g>
-  <text x="340" y="140" font-size="10" fill="#a8a29e" text-anchor="middle">每一步放弃的代价趋近于零：同一套模板复用，死页下架不恋战</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">从 0 到 1：五步路径 <span>每一步放弃的代价趋近于零</span></p>
+<ol class="fig-flow-list fig-flow-timeline">
+<li><div class="fig-flow-card"><strong>第 0 天 · 选人群</strong><span>不选功能；身边有「活的样本」可观察</span></div></li>
+<li><div class="fig-flow-card"><strong>第 1 周 · 首个 MVP</strong><span>长尾词验证，AI 辅助，纯前端一周上线</span></div></li>
+<li><div class="fig-flow-card"><strong>第 2-6 周 · 同池铺矩阵</strong><span>5-8 个工具共域，GSC 收自然搜索数据</span></div></li>
+<li><div class="fig-flow-card"><strong>第 2-3 月 · 加付费层</strong><span>只投数据证明的页，定价抄品类锚点</span></div></li>
+<li><div class="fig-flow-card"><strong>第 4-6 月 · B2B+季节</strong><span>School 档 15 倍锚点，季节品提前 2 月布局</span></div></li>
+</ol>
+<p class="fig-flow-foot">同一套模板复用，死页下架不恋战</p>
 </div>
 
 - **第 0 步（1 天）：选人群，不选功能。** 从人群清单挑一个你理解或有资产的：教师、家长、健身、宠物、烘焙、钓鱼、桌游、中文节庆……判据是你自己或身边有「活的样本」可观察。

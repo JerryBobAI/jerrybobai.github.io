@@ -9,61 +9,17 @@ figure: loupe
 cover: /covers/blog-tool-business-evidence.jpg
 translatedFrom: /blog/tool-business-evidence/
 ---
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="207" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="28" font-size="11" fill="#7e4630" font-weight="bold">Six most representative of 30+ sites</text>
-  <text x="240" y="28" font-size="10" fill="#a8a29e">Traffic: Semrush overview pages, 2026-11; revenue graded by evidence</text>
-  <g>
-    <rect x="14" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="196" y="50" width="20" height="14" rx="7" fill="#7e4630"/>
-    <text x="206" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">A</text>
-    <text x="26" y="62" font-size="12" fill="#44403c" font-weight="bold">PhotoPea</text>
-    <text x="26" y="82" font-size="10" fill="#c26d4f" font-weight="bold">21.85M/mo</text>
-    <text x="26" y="98" font-size="9" fill="#78716c">Solo dev, ads+subs, $3M+/yr (self-claimed)</text>
-  </g>
-  <g>
-    <rect x="235" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="417" y="50" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="427" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="247" y="62" font-size="12" fill="#44403c" font-weight="bold">Wordwall</text>
-    <text x="247" y="82" font-size="10" fill="#c26d4f" font-weight="bold">42.88M/mo</text>
-    <text x="247" y="98" font-size="9" fill="#78716c">freemium + school plan, 9000+ schools</text>
-  </g>
-  <g>
-    <rect x="456" y="42" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="638" y="50" width="20" height="14" rx="7" fill="#a8a29e"/>
-    <text x="648" y="60.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
-    <text x="468" y="62" font-size="12" fill="#44403c" font-weight="bold">Wheel of Names</text>
-    <text x="468" y="82" font-size="10" fill="#c26d4f" font-weight="bold">31M/mo</text>
-    <text x="468" y="98" font-size="9" fill="#78716c">Classroom spinner, ads only, 460M spins/yr</text>
-  </g>
-  <g>
-    <rect x="14" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="196" y="126" width="20" height="14" rx="7" fill="#a8a29e"/>
-    <text x="206" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
-    <text x="26" y="138" font-size="12" fill="#44403c" font-weight="bold">Math-Drills</text>
-    <text x="26" y="158" font-size="10" fill="#c26d4f" font-weight="bold">1.28M/mo</text>
-    <text x="26" y="174" font-size="9" fill="#78716c">Math worksheets, AdSense-only, 10+ yrs</text>
-  </g>
-  <g>
-    <rect x="235" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="417" y="126" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="427" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="247" y="138" font-size="12" fill="#44403c" font-weight="bold">K5 Learning</text>
-    <text x="247" y="158" font-size="10" fill="#c26d4f" font-weight="bold">4.01M/mo</text>
-    <text x="247" y="174" font-size="9" fill="#78716c">Printable membership, $24/yr anchor</text>
-  </g>
-  <g>
-    <rect x="456" y="118" width="210" height="66" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="638" y="126" width="20" height="14" rx="7" fill="#c26d4f"/>
-    <text x="648" y="136.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B</text>
-    <text x="468" y="138" font-size="12" fill="#44403c" font-weight="bold">Maimemo (墨墨)</text>
-    <text x="468" y="158" font-size="10" fill="#c26d4f" font-weight="bold">In-app purchases</text>
-    <text x="468" y="174" font-size="9" fill="#78716c">Streak repair ¥6; word-cap ¥8-163 ×7</text>
-  </g>
-  <text x="340" y="200" font-size="10" fill="#a8a29e" text-anchor="middle">Grades: A = founder-disclosed revenue; B = pricing page / acquisition; C = traffic verified, revenue inferred</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">Six most representative of 30+ sites <span>Traffic: Semrush overview pages, 2026-11; revenue graded by evidence</span></p>
+<div class="fig-flow-grid">
+<div class="fig-flow-card"><strong>PhotoPea · A · 21.85M/mo</strong><span>Solo dev, ads+subs, $3M+/yr (self-claimed)</span></div>
+<div class="fig-flow-card"><strong>Wordwall · B · 42.88M/mo</strong><span>freemium + school plan, 9000+ schools</span></div>
+<div class="fig-flow-card"><strong>Wheel of Names · C · 31M/mo</strong><span>Classroom spinner, ads only, 460M spins/yr</span></div>
+<div class="fig-flow-card"><strong>Math-Drills · C · 1.28M/mo</strong><span>Math worksheets, AdSense-only, 10+ yrs</span></div>
+<div class="fig-flow-card"><strong>K5 Learning · B · 4.01M/mo</strong><span>Printable membership, $24/yr anchor</span></div>
+<div class="fig-flow-card"><strong>Maimemo · B · In-app purchases</strong><span>Streak repair ¥6; word-cap ¥8-163 ×7</span></div>
+</div>
+<p class="fig-flow-note">Grades: A = founder-disclosed revenue · B = pricing page / acquisition · C = traffic verified, revenue inferred</p>
 </div>
 
 The real moat in the tool business isn't technology — it's <mark>positioning</mark>: getting there first, staking out the search terms, staking out a population's daily routine.
@@ -92,34 +48,14 @@ Beyond the isotope evidence, four questions, each with a one-line test:
 - **Where the money comes from**: the four-story monetization stack (chart below). For 0→1, plan to at least L2; L4 is the hidden floor that opens once you're known.
 - **The AI gap**: three cases are worth rebuilding with AI — old sites that won SEO but froze their UX; cases where AI brings a qualitative change, not a reskin; content-production costs crushed to zero. Two cases to leave alone — pure compute/conversion/detection (zero AI gain), and products with data or network-effect moats (Quizlet's card-set library).
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="169" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <text x="20" y="26" font-size="11" fill="#7e4630" font-weight="bold">The four-story monetization stack — every floor has a real anchor</text>
-  <g>
-    <rect x="30" y="120" width="140" height="26" rx="6" fill="#f2e7d2"/>
-    <text x="100" y="137" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L1 Ads</text>
-    <text x="100" y="160" font-size="9" fill="#78716c" text-anchor="middle">Wheel of Names, 31M/mo, pure ads</text>
-  </g>
-  <g>
-    <rect x="190" y="94" width="140" height="52" rx="6" fill="#e9d5bd"/>
-    <text x="260" y="117" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L2 Freemium</text>
-    <text x="260" y="132" font-size="9" fill="#7e4630" text-anchor="middle">Subs, $24-25/yr anchors</text>
-    <text x="260" y="160" font-size="9" fill="#78716c" text-anchor="middle">K5 $24/yr · Wordwall $7-11/mo</text>
-  </g>
-  <g>
-    <rect x="350" y="68" width="140" height="78" rx="6" fill="#dfc2a4"/>
-    <text x="420" y="94" font-size="11" fill="#7e4630" text-anchor="middle" font-weight="bold">L3 Pay per result</text>
-    <text x="420" y="109" font-size="9" fill="#7e4630" text-anchor="middle">per photo / per item</text>
-    <text x="420" y="160" font-size="9" fill="#78716c" text-anchor="middle">PhotoAiD passport photos, 1M+</text>
-  </g>
-  <g>
-    <rect x="510" y="42" width="140" height="104" rx="6" fill="#c26d4f"/>
-    <text x="580" y="72" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">L4 B2B premium</text>
-    <text x="580" y="87" font-size="9" fill="#ffffff" text-anchor="middle">Whole-school 15×</text>
-    <text x="580" y="160" font-size="9" fill="#78716c" text-anchor="middle">Wordwall school $308-464/yr</text>
-  </g>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">The four-story monetization stack <span>every floor has a real anchor; for 0→1 plan to at least L2</span></p>
+<ol class="fig-flow-list">
+<li class="fig-flow-split"><strong>L1 Ads</strong><div class="fig-flow-card"><strong>Traffic into revenue, zero-threshold start</strong><span>Wheel of Names, 31M/mo, pure ads</span></div></li>
+<li class="fig-flow-split"><strong>L2 Freemium</strong><div class="fig-flow-card"><strong>Subscriptions, $24-25/yr anchors</strong><span>K5 $24/yr · Wordwall $7-11/mo</span></div></li>
+<li class="fig-flow-split"><strong>L3 Pay per result</strong><div class="fig-flow-card"><strong>Per photo or per item — paying for concrete output</strong><span>PhotoAiD passport photos, 1M+ customers</span></div></li>
+<li class="fig-flow-split is-hot"><strong>L4 B2B premium</strong><div class="fig-flow-card"><strong>Whole-school deals at 15× the price</strong><span>Wordwall school $308-464/yr — the hidden floor once you're known</span></div></li>
+</ol>
 </div>
 
 What does frozen UX look like in the wild? Super Teacher, a teacher-tool site at <span class="hl-data">2.62M visits/mo</span>, still takes payment by mailed check and opens memberships manually in 7-10 business days — the paying audience is large enough to tolerate that. Keep this detail; it comes back later.
@@ -161,63 +97,16 @@ Two shared logics run beneath these contrasts:
 
 The path has one governing principle: fast iteration isn't about moving fast — it's about <mark>driving the cost of each abandonment toward zero</mark>.
 
-<div class="fig-scroll">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" font-family="Helvetica, Arial, sans-serif">
-  <rect x="0.5" y="0.5" width="679" height="149" rx="10" fill="#faf9f6" stroke="#d6d3cd" shape-rendering="geometricPrecision"/>
-  <g>
-    <rect x="14" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="26" y="42" width="40" height="16" rx="8" fill="#7e4630"/>
-    <text x="46" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">Day 0</text>
-    <text x="26" y="80" font-size="12" fill="#44403c" font-weight="bold">Pick audience</text>
-    <text x="26" y="98" font-size="9" fill="#78716c">Not a feature; pick</text>
-    <text x="26" y="112" font-size="9" fill="#78716c">one with a live sample</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="138" y1="76" x2="147" y2="76"/><path d="M147 76 l-3.5 -2.5 M147 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="149" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="161" y="42" width="40" height="16" rx="8" fill="#7e4630"/>
-    <text x="181" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">Wk 1</text>
-    <text x="161" y="80" font-size="12" fill="#44403c" font-weight="bold">First MVP</text>
-    <text x="161" y="98" font-size="9" fill="#78716c">Long-tail validation,</text>
-    <text x="161" y="112" font-size="9" fill="#78716c">front-end, live in 1 wk</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="273" y1="76" x2="282" y2="76"/><path d="M282 76 l-3.5 -2.5 M282 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="284" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="296" y="42" width="46" height="16" rx="8" fill="#7e4630"/>
-    <text x="319" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">Wk 2-6</text>
-    <text x="296" y="80" font-size="12" fill="#44403c" font-weight="bold">Fill the pool</text>
-    <text x="296" y="98" font-size="9" fill="#78716c">5-8 tools, one domain</text>
-    <text x="296" y="112" font-size="9" fill="#78716c">GSC logs organic data</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="408" y1="76" x2="417" y2="76"/><path d="M417 76 l-3.5 -2.5 M417 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="419" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="431" y="42" width="46" height="16" rx="8" fill="#c26d4f"/>
-    <text x="454" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">Mo 2-3</text>
-    <text x="431" y="80" font-size="12" fill="#44403c" font-weight="bold">Add paid tier</text>
-    <text x="431" y="98" font-size="9" fill="#78716c">Only data-proven pages</text>
-    <text x="431" y="112" font-size="9" fill="#78716c">Price from anchors</text>
-  </g>
-  <g stroke="#a8a29e" stroke-width="1" fill="none">
-    <line x1="543" y1="76" x2="552" y2="76"/><path d="M552 76 l-3.5 -2.5 M552 76 l-3.5 2.5"/>
-  </g>
-  <g>
-    <rect x="554" y="30" width="122" height="92" rx="6" fill="#ffffff" stroke="#d6d3cd"/>
-    <rect x="566" y="42" width="46" height="16" rx="8" fill="#c26d4f"/>
-    <text x="589" y="53.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">Mo 4-6</text>
-    <text x="566" y="80" font-size="12" fill="#44403c" font-weight="bold">B2B + seasonal</text>
-    <text x="566" y="98" font-size="9" fill="#78716c">School tier, 15× anchor</text>
-    <text x="566" y="112" font-size="9" fill="#78716c">Seasonal, 2 mo early</text>
-  </g>
-  <text x="340" y="140" font-size="10" fill="#a8a29e" text-anchor="middle">Every abandonment costs near zero: one template reused; dead pages retired, no fight</text>
-</svg>
+<div class="fig-flow">
+<p class="fig-flow-head">From 0 to 1: five steps <span>every abandonment costs near zero</span></p>
+<ol class="fig-flow-list fig-flow-timeline">
+<li><div class="fig-flow-card"><strong>Day 0 · Pick audience</strong><span>Not a feature — pick one with a live sample to observe</span></div></li>
+<li><div class="fig-flow-card"><strong>Wk 1 · First MVP</strong><span>Long-tail validation, AI-assisted, front-end live in a week</span></div></li>
+<li><div class="fig-flow-card"><strong>Wk 2-6 · Fill the pool</strong><span>5-8 tools on one domain; GSC logs organic search data</span></div></li>
+<li><div class="fig-flow-card"><strong>Mo 2-3 · Add paid tier</strong><span>Only data-proven pages; price straight from anchors</span></div></li>
+<li><div class="fig-flow-card"><strong>Mo 4-6 · B2B + seasonal</strong><span>School tier, 15× anchor; seasonal items 2 months early</span></div></li>
+</ol>
+<p class="fig-flow-foot">One template reused; dead pages retired, no fight</p>
 </div>
 
 - **Step 0 (day 1): pick an audience, not a feature.** From the audience list, pick one you understand or hold assets in: teachers, parents, fitness, pets, baking, fishing, board games, Chinese festivals... The test: you or someone near you is a "live sample" you can observe.
