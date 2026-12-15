@@ -23,11 +23,11 @@ When the helper gets a job, it doesn't dive straight in. First it writes a <stro
 
 The Plan Book hides three little tricks.
 
-**Trick one: think it through several times, then vote.** For a tricky math problem, the smart move isn't to answer once and turn it in. It's to run the problem a few times in your head and see which answer shows up most. Wrong paths each go wrong their own way; the right path is often the only one that repeats — so when the votes are counted, the wrong answers drown.
+**Trick one: think it through several times, then vote.** For a tricky math problem, the smart move isn't to answer once and turn it in. It's to run the problem a few times in your head and see which answer shows up most. <span class="u-sketch">Wrong paths each go wrong their own way; the right path is often the only one that repeats — so when the votes are counted, the wrong answers drown.</span>
 
 **Trick two: back out of dead ends.** When a maze path hits a wall, do you keep slamming into it? No — you back up to the last fork and try another corridor. The helper does the same: halfway through a job that's clearly not working, it turns around and picks a new path. <span class="u-sketch">Backing up isn't failing. It's a skill.</span> Grinding a dead end all the way down — that's failing.
 
-**Trick three: fix only the step that broke.** The helper makes mistakes too. The clumsy fix is starting the whole job over. The smart fix is finding <strong><mark>the one step that went wrong</mark></strong> and redoing things from there. Like correcting homework: you fix the one problem you got wrong, you don't rip out the whole page. And it writes that mistake into a notebook, so next time a similar job comes in, it checks the notebook first — same trap, no second fall.
+**Trick three: fix only the step that broke.** The helper makes mistakes too. The clumsy fix is starting the whole job over. The smart fix is finding <strong><mark>the one step that went wrong</mark></strong> and redoing things from there. Like correcting homework: you fix the one problem you got wrong, you don't rip out the whole page. And it writes that mistake into a notebook, so next time a similar job comes in, it checks the notebook first — <span class="u-sketch">same trap, no second fall</span>.
 
 ![A little robot holding a plan book at a maze fork; one path is blocked with a big orange X, dotted footprints lead back from the dead end](/images/agent-workshop/fig-1.jpg)
 
@@ -83,13 +83,13 @@ Now, a big trap at this stop — listen closely. Some tidying goes too far: ever
 
 Some jobs are too big for one worker. The helper does what you do as class monitor on duty day: <strong><mark>split the job up</mark></strong>.
 
-Cut the big task into chunks and hand them out so several friends work at once: you look things up, I build the table, he proofreads, and the captain assembles the results. Some workshops draw the whole split as a <strong>flowchart on the wall</strong> — arrows from step to step, so whoever's stuck shows up at a glance. Drawing it has a second payoff: afterward, everyone can see why the work was split that way. A split nobody can explain is a bad split.
+Cut the big task into chunks and hand them out so several friends work at once: you look things up, I build the table, he proofreads, and the captain assembles the results. Some workshops draw the whole split as a <strong>flowchart on the wall</strong> — arrows from step to step, so whoever's stuck shows up at a glance. Drawing it has a second payoff: afterward, everyone can see why the work was split that way. <span class="u-sketch">A split nobody can explain is a bad split.</span>
 
 Before splitting anything, one judgment call matters most: <strong><mark>is the other side a wrench or a teammate?</mark></strong>
 
-A wrench is a tool: it shows up when called, does its bit, leaves, remembers nothing. "Hammer, three taps" — tap tap tap, and back to the box. Borrowing a tool goes through the toolbox door.
+<span class="u-sketch">A wrench is a tool: it shows up when called, does its bit, leaves, remembers nothing.</span> "Hammer, three taps" — tap tap tap, and back to the box. Borrowing a tool goes through the toolbox door.
 
-A teammate is a helper with his own brain and his own notebook. Give him the goal and he plans his own steps. You don't teach him every move. Bringing on a teammate goes through the office door.
+<span class="u-sketch">A teammate is a helper with his own brain and his own notebook.</span> Give him the goal and he plans his own steps. You don't teach him every move. Bringing on a teammate goes through the office door.
 
 Mix these two doors up and the workshop turns to chaos: a wrench can't do a teammate's job, and a teammate used as a hammer wastes everyone's time.
 
@@ -113,7 +113,7 @@ So can it just... remodel? No. One rule, and you should memorize it: <span class
 
 One last question — the question grown-ups should ask before trusting any helper: does this thing actually get smarter with use?
 
-Check its save file. Some helpers start from zero every single time: the mistake journal burns when the job ends, and the same trap catches them again tomorrow. Others tuck the journal into the cabinet, flip through it before the next job — and their rules upgrade. Rules that work stay; rules that flop get rewritten. Like a save file, the character levels up.
+Check its <mark>save file</mark>. Some helpers start from zero every single time: the mistake journal burns when the job ends, and the same trap catches them again tomorrow. Others tuck the journal into the cabinet, flip through it before the next job — and their rules upgrade. Rules that work stay; rules that flop get rewritten. Like a save file, the character levels up.
 
 How do you tell the difference in one minute? Ask three questions:
 
@@ -121,9 +121,9 @@ How do you tell the difference in one minute? Ask three questions:
 2. **Can it get it back?** When the moment comes, can it actually retrieve that lesson?
 3. **Does it change anything?** Just copy the old answer, or rewrite the rules based on what worked?
 
-If any answer is missing, there's no save file — and "it learns as you use it" is an ad, not a fact.
+<span class="u-sketch">If any answer is missing, there's no save file — and "it learns as you use it" is an ad, not a fact.</span>
 
-Finally, the tests. Nobody gives this helper spelling quizzes. It gets its own exams: bug-fixing tests, point-and-click tests, intern-in-a-fake-office tests. Different tests measure different powers, and when the scores post, talk is over. Save files make it stronger; tests prove it's actually stronger. Both together — that's when a helper is truly growing up.
+Finally, the tests. Nobody gives this helper spelling quizzes. It gets its own exams: bug-fixing tests, point-and-click tests, intern-in-a-fake-office tests. Different tests measure different powers, and when the scores post, talk is over. <span class="u-sketch">Save files make it stronger; tests prove it's actually stronger. Both together — that's when a helper is truly growing up.</span>
 
 ![A little robot flips a mistake journal by an open archive drawer; three papers with orange check marks hang on the wall](/images/agent-workshop/fig-5.jpg)
 
@@ -142,10 +142,10 @@ Step 4 has a bonus round: make your parents do the same. Ask them to review one 
 
 ## P.S. For the Parents Reading Along
 
-This piece was written for kids to read by themselves. You're in the cast, not the audience. Three ways to play along:
+<span class="u-sketch">This piece was written for kids to read by themselves. You're in the cast, not the audience.</span> Three ways to play along:
 
 - **Play your role when jobs get split.** When your kid runs the wrench-or-teammate judgment, commit to the role. Sorted as a wrench? Be a wrench — do the bit and leave, no backseat. Sorted as a teammate? Ask only "what do you need," never "how". The two doors only stick if you blur them.
-- **Guard "fix only the broken step" in the review.** Kids slide into "I'll fix everything next time," and you'll be tempted to rehash old failures. Both of you circle one mistake. One. That's the most valuable line in this whole piece.
+- **Guard "fix only the broken step" in the review.** Kids slide into "I'll fix everything next time," and you'll be tempted to rehash old failures. <span class="u-sketch">Both of you circle one mistake. One. That's the most valuable line in this whole piece.</span>
 - **Catch the workshop metaphor when it comes up.** If your kid asks "can I remodel the AI helper on your computer?", answer by the rule: it may draw the plans (it proposes); the build waits for your yes (you approve). That is literally the safety design inside today's agent products — agent drafts, human gates. Free lesson, already taught.
 
 The seven pieces map onto the real components of agent engineering: the Plan Book is planning and reasoning, the Toolbox is tools and action, the Memory Book is memory, the Desk and Drawers are context engineering, the Team Captain is multi-agent orchestration, the Workshop is the harness, and the Save File and tests are experiential learning and evaluation. Your kid doesn't need those words. You do, maybe, once.
