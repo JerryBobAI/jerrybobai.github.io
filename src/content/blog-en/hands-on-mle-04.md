@@ -140,7 +140,7 @@ However fast single-turn routing is, it cannot see the previous turn — convers
 
 ## 2. Knowledge Operations: 977 Documents Aren't Forever
 
-The experiment had one number that was always treated as a constant: **977 ICA entries of knowledge**. Embed once, cache as `vec_kb.npy`, and every round of retrieval afterwards runs on that static matrix. Fine for an exam — the exam doesn't change, so of course the knowledge base doesn't have to either.
+The experiment had one number that was always treated as a constant: **<span class="hl-data">977 ICA entries of knowledge</span>**. Embed once, cache as `vec_kb.npy`, and every round of retrieval afterwards runs on that static matrix. Fine for an exam — the exam doesn't change, so of course the knowledge base doesn't have to either.
 
 But in production the knowledge base is alive. Airbnb's cancellation policy, compensation rules, and fee structure change at any moment: a new seasonal policy launches, a region's taxes adjust, an AirCover clause gets revised — each one means some ICA document must be updated. Which raises the question:
 
@@ -150,7 +150,7 @@ But in production the knowledge base is alive. Airbnb's cancellation policy, com
 
 **The term, in plain words: incremental rebuild**
 
-No — and the idea is exactly git's: **process only the changed files; don't re-snapshot the whole library**. Keep a manifest entry per document: file path, content hash, the chunk ids it maps to. On rebuild, hash each file and compare against the manifest: unchanged documents reuse their old vectors outright; changed ones re-embed just that one document. Change 1 of 977, and the cost is the embedding cost of 1. The more refined version is event-driven: the moment "publish" is clicked in the policy backend, that document's index update fires immediately, and users never get asked a stale policy.
+No — and the idea is exactly git's: **process only the changed files; don't re-snapshot the whole library**. Keep a manifest entry per document: file path, content hash, the chunk ids it maps to. On rebuild, hash each file and compare against the manifest: unchanged documents reuse their old vectors outright; changed ones re-embed just that one document. <span class="hl-data">Change 1 of 977</span>, and the cost is the embedding cost of 1. The more refined version is event-driven: the moment "publish" is clicked in the policy backend, that document's index update fires immediately, and users never get asked a stale policy.
 
 </div>
 
@@ -173,7 +173,7 @@ First, this layer's most valuable inheritance from the experiment: the 30-questi
 
 From here on, whether you swap an adapter, rebuild the index, or upgrade the base, one run of the exam tells you whether you broke a capability that used to work. In production this is eval CI: triggered automatically on every change, blocking release when the score drops. On this count, the experiment already qualifies.
 
-But the exam has a built-in blind spot: **it measures an "offline score," while users live an "online life."** An offline 1.27 doesn't mean users buy in; each of the two worlds needs its own metrics:
+But the exam has a built-in blind spot: **it measures an "offline score," while users live an "online life."** An offline <span class="hl-data">1.27</span> doesn't mean users buy in; each of the two worlds needs its own metrics:
 
 | Offline (the exam world) | Online (the real-user world) |
 |---|---|
@@ -243,7 +243,7 @@ The exam is a regression test, not the user's voice — only once offline-online
 
 Part 2's guardrail LoRA contained the "shouldn't answer" side: privacy-extraction attempts steered to escalation, threats met with no promises, off-platform deals refused verification — all three classes of overreach correctly intercepted. But launch immediately raises the question from the other direction: **among what it should answer, what can it actually not?**
 
-The closing stretch of Part 3 already brushed against the embryo of this problem: after embedding top4 retrieval, 4 of the 30 questions still scored zero, and question-by-question triage judged them <strong><mark>hard misses</mark></strong> — "knowledge not in the KB / ambiguous question" — where retrieval repair ends. That is precisely the prototype of the production policy: **requests whose retrieval confidence falls below a threshold don't get forced answers; they escalate to a human**. The retrieval score itself is signal enough to serve as confidence, and in code it is one `if`.
+The closing stretch of Part 3 already brushed against the embryo of this problem: after embedding top4 retrieval, <span class="hl-data">4 of the 30 questions</span> still scored zero, and question-by-question triage judged them <strong><mark>hard misses</mark></strong> — "knowledge not in the KB / ambiguous question" — where retrieval repair ends. That is precisely the prototype of the production policy: **requests whose retrieval confidence falls below a threshold don't get forced answers; they escalate to a human**. The retrieval score itself is signal enough to serve as confidence, and in code it is one `if`.
 
 But "to answer or not" only guards the entrance; "is what it answered actually trustworthy" still needs an owner — that is hallucination review. The difficulty is scale: a few thousand answers a day after launch, and humans checking each one against the KB source text by hand cannot keep up. The standard production answer is **human-machine tiering**:
 
@@ -289,7 +289,7 @@ Break the answer into its key claims and ask the review model about each one: "C
 
 Layer one is machine review of everything: **every single answer passes through** — per-claim grounding + risk signals (low retrieval score, user thumbs-down, extra flags wherever refund amounts are involved), at a fraction of a cent per answer. Layer two is human review: **only what the machine flagged**, filtering a few thousand a day down to a few dozen.
 
-This tiering has a tail that is easy to miss: **the machine reviewer itself must be graded**. Humans periodically sample answers the machine judged "supported" and re-check them — if the machine turns out to have missed 5% of hallucinations (judging fabrications as supported), the error rate goes onto the red line, or the review prompt gets retuned, or a stronger model takes over. Meta-evaluation — still done by human sampling.
+This tiering has a tail that is easy to miss: **the machine reviewer itself must be graded**. Humans periodically sample answers the machine judged "supported" and re-check them — if the machine turns out to have missed <span class="hl-data">5%</span> of hallucinations (judging fabrications as supported), the error rate goes onto the red line, or the review prompt gets retuned, or a stronger model takes over. Meta-evaluation — still done by human sampling.
 
 One-line analogy: **the machine is the guard, the human is the police** — the guard stands watch 24/7 and stops everything suspicious; the police handle only what gets stopped, and periodically audit whether the guard waved anyone through who shouldn't have gone.
 
@@ -303,7 +303,7 @@ Machines review everything as the filter and humans see only the flagged samples
 
 ## 5. Latency and Cost: An Account for 2.4 Seconds
 
-The first three posts never measured speed — the exam doesn't care how fast you answer; production does: users stare at the input box, and the time they will wait is finite. So this time the whole RAG chain got a dedicated latency measurement (M5 Pro, 4B 4-bit, hybrid top4, 977-document KB), with each stage timed separately:
+The first three posts never measured speed — the exam doesn't care how fast you answer; production does: users stare at the input box, and the time they will wait is finite. So this time the whole RAG chain got a dedicated latency measurement (<span class="hl-data">M5 Pro, 4B 4-bit, hybrid top4, 977-document KB</span>), with each stage timed separately:
 
 | Stage | Measured | Notes |
 |---|---|---|
@@ -342,7 +342,7 @@ The first three posts never measured speed — the exam doesn't care how fast yo
 
 Once the ledger is drawn, two stories leap off it on their own.
 
-**Story one: BM25 drags the whole retrieval layer.** In hybrid retrieval the embedding half takes 2 ms while the BM25 half takes 329 ms — 160 times slower. The cause is no mystery: my BM25 is a teaching-grade implementation that **linearly scans all 977 documents on every query**; engineering-grade full-text search (Lucene-class) leans on an inverted index — locate candidate documents by term first, then score, done in milliseconds. This is the classic gap between "the demo runs" and "the engineering ships" — <span class="u-sketch">same features, an order of magnitude apart in performance, and the only difference is the data structure</span>.
+**Story one: BM25 drags the whole retrieval layer.** In hybrid retrieval <span class="hl-data">the embedding half takes 2 ms while the BM25 half takes 329 ms</span> — 160 times slower. The cause is no mystery: my BM25 is a teaching-grade implementation that **linearly scans all 977 documents on every query**; engineering-grade full-text search (Lucene-class) leans on an inverted index — locate candidate documents by term first, then score, done in milliseconds. This is the classic gap between "the demo runs" and "the engineering ships" — <span class="u-sketch">same features, an order of magnitude apart in performance, and the only difference is the data structure</span>.
 
 **Story two: the ledger decides where the optimization firepower goes.** <span class="hl-data">Generation is 78% of the chain; retrieval is 13%</span> — even optimizing retrieval all the way to zero cuts total latency by only 0.3 seconds. For real speed you work the generation end: streaming output (after the first token at 199ms the words start tumbling out, and perceived speed improves enormously), a smaller model, a higher quantization tier. **Without this ledger, instinct optimizes whatever is easy to optimize — not whatever actually takes the biggest share.**
 
@@ -354,7 +354,7 @@ Cap the total latency first (an SLO — say, 3 seconds for a support scenario), 
 
 </div>
 
-One last trade-off that has to be mentioned: **the most accurate retriever is exactly the slowest**. Hybrid (embedding + BM25 fusion) has <span class="hl-data">the highest hit rate on the board at 83%</span>, but BM25 drags it to 320ms; pure embeddings run at 2ms and give up 10 points of hit rate. In production this is a real choice: the contradiction dissolves once an engineering-grade BM25 implementation goes in; until then, latency-sensitive paths can fall back to pure embeddings and sacrifice a little hit rate.
+One last trade-off that has to be mentioned: **the most accurate retriever is exactly the slowest**. Hybrid (embedding + BM25 fusion) has <span class="hl-data">the highest hit rate on the board at 83%</span>, but BM25 drags it to 320ms; <span class="hl-data">pure embeddings run at 2ms</span> and give up 10 points of hit rate. In production this is a real choice: the contradiction dissolves once an engineering-grade BM25 implementation goes in; until then, latency-sensitive paths can fall back to pure embeddings and sacrifice a little hit rate.
 
 Beyond the generation end, there is one more move that saves time and money at once: <strong><mark>never compute the same thing twice</mark></strong>. Support questions are famously repetitive — "how do I get a refund" may be asked a few thousand times a day, and running retrieval + generation for each is pure waste. Three layers of cache, shallow to deep:
 
@@ -368,7 +368,7 @@ Beyond the generation end, there is one more move that saves time and money at o
 
 **The term, in plain words: the semantic cache**
 
-An exact cache works like a dictionary lookup: the key must match letter for letter. A semantic cache works like a veteran support agent: hearing different phrasing, they still know it is the same question — turn the new question into coordinates (an embedding vector), measure the distance against cached questions, and if it is close enough, recite the canonical answer. It saves not just the 1.9 seconds of generation but the 320ms of retrieval too.
+An exact cache works like a dictionary lookup: the key must match letter for letter. A semantic cache works like a veteran support agent: hearing different phrasing, they still know it is the same question — turn the new question into coordinates (an embedding vector), measure the distance against cached questions, and if it is close enough, recite the canonical answer. It saves not just <span class="hl-data">the 1.9 seconds of generation</span> but <span class="hl-data">the 320ms of retrieval</span> too.
 
 </div>
 
@@ -386,7 +386,7 @@ Priorities are set by the ledger, not by instinct — generation is 78%; fix the
 
 The last layer is the most interesting, because it proves one thing: **the flywheel doesn't start at launch — across the first three posts it has already turned half a circle.**
 
-Look back at where the de-escalation LoRA came from: it was not designed out of thin air. Its training data was 510 real conversations from @AirbnbHelp — the official account replies to raging customers every day, and those replies are themselves "human revision signals." That is exactly the core idea of Airbnb's <mark>Agent-in-the-Loop</mark> paper: **the revisions support experts produce incidentally in their daily work are the best training data** — no separate annotation team required. The de-escalation LoRA's generalization (English rage → DM phrasing + empathetic opening) proved this flywheel route can turn.
+Look back at where the de-escalation LoRA came from: it was not designed out of thin air. Its training data was <span class="hl-data">510 real conversations from @AirbnbHelp</span> — the official account replies to raging customers every day, and those replies are themselves "human revision signals." That is exactly the core idea of Airbnb's <mark>Agent-in-the-Loop</mark> paper: **the revisions support experts produce incidentally in their daily work are the best training data** — no separate annotation team required. The de-escalation LoRA's generalization (English rage → DM phrasing + empathetic opening) proved this flywheel route can turn.
 
 After launch, the flywheel gains two more fuel sources — both currently being wasted systematically:
 
@@ -429,7 +429,7 @@ After launch, the flywheel gains two more fuel sources — both currently being 
 
 <p class="fig-note">Figure: the data flywheel. Layer (2)'s escalations and review flags are new fuel that exists only after launch; the half circle from (3) to (6) (revision → data → DPO → fuse) is already proven across the first three posts.</p>
 
-As for the "data → capability" half, Parts 2 and 3 have already run it through: the DPO pipeline lifted preference accuracy on 4B <span class="hl-data">from 90% to 100%</span> (margin +232.6 → +422.7), and one fuse command burns the adapter into the base. **With an outlet for the data, the closed loop is missing only the engineering plumbing.**
+As for the "data → capability" half, Parts 2 and 3 have already run it through: the DPO pipeline lifted preference accuracy on 4B <span class="hl-data">from 90% to 100%</span> (<span class="hl-data">margin +232.6 → +422.7</span>), and one fuse command burns the adapter into the base. **With an outlet for the data, the closed loop is missing only the engineering plumbing.**
 
 Health-check verdict: **the only one of the six layers where the experiment has already run the full loop** — where the data comes from (real conversations / revision signals), how it is used (DPO), and how it merges back into the system (fuse) are all empirically proven. Only the live segment is missing: once real escalated conversations start flowing in, the flywheel has fuel of its own.
 
@@ -455,7 +455,7 @@ Escalated conversations are the most expensive training asset — the flywheel's
   </tbody>
 </table>
 
-Time to confess the post's real intent. Read this six-layer table across and it is a health check report; **read it down and it is the canonical answer order for an interview question** — how to answer "design a customer-support AI system": routing first (how are sessions managed), then knowledge (how is the retrieval layer built), then evaluation (how do you prove it is good), safety (what happens when it errs), latency and cost (how is the resource bill computed), and finally the data flywheel (how does it keep getting better). The standard disease of off-the-shelf System Design cramming is reciting concepts at every layer, while each of these six layers carries its own measured numbers: routing 0.002ms, BM25 full scan 329ms, generation at 90 tok/s, judge retake 0.60/0.60, DPO 90%→100%. <span class="u-sketch"><strong>An architecture diagram with numbers in it and one recited from memory — one question from the interviewer separates them.</strong></span>
+Time to confess the post's real intent. Read this six-layer table across and it is a health check report; **read it down and it is the canonical answer order for an interview question** — how to answer "design a customer-support AI system": routing first (how are sessions managed), then knowledge (how is the retrieval layer built), then evaluation (how do you prove it is good), safety (what happens when it errs), latency and cost (how is the resource bill computed), and finally the data flywheel (how does it keep getting better). The standard disease of off-the-shelf System Design cramming is reciting concepts at every layer, while each of these six layers carries its own measured numbers: <span class="hl-data">routing 0.002ms, BM25 full scan 329ms, generation at 90 tok/s, judge retake 0.60/0.60, DPO 90%→100%</span>. <span class="u-sketch"><strong>An architecture diagram with numbers in it and one recited from memory — one question from the interviewer separates them.</strong></span>
 
 At the end of Part 3 I called it "the final post of the series" — that was only half right. The story of model capability did close there, but beyond the model lies a bigger world. The bonus post pinned the first three parts' terminology into signposts; this one moves the gaze from "getting the model right" to "getting the system steady," adding the series' final dimension.
 
