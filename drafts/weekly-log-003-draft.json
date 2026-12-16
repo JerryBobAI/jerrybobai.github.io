@@ -1,10 +1,10 @@
 {
   "id": "003",
   "window": "2026-12-07 ~ 2026-12-13",
-  "generatedAt": "2026-12-16T13:35:04.179Z",
+  "generatedAt": "2026-12-16T13:55:46.507Z",
   "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
   "stats": {
-    "text": "收录的作品里，14 个本周有实质提交（≥3 commits；另有 10 个零星小改）",
+    "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 9 个零星小改）",
     "items": [
       "one-mac · 212",
       "jerrybobai.github.io · 149",
@@ -17,13 +17,6 @@
     ]
   },
   "shipEvents": [
-    {
-      "repo": "haru",
-      "hash": "91b2450",
-      "date": "2026-12-08",
-      "keyword": "release",
-      "subject": "Merge pull request #24 from higurashi-ai/fix/release-0-2-0-follow-ups"
-    },
     {
       "repo": "llm-training-lab",
       "hash": "7c106a2",
@@ -368,15 +361,6 @@
       ]
     },
     {
-      "repo": "ai-job-search",
-      "count": 3,
-      "subjects": [
-        "feat(rank): flag roles at a company already in the tracker (#926)",
-        "fix(cv-template): keep CV bullets as text in the PDF text layer (#875)",
-        "fix(posting-guard): catch narrower CSS invisibility variants (part of #785) (#923)"
-      ]
-    },
-    {
       "repo": "die-daily",
       "count": 3,
       "subjects": [
@@ -430,13 +414,6 @@
       "count": 1,
       "subjects": [
         "docs: ADR-0002 迁移 deep-life 裁决 + P1 内核手术地图"
-      ]
-    },
-    {
-      "repo": "haru",
-      "count": 1,
-      "subjects": [
-        "Merge pull request #24 from higurashi-ai/fix/release-0-2-0-follow-ups"
       ]
     },
     {

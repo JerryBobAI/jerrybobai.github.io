@@ -63,8 +63,14 @@ function listRepos() {
   }
   return repos;
 }
+// 只认本人提交：~/Projects 里有 clone/fork 的外部仓库（haru、ai-job-search 等），
+// fetch 带进来的远端历史 author 是别人，不过滤会被当成「本周提交」误采
+// （2026-12-16 实锤：haru 的 release merge、ai-job-search 的三个 PR 都进了草稿）。按 name 过滤，
+// 两个常用 email（gmail/xiaomi）同属 name baoxiehao
+const AUTHOR = 'baoxiehao';
+
 function commitsIn(dir) {
-  const out = git(dir, ['log', '--since=' + from + 'T00:00:00', '--until=' + to + 'T23:59:59', '--pretty=%h%x09%ad%x09%s', '--date=short']);
+  const out = git(dir, ['log', '--author=' + AUTHOR, '--since=' + from + 'T00:00:00', '--until=' + to + 'T23:59:59', '--pretty=%h%x09%ad%x09%s', '--date=short']);
   return out.split('\n').filter(Boolean).map((line) => {
     const [hash, date, ...rest] = line.split('\t');
     return { hash, date, subject: rest.join('\t') };
@@ -89,7 +95,7 @@ byRepo.sort((a, b) => b.count - a.count);
 // status.md rows added inside the window (the user's own registry habit).
 // Note: uncommitted working-tree edits are invisible here — the draft hint
 // reminds the human to eyeball them before shipping the card.
-const statusPatch = git(CREATION, ['log', '--since=' + from + 'T00:00:00', '--until=' + to + 'T23:59:59', '-p', '--', 'status.md']);
+const statusPatch = git(CREATION, ['log', '--author=' + AUTHOR, '--since=' + from + 'T00:00:00', '--until=' + to + 'T23:59:59', '-p', '--', 'status.md']);
 const statusChanges = [...new Set(statusPatch.split('\n').filter((l) => l.startsWith('+| ') && !l.includes('+| 项目 |')))]
   .map((l) => l.slice(1));
 
