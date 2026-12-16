@@ -144,6 +144,9 @@ const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
 
+  // 视图记忆（无 URL 参数访问时恢复）；localStorage 不可用（隐私模式）时静默降级
+  const VIEW_KEY = `projects:view${window.location.pathname}`;
+
   let ideasFigureInit = false;
 
   function setView(view: 'projects' | 'ideas', writeUrl: boolean) {
@@ -168,12 +171,22 @@ const STATUS_ORDER = ['种子', '验证中', '已验证', '搁置'] as const;
     } else if (writeUrl) {
       history.replaceState(null, '', '/projects/');
     }
+    // 每次落定视图都记（URL 直达也算一次选择信号）
+    if (writeUrl) {
+      try { localStorage.setItem(VIEW_KEY, view); } catch { /* ignore */ }
+    }
   }
 
   switchBtns.forEach((b) =>
     b.addEventListener('click', () => setView(b.dataset.view as 'projects' | 'ideas', true)),
   );
 
-  // URL 初始化：/projects/?view=ideas 落地即为点子视图（原 /ideas/ 链入）
-  if (new URLSearchParams(window.location.search).get('view') === 'ideas') setView('ideas', false);
+  // URL 初始化：/projects/?view=ideas 落地即为点子视图（原 /ideas/ 链入）；无参数恢复上次视图
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'ideas') setView('ideas', false);
+  else {
+    let savedView: string | null = null;
+    try { savedView = localStorage.getItem(VIEW_KEY); } catch { /* ignore */ }
+    if (savedView === 'ideas') setView('ideas', false);
+  }
 </script>

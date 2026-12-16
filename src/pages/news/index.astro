@@ -15,12 +15,8 @@ const jsonLd = [{
 }];
 
 const categories = [...new Set(newsItems.map((i) => i.category))];
-/** 行动时机标签（与 news.ts 的 stage 字段对应） */
-const stageLabels: Record<string, string> = {
-  now: '现在就能动',
-  en: 'EN 版就绪后',
-  pdf: 'PDF 包上线后',
-};
+/** 自由标签去重并集（过滤器动态生成，news.ts 里加 tag 即自动出 chip） */
+const allTags = [...new Set(newsItems.flatMap((i) => i.tags ?? []))];
 const domainOf = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '');
@@ -58,11 +54,11 @@ const domainOf = (url: string) => {
       </label>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-sm text-slate-400">时机</span>
-      <div id="stage-filter" class="flex flex-wrap gap-2">
-        <button data-stage="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
-        {Object.entries(stageLabels).map(([k, label]) => (
-          <button data-stage={k} class="rounded-full border px-3 py-1 text-sm transition-colors">{label}</button>
+      <span class="text-sm text-slate-400">标签</span>
+      <div id="tag-filter" class="flex flex-wrap gap-2">
+        <button data-tag="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
+        {allTags.map((t) => (
+          <button data-tag={t} class="rounded-full border px-3 py-1 text-sm transition-colors">{t}</button>
         ))}
       </div>
     </div>
@@ -70,7 +66,7 @@ const domainOf = (url: string) => {
 
   <ul id="news-list" class="mt-8 grid gap-6 md:grid-cols-2">
     {newsItems.map((item) => (
-      <li data-cat={item.category} data-stage={item.stage ?? ''} data-name={item.title} data-added={item.addedAt}>
+      <li data-cat={item.category} data-tags={(item.tags ?? []).join(' ')} data-name={item.title} data-added={item.addedAt}>
         <a
           href={item.url}
           target="_blank"
@@ -97,11 +93,11 @@ const domainOf = (url: string) => {
           <div class="flex flex-1 flex-col p-6">
             <p class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400">
               {item.addedAt} · {item.category}
-              {item.stage && (
-                <span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-amber-700">
-                  {stageLabels[item.stage]}
+              {(item.tags ?? []).map((t) => (
+                <span class="rounded-full border border-amber-100 bg-amber-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-amber-700">
+                  {t}
                 </span>
-              )}
+              ))}
             </p>
             <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
               {item.title}
@@ -120,19 +116,28 @@ const domainOf = (url: string) => {
 </BaseLayout>
 
 <script>
-  // 分类×时机两维过滤 + 排序：直接重排 DOM（appendChild 按序移动），显隐由两维交集决定
+  // 分类×标签两维过滤 + 排序：直接重排 DOM（appendChild 按序移动），显隐由两维交集决定；
+  // 选择记忆存 localStorage（下次访问恢复），隐私模式静默降级
   const list = document.getElementById('news-list')!;
   const items = [...list.children] as HTMLElement[];
   const catChips = [...document.querySelectorAll<HTMLButtonElement>('#cat-filter [data-cat]')];
-  const stageChips = [...document.querySelectorAll<HTMLButtonElement>('#stage-filter [data-stage]')];
+  const tagChips = [...document.querySelectorAll<HTMLButtonElement>('#tag-filter [data-tag]')];
   const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
   const empty = document.getElementById('news-empty')!;
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
 
+  const STORE_KEY = 'news:filter';
+  const loadSaved = (): { cat: string; tag: string; sort: string } => {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}');
+      return { cat: s.cat ?? '', tag: s.tag ?? '', sort: s.sort ?? 'added-desc' };
+    } catch { return { cat: '', tag: '', sort: 'added-desc' }; }
+  };
+
   let activeCat = '';
-  let activeStage = '';
+  let activeTag = '';
   let sortKey = 'added-desc';
 
   // 数组序 = 录入顺序（早→晚），作添加时间的次级键：同天条目按录入先后分方向
@@ -153,14 +158,14 @@ const domainOf = (url: string) => {
     const visible = items.filter(
       (li) =>
         (!activeCat || li.dataset.cat === activeCat) &&
-        (!activeStage || li.dataset.stage === activeStage),
+        (!activeTag || (li.dataset.tags ?? '').split(' ').includes(activeTag)),
     );
     visible.sort(comparators[sortKey]);
     visible.forEach((li) => list.appendChild(li)); // 按新顺序移动，被过滤掉的沉底
     items.forEach((li) => {
       const hide =
         (activeCat && li.dataset.cat !== activeCat) ||
-        (activeStage && li.dataset.stage !== activeStage);
+        (activeTag && !(li.dataset.tags ?? '').split(' ').includes(activeTag));
       li.style.display = hide ? 'none' : '';
     });
     empty.classList.toggle('hidden', visible.length > 0);
@@ -170,7 +175,10 @@ const domainOf = (url: string) => {
       chip.classList.add(...(on ? activeCls : idleCls));
     };
     catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat));
-    stageChips.forEach((chip) => paint(chip, chip.dataset.stage ?? '', activeStage));
+    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag));
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ cat: activeCat, tag: activeTag, sort: sortKey }));
+    } catch { /* ignore */ }
   }
 
   catChips.forEach((chip) =>
@@ -179,9 +187,9 @@ const domainOf = (url: string) => {
       apply();
     }),
   );
-  stageChips.forEach((chip) =>
+  tagChips.forEach((chip) =>
     chip.addEventListener('click', () => {
-      activeStage = chip.dataset.stage ?? '';
+      activeTag = chip.dataset.tag ?? '';
       apply();
     }),
   );
@@ -190,5 +198,11 @@ const domainOf = (url: string) => {
     apply();
   });
 
+  // 恢复上次选择（chip/选项存在才生效，防改数据后残留死值）
+  const saved = loadSaved();
+  if (saved.cat && catChips.some((c) => c.dataset.cat === saved.cat)) activeCat = saved.cat;
+  if (saved.tag && tagChips.some((c) => c.dataset.tag === saved.tag)) activeTag = saved.tag;
+  if (comparators[saved.sort]) sortKey = saved.sort;
+  sortSelect.value = sortKey;
   apply();
 </script>
