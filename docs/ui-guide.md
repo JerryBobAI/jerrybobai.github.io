@@ -64,7 +64,7 @@
 | 页面 | 骨架 | 要点 |
 |---|---|---|
 | `/` | Hero + 两卡 + 系列区 | 造物卡作品名优先链文章（projects 的 `article` 字段）；系列连载**无外层大卡**（外层不可点不悬浮却包着可悬浮小卡是层级矛盾，2026-12-11 拆掉） |
-| `/blog/` | 标题行 + ViewSwitch | 三视图：文章卡/合集/标签，URL 记态 `?view=&tag=&page=`；标签云限高（`max-h-36`）滚动；分页前端切片（全量 SSR） |
+| `/blog/` | 标题行 + ViewSwitch | 三视图：文章卡/合集/标签，URL 记态 `?view=&tag=&page=`；标签云限高（`max-h-36`）滚动；文章/标签两视图条目为同款文章卡、每页 12 张分页前端切片（全量 SSR），分页器 `«‹ 页码 ›»` SVG 图标居中款；`?page=` 只在用户翻页时写 URL（还原路径保持无参，滚动记忆 key 用裸 pathname 对齐返回链接） |
 | `/blog/[slug]` | wide + 右栏 11rem | 顺序：返回箭头+h1 → meta → 标签 chip → 合集归属 → 封面 → prose → 分享条 → 系列导航 → 作者卡 → 接着读。TOC 滚动高亮用 scroll+160px 扫描线（不用 IntersectionObserver：scroll-margin 让锚点停在带区外，高亮无法跟随） |
 | `/blog/collection/[slug]` | 卡片网格 | 成员编号 `01 02`（编号系列）；`?from=collection/<slug>` 带来源；滚动记忆 |
 | `/about/` | 正文+右栏 | 个人卡（头像+外链组）→ 工作坊图 → 三节文字 |

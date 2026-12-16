@@ -103,6 +103,12 @@ const clickRewrittenHref = (page, sel) =>
 
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext();
+// 中和首页首访语言协商（2026-12-16 补）：无头浏览器默认 en-US，落 / 会被协商脚本弹去 /en/，
+// zh 断言全空转（44c8079 之后 test:nav 首项即挂）。套件不测协商本身，落点必须与 goto 严格一致——
+// init script 每次导航都重新种 jerrybob-lang，测试里的 localStorage.clear() 不会让它失效。
+await context.addInitScript(() => {
+  try { localStorage.setItem('jerrybob-lang', 'zh'); } catch {}
+});
 // 外部资源（GoatCounter 统计脚本等）一律掐断：外网抖动会拖住 load 事件造成假超时（2026-12-13 实锤）
 await context.route(/^(?!http:\/\/127\.0\.0\.1)/, (route) => route.abort());
 const page = await context.newPage();
@@ -262,6 +268,51 @@ try {
   await wait(900);
   ok('zh 博客列表滚动位置还原（文章视图）', near(await scrollY(page), listViewY), `离开 ${listViewY} → 回来 ${await scrollY(page)}`);
 
+  // —— zh：文章视图分页（2026-12-16）——翻页写 ?page=；翻页后点文章返回，页码+滚动一起还原，
+  // 且落地 URL 保持无参（还原路径不写 URL，滚动记忆 key 才能对上返回链接）——
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
+  await domClick(page, '#posts-next');
+  await wait(500);
+  const flipSearch = await page.evaluate(() => location.search);
+  const flipInfo = await page.textContent('#posts-info');
+  ok('zh 文章视图翻页写 ?page= 与页码文本', flipSearch === '?page=2' && /^第 2 \/ \d+ 页$/.test(flipInfo ?? ''), `search=${flipSearch} info=${flipInfo}`);
+  await page.evaluate(() => window.scrollTo(0, 1300));
+  await wait(300);
+  const pagedViewY = await scrollY(page);
+  await domClick(page, '#view-posts a[href^="/blog/"]:not([href*="view="])');
+  await page.waitForURL(/\/blog\/.+\//);
+  await wait(200);
+  await domClick(page, 'a[data-backlink]');
+  await page.waitForURL(base + '/blog/');
+  await wait(900);
+  const pagedBackInfo = await page.textContent('#posts-info');
+  const pagedBackSearch = await page.evaluate(() => location.search);
+  ok('zh 翻页后返回页码还原且 URL 无参', /第 2 \/ \d+ 页/.test(pagedBackInfo ?? '') && pagedBackSearch === '', `info=${pagedBackInfo} search=${pagedBackSearch}`);
+  ok('zh 翻页后返回滚动位置还原', near(await scrollY(page), pagedViewY), `离开 ${pagedViewY} → 回来 ${await scrollY(page)}`);
+
+  // —— zh：?page= 越界收敛——?page=999 落地钳到末页并把 URL 改写成合法页码 ——
+  await page.goto(base + '/blog/?page=999', { waitUntil: 'networkidle' });
+  const clampSearch = await page.evaluate(() => location.search);
+  const clampInfo = await page.textContent('#posts-info');
+  const clampMatch = /^第 (\d+) \/ (\d+) 页$/.exec(clampInfo ?? '');
+  ok('zh ?page=999 收敛到末页并改写 URL', Boolean(clampMatch) && clampSearch === `?page=${clampMatch?.[1]}` && clampMatch?.[1] === clampMatch?.[2], `search=${clampSearch} info=${clampInfo}`);
+  const lastBtnState = await page.evaluate(() => ({
+    next: document.getElementById('posts-next').disabled,
+    last: document.getElementById('posts-last').disabled,
+    prev: document.getElementById('posts-prev').disabled,
+  }));
+  ok('zh 末页 ›/» 禁用 ‹ 可用', lastBtnState.next && lastBtnState.last && !lastBtnState.prev, JSON.stringify(lastBtnState));
+  await domClick(page, '#posts-first');
+  await wait(300);
+  const firstInfo = await page.textContent('#posts-info');
+  const firstSearch = await page.evaluate(() => location.search);
+  const firstBtnState = await page.evaluate(() => ({
+    first: document.getElementById('posts-first').disabled,
+    prev: document.getElementById('posts-prev').disabled,
+  }));
+  ok('zh « 回第一页且 ‹/« 禁用、URL 无参', /^第 1 \/ \d+ 页$/.test(firstInfo ?? '') && firstBtnState.first && firstBtnState.prev && firstSearch === '', `info=${firstInfo} state=${JSON.stringify(firstBtnState)} search=${firstSearch}`);
+
   // —— zh：博客页入口（from=blog）只存来源不重写；二次返回仍指合集列表 ——
   await page.evaluate(() => sessionStorage.clear());
   await page.goto(base + '/blog/collection/mle/?from=blog', { waitUntil: 'domcontentloaded' });
@@ -406,6 +457,15 @@ try {
   await page.waitForURL(base + '/en/');
   await wait(900);
   ok('en 首页滚动位置还原（文章链路）', near(await scrollY(page), enHomeY), `离开 ${enHomeY} → 回来 ${await scrollY(page)}`);
+
+  // —— en：文章视图分页抽测（2026-12-16）——翻页写 ?page=、英文页码文案 ——
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto(base + '/en/blog/', { waitUntil: 'networkidle' });
+  await domClick(page, '#posts-next');
+  await wait(500);
+  const enFlipSearch = await page.evaluate(() => location.search);
+  const enFlipInfo = await page.textContent('#posts-info');
+  ok('en 文章视图翻页写 ?page= 与英文页码', enFlipSearch === '?page=2' && /^Page 2 \/ \d+$/.test(enFlipInfo ?? ''), `search=${enFlipSearch} info=${enFlipInfo}`);
 
   // —— en：合集默认返回 + blog 入口二次返回 ——
   await page.evaluate(() => sessionStorage.clear());
