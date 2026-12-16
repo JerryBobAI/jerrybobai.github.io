@@ -380,8 +380,10 @@ a {
 }
 
 /* @vault-sync-start —— 行内标注三件套（mark/hl-data/u-sketch），同步机制同上 */
+/* 造物志周卡（log.astro 的 .logcard）复用同组规则，选择器成对维护 */
 /* 荧光笔高亮（借 looseleaf 手法：半透明黄 + 不规则圆角 + 换行 clone；markdown 里 <mark> 直接包裹关键词） */
-.prose mark {
+.prose mark,
+.logcard mark {
   background: color-mix(in srgb, #f8dc4c 55%, transparent);
   color: inherit;
   padding-inline: 0.12em;
@@ -392,7 +394,8 @@ a {
 }
 
 /* 数据荧光：专标「公司+数字」组合的淡橘底，语义上呼应 SVG 图的 amber 数据行（markdown 里 <span class="hl-data"> 手工包裹） */
-.prose .hl-data {
+.prose .hl-data,
+.logcard .hl-data {
   background: color-mix(in srgb, #c26d4f 20%, transparent);
   color: inherit;
   padding-inline: 0.12em;
@@ -407,7 +410,8 @@ a {
    软化线条显断续；触屏设备（iOS WebKit 对小 tile 低分辨率出图再放大致扭曲）单独走高分辨率 tile 分支 */
 /* 波形必须首尾周期化（起点终点同 y、铺满 0→60）：早期 path 跑在 x∈[1,59]，tile 间留空隙 + round cap
    在边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤） */
-.prose .u-sketch {
+.prose .u-sketch,
+.logcard .u-sketch {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 10 2.2 20 3.5 T 40 3.2 T 60 4' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
@@ -415,7 +419,8 @@ a {
   padding-bottom: 0.18em;
 }
 @media (hover: none) and (pointer: coarse) {
-  .prose .u-sketch {
+  .prose .u-sketch,
+  .logcard .u-sketch {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='153' height='15' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 10 2.2 20 3.5 T 40 3.2 T 60 4' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
     background-size: 51px 5px;
   }
@@ -424,7 +429,8 @@ a {
 /* 嵌套：划线句内标黄——mark 不自画波浪线，父线透过半透明黄自然显形（同一条线，相位/位置天然连续）。
    曾在 mark 背景里再画一条「防被黄底盖断」，实为画蛇添足：黄底本就 55% 半透明，且 mark 与父的
    平铺起点不同、相位错开，两条线叠成「划了 2 遍」（2026-12-15 测试用例句实锤） */
-.prose .u-sketch mark {
+.prose .u-sketch mark,
+.logcard .u-sketch mark {
   padding-bottom: 0.18em;
 }
 /* @vault-sync-end */

@@ -1,0 +1,470 @@
+{
+  "id": "003",
+  "window": "2026-12-07 ~ 2026-12-13",
+  "generatedAt": "2026-12-16T13:35:04.179Z",
+  "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
+  "stats": {
+    "text": "收录的作品里，14 个本周有实质提交（≥3 commits；另有 10 个零星小改）",
+    "items": [
+      "one-mac · 212",
+      "jerrybobai.github.io · 149",
+      "word-beat · 103",
+      "click-bricks · 71",
+      "word-peel · 54",
+      "school-adventure · 51",
+      "deep-life · 34",
+      "math-bricks · 25"
+    ]
+  },
+  "shipEvents": [
+    {
+      "repo": "haru",
+      "hash": "91b2450",
+      "date": "2026-12-08",
+      "keyword": "release",
+      "subject": "Merge pull request #24 from higurashi-ai/fix/release-0-2-0-follow-ups"
+    },
+    {
+      "repo": "llm-training-lab",
+      "hash": "7c106a2",
+      "date": "2026-12-07",
+      "keyword": "发布",
+      "subject": "docs(experiments): lora.md 登记篇 8 实验（评测集生长）与文章发布"
+    },
+    {
+      "repo": "click-bricks",
+      "hash": "a03c322",
+      "date": "2026-12-12",
+      "keyword": "上线",
+      "subject": "✨ feat: 20 新模型批次上线 + 宣传片 Minor 收尾 + BGM 定稿 + 堆上限 3000"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "525cd4a",
+      "date": "2026-12-13",
+      "keyword": "发布",
+      "subject": "✨ feat(blog): 文章详情页时间线前后篇导航——散篇按发布日期翻页，系列文章不重复挂"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "ce23a17",
+      "date": "2026-12-12",
+      "keyword": "发布",
+      "subject": "📝 feat(blog): 贴纸小鬼与爱的充电宝——kidify 中英双版发布"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "da0b1d5",
+      "date": "2026-12-12",
+      "keyword": "上线",
+      "subject": "✨ feat(blog): impulse-guard 英文版上线——The Imp and the Thinker"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "29e87a9",
+      "date": "2026-12-10",
+      "keyword": "上线",
+      "subject": "📝 docs(blog): 炼丹之路（七）护栏篇——权限三层+注入对抗+熔断三实验上线"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "7e0205f",
+      "date": "2026-12-10",
+      "keyword": "上线",
+      "subject": "📝 docs(ai-road): 03 评测集上线——四篇同标尺审查修复+03 封面"
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "hash": "4b4c48e",
+      "date": "2026-12-08",
+      "keyword": "上线",
+      "subject": "docs(about): X 已上线——补 @JerryBobAI 链接，移出筹备中列表"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "6178e03",
+      "date": "2026-12-13",
+      "keyword": "上线",
+      "subject": "chore: ASSET_VER 递增 w20261213b——门厅牧场卡间距修复上线，缓存键换代"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "f11d727",
+      "date": "2026-12-11",
+      "keyword": "上线",
+      "subject": "feat(seo): 五个精选作品上线英文档案页——hreflang 配对 + 英文索引页"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "d52c43c",
+      "date": "2026-12-10",
+      "keyword": "上线",
+      "subject": "feat(word-peel): 上线单词贴贴与档案页"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "b5ae136",
+      "date": "2026-12-09",
+      "keyword": "上线",
+      "subject": "sync(word-beat): 背景音乐上线——96 BPM 锁相 loop + 混音三层定稿"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "d490613",
+      "date": "2026-12-08",
+      "keyword": "发布",
+      "subject": "feat(works): 卡片 meta 改为分类 · 发布日期 · 内容标签"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "8b25cdd",
+      "date": "2026-12-08",
+      "keyword": "上线",
+      "subject": "feat(tests): 小测合集上线，6 个新测试收进统一入口"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "b6ea00b",
+      "date": "2026-12-07",
+      "keyword": "上线",
+      "subject": "feat(poet-quiz): 诗心小测上线——20 题测你更像哪位诗人"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "e0c022a",
+      "date": "2026-12-07",
+      "keyword": "上线",
+      "subject": "chore(word-beat): 同步源仓库——词标题跳过已会词功能上线"
+    },
+    {
+      "repo": "one-mac",
+      "hash": "22f1a39",
+      "date": "2026-12-07",
+      "keyword": "deploy",
+      "subject": "fix(cache): HTML 走 worker 穿透边缘缓存——deploy 即时生效"
+    },
+    {
+      "repo": "paper-books",
+      "hash": "f8f5da8",
+      "date": "2026-12-09",
+      "keyword": "release",
+      "subject": "docs(release): 两本书的预览地址与来源路径改注书架子目录"
+    },
+    {
+      "repo": "pov-ride-world",
+      "hash": "4bcabc8",
+      "date": "2026-12-07",
+      "keyword": "发布",
+      "subject": "chore(backup): 发布物料二进制退出版本控制——视频/zip/截图封面不入备份仓库"
+    },
+    {
+      "repo": "pov-ride-world",
+      "hash": "9f9581b",
+      "date": "2026-12-07",
+      "keyword": "发布",
+      "subject": "chore(backup): 提交 v710 发布资产与本地改动——入 GitHub 备份仓库"
+    },
+    {
+      "repo": "school-adventure",
+      "hash": "6601ed4",
+      "date": "2026-12-13",
+      "keyword": "上线",
+      "subject": "feat: 道法大冒险组装产物——第五学科上线"
+    },
+    {
+      "repo": "word-beat",
+      "hash": "c89b001",
+      "date": "2026-12-08",
+      "keyword": "上线",
+      "subject": "feat(roots): 词根层上线——129 词根 1174 词位 + 词根 tab/词根局"
+    },
+    {
+      "repo": "word-beat",
+      "hash": "9e0b401",
+      "date": "2026-12-07",
+      "keyword": "release",
+      "subject": "docs: prepare public release"
+    },
+    {
+      "repo": "word-beat",
+      "hash": "6efcc1a",
+      "date": "2026-12-07",
+      "keyword": "上线",
+      "subject": "fix(book): 卡态图例上线 + 点卡去中文浮字 + 每局词数 5-20 四档"
+    }
+  ],
+  "commitsByRepo": [
+    {
+      "repo": "one-mac",
+      "count": 212,
+      "subjects": [
+        "fix: school-adventure 封面五学科化重拍——旧 jpg 还是三学科版，README/og:image/档案页四处引用同步更新 + ASSET_VER w20261213f",
+        "fix: school-adventure 数学/道法产物补同步（0c46857 审查 ASK 批加固）+ ASSET_VER w20261213e",
+        "fix: school-adventure 门厅居中溢出修复同步 + ASSET_VER w20261213d",
+        "fix: school-adventure 数学/道法产物补同步（adda496 审查修复：save 容错/会话令牌防跳题）+ ASSET_VER w20261213c",
+        "fix: school-adventure 门厅牧场卡与学科卡间距修复同步",
+        "chore: ASSET_VER 递增 w20261213b——门厅牧场卡间距修复上线，缓存键换代",
+        "feat: school-adventure 同步五学科产物（+科学/道法 170 关）+ 档案文案五科化",
+        "chore: ASSET_VER 递增 w20261213a——school-adventure 五学科 HTML 缓存键换代",
+        "feat: robots.txt 补放检索/用户浏览类 AI 爬虫四只——对照官方清单穷举发现漏 Claude-SearchBot（Claude 搜索引用，与 OAI-SearchBot 对位）、Claude-User/ChatGPT-User（用户实时浏览）、Applebot（Siri/Spotlight 检索）；放行标准统一为「能带来 AI 引用/推荐」，纯训练类（Applebot-Extended/Meta/Bytespider）维持不放；Perplexity-User 官方明确不读 robots.txt 故不列",
+        "feat: 接入 GEO 日期信号 + 放行 OAI-SearchBot——robots.txt 显式放行 ChatGPT 搜索引用爬虫（GPTBot 只管训练，SearchBot 管引用，防将来加 Disallow 误伤）；作品档案页（中/英）JSON-LD 补 datePublished/dateModified（源 works.js added/updated，英文页无日期字段查中文表）；sitemap serialize 挂 lastmod（76/93 条，首页/collections/quiz 无日期数据不造假）"
+      ]
+    },
+    {
+      "repo": "jerrybobai.github.io",
+      "count": 149,
+      "subjects": [
+        "🐛 fix(ui): 首页系列卡标题 hover 变暖——与列表合集卡同规",
+        "✅ test(nav): 完整穷举补全——19 项新断言（80→99）+ 外部资源掐断防 flake",
+        "✨ feat(nav): 语言切换全站保留——滚动比例上移全局接线 + 视图态跨语言跟随",
+        "🐛 fix(nav): 合集来源跨语言移植——切语言后返回链全程闭环",
+        "✨ feat(nav): 语言切换保留文章滚动位置——对照阅读落点近似对齐",
+        "🐛 fix(nav): 来源跨语言保留——切语言不再把返回链打断到对侧博客列表",
+        "✅ test(nav): 语言切换器场景入回归——64 项断言全过",
+        "✅ test(nav): 返回链路补全——50 项断言全覆盖 + 两个来源丢失缺口修复",
+        "🐛 fix(nav): 合集来源经 sessionStorage 持久化——二次返回不再掉回博客列表",
+        "✨ test(nav): 导航链路自动化测试 + 返回滚动位置记忆补全"
+      ]
+    },
+    {
+      "repo": "word-beat",
+      "count": 103,
+      "subjects": [
+        "fix(sent): hero 标题 zh 行按整句平铺——75% 句子语序错乱/缺词（用户实锤「七点没了」）",
+        "feat(i18n): EN 主题组名英文化——67 组前端 GRP_EN 映射,组 id 数据层不动",
+        "fix(i18n): EN 全页面截图巡查两连修——badge 标签溢出 + pet 按钮文字出框",
+        "fix(i18n): EN 关于行去中文回显（enSub 数据化）+ 6 处内联文案收口进 WB 字典",
+        "fix(i18n): EN 审查修复包——持久化/信息丢失/四处超宽/死旗标/启发式顺序",
+        "feat(i18n): ?lang=en 英文界面——127 条 WB 字典 + 配置 en 字段消费，中文路径逐字节不变",
+        "fix(sync): 审查修复包——int32 定时炸弹 + apply 冒充作者 + 测试门禁",
+        "feat(tools): 数据管道单一入口 build-all + 端到端断言 verify-data",
+        "test: 测试套件搬进仓库（/tmp 清理即失防线的敞口收口）",
+        "fix(sync): 双 icon 收拢——中心间隔 88px→44px（手机窄屏视觉太散）"
+      ]
+    },
+    {
+      "repo": "click-bricks",
+      "count": 71,
+      "subjects": [
+        "🌐 fix(bricks): 英文语言设置收尾——浏览器标题/html lang/录制文案双语化",
+        "🐛 fix(bricks): 三角钢琴比例过大——scale 0.41→0.34 对齐桌面标定",
+        "🐛 fix(bricks): 散件堆按物理件分批(每批≤200)+loose 碎片捆进同步真件",
+        "🐛 fix(bricks): 堆悬浮三修——bb 乘 instanceMatrix、顶点级落位、死区过滤",
+        "🐛 fix(bricks): 911 桌面细碎——mpd-flatten 纯几何步空间聚合+20 模型重拍",
+        "✨ feat(demo): hook 起幅用用户 HUD 绝对机位 + 321 倒计时相机静止",
+        "✨ feat(demo): 左下角常驻相机参数 HUD——点击复制机位 JSON 供导演脚本取值",
+        "✨ feat(demo): 宣传片 hook 起幅外拉——homePose×1.75+y1.0 改 ×2.2 越顶俯瞰",
+        "✨ feat(demo): 宣传片描边开场——hook 幕 hidden-line 素描态 + 剪断上色转场",
+        "🐛 fix(demo): 按压点被底部 HUD 面板盖住——取景早退全让路 hudBlocked"
+      ]
+    },
+    {
+      "repo": "word-peel",
+      "count": 54,
+      "subjects": [
+        "feat(i18n): ?lang=en 英文界面——one-mac 英文档案页直连英文版",
+        "feat(seo): 游戏页补 description、canonical 与 OG 卡",
+        "docs: README 补充在线入口、英文摘要与 onemac 部署说明",
+        "docs: README 补充水果店场景截图",
+        "fix(album): 单词册限高并改为内部滚动列表",
+        "fix(layout): 工具按钮移出场景，庆祝语移入单词册卡片",
+        "fix(touch): 触屏点偏时在 24px 内就近吸附热点",
+        "fix(mobile): 禁双击缩放、长按框选与图片抬起，修正单词册配色",
+        "fix(ios): 手势内解锁音频，修复拖入贴纸首次无声",
+        "重绘人物比例并将身体场景改造为毛绒玩偶拼装板"
+      ]
+    },
+    {
+      "repo": "school-adventure",
+      "count": 51,
+      "subjects": [
+        "docs: README 封面五学科化 + cache-bust 参数破 GitHub camo 旧图缓存",
+        "fix: 门厅垂直居中改 wrap margin:auto——body align-items:center 溢出时把 hero 推出可滚区，加载即停在牧场贴顶中间态",
+        "feat: 审查 ASK 批四项加固——执行式组件对账/种子化模糊/成品新鲜度断言/双标签页存档合并",
+        "fix: 门厅牧场卡补 margin-bottom——原只 margin-top，底边直接贴上数学卡",
+        "fix: 审查 Fix-First 批量修复——构建断言补齐/存档归一化/交互口径统一/死代码清理",
+        "fix: 牧场改一行 3 张 flex 布局 + 门厅禁滚动位置恢复",
+        "fix: 牧场 5 列 gap 8→12px 消除贴挤 + footer 补底部呼吸感",
+        "fix: 星星牧场文案对齐实际宠物数+提位到学科卡上方",
+        "fix: df3a.home2 补 care 字段——讲解卡/朗读/家长面板裸解引用渲染 undefined",
+        "fix: 教学页改整页滚动——#level 当唯一滚动容器，标题随内容走"
+      ]
+    },
+    {
+      "repo": "deep-life",
+      "count": 34,
+      "subjects": [
+        "feat(works): 登记 click-bricks 咖哒积木（8861）",
+        "feat(yt-watch): 左索引排序改按信源 rank",
+        "feat(news): 资讯 tab 升级 YT/X 双信源切换壳",
+        "feat(x-watch): 新增 X 信源资讯墙（抓取/推送/构建三脚本 + 墙组件）",
+        "feat(works): 登记 school-adventure 学习大冒险（8932，线上 onemac.fun 五学科 478 关）",
+        "feat(works): 登记 word-peel 单词贴贴（8930）",
+        "feat(works): 登记 threejs-frame 相框立体景（8911）",
+        "feat(works): 登记 paper-film 纸艺短片（8910，线上 onemac.fun）",
+        "feat(works): 登记 paper-books 纸书绘本馆（8772）",
+        "feat(jerry): toolbar 标题对齐内容盒——去「Jerry ·」前缀"
+      ]
+    },
+    {
+      "repo": "math-bricks",
+      "count": 25,
+      "subjects": [
+        "test: smoke 覆盖 95 面墙与 20 大关进度/选关",
+        "fix: splash 内容收进一屏，文字与按钮不再被裁",
+        "feat: 顶栏按大关显示进度，选关收成 20 张卡片",
+        "feat: 再添九段小学玩法，关卡铺满 95 面墙",
+        "三个新玩法段：质数关、找零关（减法）、竖式乘法关（32→44 关）",
+        "改名迁址：tile-master → brick-math，落位 Creation",
+        "手机适配：竖屏横屏引导 + 触屏纪律 + 伺服缓存根治",
+        "文案收紧：splash howto 一句一段，揭晓卡等式去尾巴",
+        "凑十关：十格阵预铺大数，拆小数凑十 + 个位落零头",
+        "对称关：挑两块相同板分放对称轴两侧（复用拼拆两段吸附）"
+      ]
+    },
+    {
+      "repo": "paper-books",
+      "count": 7,
+      "subjects": [
+        "docs: README——书架结构、双引擎说明与 onemac 互链",
+        "chore(core): craft-artist 头注释统一为 Paper Book",
+        "refactor: 公共运行时抽到书架根 core/lib/tools，每本书只留差异",
+        "docs(release): 两本书的预览地址与来源路径改注书架子目录",
+        "refactor: 书架根统一到 Creation/paper-books，根为索引、每书一子目录",
+        "fix(serve): 支持子目录尾斜杠映射 index.html（绘本馆 /<书名>/ 入口）",
+        "feat: 《春夜喜雨》黏土毛毡五页立体有声绘本初版"
+      ]
+    },
+    {
+      "repo": "pov-ride-world",
+      "count": 5,
+      "subjects": [
+        "feat(i18n): ?lang=en/zh 显式语言档——one-mac 英文档案页 Play now 直达英文界面",
+        "docs(readme): 在线玩与档案页双直链",
+        "docs: 补 README——项目简介/本地运行/结构/onemac 部署链",
+        "chore(backup): 发布物料二进制退出版本控制——视频/zip/截图封面不入备份仓库",
+        "chore(backup): 提交 v710 发布资产与本地改动——入 GitHub 备份仓库"
+      ]
+    },
+    {
+      "repo": "threejs-paper-airplane",
+      "count": 5,
+      "subjects": [
+        "fix(ui): 中段两行布局对调——滑杆首行、折法/操作次行（用户定）",
+        "fix(ui): 中段宽度 dock 退两行布局——修 iframe 内嵌英文塌列",
+        "feat(i18n): 可玩页 ?lang=en 英文支持",
+        "docs(readme): 在线玩与档案页双直链",
+        "docs: 补 README——项目简介/本地运行/结构/onemac 部署链"
+      ]
+    },
+    {
+      "repo": "ghibli-ride",
+      "count": 4,
+      "subjects": [
+        "fix(i18n): 英文标题词内折行——chars 扫描器按词拆 span + EN 标题字号收缩（78px 下 Castle 断成 Castl/e 实锤）",
+        "feat(i18n): ghibli-ride 全站 ?lang=en 英文界面——守卫式 IS_EN + 集中字典 UI + t()，无 ?lang 中文逐字节不变",
+        "feat(i18n): como-villa/starry-night 可玩页 ?lang=en 英文支持",
+        "docs(readme): 挂 onemac 在线玩与档案页直链"
+      ]
+    },
+    {
+      "repo": "ai-job-search",
+      "count": 3,
+      "subjects": [
+        "feat(rank): flag roles at a company already in the tracker (#926)",
+        "fix(cv-template): keep CV bullets as text in the PDF text layer (#875)",
+        "fix(posting-guard): catch narrower CSS invisibility variants (part of #785) (#923)"
+      ]
+    },
+    {
+      "repo": "die-daily",
+      "count": 3,
+      "subjects": [
+        "docs(readme): 在线玩与档案页双直链",
+        "docs: 补 README——项目简介/本地运行/结构/onemac 部署链",
+        "chore(backup): 封面图更新——入 GitHub 备份仓库"
+      ]
+    },
+    {
+      "repo": "llm-training-lab",
+      "count": 2,
+      "subjects": [
+        "docs(readme): 相关项目表更新——人站主域 jerrybob.com + 补造物站 onemac.fun",
+        "docs(experiments): lora.md 登记篇 8 实验（评测集生长）与文章发布"
+      ]
+    },
+    {
+      "repo": "popup-books",
+      "count": 2,
+      "subjects": [
+        "docs(readme): 挂 onemac 在线玩与档案页直链",
+        "chore: 产物不入库——剥离 source.tar.gz 与书根自包含 html"
+      ]
+    },
+    {
+      "repo": "bead-string",
+      "count": 2,
+      "subjects": [
+        "docs(readme): 在线玩与档案页双直链",
+        "docs: 补 README——项目简介/本地运行/结构/onemac 部署链"
+      ]
+    },
+    {
+      "repo": "courses",
+      "count": 2,
+      "subjects": [
+        "docs(readme): 在线玩与档案页双直链",
+        "docs: 补 README——项目简介/本地运行/结构/onemac 部署链"
+      ]
+    },
+    {
+      "repo": "image-studio",
+      "count": 2,
+      "subjects": [
+        "fix(cartoon): 素材选图器进入即多选态——普通点选即点亮，Cmd 降为可选快捷键",
+        "fix(libgen): 反泄漏锚点二次补强——无人物素材画空镜、锁定素材原视角、字样不跨格"
+      ]
+    },
+    {
+      "repo": "dsh-jerry",
+      "count": 1,
+      "subjects": [
+        "docs: ADR-0002 迁移 deep-life 裁决 + P1 内核手术地图"
+      ]
+    },
+    {
+      "repo": "haru",
+      "count": 1,
+      "subjects": [
+        "Merge pull request #24 from higurashi-ai/fix/release-0-2-0-follow-ups"
+      ]
+    },
+    {
+      "repo": "weilanx-claude-videos",
+      "count": 1,
+      "subjects": [
+        "📝 docs(skill): video-distill 融合 moodreel measure 测量步骤（可选）"
+      ]
+    },
+    {
+      "repo": "jerrybobai-profile",
+      "count": 1,
+      "subjects": [
+        "docs: GitHub profile README——人站/造物站/造物档案全链接"
+      ]
+    },
+    {
+      "repo": "yinshi",
+      "count": 1,
+      "subjects": [
+        "docs(readme): 挂 onemac 在线玩与档案页直链"
+      ]
+    }
+  ],
+  "statusChanges": [
+    "| word-peel | 单词贴贴——撕贴纸背单词(19 场景 ×6-8 词，撕下/贴回/听音找词，免构建) | 活跃 | localhost:8930 | 未发布 | 无 |",
+    "| brick-math | 铺砖师——乘法表拼板修墙点灯(32 关:乘/拆/除/分数/凑钱/对称/凑十,免构建单文件) | 活跃 | localhost:8932(serve.mjs) | 未发布 | 已迁出 Idea,改名定稿 brick-math |",
+    "| paper-film | 纸艺短片片单——8 部（龟兔赛跑/望庐山瀑布/春夜喜雨等；英文逐词高亮、Range 预览、进入即播，免构建）；**主库=one-mac/public/paper-film**，新片直接落站内不再双仓同步 | 活跃 | localhost:8910 | 未发布 | 无 |",
+    "| paper-film | 纸艺短片片单——8 部（龟兔赛跑/望庐山瀑布/春夜喜雨等；英文逐词高亮、Range 预览、进入即播，免构建） | 活跃 | localhost:8910 | 未发布 | 无 |"
+  ]
+}
