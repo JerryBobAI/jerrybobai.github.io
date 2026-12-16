@@ -32,36 +32,30 @@ const domainOf = (url: string) => {
   </div>
   <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>
 
-  {/* 分类过滤 + 排序 */}
-  <div class="mt-6 flex flex-col gap-2.5">
-    <div class="flex flex-wrap items-center gap-2">
-      <div id="cat-filter" class="flex flex-wrap gap-2">
-        <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
-        {categories.map((c) => (
-          <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{c}</button>
-        ))}
-      </div>
-      <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
-        排序
-        <select id="sort-select" class="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-sm text-slate-900 transition-colors hover:border-slate-400 focus:outline-none">
-          <option value="added-desc">添加时间 新→旧</option>
-          <option value="added-asc">添加时间 旧→新</option>
-          <option value="name-asc">名称 A→Z</option>
-          <option value="cat-asc">按分类</option>
-        </select>
-        <!-- 自绘下拉箭头：appearance-none 后原生箭头（贴右缘、间距不可控）消失，位置才可控 -->
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"><path d="m6 9 6 6 6-6"/></svg>
-      </label>
+  {/* 分类×标签过滤（同一排，tag 用暖色字区分）+ 排序 */}
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    <div id="cat-filter" class="flex flex-wrap gap-2">
+      <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
+      {categories.map((c) => (
+        <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{c}</button>
+      ))}
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-sm text-slate-400">标签</span>
-      <div id="tag-filter" class="flex flex-wrap gap-2">
-        <button data-tag="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
-        {allTags.map((t) => (
-          <button data-tag={t} class="rounded-full border px-3 py-1 text-sm transition-colors">{t}</button>
-        ))}
-      </div>
+    <div id="tag-filter" class="flex flex-wrap gap-2">
+      {allTags.map((t) => (
+        <button data-tag={t} class="rounded-full border border-amber-100 px-3 py-1 text-sm text-amber-700 transition-colors">{t}</button>
+      ))}
     </div>
+    <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
+      排序
+      <select id="sort-select" class="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-sm text-slate-900 transition-colors hover:border-slate-400 focus:outline-none">
+        <option value="added-desc">添加时间 新→旧</option>
+        <option value="added-asc">添加时间 旧→新</option>
+        <option value="name-asc">名称 A→Z</option>
+        <option value="cat-asc">按分类</option>
+      </select>
+      <!-- 自绘下拉箭头：appearance-none 后原生箭头（贴右缘、间距不可控）消失，位置才可控 -->
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
   </div>
 
   <ul id="news-list" class="mt-8 grid gap-6 md:grid-cols-2">
@@ -127,6 +121,8 @@ const domainOf = (url: string) => {
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
+  // tag chip 未选中态用暖色字（与分类 chip 区分）；选中态与分类一致
+  const tagIdleCls = ['border-amber-100', 'text-amber-700', 'hover:text-amber-900'];
 
   const STORE_KEY = 'news:filter';
   const loadSaved = (): { cat: string; tag: string; sort: string } => {
@@ -169,13 +165,13 @@ const domainOf = (url: string) => {
       li.style.display = hide ? 'none' : '';
     });
     empty.classList.toggle('hidden', visible.length > 0);
-    const paint = (chip: HTMLButtonElement, val: string, active: string) => {
+    const paint = (chip: HTMLButtonElement, val: string, active: string, idle: string[]) => {
       const on = val === active;
-      chip.classList.remove(...activeCls, ...idleCls);
-      chip.classList.add(...(on ? activeCls : idleCls));
+      chip.classList.remove(...activeCls, ...idleCls, ...tagIdleCls);
+      chip.classList.add(...(on ? activeCls : idle));
     };
-    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat));
-    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag));
+    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat, idleCls));
+    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag, tagIdleCls));
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({ cat: activeCat, tag: activeTag, sort: sortKey }));
     } catch { /* ignore */ }
@@ -189,7 +185,8 @@ const domainOf = (url: string) => {
   );
   tagChips.forEach((chip) =>
     chip.addEventListener('click', () => {
-      activeTag = chip.dataset.tag ?? '';
+      const tag = chip.dataset.tag ?? '';
+      activeTag = activeTag === tag ? '' : tag; // 再点同一标签取消过滤
       apply();
     }),
   );
