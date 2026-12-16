@@ -170,7 +170,7 @@ const jsonLd = [{
 
   {/* —— Tags view（客户端过滤 + 前端分页，结构同中文页） —— */}
   <div id="view-tags" class="hidden">
-    <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div>
       <div>
         <p id="tag-hint" class="mt-6 text-sm text-slate-500" data-total={posts.length} data-tag-count={tags.length}></p>
         <div id="tag-cloud" class="mt-6 flex max-h-36 flex-wrap gap-2 overflow-y-auto md:max-h-[106px]">
@@ -185,7 +185,7 @@ const jsonLd = [{
               data-tag={t}
               class="rounded-full border px-3 py-1 text-sm transition-colors"
             >
-              #{t} <span class="text-slate-400">{n}</span>
+              {t} <span class="text-slate-400">{n}</span>
             </button>
           ))}
         </div>
@@ -247,15 +247,11 @@ const jsonLd = [{
           </button>
         </nav>
       </div>
-      <div class="hidden self-start lg:sticky lg:top-28 lg:block">
-        <div id="tags-figure" aria-hidden="true" class="w-full"></div>
-      </div>
     </div>
   </div>
 </BaseLayout>
 
 <script>
-  import { hub } from '@lucasmarkes/hairline';
   import { rememberScroll, rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
 
   // —— View switch: posts ↔ collections ↔ tags (state in URL, /en/blog/?view=tags&tag=xx&page=N) ——
@@ -331,7 +327,6 @@ const jsonLd = [{
 
   let activeTag = '';
   let page = 1;
-  let tagsFigureInit = false;
 
   // URL init (?view=tags or ?tag=xx lands filtered — tag links from post pages come in pre-filtered)
   const params = new URLSearchParams(window.location.search);
@@ -364,7 +359,7 @@ const jsonLd = [{
     filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach((li) => (li.style.display = ''));
 
     hint.textContent = activeTag
-      ? `#${activeTag} · ${filtered.length} post${filtered.length === 1 ? '' : 's'} (click "All" to see everything)`
+      ? `${activeTag} · ${filtered.length} post${filtered.length === 1 ? '' : 's'} (click "All" to see everything)`
       : `${hint.dataset.total} posts · ${hint.dataset.tagCount} tags`;
 
     chips.forEach((chip) => {
@@ -402,12 +397,6 @@ const jsonLd = [{
       b.classList.add(...(on ? activeCls : idleCls));
     });
     if (tagsView) {
-      // hairline can't measure inside display:none — init on first entry to the tags view
-      if (!tagsFigureInit) {
-        tagsFigureInit = true;
-        const el = document.getElementById('tags-figure');
-        if (el) hub(el as HTMLElement, { play: true });
-      }
       if (writeUrl) apply();
     } else if (collectionsView && writeUrl) {
       history.replaceState(null, '', '/en/blog/?view=collections');

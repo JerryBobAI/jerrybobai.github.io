@@ -350,7 +350,7 @@ try {
   await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
   await page.goto(base + '/blog/', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.querySelector('#view-switch [data-view="tags"]').click());
-  await wait(500); // hairline 图首次初始化
+  await wait(500); // 视图切换落定
   const chipTag = await page.evaluate(() => document.querySelectorAll('#tag-cloud [data-tag]')[1]?.dataset.tag);
   await page.evaluate((t) => document.querySelector(`#tag-cloud [data-tag="${CSS.escape(t)}"]`).click(), chipTag);
   await wait(300);
