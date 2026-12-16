@@ -41,10 +41,10 @@
       "tags": ["官网", "one-mac", "word-beat"],
       "window": "2026-12-07 ~ 2026-12-13",
       "date": "2026-12-14",
-      "summary": "官网炼丹之路 03/07 齐发、贴纸小鬼中英双版发布；one-mac 单词贴贴、诗心小测、小测合集三连上线，word-beat 配 BGM 上词根层。",
-      "highlight": "one-mac 内容矩阵提速：<mark>[单词贴贴](https://onemac.fun/study/word-peel/)</mark> 上线与档案页、诗心小测 + 小测合集统一入口、五个精选作品英文档案页 hreflang 配对、word-beat **96 BPM** 锁相 BGM；<u class=\"u-sketch\">官网侧炼丹之路 03/07 齐发，散篇时间线导航上线</u>。",
+      "summary": "官网炼丹之路 03/07 齐发、小孩秘籍新篇中英双版发布；one-mac 单词贴贴、诗心小测、小测合集三连上线，word-beat 配 BGM 上词根层。",
+      "highlight": "one-mac 内容矩阵提速：<mark>[单词贴贴](https://onemac.fun/study/word-peel/)</mark> 上线与档案页、诗心小测 + 小测合集统一入口、五个精选作品英文档案页 hreflang 配对、word-beat **96 BPM** 锁相 BGM；<span class=\"u-sketch\">官网侧炼丹之路 03/07 齐发，散篇时间线导航上线</span>。",
       "shipped": [
-        "官网：[炼丹之路（七）护栏篇](/blog/ai-road-07/)上线（权限三层 + 注入对抗 + 熔断三实验）、[03 评测集](/blog/ai-road-03/)修订上线（四篇同标尺审查修复 + 03 封面）；[贴纸小鬼与爱的充电宝](/blog/love-powerbank/)中英双版、[impulse-guard](/blog/impulse-guard/)英文版 The Imp and the Thinker；about 页 X 链接上线",
+        "官网：[炼丹之路（七）护栏篇](/blog/ai-road-07/)上线（权限三层 + 注入对抗 + 熔断三实验）、[03 评测集](/blog/ai-road-03/)修订上线（四篇同标尺审查修复 + 03 封面）；小孩秘籍合集新增[《贴纸小鬼与爱的充电宝》](/blog/love-powerbank/)中英双版、[impulse-guard](/blog/impulse-guard/)英文版 The Imp and the Thinker；about 页 X 链接上线",
         "one-mac：单词贴贴上线与档案页；诗心小测（20 题诗人分型）+ 小测合集 6 个新测试统一入口；word-beat 96 BPM 锁相 BGM、词根层上线（**129 词根 · 1174 词位**，词根 tab/词根局）；五个精选作品英文档案页 hreflang 配对；卡片 meta 改分类 · 发布日期 · 内容标签；HTML 走 worker 穿透边缘缓存，deploy 即时生效；门厅牧场卡间距修复",
         "其他：click-bricks **20 新模型批次**上线 + 宣传片收尾 + BGM 定稿 + 堆上限 3000；school-adventure 道法大冒险第五学科上线；llm-training-lab 登记 lora 篇 8 实验（评测集生长）；haru release 0.2.0 合入；pov-ride-world v710 发布物料归档；新登记铺砖师与纸艺短片片单"
       ],
