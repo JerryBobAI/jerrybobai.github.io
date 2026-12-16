@@ -34,10 +34,20 @@ const fmtDate = (d: string) => d.replaceAll('-', '.');
 const fmtWindow = (w: string) => w.split('~').map((s: string) => s.trim().replaceAll('-', '.')).join(' - ');
 const allTags = [...new Set(entries.flatMap((log) => log.tags ?? []))];
 
-// 卡面文本支持 markdown 内联链接 [文本](路径)；先转义 HTML 再替换，数据源是站内 JSON
+// 卡面文本支持 markdown 内联链接 [文本](路径) + 文章页 prose 三档强调（数据源是站内 JSON）：
+// **加粗** / <mark> 荧光笔 / <u class="u-sketch"> 手绘划线 / <span class="hl-data"> 数据荧光——
+// 先转义 HTML 再白名单还原这几样标签（样式接线见 global.css @vault-sync 块的 .logcard 选择器）
 function renderInline(text: string): string {
   const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline decoration-stone-300 underline-offset-2 transition-colors hover:text-amber-800">$1</a>');
+  return escaped
+    .replace(/&lt;mark&gt;/g, '<mark>')
+    .replace(/&lt;\/mark&gt;/g, '</mark>')
+    .replace(/&lt;u class="u-sketch"&gt;/g, '<u class="u-sketch">')
+    .replace(/&lt;\/u&gt;/g, '</u>')
+    .replace(/&lt;span class="hl-data"&gt;/g, '<span class="hl-data">')
+    .replace(/&lt;\/span&gt;/g, '</span>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline decoration-stone-300 underline-offset-2 transition-colors hover:text-amber-800">$1</a>');
 }
 ---
 
@@ -69,9 +79,9 @@ function renderInline(text: string): string {
       <ul id="log-list" class="mt-8 space-y-8">
         {entries.map((log) => (
           <li id={`log-${log.id}`} data-logcard data-logtags={(log.tags ?? []).join(',')}>
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
+            <article class="logcard rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
               <div class="flex items-center gap-3">
-                <h2 class="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-medium text-slate-600">#{log.id}</h2>
+                <h2 class="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-xs font-medium text-slate-600">{log.id}</h2>
                 <span class="text-sm text-slate-500">{fmtWindow(log.window)}</span>
                 <span class="ml-auto text-xs text-slate-400">{fmtDate(log.date)}</span>
               </div>
@@ -81,7 +91,7 @@ function renderInline(text: string): string {
                 {log.shipped && log.shipped.length > 0 && (
                   <div class="mt-4">
                     <p class="font-medium">交付</p>
-                    <ul class="mt-1 space-y-1">
+                    <ul class="mt-1.5 list-disc space-y-2 pl-5 marker:text-slate-300">
                       {log.shipped.map((item) => (
                         <li class="text-slate-700"><Fragment set:html={renderInline(item)} /></li>
                       ))}
@@ -111,7 +121,7 @@ function renderInline(text: string): string {
             {entries.map((log) => (
               <li>
                 <a href={`#log-${log.id}`} class="text-sm text-slate-500 hover:text-amber-700">
-                  #{log.id} <span class="ml-1 text-xs text-slate-400">{fmtDate(log.date)}</span>
+                  {log.id} <span class="ml-1 text-xs text-slate-400">{fmtDate(log.date)}</span>
                 </a>
               </li>
             ))}
