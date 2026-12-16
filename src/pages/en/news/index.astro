@@ -1,0 +1,219 @@
+---
+import { newsItems } from '../../../data/news';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BackLink from '../../../components/BackLink.astro';
+import { SITE } from '../../../config/site';
+import { SITE_NAME } from '../../../i18n/ui';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Digest',
+  url: `${SITE.url}/en/news/`,
+  description: 'A curated map of the communities and channels worth visiting regularly — dev communities plus homeschool-parent channels.',
+  inLanguage: 'en',
+  hasPart: newsItems.map((i) => ({ '@type': 'WebSite', name: i.title, url: i.url })),
+}];
+
+const categories = [...new Set(newsItems.map((i) => i.category))];
+const allTags = [...new Set(newsItems.flatMap((i) => i.tags ?? []))];
+/** 分类/标签的英文渲染映射（数据层存中文基准值，页面按 locale 翻译展示） */
+const CATEGORY_EN: Record<string, string> = { AI: 'AI', 出海: 'Going Global' };
+const TAG_EN: Record<string, string> = { OPC: 'OPC', 开发者: 'Developers', 家长: 'Parents' };
+const domainOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+---
+<BaseLayout
+  lang="en"
+  width="wide"
+  title={`Digest · ${SITE_NAME.en}`}
+  description="A curated map of the communities and channels worth visiting regularly."
+  jsonLd={jsonLd}
+  alternates={{ zh: '/news/', en: '/en/news/' }}
+>
+  <div class="mt-4 flex items-center gap-2.5">
+    <BackLink href="/en/" label="Back to home" />
+    <h1 class="text-3xl font-bold">Digest</h1>
+  </div>
+  <p class="mt-2 text-sm text-slate-500">Core sites and content sources worth visiting regularly.</p>
+
+  {/* Category × tag filters on one row (tags smaller) + sorting */}
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    <div id="cat-filter" class="flex flex-wrap gap-2">
+      <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">All</button>
+      {categories.map((c) => (
+        <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{CATEGORY_EN[c] ?? c}</button>
+      ))}
+    </div>
+    <div id="tag-filter" class="flex flex-wrap gap-2">
+      {allTags.map((t) => (
+        <button data-tag={t} class="rounded-full border border-slate-200 px-2.5 py-0.5 text-xs text-slate-600 transition-colors">{TAG_EN[t] ?? t}</button>
+      ))}
+    </div>
+    <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
+      Sort
+      <select id="sort-select" class="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-sm text-slate-900 transition-colors hover:border-slate-400 focus:outline-none">
+        <option value="added-desc">Added new → old</option>
+        <option value="added-asc">Added old → new</option>
+        <option value="name-asc">Name A → Z</option>
+        <option value="cat-asc">By category</option>
+      </select>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+  </div>
+
+  <ul id="news-list" class="mt-8 grid gap-6 md:grid-cols-2">
+    {newsItems.map((item) => (
+      <li data-cat={item.category} data-tags={(item.tags ?? []).join(' ')} data-name={item.titleEn ?? item.title} data-added={item.addedAt}>
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener"
+          class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70"
+        >
+          {item.cover ? (
+            <div class="overflow-hidden border-b border-slate-200">
+              <img
+                src={item.cover}
+                alt={`${item.titleEn ?? item.title} homepage`}
+                class="aspect-[3/2] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                width={900}
+                height={600}
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-[3/2] flex-col items-center justify-center gap-2 border-b border-slate-200 bg-slate-50">
+              <span class="text-5xl font-bold text-slate-300">{(item.titleEn ?? item.title).charAt(0)}</span>
+              <span class="font-mono text-xs text-slate-400">{domainOf(item.url)}</span>
+            </div>
+          )}
+          <div class="flex flex-1 flex-col p-6">
+            <p class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400">
+              {item.addedAt} · {CATEGORY_EN[item.category] ?? item.category}
+              {(item.tags ?? []).map((t) => (
+                <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-slate-500">
+                  {TAG_EN[t] ?? t}
+                </span>
+              ))}
+            </p>
+            <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
+              {item.titleEn ?? item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.descriptionEn ?? item.description}</p>
+            <span class="ml-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
+              Visit
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p id="news-empty" class="mt-8 hidden text-slate-500">No sites under this filter.</p>
+</BaseLayout>
+
+<script>
+  // Same interaction as the zh page; store key suffixed with locale so each language remembers its own filter state
+  const list = document.getElementById('news-list')!;
+  const items = [...list.children] as HTMLElement[];
+  const catChips = [...document.querySelectorAll<HTMLButtonElement>('#cat-filter [data-cat]')];
+  const tagChips = [...document.querySelectorAll<HTMLButtonElement>('#tag-filter [data-tag]')];
+  const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
+  const empty = document.getElementById('news-empty')!;
+
+  const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
+  const idleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
+
+  const STORE_KEY = 'news:filter:en';
+  const loadSaved = (): { cat: string; tag: string; sort: string } => {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}');
+      return { cat: s.cat ?? '', tag: s.tag ?? '', sort: s.sort ?? 'added-desc' };
+    } catch { return { cat: '', tag: '', sort: 'added-desc' }; }
+  };
+
+  let activeCat = '';
+  let activeTag = '';
+  let sortKey = 'added-desc';
+
+  const entryOrder = new Map(items.map((li, i) => [li, i] as const));
+  const byName = (a: HTMLElement, b: HTMLElement) =>
+    (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'en');
+  const byAdded = (a: HTMLElement, b: HTMLElement) =>
+    (a.dataset.added ?? '').localeCompare(b.dataset.added ?? '');
+  const comparators: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    'added-desc': (a, b) => byAdded(b, a) || (entryOrder.get(b) ?? 0) - (entryOrder.get(a) ?? 0),
+    'added-asc': (a, b) => byAdded(a, b) || (entryOrder.get(a) ?? 0) - (entryOrder.get(b) ?? 0),
+    'name-asc': byName,
+    'cat-asc': (a, b) =>
+      (a.dataset.cat ?? '').localeCompare(b.dataset.cat ?? '', 'en') || byName(a, b),
+  };
+
+  function apply() {
+    // Tag chips follow the category filter: hide tags with no matching cards;
+    // a selected tag that becomes invalid resets automatically
+    const catMatched = items.filter((li) => !activeCat || li.dataset.cat === activeCat);
+    const liveTags = new Set(catMatched.flatMap((li) => (li.dataset.tags ?? '').split(' ')));
+    tagChips.forEach((chip) => {
+      const live = liveTags.has(chip.dataset.tag ?? '');
+      chip.style.display = live ? '' : 'none';
+      if (!live && activeTag && activeTag === chip.dataset.tag) activeTag = '';
+    });
+
+    const visible = items.filter(
+      (li) =>
+        (!activeCat || li.dataset.cat === activeCat) &&
+        (!activeTag || (li.dataset.tags ?? '').split(' ').includes(activeTag)),
+    );
+    visible.sort(comparators[sortKey]);
+    visible.forEach((li) => list.appendChild(li));
+    items.forEach((li) => {
+      const hide =
+        (activeCat && li.dataset.cat !== activeCat) ||
+        (activeTag && !(li.dataset.tags ?? '').split(' ').includes(activeTag));
+      li.style.display = hide ? 'none' : '';
+    });
+    empty.classList.toggle('hidden', visible.length > 0);
+    const paint = (chip: HTMLButtonElement, val: string, active: string) => {
+      const on = val === active;
+      chip.classList.remove(...activeCls, ...idleCls);
+      chip.classList.add(...(on ? activeCls : idleCls));
+    };
+    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat));
+    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag));
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ cat: activeCat, tag: activeTag, sort: sortKey }));
+    } catch { /* ignore */ }
+  }
+
+  catChips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      activeCat = chip.dataset.cat ?? '';
+      apply();
+    }),
+  );
+  tagChips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag ?? '';
+      activeTag = activeTag === tag ? '' : tag;
+      apply();
+    }),
+  );
+  sortSelect.addEventListener('change', () => {
+    sortKey = sortSelect.value;
+    apply();
+  });
+
+  const saved = loadSaved();
+  if (saved.cat && catChips.some((c) => c.dataset.cat === saved.cat)) activeCat = saved.cat;
+  if (saved.tag && tagChips.some((c) => c.dataset.tag === saved.tag)) activeTag = saved.tag;
+  if (comparators[saved.sort]) sortKey = saved.sort;
+  sortSelect.value = sortKey;
+  apply();
+</script>
