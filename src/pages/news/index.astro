@@ -149,6 +149,16 @@ const domainOf = (url: string) => {
   };
 
   function apply() {
+    // tag chip 跟随分类过滤显隐：当前分类下没有对应卡片的标签不出按钮；
+    // 选中的标签因此失效时自动重置（防 localStorage 恢复出死值）
+    const catMatched = items.filter((li) => !activeCat || li.dataset.cat === activeCat);
+    const liveTags = new Set(catMatched.flatMap((li) => (li.dataset.tags ?? '').split(' ')));
+    tagChips.forEach((chip) => {
+      const live = liveTags.has(chip.dataset.tag ?? '');
+      chip.style.display = live ? '' : 'none';
+      if (!live && activeTag && activeTag === chip.dataset.tag) activeTag = '';
+    });
+
     const visible = items.filter(
       (li) =>
         (!activeCat || li.dataset.cat === activeCat) &&
