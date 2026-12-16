@@ -22,7 +22,7 @@ const showArchive = Astro.url.pathname === '/log/' || Astro.url.pathname.startsW
           <span class="mx-2">·</span>
         </>
       )}
-      <a href="/news/" class="hover:text-amber-700">{t('footer.news')}</a>
+      <a href={locale === 'en' ? '/en/news/' : '/news/'} class="hover:text-amber-700">{t('footer.news')}</a>
       <span class="mx-2">·</span>
       <a href="/tools/" class="hover:text-amber-700">{t('footer.tools')}</a>
       <span class="mx-2">·</span>
