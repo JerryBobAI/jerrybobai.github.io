@@ -42,7 +42,7 @@ const domainOf = (url: string) => {
     </div>
     <div id="tag-filter" class="flex flex-wrap gap-2">
       {allTags.map((t) => (
-        <button data-tag={t} class="rounded-full border border-amber-100 px-3 py-1 text-sm text-amber-700 transition-colors">{t}</button>
+        <button data-tag={t} class="rounded-full border border-slate-200 px-2.5 py-0.5 text-xs text-slate-600 transition-colors">{t}</button>
       ))}
     </div>
     <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
@@ -88,7 +88,7 @@ const domainOf = (url: string) => {
             <p class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400">
               {item.addedAt} · {item.category}
               {(item.tags ?? []).map((t) => (
-                <span class="rounded-full border border-amber-100 bg-amber-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-amber-700">
+                <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-slate-500">
                   {t}
                 </span>
               ))}
@@ -121,8 +121,6 @@ const domainOf = (url: string) => {
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
-  // tag chip 未选中态用暖色字（与分类 chip 区分）；选中态与分类一致
-  const tagIdleCls = ['border-amber-100', 'text-amber-700', 'hover:text-amber-900'];
 
   const STORE_KEY = 'news:filter';
   const loadSaved = (): { cat: string; tag: string; sort: string } => {
@@ -165,13 +163,13 @@ const domainOf = (url: string) => {
       li.style.display = hide ? 'none' : '';
     });
     empty.classList.toggle('hidden', visible.length > 0);
-    const paint = (chip: HTMLButtonElement, val: string, active: string, idle: string[]) => {
+    const paint = (chip: HTMLButtonElement, val: string, active: string) => {
       const on = val === active;
-      chip.classList.remove(...activeCls, ...idleCls, ...tagIdleCls);
-      chip.classList.add(...(on ? activeCls : idle));
+      chip.classList.remove(...activeCls, ...idleCls);
+      chip.classList.add(...(on ? activeCls : idleCls));
     };
-    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat, idleCls));
-    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag, tagIdleCls));
+    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat));
+    tagChips.forEach((chip) => paint(chip, chip.dataset.tag ?? '', activeTag));
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({ cat: activeCat, tag: activeTag, sort: sortKey }));
     } catch { /* ignore */ }
