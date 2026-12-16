@@ -35,15 +35,15 @@ const fmtWindow = (w: string) => w.split('~').map((s: string) => s.trim().replac
 const allTags = [...new Set(entries.flatMap((log) => log.tags ?? []))];
 
 // 卡面文本支持 markdown 内联链接 [文本](路径) + 文章页 prose 三档强调（数据源是站内 JSON）：
-// **加粗** / <mark> 荧光笔 / <u class="u-sketch"> 手绘划线 / <span class="hl-data"> 数据荧光——
-// 先转义 HTML 再白名单还原这几样标签（样式接线见 global.css @vault-sync 块的 .logcard 选择器）
+// **加粗** / <mark> 荧光笔 / <span class="u-sketch"> 手绘划线 / <span class="hl-data"> 数据荧光——
+// 划线句标签用 span 不用 u（u 自带 UA 黑色下划线，会叠在波浪线上）；先转义 HTML 再白名单还原
+// 这几样标签（样式接线见 global.css @vault-sync 块的 .logcard 选择器）
 function renderInline(text: string): string {
   const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return escaped
     .replace(/&lt;mark&gt;/g, '<mark>')
     .replace(/&lt;\/mark&gt;/g, '</mark>')
-    .replace(/&lt;u class="u-sketch"&gt;/g, '<u class="u-sketch">')
-    .replace(/&lt;\/u&gt;/g, '</u>')
+    .replace(/&lt;span class="u-sketch"&gt;/g, '<span class="u-sketch">')
     .replace(/&lt;span class="hl-data"&gt;/g, '<span class="hl-data">')
     .replace(/&lt;\/span&gt;/g, '</span>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')

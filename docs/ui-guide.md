@@ -89,7 +89,7 @@
 
 | 类 | 用途 |
 |---|---|
-| `mark` / `hl-data` / `u-sketch` | 荧光笔黄 / 数据橘底 / 手绘波浪划线，三档强调递进。`u-sketch` 坑两条：**① 波形 path 必须首尾周期化**（起点终点同 y、铺满 viewBox 0→60）——早期 path 跑在 x∈[1,59] 留空隙 + round cap 在 tile 边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤）；**② 划线句嵌 `<mark>` 时 mark 不自画波浪线**——黄底本就 55% 半透明，父线透出即可，mark 再画一条会因平铺起点不同、相位错开叠成「划了 2 遍」（2026-12-15 实锤）。分端光栅化：桌面默认参数（native 光栅化最锐），触屏分支走 153×15 内在尺寸高分辨率 tile（`hover:none and pointer:coarse`） |
+| `mark` / `hl-data` / `u-sketch` | 荧光笔黄 / 数据橘底 / 手绘波浪划线，三档强调递进。`u-sketch` 坑两条：**① 波形 path 必须首尾周期化**（起点终点同 y、铺满 viewBox 0→60）——早期 path 跑在 x∈[1,59] 留空隙 + round cap 在 tile 边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤）；**② 划线句嵌 `<mark>` 时 mark 不自画波浪线**——黄底本就 55% 半透明，父线透出即可，mark 再画一条会因平铺起点不同、相位错开叠成「划了 2 遍」（2026-12-15 实锤）；**③ 标签口径是 `<span class="u-sketch">` 不是 `<u>`**——`<u>` 自带 UA 黑色下划线，会叠在波浪线上（2026-12-16 造物志卡实锤；类上已加 `text-decoration-line: none` 兜底，但写法统一 span）。分端光栅化：桌面默认参数（native 光栅化最锐），触屏分支走 153×15 内在尺寸高分辨率 tile（`hover:none and pointer:coarse`） |
 | `term-card` | 术语词条四件套纸卡 |
 | `check-table` | 体检表：stone 表头 + amber 缺口列 |
 | `takeaway` | 带走卡：淡 amber 边 + 书签 icon 前缀 |

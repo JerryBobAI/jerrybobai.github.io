@@ -412,6 +412,8 @@ a {
    在边缘被裁，桌面缝隙不可见，iOS 按 tile 光栅化削边缘像素后放大成周期性断口（2026-12-15 真机实锤） */
 .prose .u-sketch,
 .logcard .u-sketch {
+  /* 标签口径是 span；u 标签自带 UA 黑色下划线会叠在波浪线上，这里兜底（2026-12-16 造物志卡实锤） */
+  text-decoration-line: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q 10 2.2 20 3.5 T 40 3.2 T 60 4' fill='none' stroke='%23c26d4f' stroke-width='1.7' stroke-linecap='round' opacity='0.7'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
