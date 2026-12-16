@@ -368,6 +368,13 @@ const jsonLd = [{
       chip.classList.add(...(active ? chipActiveCls : chipIdleCls));
     });
 
+    // Scroll the active chip into view — landing via an in-card tag chip or a post-page tag link can
+    // leave it outside the height-capped scrollable cloud
+    if (activeTag) {
+      const activeChip = chips.find((c) => c.dataset.tag === activeTag);
+      if (activeChip) activeChip.scrollIntoView({ block: 'nearest' });
+    }
+
     pager.classList.toggle('hidden', totalPages <= 1);
     pager.classList.toggle('flex', totalPages > 1);
     info.textContent = `Page ${page} / ${totalPages}`;

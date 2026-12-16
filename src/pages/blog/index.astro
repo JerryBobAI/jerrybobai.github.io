@@ -273,8 +273,6 @@ const jsonLd = [{
   const TITLES: Record<string, string> = { posts: '文章', collections: '合集', tags: '标签' };
   // 视图记忆按页分 key（/blog/ 与 /en/blog/ 各记各的）；localStorage 不可用（隐私模式）时静默降级
   const VIEW_KEY = `blog:view${window.location.pathname}`;
-  // 标签过滤选择同样按页记（URL ?tag= 优先级更高，这里兜无参访问的恢复）
-  const TAG_KEY = `blog:tag${window.location.pathname}`;
 
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
@@ -377,6 +375,12 @@ const jsonLd = [{
       chip.classList.add(...(active ? chipActiveCls : chipIdleCls));
     });
 
+    // 选中标签滚入标签云可视区——从卡内小标签/文章页标签链接进来时，目标 chip 可能在限高滚动区外
+    if (activeTag) {
+      const activeChip = chips.find((c) => c.dataset.tag === activeTag);
+      if (activeChip) activeChip.scrollIntoView({ block: 'nearest' });
+    }
+
     pager.classList.toggle('hidden', totalPages <= 1);
     pager.classList.toggle('flex', totalPages > 1);
     info.textContent = `第 ${page} / ${totalPages} 页`;
@@ -426,7 +430,6 @@ const jsonLd = [{
       const tag = chip.dataset.tag ?? '';
       activeTag = activeTag === tag ? '' : tag; // 再点同一标签取消过滤
       page = 1;
-      try { localStorage.setItem(TAG_KEY, activeTag); } catch { /* ignore */ }
       apply();
     }),
   );
@@ -442,17 +445,11 @@ const jsonLd = [{
   if (params.get('view') === 'collections') setView('collections', true);
   else if (params.get('view') === 'tags' || activeTag) setView('tags', true);
   else {
-    // 无 URL 参数（从文章页返回等）：恢复上次视图与标签过滤，不再跌回文章列表
+    // 无 URL 参数（从文章页返回等）：恢复上次视图但不恢复标签过滤——过滤态跟着 URL ?tag= 走，
+    // 不单独记忆（2026-12-16 用户裁决：无参返回一律「全部」，比莫名恢复某个过滤更可预期）
     let savedView: string | null = null;
     try { savedView = localStorage.getItem(VIEW_KEY); } catch { /* ignore */ }
-    if (savedView === 'collections' || savedView === 'tags') {
-      if (savedView === 'tags') {
-        let savedTag: string | null = null;
-        try { savedTag = localStorage.getItem(TAG_KEY); } catch { /* ignore */ }
-        if (savedTag && chips.some((c) => c.dataset.tag === savedTag)) activeTag = savedTag;
-      }
-      setView(savedView, true);
-    }
+    if (savedView === 'collections' || savedView === 'tags') setView(savedView, true);
   }
 
   // —— 滚动位置与返回来源记忆 ——
