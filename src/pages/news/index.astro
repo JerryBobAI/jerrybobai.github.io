@@ -15,6 +15,12 @@ const jsonLd = [{
 }];
 
 const categories = [...new Set(newsItems.map((i) => i.category))];
+/** 行动时机标签（与 news.ts 的 stage 字段对应） */
+const stageLabels: Record<string, string> = {
+  now: '现在就能动',
+  en: 'EN 版就绪后',
+  pdf: 'PDF 包上线后',
+};
 const domainOf = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '');
@@ -31,29 +37,40 @@ const domainOf = (url: string) => {
   <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>
 
   {/* 分类过滤 + 排序 */}
-  <div class="mt-6 flex flex-wrap items-center gap-2">
-    <div id="cat-filter" class="flex flex-wrap gap-2">
-      <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
-      {categories.map((c) => (
-        <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{c}</button>
-      ))}
+  <div class="mt-6 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <div id="cat-filter" class="flex flex-wrap gap-2">
+        <button data-cat="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
+        {categories.map((c) => (
+          <button data-cat={c} class="rounded-full border px-3 py-1 text-sm transition-colors">{c}</button>
+        ))}
+      </div>
+      <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
+        排序
+        <select id="sort-select" class="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-sm text-slate-900 transition-colors hover:border-slate-400 focus:outline-none">
+          <option value="added-desc">添加时间 新→旧</option>
+          <option value="added-asc">添加时间 旧→新</option>
+          <option value="name-asc">名称 A→Z</option>
+          <option value="cat-asc">按分类</option>
+        </select>
+        <!-- 自绘下拉箭头：appearance-none 后原生箭头（贴右缘、间距不可控）消失，位置才可控 -->
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
     </div>
-    <label class="relative ml-auto flex items-center gap-2 text-sm text-slate-500">
-      排序
-      <select id="sort-select" class="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-sm text-slate-900 transition-colors hover:border-slate-400 focus:outline-none">
-        <option value="added-desc">添加时间 新→旧</option>
-        <option value="added-asc">添加时间 旧→新</option>
-        <option value="name-asc">名称 A→Z</option>
-        <option value="cat-asc">按分类</option>
-      </select>
-      <!-- 自绘下拉箭头：appearance-none 后原生箭头（贴右缘、间距不可控）消失，位置才可控 -->
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"><path d="m6 9 6 6 6-6"/></svg>
-    </label>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm text-slate-400">时机</span>
+      <div id="stage-filter" class="flex flex-wrap gap-2">
+        <button data-stage="" class="rounded-full border px-3 py-1 text-sm transition-colors">全部</button>
+        {Object.entries(stageLabels).map(([k, label]) => (
+          <button data-stage={k} class="rounded-full border px-3 py-1 text-sm transition-colors">{label}</button>
+        ))}
+      </div>
+    </div>
   </div>
 
   <ul id="news-list" class="mt-8 grid gap-6 md:grid-cols-2">
     {newsItems.map((item) => (
-      <li data-cat={item.category} data-name={item.title} data-added={item.addedAt}>
+      <li data-cat={item.category} data-stage={item.stage ?? ''} data-name={item.title} data-added={item.addedAt}>
         <a
           href={item.url}
           target="_blank"
@@ -78,8 +95,13 @@ const domainOf = (url: string) => {
             </div>
           )}
           <div class="flex flex-1 flex-col p-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+            <p class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400">
               {item.addedAt} · {item.category}
+              {item.stage && (
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-sans text-[11px] normal-case tracking-normal text-amber-700">
+                  {stageLabels[item.stage]}
+                </span>
+              )}
             </p>
             <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
               {item.title}
@@ -98,10 +120,11 @@ const domainOf = (url: string) => {
 </BaseLayout>
 
 <script>
-  // 分类过滤 + 排序：直接重排 DOM（appendChild 按序移动），显隐由分类过滤决定
+  // 分类×时机两维过滤 + 排序：直接重排 DOM（appendChild 按序移动），显隐由两维交集决定
   const list = document.getElementById('news-list')!;
   const items = [...list.children] as HTMLElement[];
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('#cat-filter [data-cat]')];
+  const catChips = [...document.querySelectorAll<HTMLButtonElement>('#cat-filter [data-cat]')];
+  const stageChips = [...document.querySelectorAll<HTMLButtonElement>('#stage-filter [data-stage]')];
   const sortSelect = document.getElementById('sort-select') as HTMLSelectElement;
   const empty = document.getElementById('news-empty')!;
 
@@ -109,6 +132,7 @@ const domainOf = (url: string) => {
   const idleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
 
   let activeCat = '';
+  let activeStage = '';
   let sortKey = 'added-desc';
 
   // 数组序 = 录入顺序（早→晚），作添加时间的次级键：同天条目按录入先后分方向
@@ -126,23 +150,38 @@ const domainOf = (url: string) => {
   };
 
   function apply() {
-    const visible = items.filter((li) => !activeCat || li.dataset.cat === activeCat);
+    const visible = items.filter(
+      (li) =>
+        (!activeCat || li.dataset.cat === activeCat) &&
+        (!activeStage || li.dataset.stage === activeStage),
+    );
     visible.sort(comparators[sortKey]);
-    visible.forEach((li) => list.appendChild(li)); // 按新顺序移动，未选分类的沉底
+    visible.forEach((li) => list.appendChild(li)); // 按新顺序移动，被过滤掉的沉底
     items.forEach((li) => {
-      li.style.display = activeCat && li.dataset.cat !== activeCat ? 'none' : '';
+      const hide =
+        (activeCat && li.dataset.cat !== activeCat) ||
+        (activeStage && li.dataset.stage !== activeStage);
+      li.style.display = hide ? 'none' : '';
     });
     empty.classList.toggle('hidden', visible.length > 0);
-    chips.forEach((chip) => {
-      const active = chip.dataset.cat === activeCat;
+    const paint = (chip: HTMLButtonElement, val: string, active: string) => {
+      const on = val === active;
       chip.classList.remove(...activeCls, ...idleCls);
-      chip.classList.add(...(active ? activeCls : idleCls));
-    });
+      chip.classList.add(...(on ? activeCls : idleCls));
+    };
+    catChips.forEach((chip) => paint(chip, chip.dataset.cat ?? '', activeCat));
+    stageChips.forEach((chip) => paint(chip, chip.dataset.stage ?? '', activeStage));
   }
 
-  chips.forEach((chip) =>
+  catChips.forEach((chip) =>
     chip.addEventListener('click', () => {
       activeCat = chip.dataset.cat ?? '';
+      apply();
+    }),
+  );
+  stageChips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      activeStage = chip.dataset.stage ?? '';
       apply();
     }),
   );

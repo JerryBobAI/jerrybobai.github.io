@@ -4,6 +4,8 @@ export interface NewsItem {
   description: string;
   /** 分类，资讯页过滤器按此分组 */
   category: string;
+  /** 行动时机：now=现在就能动 / en=EN 版就绪后 / pdf=PDF 包上线后；缺省无阶段（不参与阶段过滤） */
+  stage?: 'now' | 'en' | 'pdf';
   /** 添加时间 YYYY-MM-DD，排序用 */
   addedAt: string;
   /** 卡片封面（本地截图，放 public/news/）；缺省用首字+域名占位块 */
@@ -35,6 +37,7 @@ export const newsItems: NewsItem[] = [
     description:
       '技术圈最高质量的社区：Show HN 是产品首发仪式，但新号直发会被 anti-spam 秒沉——先评论养 karma（10+），EN 版就绪再发。',
     category: '出海·开发者',
+    stage: 'en',
     addedAt: '2026-12-16',
     cover: '/news/hackernews-cover.webp',
   },
@@ -44,6 +47,7 @@ export const newsItems: NewsItem[] = [
     description:
       '产品发布日仪式平台：launch 当天集中流量。需要提前排期（weekday 档位要抢）、准备 maker 账号与素材，等 word-beat EN 版就绪再上。',
     category: '出海·开发者',
+    stage: 'en',
     addedAt: '2026-12-16',
     cover: '/news/producthunt-cover.webp',
   },
@@ -53,6 +57,7 @@ export const newsItems: NewsItem[] = [
     description:
       '独立开发者最大社区：milestone 复盘、收入截图、产品日志帖流量好。一人公司 + AI 工作流的故事在这里最对口。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/indiehackers-cover.webp',
   },
@@ -62,6 +67,7 @@ export const newsItems: NewsItem[] = [
     description:
       'Reddit 展示 side project 的版块，门槛低、对早期产品友好，适合产品有可玩 demo 后先来这里试水。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/sideproject-cover.webp',
   },
@@ -71,6 +77,7 @@ export const newsItems: NewsItem[] = [
     description:
       '独立游戏开发者版块：Word Beat 这类音游的玩法视频 / playable demo 展示帖，动图比文字吸量。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/indiedev-cover.webp',
   },
@@ -80,6 +87,7 @@ export const newsItems: NewsItem[] = [
     description:
       '技术文章社区，自带分发流量。「How I built a phonics game as a one-person AI studio」这类文章可直接挂产品链接。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/devto-cover.webp',
   },
@@ -89,6 +97,7 @@ export const newsItems: NewsItem[] = [
     description:
       '早期产品免费提交曝光平台，审核后进入编辑列表。pre-order 阶段提交一次，launch 前一两周再提交一次更新。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/betalist-cover.webp',
   },
@@ -98,6 +107,7 @@ export const newsItems: NewsItem[] = [
     description:
       '独立开发者每日打卡社区（make log），氛围好、同伴多，适合养成 build in public 习惯攒人脉。',
     category: '出海·开发者',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/wip-cover.webp',
   },
@@ -107,6 +117,7 @@ export const newsItems: NewsItem[] = [
     description:
       '与 r/homeschooling 并行的另一个大版块，家长讨论课程工具更集中。先评论攒 karma 再谈发帖。',
     category: '出海·家长',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/homeschool-cover.webp',
   },
@@ -116,6 +127,7 @@ export const newsItems: NewsItem[] = [
     description:
       'homeschool 家长主版块：分享工具/资源前先以家长视角参与讨论攒 karma，硬广会被秒删。',
     category: '出海·家长',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/homeschooling-cover.webp',
   },
@@ -125,6 +137,7 @@ export const newsItems: NewsItem[] = [
     description:
       '老牌 homeschool 论坛，家长深度讨论课程与工具的地方，帖子生命周期长，一篇真诚的介绍帖能挂很久。',
     category: '出海·家长',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/wtm-cover.webp',
   },
@@ -134,6 +147,7 @@ export const newsItems: NewsItem[] = [
     description:
       'Richard Byrne 的教育工具评测博客，教师圈信任度高，接受产品提交。被收录一次等于教师圈的背书。',
     category: '出海·家长',
+    stage: 'now',
     addedAt: '2026-12-16',
     cover: '/news/ft4t-cover.webp',
   },
@@ -143,6 +157,7 @@ export const newsItems: NewsItem[] = [
     description:
       '教师资源市场：roadmap 里的 PDF 打印练习包做好后可直接上架销售，homeschool 家长是这里的付费主力。',
     category: '出海·家长',
+    stage: 'pdf',
     addedAt: '2026-12-16',
     cover: '/news/tpt-cover.webp',
   },
@@ -152,6 +167,7 @@ export const newsItems: NewsItem[] = [
     description:
       'homeschool / printable 圈的流量金矿：家长搜「phonics printable」Pinterest 排最前。PDF 包上线后重点做 pin 图。',
     category: '出海·家长',
+    stage: 'pdf',
     addedAt: '2026-12-16',
     cover: '/news/pinterest-cover.webp',
   },
