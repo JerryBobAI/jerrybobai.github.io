@@ -19,6 +19,9 @@ for (const post of posts) {
   for (const t of post.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
 }
 const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
+// Compact square buttons shared by « ‹ › »: grey outline and label at rest, warm hover, dimmed when
+// disabled; icons inherit currentColor
+const pagerBtnCls = 'inline-flex h-8 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-500 transition-colors hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-slate-600';
 
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -99,6 +102,21 @@ const jsonLd = [{
         </li>
       ))}
     </ul>
+    <nav id="posts-pager" aria-label="Pagination" class="mt-8 hidden items-center justify-center gap-1.5 text-sm">
+      <button id="posts-first" aria-label="First page" class={pagerBtnCls}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3 3 8l5 5M13 3 8 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="posts-prev" aria-label="Previous page" class={pagerBtnCls}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span id="posts-info" class="min-w-24 text-center text-slate-500"></span>
+      <button id="posts-next" aria-label="Next page" class={pagerBtnCls}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="posts-last" aria-label="Last page" class={pagerBtnCls}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
     {posts.length > 0 && (
       <p class="mt-8 text-sm text-slate-500">
         Looking for more? Everything else lives in the <a class="underline" href="/blog/">Chinese blog</a>.
@@ -171,25 +189,62 @@ const jsonLd = [{
             </button>
           ))}
         </div>
-        <ul id="post-list" class="mt-8 space-y-6">
+        <ul id="post-list" class="mt-8 grid gap-6 md:grid-cols-2">
           {posts.map((post) => (
-            <li class="border-b pb-6" data-tags={post.data.tags.join('\t')}>
-              <a href={`/en/blog/${post.id}/`} class="text-xl font-medium hover:underline">{post.data.title}</a>
-              <p class="mt-2 text-sm text-slate-500">
-                {formatDate(post.data.pubDate)}
-                <span class="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs">Original</span>
-                {post.data.tags.map((t) => (
-                  <span class="ml-1 text-xs text-slate-400">#{t}</span>
-                ))}
-              </p>
-              <p class="mt-2 text-slate-600">{post.data.summary}</p>
+            <li data-tags={post.data.tags.join('\t')}>
+              <div class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-200/70">
+                <a href={`/en/blog/${post.id}/`} class="absolute inset-0" aria-label={post.data.title}>
+                  <span class="sr-only">{post.data.title}</span>
+                </a>
+                {post.data.cover && (
+                  <div class="pointer-events-none overflow-hidden border-b border-slate-200">
+                    <img
+                      src={post.data.cover}
+                      alt={`Cover illustration for ${post.data.title}`}
+                      class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      width={900}
+                      height={600}
+                    />
+                  </div>
+                )}
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="font-mono text-xs uppercase tracking-widest text-slate-400">{formatDate(post.data.pubDate)} · Original</p>
+                  <h3 class="mt-3 text-xl font-bold leading-snug transition-colors duration-300 group-hover:text-amber-700">
+                    {post.data.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">{post.data.summary}</p>
+                  <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
+                    {post.data.tags.map((t) => (
+                      <a
+                        href={`/en/blog/?view=tags&tag=${encodeURIComponent(t)}`}
+                        class="relative z-10 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:bg-stone-200 hover:text-amber-700"
+                      >#{t}</a>
+                    ))}
+                    <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors duration-300 group-hover:text-amber-700">
+                      Read
+                      <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
-        <nav id="pager" aria-label="Pagination" class="mt-8 hidden items-center justify-between text-sm">
-          <button id="pager-prev" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">← Prev</button>
-          <span id="pager-info" class="text-slate-500"></span>
-          <button id="pager-next" class="rounded-lg border border-slate-300 px-3 py-1.5 transition-colors hover:text-amber-700">Next →</button>
+        <nav id="pager" aria-label="Pagination" class="mt-8 hidden items-center justify-center gap-1.5 text-sm">
+          <button id="pager-first" aria-label="First page" class={pagerBtnCls}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3 3 8l5 5M13 3 8 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="pager-prev" aria-label="Previous page" class={pagerBtnCls}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span id="pager-info" class="min-w-24 text-center text-slate-500"></span>
+          <button id="pager-next" aria-label="Next page" class={pagerBtnCls}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="pager-last" aria-label="Last page" class={pagerBtnCls}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </nav>
       </div>
       <div class="hidden self-start lg:sticky lg:top-28 lg:block">
@@ -201,7 +256,7 @@ const jsonLd = [{
 
 <script>
   import { hub } from '@lucasmarkes/hairline';
-  import { rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
+  import { rememberScroll, rememberScrollHere, restoreScrollHere } from '../../../lib/scroll-restore';
 
   // —— View switch: posts ↔ collections ↔ tags (state in URL, /en/blog/?view=tags&tag=xx&page=N) ——
   const viewPosts = document.getElementById('view-posts')!;
@@ -216,20 +271,63 @@ const jsonLd = [{
   const activeCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const idleCls = ['border-transparent', 'text-slate-600', 'hover:text-amber-700'];
 
-  // —— Tags view: filter in place + client-side paging (full list server-rendered, this only slices) ——
-  const PAGE_SIZE = 10;
+  // —— Tags view: filter in place + client-side paging (full list server-rendered, this only slices;
+  // entries use the same post cards as the posts view) ——
+  const PAGE_SIZE = 12;
   const list = document.getElementById('post-list')!;
   const items = [...list.children] as HTMLElement[];
   const hint = document.getElementById('tag-hint')!;
   const cloud = document.getElementById('tag-cloud')!;
   const chips = [...cloud.querySelectorAll<HTMLButtonElement>('[data-tag]')];
   const pager = document.getElementById('pager')!;
-  const prevBtn = document.getElementById('pager-prev')!;
-  const nextBtn = document.getElementById('pager-next')!;
+  const pagerFirst = document.getElementById('pager-first')! as HTMLButtonElement;
+  const prevBtn = document.getElementById('pager-prev')! as HTMLButtonElement;
+  const nextBtn = document.getElementById('pager-next')! as HTMLButtonElement;
+  const pagerLast = document.getElementById('pager-last')! as HTMLButtonElement;
   const info = document.getElementById('pager-info')!;
 
   const chipActiveCls = ['border-slate-900', 'bg-slate-900', 'text-white'];
   const chipIdleCls = ['border-slate-200', 'text-slate-600', 'hover:text-amber-700'];
+
+  // —— Posts view: client-side paging (full list server-rendered, this only slices; same scheme as the
+  // tags view, 12 cards per page) ——
+  // ?page=N is written to the URL only on user flips (page 1 goes back to clean /en/blog/); restore paths
+  // never touch the URL, so the scroll-memory key (plain pathname) matches the post page's clean back link.
+  const POSTS_PAGE_SIZE = 12;
+  const POSTS_PAGE_KEY = `blog:posts-page${window.location.pathname}`;
+  const postCards = [...viewPosts.querySelectorAll<HTMLElement>(':scope > ul > li')];
+  const postsPager = document.getElementById('posts-pager')!;
+  const postsFirst = document.getElementById('posts-first')! as HTMLButtonElement;
+  const postsPrev = document.getElementById('posts-prev')! as HTMLButtonElement;
+  const postsNext = document.getElementById('posts-next')! as HTMLButtonElement;
+  const postsLast = document.getElementById('posts-last')! as HTMLButtonElement;
+  const postsInfo = document.getElementById('posts-info')!;
+  let postsPage = 1;
+
+  function applyPostsPage(writeUrl: boolean, rawParam?: string | null) {
+    const totalPages = Math.max(1, Math.ceil(postCards.length / POSTS_PAGE_SIZE));
+    postsPage = Math.min(Math.max(1, postsPage), totalPages);
+    postCards.forEach((li, i) => {
+      li.style.display = i >= (postsPage - 1) * POSTS_PAGE_SIZE && i < postsPage * POSTS_PAGE_SIZE ? '' : 'none';
+    });
+    postsPager.classList.toggle('hidden', totalPages <= 1);
+    postsPager.classList.toggle('flex', totalPages > 1);
+    postsInfo.textContent = `Page ${postsPage} / ${totalPages}`;
+    postsFirst.disabled = postsPage <= 1;
+    postsPrev.disabled = postsPage <= 1;
+    postsNext.disabled = postsPage >= totalPages;
+    postsLast.disabled = postsPage >= totalPages;
+    // A URL landing counts as a choice signal too (same rule as VIEW_KEY); landing on a tags-view URL resets it to page 1
+    try { localStorage.setItem(POSTS_PAGE_KEY, String(postsPage)); } catch { /* ignore */ }
+    // Canonicalize the URL when a landed ?page= is out of range (compare after clamping)
+    if (writeUrl || (rawParam != null && String(postsPage) !== rawParam)) {
+      history.replaceState(null, '', postsPage > 1 ? `${window.location.pathname}?page=${postsPage}` : window.location.pathname);
+    }
+  }
+
+  function scrollPostsTop() {
+    window.scrollTo({ top: viewPosts.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+  }
 
   let activeTag = '';
   let page = 1;
@@ -240,6 +338,20 @@ const jsonLd = [{
   const urlTag = params.get('tag') ?? '';
   if (urlTag && chips.some((c) => c.dataset.tag === urlTag)) activeTag = urlTag;
   page = Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1);
+  // Posts-view page number: ?page= belongs to the cards only when this is not a tags-view URL (both views share the param name)
+  if (params.get('view') !== 'tags' && !urlTag) {
+    postsPage = Math.max(1, parseInt(params.get('page') ?? '', 10) || 1);
+    if (!params.has('page')) {
+      // Without ?page=, fall back to the memory key so returning from a post lands on the same page
+      // (scroll restore relies on the clean no-param key)
+      try {
+        const savedPostsPage = parseInt(localStorage.getItem(POSTS_PAGE_KEY) ?? '', 10);
+        if (savedPostsPage >= 1) postsPage = savedPostsPage;
+      } catch { /* ignore */ }
+    }
+  }
+  // Initial slice; canonicalize the URL when a landed ?page= is out of range (otherwise landing paths keep the URL untouched)
+  applyPostsPage(false, params.get('page'));
 
   function apply() {
     const filtered = items.filter(
@@ -264,8 +376,10 @@ const jsonLd = [{
     pager.classList.toggle('hidden', totalPages <= 1);
     pager.classList.toggle('flex', totalPages > 1);
     info.textContent = `Page ${page} / ${totalPages}`;
-    (prevBtn as HTMLButtonElement).disabled = page <= 1;
-    (nextBtn as HTMLButtonElement).disabled = page >= totalPages;
+    pagerFirst.disabled = page <= 1;
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= totalPages;
+    pagerLast.disabled = page >= totalPages;
 
     const qs = new URLSearchParams();
     qs.set('view', 'tags');
@@ -317,8 +431,14 @@ const jsonLd = [{
       apply();
     }),
   );
+  pagerFirst.addEventListener('click', () => { page = 1; apply(); });
   prevBtn.addEventListener('click', () => { page -= 1; apply(); });
   nextBtn.addEventListener('click', () => { page += 1; apply(); });
+  pagerLast.addEventListener('click', () => { page = Infinity; apply(); });
+  postsFirst.addEventListener('click', () => { postsPage = 1; applyPostsPage(true); scrollPostsTop(); });
+  postsPrev.addEventListener('click', () => { postsPage -= 1; applyPostsPage(true); scrollPostsTop(); });
+  postsNext.addEventListener('click', () => { postsPage += 1; applyPostsPage(true); scrollPostsTop(); });
+  postsLast.addEventListener('click', () => { postsPage = Infinity; applyPostsPage(true); scrollPostsTop(); });
 
   if (params.get('view') === 'collections') setView('collections', true);
   else if (params.get('view') === 'tags' || activeTag) setView('tags', true);
@@ -336,14 +456,17 @@ const jsonLd = [{
       a.addEventListener('click', () => rememberScrollHere());
     });
 
-  // Post cards remember the list position too (2026-12-13 — previously only collection cards did)
+  // Post cards remember the list position too (2026-12-13 — previously only collection cards did).
+  // Key uses the bare pathname (2026-12-16: the URL may carry ?page= now, while the post page's back
+  // link always returns to clean /en/blog/)
   document
     .querySelectorAll<HTMLAnchorElement>('#view-posts a[href^="/en/blog/"]:not([href*="view="])')
     .forEach((a) => {
-      a.addEventListener('click', () => rememberScrollHere());
+      a.addEventListener('click', () => rememberScroll(window.location.pathname));
     });
 
-  list.querySelectorAll<HTMLAnchorElement>('a[href^="/en/blog/"]').forEach((a) => {
+  // Exclude in-card tag chips (hrefs with view=) — they are filter entries, no from-semantics
+  list.querySelectorAll<HTMLAnchorElement>('a[href^="/en/blog/"]:not([href*="view="])').forEach((a) => {
     a.addEventListener('click', () => {
       if (!activeTag) return;
       const path = new URL(a.href).pathname;
