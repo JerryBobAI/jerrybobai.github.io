@@ -167,7 +167,7 @@
 
 流程：`npm run build`（postbuild 自动跑 seo-check 闸门）→ `python3 -m http.server 4323` 伺服 `dist/`（**改 src 必先 build，伺服的是产物不是源码**）→ Playwright headless 断言/截图。**手机端回归**：`npm run test:mobile`（build + 375×667 视口扫全站骨架页与全部文章，断言无横向溢出 + prose 表格不破容器右缘，2026-12-15 起）——发文前必跑，别再让用户真机当第一道防线（波形断口/表格挤压两次实锤）。
 
-- **Playwright 本机不在全局**：ESM 直接绝对路径 import 借用 `~/Workspace/Creation/cat-chores/node_modules/playwright/index.mjs`（NODE_PATH 对 ESM 无效）。
+- **Playwright 本机不在全局**：ESM 直接绝对路径 import 借用 `~/Workspace/.tools/browser/node_modules/playwright/index.mjs`（NODE_PATH 对 ESM 无效）。
 - **模拟 hover 再断言样式**：`page.mouse.move(x, y, { steps: 8 })` 后等 `duration-300` 过完再读样式；多步移动先落在远处再移入，避免命中 transition 起点。
 - **Tailwind v4 断言三坑**：
   1. `hover:-translate-y-0.5` 等上浮效果查 `getComputedStyle` 的 **`translate` 属性**（如 `0px -2px`）——查 `transform` 恒为 `none`，会误判成没生效；

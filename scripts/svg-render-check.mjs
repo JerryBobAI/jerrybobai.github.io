@@ -4,7 +4,7 @@
 // 用法: 先 npm run build + 起静态服务器（如 python3 -m http.server 4400 -d dist），
 //       再 node scripts/svg-render-check.mjs http://localhost:4400/blog/xxx/ [...]
 // post-review 9b 源码估宽只拦明显事故（±15% 字宽波动），边缘与全部实锤以本脚本为准。
-import { chromium } from '/Users/baoxiehao/Workspace/Creation/cat-chores/node_modules/playwright/index.mjs';
+import { chromium } from '/Users/baoxiehao/Workspace/.tools/browser/node_modules/playwright/index.mjs';
 
 const pages = process.argv.slice(2);
 if (!pages.length) {

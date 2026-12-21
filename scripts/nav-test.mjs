@@ -16,7 +16,7 @@ let chromium;
 try {
   ({ chromium } = await import('playwright'));
 } catch {
-  ({ chromium } = await import('/Users/baoxiehao/Workspace/Creation/cat-chores/node_modules/playwright/index.mjs'));
+  ({ chromium } = await import('/Users/baoxiehao/Workspace/.tools/browser/node_modules/playwright/index.mjs'));
 }
 
 const MIME = {
