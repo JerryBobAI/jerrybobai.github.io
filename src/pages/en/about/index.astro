@@ -2,9 +2,9 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { SITE } from '../../../config/site';
 
-const title = "About — Jerry's One-Person Company";
+const title = "About — Jerry's Solo Build Lab";
 const description =
-  "Jerry's one-person company: the person behind the builds, how one human works with a team of AI, and where to find the work.";
+  "How Jerry went from leading engineering teams to building and testing games and tools with AI.";
 
 const jsonLd = [
   {
@@ -23,9 +23,7 @@ const jsonLd = [
       <h1 class="text-3xl font-bold tracking-tight">About</h1>
       <div class="mt-8 space-y-4 leading-relaxed text-slate-700">
     <p>
-      I'm Jerry. I run a one-person company, and the name is literal: one human, a team of AI coworkers. This
-      site is the person — judgment, methods, and lessons. The things themselves live at <a class="underline" href="https://onemac.fun/works/">One Mac</a>.
-    </p>
+      I'm Jerry. I've written code and led engineering teams across tech, finance and smart cars. Now I build products with AI. I write for people who have a working prototype and need to figure out what it takes to ship. Try the games and tools at <a class="underline" href={SITE.worksEn}>One Mac</a>.</p>
   </div>
 
   <section class="mt-10" aria-label="What's inside">
@@ -42,12 +40,10 @@ const jsonLd = [
     <h2 class="text-xl font-bold">How it's built: with AI</h2>
     <div class="mt-4 space-y-4 leading-relaxed text-slate-700">
       <p>
-        The company is a human-AI collaboration. Repeated workflows get distilled into skills: image
-        generation, soundtracks, long-form-to-video scripting, and a publishing pipeline.
+        I decide who the product is for and what they need to do. AI helps me write code, make illustrations and compose music.
       </p>
       <p>
-        One build, many languages of distribution: a game becomes a Bilibili video, an essay, an image set —
-        each re-argued in the platform's own language, never copy-paste.
+        Take a spelling game. Getting a sound to play on cue is one test. Can a child spot a mistake and try again without help? That's the test I care about.
       </p>
     </div>
   </section>
@@ -57,9 +53,9 @@ const jsonLd = [
     <div class="mt-4 space-y-4 leading-relaxed text-slate-700">
       <p>GitHub: <a class="underline" href={SITE.github} rel="me">{SITE.github}</a></p>
       <p>
-        English line in preparation: YouTube (<code class="rounded bg-slate-100 px-1 py-0.5 text-sm">@JerryBobsWorkshop</code>)
-        and X. Chinese platforms already live: Bilibili「Jerry的造物间」and Xiaohongshu「Jerry的一人公司」.
+        I share decisions and test results on <a class="underline" href="https://x.com/JerryBobAI">X</a>. On <a class="underline" href="https://www.youtube.com/@JerryBobsWorkshop">YouTube</a>, I follow an idea from the first sketch to a playable build.
       </p>
+      <p>In Chinese, I share technical walkthroughs on Bilibili and step-by-step projects on Xiaohongshu.</p>
     </div>
   </section>
     </div>

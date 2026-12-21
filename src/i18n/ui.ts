@@ -12,7 +12,7 @@ export const HTML_LANG: Record<Locale, string> = { zh: 'zh-CN', en: 'en' };
 export const OG_LOCALE: Record<Locale, string> = { zh: 'zh_CN', en: 'en_US' };
 
 /** 各语言站名展示形式（品牌名中文不变，英文用译名） */
-export const SITE_NAME: Record<Locale, string> = { zh: SITE.name, en: "Jerry's One-Person Company" };
+export const SITE_NAME: Record<Locale, string> = { zh: SITE.name, en: "Jerry's Solo Build Lab" };
 
 /**
  * UI 字符串字典。key 全站唯一，中文是基准集——新增 key 先补 zh 再补 en。
@@ -34,7 +34,7 @@ const UI = {
     'langswitch.title': 'Switch to English',
   },
   en: {
-    'site.tagline': 'One person, a team of AI, shipping ideas into things that work',
+    'site.tagline': 'Build for curiosity. Stay for the challenge.',
     'nav.aria': 'Main navigation',
     'nav.news': 'News',
     'nav.projects': 'Builds',

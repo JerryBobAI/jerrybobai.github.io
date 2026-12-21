@@ -16,15 +16,15 @@ const series = sortCollections(
   (c) => c.members,
 );
 
-const title = "Jerry's One-Person Company — one person, a team of AI";
+const title = "Jerry's Solo Build Lab — Building products with AI";
 const description =
-  'One person plus a team of AI coworkers: judgment, methods, and lessons from shipping ideas into working things. The products live at onemac.fun.';
+  'How Jerry builds games and tools with AI, from early prototypes to the tests and trade-offs behind each release.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: "Jerry's One-Person Company",
+    name: "Jerry's Solo Build Lab",
     url: `${SITE.url}/en/`,
     inLanguage: 'en',
   },
@@ -47,14 +47,12 @@ const jsonLd = [
   </script>
   <section class="grid items-center gap-6 py-6 sm:grid-cols-2 sm:gap-8 sm:py-8">
     <div>
-      <h1 class="text-4xl font-bold tracking-tight lg:text-5xl">Ideas in, Products out.</h1>
-      <p class="mt-4 text-lg leading-relaxed text-slate-600">
-        One person, a team of AI.
-      </p>
-      <p class="mt-2 text-sm text-slate-500">This site is the person. The things live at <a class="underline transition-colors hover:text-amber-800" href={SITE.works}>One Mac</a>.</p>
+      <h1 class="text-[1.625rem] md:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight">Build for curiosity.<br />Stay for the challenge.</h1>
+      <p class="mt-4 text-sm text-slate-500">Engineer → Tech Leader → Solo Builder</p>
+      <p class="mt-4 text-lg leading-relaxed text-slate-700">I've written code. I've led teams.<br />This time, AI and I are the team.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/en/blog/" class="rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:bg-amber-800/85">Read the blog</a>
-        <a href={SITE.works} class="rounded-lg border border-stone-300 px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:text-amber-700">See what I build →</a>
+        <a href="/en/blog/" class="rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:bg-amber-800/85">Read my build logs</a>
+        <a href={SITE.worksEn} class="rounded-lg border border-stone-300 px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-stone-200/70 hover:text-amber-700">Explore projects →</a>
       </div>
     </div>
     <div id="hero-figure" aria-hidden="true" class="mx-auto w-full max-w-[240px] sm:max-w-xs lg:max-w-lg"></div>
@@ -72,8 +70,7 @@ const jsonLd = [
   </style>
 
   <p class="leading-relaxed text-slate-700">
-    Hi, I'm Jerry. I run a one-person company: one human makes the calls, a team of AI coworkers does the making, and
-    everything ships from idea to launch. The whole site runs bilingual — every essay has an English version.
+    A demo works once. How do I know it will work for someone else? I share what I asked AI to do, what broke, and how I tested the fix.
   </p>
 
   <section aria-label="Featured work" class="mt-6 grid items-start gap-6 sm:grid-cols-2">
@@ -99,15 +96,15 @@ const jsonLd = [
           <p class="mt-1 line-clamp-2 text-sm text-slate-500">A black-and-white physics motorcycle game where your death count is your score.</p>
         </li>
         <li>
-          <a href="/en/about/" class="item-link font-medium transition-colors hover:text-amber-700 hover:underline">About the company</a>
-          <p class="mt-1 line-clamp-2 text-sm text-slate-500">How a one-person company runs on a team of AI.</p>
+          <a href="/en/about/" class="item-link font-medium transition-colors hover:text-amber-700 hover:underline">About Jerry</a>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-500">From leading engineering teams to building solo with AI.</p>
         </li>
         <li>
           <a href={SITE.github} class="item-link font-medium transition-colors hover:text-amber-700 hover:underline" rel="me">GitHub</a>
           <p class="mt-1 line-clamp-2 text-sm text-slate-500">Everything built in public.</p>
         </li>
       </ul>
-      <a href={SITE.works} class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">All works →</a>
+      <a href={SITE.worksEn} class="card-cta mt-5 inline-block text-sm text-slate-500 transition-colors group-hover:text-amber-700 group-hover:underline">All works →</a>
     </div>
   </section>
 

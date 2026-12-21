@@ -1,11 +1,12 @@
 export const SITE = {
-  name: 'Jerry 的一人公司',
-  tagline: '一个人，一支 AI 团队，把想法造成能用的东西',
-  description: 'Jerry 的一人公司：一个人加一支 AI 团队，把想法造成能用的东西。这里写造物背后的判断、方法与踩坑；东西本身都在 One Mac · 造物间（onemac.fun）。',
+  name: 'Jerry｜一个人的造物实验室',
+  tagline: '因好奇而创造，因挑战而着迷。',
+  description: '从工程师到技术管理者，再到独立造物者。Jerry 用游戏和工具的真实开发记录，分享如何与 AI 分工、取舍和测试，把原型做成能用的产品。',
   url: 'https://jerrybob.com',
   author: 'JerryBobAI',
   github: 'https://github.com/JerryBobAI',
   works: 'https://onemac.fun/works/',
+  worksEn: 'https://onemac.fun/en/works/',
 } as const;
 
 /**
