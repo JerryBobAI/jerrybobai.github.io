@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from './BackLink.astro';
+import { SITE } from '../config/site';
+import { SITE_NAME, localePath, type Locale } from '../i18n/ui';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
+const title = t('技能', 'Skills');
+const name = t('AI 协作手册', 'AI Field Guide');
+const description = t('把常用的 AI 协作方法整理成可以直接下载的 Codex 技能，也可以在浏览器里查阅提示词。', 'Download Codex skills or browse the prompts and examples in your browser.');
+const guide = 'https://onemac.fun/tools/poteto-guide/' + t('', '?lang=en');
+const asset = '/skills/poteto-guide' + t('', '-en');
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage',
+  name: title, description, url: SITE.url + localePath('/skills/', lang),
+  hasPart: [{ '@type': 'CreativeWork', name, url: guide }],
+}];
+---
+<BaseLayout lang={lang} width="wide" title={title + ' · ' + SITE_NAME[lang]} description={description}
+  alternates={{ zh: '/skills/', en: '/en/skills/' }} jsonLd={jsonLd}>
+  <div class="mt-4 flex items-center gap-2.5">
+    <BackLink href={localePath('/', lang)} label={t('返回首页', 'Back to home')} />
+    <h1 class="text-3xl font-bold">{title}</h1>
+  </div>
+  <p class="mt-3 text-slate-600">{description}</p>
+  <article class="mt-8 grid overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-2">
+    <a href={guide} class="self-center focus-visible:outline-offset-[-3px]">
+      <img src={asset + '.webp'} alt={name} class="w-full" />
+    </a>
+    <div class="flex flex-col justify-center p-6 sm:p-8">
+      <p class="text-sm text-slate-500">Codex · {t('21 个场景', '21 scenarios')}</p>
+      <h2 class="mt-2 text-2xl font-bold">{name}</h2>
+      <p class="mt-3 leading-relaxed text-slate-600">{t('同一个问题改了三遍还有错？试试先让 AI 复现问题。按任务查找提示词，选择快捷版或增强版，也可以下载完整技能包。', 'Still seeing the same bug after three fixes? Ask AI to reproduce it first. Find a prompt by task, choose a quick or detailed version, or download the full skill.')}</p>
+      <p class="mt-3 text-sm text-slate-500">{t('灵感来自土豆姐 @poteto，合集由 @ganfanren_ai 整理，手册含独立改写。', 'Adapted from @poteto’s ideas, collected by @ganfanren_ai.')}</p>
+      <div class="mt-6 flex flex-wrap gap-3 text-sm font-medium">
+        <a href={guide} class="rounded-lg bg-stone-900 px-5 py-2.5 text-white hover:bg-amber-800">{t('打开手册', 'Open guide')} ↗</a>
+        <a href={asset + '.zip'} download class="rounded-lg border border-stone-300 px-5 py-2.5 hover:text-amber-700">{t('下载技能包', 'Download skill')} ↓</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

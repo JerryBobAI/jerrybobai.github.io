@@ -30,10 +30,10 @@ const isActive = (href: string) => {
       <img src="/covers/avatar-jerry.png" alt="" class="h-7 w-7 rounded-full object-cover" width="28" height="28" />
       {SITE_NAME[locale]}
     </a>
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <div class="flex w-full items-center justify-between gap-2 text-sm md:w-auto md:gap-4">
+      <ul class="flex flex-1 items-center justify-between gap-1 max-[360px]:text-xs md:gap-4">
         {items.map((item) => (
-          <li><a href={localePath(item.href, locale)} class={`whitespace-nowrap ${isActive(item.href) ? 'font-bold text-slate-900' : 'text-slate-600 hover:text-amber-700'}`}>{t(item.key)}</a></li>
+          <li><a aria-current={isActive(item.href) ? 'page' : undefined} href={localePath(item.href, locale)} class={`inline-block whitespace-nowrap py-1 ${isActive(item.href) ? 'font-bold text-slate-900' : 'text-slate-600 hover:text-amber-700'}`}>{t(item.key)}</a></li>
         ))}
       </ul>
       <LangSwitch locale={locale} alternateUrl={alternateUrl} />

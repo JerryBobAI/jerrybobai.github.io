@@ -1,7 +1,7 @@
 ---
 import { newsItems } from '../../data/news';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BackLink from '../../components/BackLink.astro';
+import ChannelGuide from '../../components/ChannelGuide.astro';
 import { SITE } from '../../config/site';
 
 const jsonLd = [{
@@ -9,7 +9,7 @@ const jsonLd = [{
   '@type': 'CollectionPage',
   name: '资讯',
   url: `${SITE.url}/news/`,
-  description: '精选资讯源：核心重要的站点与内容源，持续补充。',
+  description: '浏览开发、AI 与教育站点，按渠道类型和项目选择适合的推广方式。',
   inLanguage: 'zh-CN',
   hasPart: newsItems.map((i) => ({ '@type': 'WebSite', name: i.title, url: i.url })),
 }];
@@ -25,13 +25,8 @@ const domainOf = (url: string) => {
   }
 };
 ---
-<BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="精选资讯源：核心重要的站点与内容源，持续补充。" jsonLd={jsonLd} alternates={{ zh: '/news/', en: '/en/news/' }}>
-  <div class="mt-4 flex items-center gap-2.5">
-    <BackLink href="/" label="返回首页" />
-    <h1 class="text-3xl font-bold">资讯</h1>
-  </div>
-  <p class="mt-2 text-sm text-slate-500">精选的核心站点与内容源，值得定期逛。</p>
-
+<BaseLayout width="wide" title={`资讯 · ${SITE.name}`} description="浏览开发、AI 与教育站点，按渠道类型和项目选择适合的推广方式。" jsonLd={jsonLd} alternates={{ zh: '/news/', en: '/en/news/' }}>
+  <ChannelGuide lang="zh">
   {/* 分类×标签过滤（同一排，tag 用暖色字区分）+ 排序 */}
   <div class="mt-6 flex flex-wrap items-center gap-2">
     <div id="cat-filter" class="flex flex-wrap gap-2">
@@ -107,6 +102,7 @@ const domainOf = (url: string) => {
     ))}
   </ul>
   <p id="news-empty" class="mt-8 hidden text-slate-500">该分类下暂无站点。</p>
+  </ChannelGuide>
 </BaseLayout>
 
 <script>

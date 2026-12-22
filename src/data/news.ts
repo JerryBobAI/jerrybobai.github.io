@@ -44,9 +44,9 @@ export const newsItems: NewsItem[] = [
     title: 'Hacker News',
     url: 'https://news.ycombinator.com/',
     descriptionEn:
-      'The highest-signal tech community. Show HN is the launch ritual — but brand-new accounts get flagged instantly. Build comment karma first (10+), then launch when the EN edition is ready.',
+      'A technical discussion forum. For Show HN, share something you made that people can try. Hardware demos can use video or a detailed write-up.',
     description:
-      '技术圈最高质量的社区：Show HN 是产品首发仪式，但新号直发会被 anti-spam 秒沉——先评论养 karma（10+），EN 版就绪再发。',
+      '技术讨论社区。Show HN 适合亲手做的、能让读者直接体验的项目。硬件可以提供实拍演示或详细文章。',
     category: '出海',
     tags: ['OPC', '开发者'],
     addedAt: '2026-12-16',
@@ -56,9 +56,9 @@ export const newsItems: NewsItem[] = [
     title: 'Product Hunt',
     url: 'https://www.producthunt.com/',
     descriptionEn:
-      'The product-launch day platform: concentrated traffic on launch day. Slots must be booked ahead (weekday slots go fast); prepare your maker account and assets. Wait until the EN edition ships.',
+      'A launch platform for new products. Prepare a demo, a trial link and pricing details, then answer questions from visitors.',
     description:
-      '产品发布日仪式平台：launch 当天集中流量。需要提前排期（weekday 档位要抢）、准备 maker 账号与素材，等 word-beat EN 版就绪再上。',
+      '新产品发布平台。准备一段核心功能演示、试用入口和定价说明，在发布时回答用户问题。',
     category: '出海',
     tags: ['OPC', '开发者'],
     addedAt: '2026-12-16',
@@ -68,9 +68,9 @@ export const newsItems: NewsItem[] = [
     title: 'Indie Hackers',
     url: 'https://www.indiehackers.com/',
     descriptionEn:
-      'The largest community for independent developers — milestone retros, revenue screenshots and build-log posts travel well. A one-person AI studio story fits right in.',
+      'A founder community for discussing pricing experiments, first sales and product iterations with peers.',
     description:
-      '独立开发者最大社区：milestone 复盘、收入截图、产品日志帖流量好。一人公司 + AI 工作流的故事在这里最对口。',
+      '独立创业者社区。适合分享定价实验、首次成交和产品迭代，向同行请教具体问题。',
     category: '出海',
     tags: ['OPC', '开发者'],
     addedAt: '2026-12-16',
@@ -116,9 +116,9 @@ export const newsItems: NewsItem[] = [
     title: 'BetaList',
     url: 'https://betalist.com/',
     descriptionEn:
-      'Free early-product exposure platform; after review you land in the editorial lists. Submit at pre-order stage, then again as an update before launch.',
+      'A discovery site for early products looking for testers. Check current submission criteria before applying.',
     description:
-      '早期产品免费提交曝光平台，审核后进入编辑列表。pre-order 阶段提交一次，launch 前一两周再提交一次更新。',
+      '早期产品发现平台。适合有明确使用场景、希望招募首批测试者的团队。提交前核对当前收录条件。',
     category: '出海',
     tags: ['OPC', '开发者'],
     addedAt: '2026-12-16',
@@ -140,9 +140,9 @@ export const newsItems: NewsItem[] = [
     title: 'r/homeschool',
     url: 'https://www.reddit.com/r/homeschool/',
     descriptionEn:
-      'The parallel big homeschool subreddit, focused on curriculum and tools. Build comment karma before posting.',
+      'A homeschooling forum for learning how families choose curricula and why they stop using particular tools.',
     description:
-      '与 r/homeschooling 并行的另一个大版块，家长讨论课程工具更集中。先评论攒 karma 再谈发帖。',
+      '家庭教育讨论区。观察家长如何选择课程与练习工具，了解他们放弃某个工具的原因。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',
@@ -152,9 +152,9 @@ export const newsItems: NewsItem[] = [
     title: 'r/homeschooling',
     url: 'https://www.reddit.com/r/homeschooling/',
     descriptionEn:
-      'The main homeschool-parent subreddit. Join discussions as a parent first; hard promotion gets deleted fast.',
+      'A community for learning about family routines and challenges by age. Read the rules before sharing resources.',
     description:
-      'homeschool 家长主版块：分享工具/资源前先以家长视角参与讨论攒 karma，硬广会被秒删。',
+      '家庭教学经验交流区。关注不同年龄的学习习惯和家长遇到的困难，分享资源前先查版规。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',
@@ -164,9 +164,9 @@ export const newsItems: NewsItem[] = [
     title: 'Well Trained Mind Forums',
     url: 'https://forums.welltrainedmind.com/',
     descriptionEn:
-      'The long-running homeschool forum where parents discuss curriculum in depth. Posts live long — one sincere introduction can stick around for years.',
+      'A homeschooling forum with detailed discussions of curricula, materials and learning tools.',
     description:
-      '老牌 homeschool 论坛，家长深度讨论课程与工具的地方，帖子生命周期长，一篇真诚的介绍帖能挂很久。',
+      '家庭教育论坛。适合查找长期课程讨论，比较家长使用不同教材和工具的经验。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',
@@ -176,9 +176,9 @@ export const newsItems: NewsItem[] = [
     title: 'FreeTech4Teachers',
     url: 'https://www.freetech4teachers.com/',
     descriptionEn:
-      'Richard Byrne\'s edtech review blog, trusted by teachers and open to product submissions. One feature equals a teacher-circle endorsement.',
+      'An education technology blog with examples of how teachers use digital tools in class.',
     description:
-      'Richard Byrne 的教育工具评测博客，教师圈信任度高，接受产品提交。被收录一次等于教师圈的背书。',
+      '教育技术博客。可参考教师如何介绍数字工具和设计课堂活动。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',
@@ -188,9 +188,9 @@ export const newsItems: NewsItem[] = [
     title: 'TeachersPayTeachers',
     url: 'https://www.teacherspayteachers.com/',
     descriptionEn:
-      'The teacher-resources marketplace — sell the printable practice packs directly once they ship; homeschool parents are the paying core here.',
+      'A marketplace for teaching resources. Compare grade levels, previews and pricing when preparing printable activities.',
     description:
-      '教师资源市场：roadmap 里的 PDF 打印练习包做好后可直接上架销售，homeschool 家长是这里的付费主力。',
+      '教师资源市场。适合研究练习包的年级划分、样张和定价，准备可打印的教学材料。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',
@@ -200,9 +200,9 @@ export const newsItems: NewsItem[] = [
     title: 'Pinterest for Business',
     url: 'https://business.pinterest.com/',
     descriptionEn:
-      'A traffic goldmine for homeschool/printable audiences — parents searching "phonics printable" hit Pinterest first. Prioritize pin design once the PDF packs ship.',
+      'A visual discovery channel for creators and businesses sharing family activities, worksheet previews and educational diagrams.',
     description:
-      'homeschool / printable 圈的流量金矿：家长搜「phonics printable」Pinterest 排最前。PDF 包上线后重点做 pin 图。',
+      '面向创作者和商家的视觉推广入口。适合展示亲子活动、练习样张和教学图解。',
     category: '出海',
     tags: ['OPC', '家长'],
     addedAt: '2026-12-16',

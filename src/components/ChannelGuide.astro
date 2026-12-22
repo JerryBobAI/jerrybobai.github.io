@@ -1,0 +1,128 @@
+---
+import BackLink from './BackLink.astro';
+import ViewSwitch from './ViewSwitch.astro';
+import { newsItems } from '../data/news';
+
+interface Props { lang: 'zh' | 'en' }
+const t = (zh: string, en: string) => Astro.props.lang === 'zh' ? zh : en;
+const urls = new Map(newsItems.map(item => [item.title, item.url]));
+const extra = {
+  X: 'https://x.com/',
+  LinkedIn: 'https://www.linkedin.com/',
+  GitHub: 'https://github.com/',
+  V2EX: 'https://www.v2ex.com/go/create',
+  'Show HN': 'https://news.ycombinator.com/showhn.html',
+  Substack: 'https://substack.com/',
+  'r/SaaS': 'https://www.reddit.com/r/SaaS/',
+};
+for (const [name, url] of Object.entries(extra)) urls.set(name, url);
+function link(name: string) {
+  const url = urls.get(name);
+  if (!url) throw new Error('Unknown channel: ' + name);
+  return url;
+}
+
+const { lang } = Astro.props;
+const guides = [
+  {
+    key: 'projects', label: t('项目推广', 'Projects'),
+    title: t('我的项目适合发在哪？', 'Where should I share my project?'),
+    rows: [
+      [t('儿童英语 · Word Peel', 'Kids’ English · Word Peel'), ['r/homeschool', 'Pinterest for Business'], t('先听家长怎么教词汇，再用一张场景图演示撕贴、配对和听读。观察家庭会不会回来玩第二关。', 'Read how parents teach vocabulary. Show one scene with stickers, matching and audio. See if families come back for another round.')],
+      [t('互动图解 · 三角钢琴', 'Interactive diagrams · Grand piano'), ['X', 'r/SideProject'], t('录下按键、琴槌击弦到发声的过程，附上能直接弹的页面。问第一次打开的人能否找到踏板。', 'Show a key moving the hammer and sounding a note. Link to the playable piano and ask if newcomers can find the pedals.')],
+      [t('AI 硬件 · 小伴机器人', 'AI hardware · Xiaoban'), ['Show HN', 'GitHub'], t('用实机视频演示语音交互，配上硬件清单和本地部署说明。公开前去掉家人的声音和私人消息。', 'Show the robot in action with a parts list and local setup notes. Remove family voices and private messages first.')],
+      [t('开发工具 · AI Skills', 'Developer tools · AI skills'), ['GitHub', 'DEV Community', 'Show HN'], t('先给出可复现的输入、输出和安装步骤，再写一次失败排查。工具能独立运行后再向技术社区演示。', 'Publish reproducible inputs, outputs and setup steps. Write up one failure and demo the tool once others can run it.')],
+      [t('出海写作工具', 'English writing tools'), ['V2EX', 'X'], t('找正在用英文发产品更新的中文开发者。展示同一段更新改写前后的差异，问下次发布时愿不愿再用。', 'Find Chinese-speaking developers posting releases in English. Compare two versions of one update and ask if they would use it again.')],
+      [t('演示文稿 · PPT Studio', 'Presentations · PPT Studio'), ['LinkedIn', 'Product Hunt'], t('先把技术报告和可编辑的成稿放在一起，邀请需要汇报的人试改一页。自助流程跑通后再正式发布。', 'Pair a technical report with an editable deck. Ask someone preparing a briefing to revise one slide before a public launch.')],
+      [t('企业自动化服务', 'Business automation'), ['LinkedIn', 'Indie Hackers'], t('向业务负责人展示一项任务改造前后的耗时和人工复核步骤，邀请小范围试点。向同行复盘交付成本。', 'Show buyers measured time and review steps before and after one change. Offer a small pilot and discuss delivery costs with peers.')],
+    ],
+  },
+  {
+    key: 'channels', label: t('渠道类型', 'Channels'),
+    title: t('各类网站能帮我做什么？', 'What is each channel good for?'),
+    rows: [
+      [t('社交平台', 'Social networks'), ['X', 'LinkedIn'], t('在 X 连续分享产品演示和开发过程。在 LinkedIn 用业务案例接触团队负责人。', 'Use X for demos and progress updates. Reach team leads on LinkedIn with business case studies.')],
+      [t('独立开发者社区', 'Builder communities'), ['Indie Hackers', 'WIP', 'r/SaaS'], t('向同行请教定价、获客和留存。带上具体尝试和结果，区分同行建议与客户购买意愿。', 'Compare pricing, acquisition and retention experiments. Peer feedback alone cannot establish willingness to pay.')],
+      [t('作品试用', 'Prototype feedback'), ['r/SideProject', 'V2EX', 'r/IndieDev'], t('前两站适合分享可操作的原型，后者聚焦游戏开发。每次只请人测试一个环节。', 'Share usable prototypes on the first two sites. For game mechanics, ask indie game developers to test one interaction.')],
+      [t('技术交流', 'Technical communities'), ['Hacker News', 'GitHub', 'DEV Community'], t('讨论技术取舍、托管可运行的代码、写复现教程。适合开发工具、开源项目和硬件。', 'Discuss engineering decisions, host runnable code and publish walkthroughs for tools, open source and hardware.')],
+      [t('产品发布', 'Product launches'), ['BetaList', 'Product Hunt'], t('早期产品可尝试招募测试者。正式发布前准备演示、定价和试用入口，记录多少人完成第一次使用。', 'Recruit early testers, then prepare a demo, pricing and a trial for launch. Track how many visitors complete their first task.')],
+      [t('家长与教学社区', 'Parent communities'), ['r/homeschool', 'r/homeschooling', 'Well Trained Mind Forums'], t('了解选课、练习和家庭教学难题。先看社区规则，允许分享时说明自己是作者。', 'Research curriculum and practice needs. Check community rules and disclose your role if sharing is allowed.')],
+      [t('教学资源与视觉搜索', 'Teaching resources and visual search'), ['TeachersPayTeachers', 'Pinterest for Business'], t('可打印的练习包适合资源市场。用清晰的预览图让家长和教师找到对应活动。', 'Offer printable exercises on a resource marketplace. Use visual previews to help teachers and families find activities.')],
+      [t('邮件通讯', 'Newsletters'), ['Substack'], t('把连载教程、实验记录和版本更新发给主动订阅的读者，邀请他们参与下一次测试。', 'Send tutorials, experiments and release notes to subscribers. Invite them to test the next version.')],
+    ],
+  },
+] satisfies { key: string, label: string, title: string, rows: [string, string[], string][] }[];
+---
+<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-2.5">
+    <BackLink href={t('/', '/en/')} label={t('返回首页', 'Back to home')} />
+    <h1 class="text-3xl font-bold">{t('资讯', 'News')}</h1>
+  </div>
+  <ViewSwitch ariaLabel={t('资讯视图', 'News views')} options={[
+    { key: 'sites', label: t('站点目录', 'Sites') },
+    ...guides.slice().reverse().map(({key, label}) => ({key, label})),
+  ]} />
+</div>
+<div data-news-view="sites">
+  <slot />
+</div>
+{guides.map(guide => (
+    <section data-news-view={guide.key} hidden class="mt-6 rounded-2xl border border-slate-200 bg-white px-5 sm:px-6">
+      <h2 class="border-b border-slate-100 py-4 font-semibold">{guide.title}</h2>
+      <dl class="divide-y divide-slate-100 pb-2">
+        {guide.rows.map(([label, channels, tip]) => (
+          <div class="grid gap-2 py-4 text-sm sm:grid-cols-[13rem_1fr] sm:gap-5">
+            <dt class="font-semibold">{label}</dt>
+            <dd>
+              <div class="flex flex-wrap gap-x-4 gap-y-2">
+                {channels.map(name => (
+                  <a href={link(name)} target="_blank" rel="noopener" class="font-medium underline decoration-slate-300 underline-offset-4 hover:text-amber-700">{name}<span aria-hidden="true"> ↗</span></a>
+                ))}
+              </div>
+              <p class="mt-2 leading-relaxed text-slate-600">{tip}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+))}
+<style>
+  @media (max-width: 360px) {
+    :global(#view-switch button) { padding-inline: .5rem; }
+  }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#view-switch button');
+  const panels = document.querySelectorAll<HTMLElement>('[data-news-view]');
+  const language = document.querySelector<HTMLAnchorElement>('header .lang-switch');
+  function show(view: string) {
+    panels.forEach(panel => panel.hidden = panel.dataset.newsView !== view);
+    buttons.forEach(button => {
+      const active = button.dataset.view === view;
+      button.setAttribute('aria-pressed', String(active));
+      for (const token of ['border-slate-900', 'bg-slate-900', 'text-white']) button.classList.toggle(token, active);
+      for (const token of ['border-transparent', 'text-slate-600', 'hover:text-amber-700']) button.classList.toggle(token, !active);
+    });
+    if (language) {
+      const target = new URL(language.href);
+      if (view === 'sites') target.searchParams.delete('view');
+      else target.searchParams.set('view', view);
+      language.href = target.href;
+    }
+  }
+  function restore() {
+    const view = new URL(location.href).searchParams.get('view');
+    show(view && [...buttons].some(b => b.dataset.view === view) ? view : 'sites');
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const view = button.dataset.view!;
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (view === 'sites') url.searchParams.delete('view');
+    else url.searchParams.set('view', view);
+    history.pushState(null, '', url);
+    show(view);
+  }));
+  window.addEventListener('popstate', restore);
+  restore();
+</script>

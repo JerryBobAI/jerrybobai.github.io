@@ -1,16 +1,16 @@
 ---
 import { newsItems } from '../../../data/news';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BackLink from '../../../components/BackLink.astro';
+import ChannelGuide from '../../../components/ChannelGuide.astro';
 import { SITE } from '../../../config/site';
 import { SITE_NAME } from '../../../i18n/ui';
 
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Digest',
+  name: 'News',
   url: `${SITE.url}/en/news/`,
-  description: 'A curated map of the communities and channels worth visiting regularly — dev communities plus homeschool-parent channels.',
+  description: 'Explore developer, AI and education resources and choose where to share your project.',
   inLanguage: 'en',
   hasPart: newsItems.map((i) => ({ '@type': 'WebSite', name: i.title, url: i.url })),
 }];
@@ -31,17 +31,12 @@ const domainOf = (url: string) => {
 <BaseLayout
   lang="en"
   width="wide"
-  title={`Digest · ${SITE_NAME.en}`}
-  description="A curated map of the communities and channels worth visiting regularly."
+  title={`News · ${SITE_NAME.en}`}
+  description="Explore developer, AI and education resources and choose where to share your project."
   jsonLd={jsonLd}
   alternates={{ zh: '/news/', en: '/en/news/' }}
 >
-  <div class="mt-4 flex items-center gap-2.5">
-    <BackLink href="/en/" label="Back to home" />
-    <h1 class="text-3xl font-bold">Digest</h1>
-  </div>
-  <p class="mt-2 text-sm text-slate-500">Core sites and content sources worth visiting regularly.</p>
-
+  <ChannelGuide lang="en">
   {/* Category × tag filters on one row (tags smaller) + sorting */}
   <div class="mt-6 flex flex-wrap items-center gap-2">
     <div id="cat-filter" class="flex flex-wrap gap-2">
@@ -116,6 +111,7 @@ const domainOf = (url: string) => {
     ))}
   </ul>
   <p id="news-empty" class="mt-8 hidden text-slate-500">No sites under this filter.</p>
+  </ChannelGuide>
 </BaseLayout>
 
 <script>
