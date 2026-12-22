@@ -42,4 +42,7 @@ User-agent: Applebot
 Allow: /
 Disallow: /docs/
 
+User-agent: Applebot-Extended
+Disallow: /
+
 Sitemap: https://jerrybob.com/sitemap-index.xml
