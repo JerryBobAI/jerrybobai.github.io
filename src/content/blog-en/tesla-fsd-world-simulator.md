@@ -1,13 +1,21 @@
 ---
-title: "Tesla's FSD: End-to-End + Simulator"
+title: "Tesla FSD and World Models"
 pubDate: 2026-11-22
 tags: [AI, autonomous driving, world models]
-summary: "Tesla's first public teardown of its end-to-end foundation model stack: camera pixels straight in, control actions straight out — two billion tokens in, two out. The hardest part is evaluation, and the fix is elegantly cheap: flip the state-action pairs, and every mile of driving data trains an interactive world simulator for free."
-seoDescription: "Tesla's first teardown of its end-to-end FSD stack: pixels in, controls out — and how flipping state-action pairs turns driving logs into a free simulator."
+summary: "Tesla's first public teardown of its end-to-end foundation model stack: camera pixels straight in, control actions straight out — two billion tokens in, two out. The hardest part is evaluation, and the fix is elegantly cheap: flip the state-action pairs, and every mile of driving data trains an interactive world simulator without new manual labels."
+seoDescription: "How Tesla tests FSD with a world model. A guide to the driving policy, the action-conditioned simulator and the limits of closed-loop evaluation."
 figure: hub
 cover: /covers/blog-tesla-fsd-world-simulator.jpg
 translatedFrom: /blog/tesla-fsd-world-simulator/
 ---
+
+**The driving policy chooses an action. The world model predicts what the cameras would see after that action.** Feed the simulated images back to the policy and you can test how one decision changes the next.
+
+| Evidence | What it tells us |
+|---|---|
+| [2025 workshop](https://wdfm-ad.github.io/iccv25/) · [Keynote recording](https://www.youtube.com/watch?v=IRu-cPkpiFk) | Elluswamy describes using an action-conditioned neural simulator to evaluate driving decisions. |
+| My interpretation | A replay shows the path the driver took. A simulator lets you ask what the policy would see if it braked earlier. |
+| Open question | How closely do the simulated outcomes match real traffic in rare situations? The demonstration alone cannot establish that. |
 
 Ashok Elluswamy, Tesla's VP of AI, gave the keynote "Building an Autonomous Future" (remotely) at the WDFM-AD workshop — the 2nd Workshop on Distillation of Foundation Models for Autonomous Driving — at ICCV 2025 in Honolulu. It's the first time Tesla has publicly walked through its <mark>end-to-end</mark> foundation-model stack in a structured way. This essay is a careful read of the full talk transcript, cross-checked against the official blog post from the workshop organizers; claims are attributed to the speaker throughout, and numbers that Tesla itself hasn't confirmed are flagged as such.
 

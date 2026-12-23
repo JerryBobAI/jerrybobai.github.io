@@ -13,19 +13,17 @@
 | `/` `/blog/` `/blog/*` `/projects/` `/log/` `/about/` `/news/` `/tools/` `/en/*` | 正常收录 | 主站内容面 |
 | `/tags/*` | **noindex + 移出 sitemap** | 2026-12-08：标签交互已并入 `/blog/?view=tags`，独立标签页与主列表重复 |
 | `/ideas/` | **noindex + 移出 sitemap** | JS 跳转残页，内容已并入 `/projects/?view=ideas` |
-| `/docs/*` | **robots Disallow + noindex + 移出 sitemap + 入口收缩** | 2026-12-11：重建前的旧文归档，368 篇静态页整体退出 SEO/GEO；站内入口只留造物志页脚一处 |
+| `/docs/*` | 已下线 | 旧地址返回 404，允许重新抓取，不得加入地图 |
 | `/die-daily/` `/piano/` `/yinshi/` `/paper-plane/` `/otherworld-ride/` `/courses/` | 默认收录，**不在 sitemap** | public/ 静态子站：构建器不扫 public/，sitemap 天然不含它们，靠自然爬取；GoatCounter 的 SUBS 口径即这批子站（+docs） |
 
-裁决理由（/docs/ 案例）：归档是历史留底不是内容资产——留在 sitemap 里会在 GSC 报「已提交但被 noindex 排除」，放行爬取则稀释全站质量信号。退出要**三层同时做**：robots 屏蔽抓取、页面 noindex、sitemap filter 排除，缺一层就有一处报错或漏抓。
 
 ## 二、robots.txt 与 AI 爬虫（GEO 核心）
 
 `public/robots.txt` 六段式：`*` 一段 + **五个 AI 爬虫显式段**（GPTBot / OAI-SearchBot / ClaudeBot / PerplexityBot / Google-Extended）。
 
 - AI 爬虫**显式放行**是站点的 GEO 基本盘：让 ChatGPT / Perplexity / Claude 能读到并引用文章。默认 UA 段 `Allow: /` 理论上已覆盖，但显式列段是向 AI 引擎表明意图，也防个别爬虫不吃通配。
-- 每段都带 `Disallow: /docs/`——AI 退出与搜索退出同步，归档不进任何引擎。
 - 末尾声明 `Sitemap: https://jerrybob.com/sitemap-index.xml`。
-- **新增 AI 爬虫时**：加一个显式段（Allow / + Disallow: /docs/），与 `*` 段保持口径一致。
+- **新增 AI 爬虫时**：加一个显式段（Allow /），与 `*` 段保持口径一致。
 
 ## 三、sitemap 与 noindex 的联动
 
@@ -69,7 +67,6 @@
 |---|---|---|
 | `seo-check.mjs` | 标题 ≤65 / 描述 ≤160，超限构建失败 | **postbuild 钩子**（`npm run build` 自动触发） |
 | `article-audit.mjs` | 文章格式四维度审计（`--fix` 删废弃区块） | 发文后/批量改格式时手动跑 |
-| `check-archive-urls.mjs` | 归档 368 篇完整性与外链回归 | 动 `/docs/` 相关时跑 |
 
 ## 八、GSC 与验证
 
@@ -84,3 +81,5 @@
 - 文章 FAQ/要点结构化（FAQPage、HowTo schema）提升 AI 引擎摘引面
 - `llms.txt`（AI 引擎的站点导读，约定尚未定型，观察主流实践再加）
 - 外链建设：物站 onemac.fun 与人站互链已有内链，外站引用靠内容自然增长，不主动买链
+
+统计设置 /noanalytics/ 保留 noindex 并排除出地图。课程分享旧链接逐页跳转至造物间对应公开页。

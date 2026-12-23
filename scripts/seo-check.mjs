@@ -48,3 +48,18 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`✓ SEO 长度检查通过（${pages.length} 页）`);
+
+// 静态 HTML 与 Astro 路由共用同一份最终地图。防止设置页和已下线归档回流。
+const maps = readdirSync(ROOT).filter(name => /^sitemap-\d+\.xml$/.test(name));
+if (!maps.length) throw new Error('缺少站点地图');
+for (const map of maps) {
+  const xml = readFileSync(join(ROOT, map), 'utf8');
+  for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = decodeURIComponent(new URL(loc).pathname);
+    const file = join(ROOT, path, path.endsWith('/') ? 'index.html' : '');
+    if (path.startsWith('/docs/') || /<meta\b(?=[^>]*name=["']robots["'])[^>]*noindex/i.test(readFileSync(file, 'utf8'))) {
+      throw new Error('不可索引的地图网址 ' + path);
+    }
+  }
+}
+if (pages.some(p => p.startsWith('dist/docs/'))) throw new Error('旧文章归档仍在构建产物中');
