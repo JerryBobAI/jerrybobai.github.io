@@ -63,8 +63,9 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 // 文章清单 = dist/blog 目录；骨架页手工列
+// 排除 collection：public/ 下的重定向壳（meta refresh 0s 跳线上），扫它会打断本地导航造成连锁失败（2026-12-23 实锤）
 const blogSlugs = (await fs.readdir(path.join(DIST, 'blog'), { withFileTypes: true }))
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && d.name !== 'collection')
   .map((d) => `/blog/${d.name}/`);
 const framePages = ['/', '/blog/', '/about/', '/projects/', '/log/'];
 const pages = [...framePages, ...blogSlugs];
