@@ -9,22 +9,12 @@ interface Props {
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
-// 文章归档（旧静态站迁移件）不进全站页脚——入口只保留在造物志 /log/ 页底部（用户裁决 2026-12-11）
-const showArchive = Astro.url.pathname === '/log/' || Astro.url.pathname.startsWith('/log/');
 ---
 <footer class="mt-10 border-t border-slate-200">
   <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-500">
     <p><a href="/log/" class="hover:text-amber-700" title="造物志：每周研发记录">{t('site.tagline')}</a></p>
     <p class="mt-2">
-      {showArchive && (
-        <>
-          <a href="/docs/timeline/" class="hover:text-amber-700">{t('footer.archive')}</a>
-          <span class="mx-2">·</span>
-        </>
-      )}
       <a href={locale === 'en' ? '/en/news/' : '/news/'} class="hover:text-amber-700">{t('footer.news')}</a>
-      <span class="mx-2">·</span>
-      <a href="/tools/" class="hover:text-amber-700">{t('footer.tools')}</a>
       <span class="mx-2">·</span>
       <a href={SITE.github} rel="me" class="hover:text-amber-700">GitHub</a>
       <span class="mx-2">·</span>
