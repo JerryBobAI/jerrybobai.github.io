@@ -58,7 +58,7 @@ const alternateUrl = alternates?.[otherLocale];
   </head>
   <body class="min-h-screen bg-white text-slate-900 antialiased">
     <SiteNav locale={lang} alternateUrl={alternateUrl} />
-    <main class={`mx-auto ${containerMax} px-4 py-10`}>
+    <main class={`mx-auto ${containerMax} px-4 pb-10 ${ogType === 'article' ? 'pt-6 sm:pt-10' : 'pt-10'}`}>
       <slot />
     </main>
     <SiteFooter locale={lang} />
