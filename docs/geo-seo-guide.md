@@ -57,7 +57,7 @@
 
 ## 六、性能与 LCP（SEO 的速度面）
 
-- 文章封面是 LCP 图：`fetchpriority="high"`、构建生成 `-480.webp` 变体、`srcset` 双档 + `sizes`；首屏外一律 `loading="lazy"`。
+- 文章封面是 LCP 图：`fetchpriority="high"`、`srcset` 双档 + `sizes`；首屏外一律 `loading="lazy"`。**webp 变体没有构建脚本**——模板只按命名约定引用 `<封面去扩展名>.webp` 与 `-480.webp`（`src/pages/blog/[slug].astro`），发布时须手动用项目 node_modules 的 sharp 生成三件套：900×600 jpg q85 + 同尺寸 webp q82 + 480w webp q78；漏生成 = LCP 图裂图（2026-12-23 实锤，frontmatter 的 `cover` 填 jpg 路径）。
 - 图片尺寸显式声明（`width`/`height`）防 CLS。
 - 客户端零框架；hairline/交互脚本按需初始化，`display:none` 容器首次切入才 init（见 ui-guide 坑册）。
 

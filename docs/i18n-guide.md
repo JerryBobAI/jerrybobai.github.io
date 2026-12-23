@@ -23,12 +23,12 @@
 - **`localePath(path, locale)`**：默认语言返回原路径，其余加 `/en` 前缀。**仅当对应语言的页面真实存在时才用它生成链接**——导航等固定入口可用，动态内容链接不可用（见第四节 hasEn 判断）。
 - **`useTranslations(locale)`**：返回 `t(key)`；某语言缺 key 时**静默回落中文**。
 - **字典纪律**：key 全站唯一；**中文是基准集**——`UiKey` 类型从 `UI.zh` 推导，新 key 不进 zh 直接编译报错，不进 en 只会运行时回落（UI 上出现中英混杂 = en 漏 key，回 ui.ts 补）。所以「先补 zh 再补 en」是类型约束，不是习惯。
-- **常量表**：`HTML_LANG`（`zh-CN`/`en`，出 `<html lang>`）、`OG_LOCALE`（`zh_CN`/`en_US`）、`SITE_NAME`（品牌名中文不变，英文用 "Jerry's One-Person Company"）。
+- **常量表**：`HTML_LANG`（`zh-CN`/`en`，出 `<html lang>`）、`OG_LOCALE`（`zh_CN`/`en_US`）、`SITE_NAME`（品牌名中文不变，英文用 "Jerry's Solo Build Lab"）。
 
-**EN 品牌名统一（2026-12-13 用户裁决）**：英文站身份名全站只此一个——`SITE_NAME.en` = "Jerry's One-Person Company"，三处报名字段必须一致：
+**EN 品牌名统一**：英文站身份名全站只此一个——`SITE_NAME.en` = "Jerry's Solo Build Lab"（2026-12-21 定位更新 commit `4261570` 定名；此前 2026-12-13 裁决曾定为 "Jerry's One-Person Company"，改名时全站代码已同步，文档随更），三处报名字段必须一致：
 
 1. 左上角站名（SiteNav，走 `SITE_NAME[locale]`）与 og:site_name（BaseHead，同样走 `SITE_NAME[locale]`，**不得写死 `SITE.name`**——那会往 EN 页喂中文名，2026-12-13 实锤过 `en/projects` 标签页标题中英混杂）；
-2. EN 页面 `<title>` 尾缀统一 `· Jerry's One-Person Company`（文章/合集/列表页一致）；尾缀 29 字符，文章标题本体预算 = 65 − 29 = **36 字符**（闸门见 geo-seo-guide）。历史上曾用短尾缀 "Jerry's Workshop" 换预算（本体 46），裁决后废弃——全站（含 jsonLd name、转义写法 `Jerry\'s`）不得再出现 Workshop 残留；
+2. EN 页面 `<title>` 尾缀统一 `· Jerry's Solo Build Lab`（文章/合集/列表页一致）；尾缀 24 字符，文章标题本体预算 = 65 − 24 = **41 字符**（闸门见 geo-seo-guide）。历史上曾用短尾缀 "Jerry's Workshop" 换预算（本体 46），裁决后废弃——全站（含 jsonLd name、转义写法 `Jerry\'s`）不得再出现 Workshop 残留；
 3. jsonLd 的站点/面包屑 name 用同一英文名。
 
 曾考虑过缩写 "Jerry's OPC"：否决——无语义、有工业协议歧义、丢 "one-person company" 核心关键词，站名是全站权重最高的关键词位。
