@@ -52,6 +52,25 @@
         "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 9 个零星小改）",
         "items": ["one-mac · 212", "jerrybobai.github.io · 149", "word-beat · 103", "click-bricks · 71", "word-peel · 54", "school-adventure · 51", "deep-life · 34", "math-bricks · 25"]
       }
+    },
+    {
+      "id": "004",
+      "tags": ["personal-os", "one-mac", "word-beat"],
+      "window": "2026-12-14 ~ 2026-12-20",
+      "date": "2026-12-24",
+      "summary": "五条新品并行冲刺：ppt-studio 叙事播放器、pageful 自动排布、bunny-learning 拼音校订、mindora 声音系统、wish-card 双语落地；发布中控 publish-studio 建仓，click-bricks 首屏 244MB→0.2MB。",
+      "highlight": "产品线批量冲刺：<mark>ppt-studio</mark> 旅程式叙事播放器 + 三份样片、pageful 拾页自动排布八轮补丁、bunny-learning 拼音首轮校订 **3028 词**、mindora 讲稿立方体 + 统一声音系统、wish-card 英文落地页 + 25s 宣传片——五个新仓一周 **370+ commits**，<span class=\"u-sketch\">冲刺动作全是上线前置件：分享卡、宣传片、落地页</span>",
+      "shipped": [
+        "产品群：ppt-studio 旅程式叙事播放器（五种旅程文字动效 + 连续场景播放转场回归）+ 树木生长/书店建造/蝴蝶蜕变三份样片；pageful 拾页自动排布逐页决策八轮补丁（排列组合全矩阵测试）+ 全库审计；bunny-learning 小兔学堂拼音首轮校订（12 册 **3028 词**修 9 处误标）+ 毕业题保持抽查（14 天未碰题混回每日练习）+ WebAudio 音效体系 + og 分享卡；mindora 演示放映独立成幕 + 讲稿立方体锚点展开 + 统一声音系统",
+        "personal-os：发布中控 publish-studio 独立建仓（工单汇总/本机处理/恢复）；7E-2 记录漏斗**生产发布** + 统计接口上线 + 双项目七日对账 **98 项**；隔离安装 profile（每安装独立 workspace 绑定 + 数据库锁）；历史发布渠道识别（小红书/即刻 Markdown）",
+        "one-mac 系：click-bricks per-model pack 分片首屏 **244MB→0.2MB** + 造物站子路径挂载铺路；word-beat Family License 兑换码激活全链 + EN 教学层（释义 **1390 条**/词根 193 条英化）+ 子域 robots/JSON-LD/llms.txt/sitemap 补齐；school-adventure SWR 五科 0 网络秒开 + 离线可玩 + 学习者模型 v1",
+        "prelaunch 与横向：lines-up 立项（验证预注册线 + landing story-gate 评分 + 88s 录屏/17s promo/海报 + waitlist 子域）；wish-card 英文落地页/试玩/候补登记；book-ladder 小学生英文书单站入库；mrr-peek JSON-LD 三件套 + 分享深链；**20+ 仓库** favicon 批量统一；deep-life 补登记 MRR Peek/math-bricks/Reprompt/Wonderpage"
+      ],
+      "stats": {
+        "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 34 个零星小改）",
+        "items": ["personal-os · 278", "ppt-studio · 137", "bunny-learning · 101", "mindora · 62", "pageful · 58", "mrr-peek · 30", "click-bricks · 21", "wish-card · 18"]
+      },
+      "note": "personal-os、ppt-studio、bunny-learning 等 **10 个新仓库**还没进 status.md 登记表——<span class=\"u-sketch\">跑得快的时候，账本最容易欠</span>"
     }
   ]
 }

@@ -1,0 +1,567 @@
+{
+  "id": "004",
+  "window": "2026-12-14 ~ 2026-12-20",
+  "generatedAt": "2026-12-23T17:16:36.563Z",
+  "hint": "素材包，非成品卡——highlight/shipped/note 需从 shipEvents/commitsByRepo/statusChanges 提炼后并入 src/data/weekly-logs.json（字段参照 #001）。status.md 的未提交改动此处抓不到，发卡前人工补看",
+  "stats": {
+    "text": "收录的作品里，13 个本周有实质提交（≥3 commits；另有 34 个零星小改）",
+    "items": [
+      "personal-os · 278",
+      "ppt-studio · 137",
+      "bunny-learning · 101",
+      "mindora · 62",
+      "pageful · 58",
+      "mrr-peek · 30",
+      "click-bricks · 21",
+      "wish-card · 18"
+    ]
+  },
+  "shipEvents": [
+    {
+      "repo": "deep-life",
+      "hash": "08e93cb",
+      "date": "2026-12-14",
+      "keyword": "发布",
+      "subject": "feat(works): click-bricks 转已发布 + 补 onemac site，描述对齐 43 模型 pack 分片"
+    },
+    {
+      "repo": "lines-up",
+      "hash": "3bd5367",
+      "date": "2026-12-20",
+      "keyword": "发布",
+      "subject": "发布素材：88s 竖屏全流程录屏、17s promo 剪辑与海报（渠道分发用）"
+    },
+    {
+      "repo": "lines-up",
+      "hash": "5479618",
+      "date": "2026-12-20",
+      "keyword": "立项",
+      "subject": "prelaunch 管线：立项卡、验证预注册线、验证记录表、landing story-gate 评分"
+    },
+    {
+      "repo": "pageful",
+      "hash": "b998d77",
+      "date": "2026-12-19",
+      "keyword": "发布",
+      "subject": "docs: 状态档案补记字体切片坑与发布收编形态"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "b4dc75f",
+      "date": "2026-12-19",
+      "keyword": "上线",
+      "subject": "记录 Jerry 与复盘上线核验及尚未验证的范围"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "f9b6c85",
+      "date": "2026-12-18",
+      "keyword": "发布",
+      "subject": "7E-2 记录漏斗正式发布、隔离方式及 98 项对账结果"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "b69350b",
+      "date": "2026-12-18",
+      "keyword": "发布",
+      "subject": "7E-2 记录统计接口生产发布和双项目七日对账结果"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "33db60d",
+      "date": "2026-12-18",
+      "keyword": "发布",
+      "subject": "docs: 补齐发布中控至 6G 的产品全景、架构与分阶段验收"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "f1d001b",
+      "date": "2026-12-17",
+      "keyword": "发布",
+      "subject": "识别历史小红书 Markdown、草稿和即刻发布渠道"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "f6f8265",
+      "date": "2026-12-17",
+      "keyword": "发布",
+      "subject": "✨ feat(tasks): 汇总互动、项目、发布与 Deep Life 工单，支持本机处理与恢复"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "cee7a58",
+      "date": "2026-12-17",
+      "keyword": "发布",
+      "subject": "🐛 fix(identity): 核对改名工程并隔离旧路径复用的发布记录"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "c9e2813",
+      "date": "2026-12-17",
+      "keyword": "发布",
+      "subject": "✨ feat(studio): 整合项目生命周期、发布、互动与 Deep Life 作品"
+    },
+    {
+      "repo": "personal-os",
+      "hash": "118a761",
+      "date": "2026-12-16",
+      "keyword": "发布",
+      "subject": "init: publish-studio 独立建仓（发布中控：server.py + static 前端 + design 设计稿）"
+    },
+    {
+      "repo": "ppt-studio",
+      "hash": "c5ea59b",
+      "date": "2026-12-19",
+      "keyword": "发布",
+      "subject": "让零元账单的提问、发布和行动期限跨页承接"
+    }
+  ],
+  "commitsByRepo": [
+    {
+      "repo": "personal-os",
+      "count": 278,
+      "subjects": [
+        "Bind launch profiles to installation identity and keep dependent workspace paths in sync",
+        "Honor disabled integrations in scheduler, health checks and note lookup",
+        "Edit workspace bindings in Settings and launch isolated profiles with a database lock",
+        "Make local integrations editable with per-installation scope and revision checks",
+        "Count short X posts as evidence and distinguish copied headlines through delivery",
+        "Expose agent settings from assistant and reveal matching installation controls",
+        "研究预览和服务页区分普通调用与研究预留金额",
+        "新版研究上限调至 16384 token，按版本校验和预留预算",
+        "受阻研究可带回原资料预览，校验新授权并保留中断原因",
+        "新研究使用紧凑 JSON 与非思考模式，明确区分截断并保留旧授权规则"
+      ]
+    },
+    {
+      "repo": "ppt-studio",
+      "count": 137,
+      "subjects": [
+        "加入树木生长、书店建造和蝴蝶蜕变三份叙事样片",
+        "加入无限缩放样片、场景文字规范和播放回归测试",
+        "扩展叙事播放器，区分五种旅程的文字动效和默认音效",
+        "完成旅程式五种离线样片、连续场景播放与转场回归验证",
+        "固化主模型分镜验收与工程回读流程，记录三份实测及返工边界",
+        "让选择改变承接物画面，检查选择反馈和主体中断并恢复自动播放原图",
+        "优先验收主模型导演稿，修复标点孤行与双行封面排版",
+        "记录 DeepSeek 单次匿名试验及互动反馈缺口",
+        "逐帧核验承接物并加入匿名首稿对照与文本和文档交付验证",
+        "首稿按渲染告警局部优化标题并拒绝衔接回归"
+      ]
+    },
+    {
+      "repo": "bunny-learning",
+      "count": 101,
+      "subjects": [
+        "og 分享 meta + 1200x630 分享图（同步链补 og-image，one-mac 白名单同拨收口）",
+        "语文拼音首轮校订：同字异音初筛 12 册 3028 词，修订 9 处误标",
+        "连击与庆祝小包：连对 3 题起答对文案挂连击前缀，daily 全对升级庆祝标题",
+        "毕业题保持抽查：14 天未碰的已会题混入每日练习，家长概览出 4 周保持率",
+        "新增 storage-check：备份恢复一致性与本地容量边界压测（roadmap 第 1 项）",
+        "音效补全局点击音，整组练完弹完成面板不再绕回第 1 题",
+        "加入 WebAudio 音效体系，答题反馈按结果切换绿/红文字，勾选高亮改蓝色",
+        "交接文档补记线上版部署链路（one-mac 书房合集）与同步命令",
+        "精简词汇选择和拼写操作栏，补充模式切换检查",
+        "课程详情和知识图谱标题复用主题插图"
+      ]
+    },
+    {
+      "repo": "mindora",
+      "count": 62,
+      "subjects": [
+        "同步声音与演示的产品说明，移除环境和声描述",
+        "演示放映独立成幕，翻页键旁全屏播放，空格与空白点击翻页",
+        "设置页显示当前语言、切换保持对话框，tab 与服务商高亮",
+        "接入统一声音系统，操作与空间转场按语义发声",
+        "同步封面续读与讲稿独立编排的产品说明",
+        "点击我的空间封面默认续读，移除重复的继续探索按钮",
+        "以讲稿立方体为锚点展开当前幻灯片，返回时沿原路径收回",
+        "放缓编排往返的原位渐变并柔化起止节奏",
+        "保留空间列表和背景，等待编排就绪后同页渐变并原位返回",
+        "编排往返改为原位交叉渐变，保留旧画面避免闪白"
+      ]
+    },
+    {
+      "repo": "pageful",
+      "count": 58,
+      "subjects": [
+        "test: 自动排布排列组合全矩阵测试 + onlyPage 空页页内去重修复",
+        "docs: PROJECT_STATUS 补记八轮补丁（排布语义翻转）",
+        "fix: 自动排布照片数权威化——3 张就是 3 张，不补库不页内复制",
+        "docs: PROJECT_STATUS 补记八轮全库审计",
+        "fix: 全库审计——库删照片切页灰点 + 恢复并发污染 + 动画计数泄漏",
+        "fix: 多选拖动微动闪烁在 minified 构建下复发——isType 大小写敏感 + 组相对坐标基准",
+        "fix: 同类排查——换模板重填丢库删照片 + 多选拖动微动闪烁",
+        "fix: 拖动微动贴纸闪烁——拖动中挂起微动写入",
+        "fix: 整本排布逐页决策 + 库删照片不丢 + 2 格档改 journal",
+        "fix: 自动排布保持当前页模板槽容量档位"
+      ]
+    },
+    {
+      "repo": "mrr-peek",
+      "count": 30,
+      "subjects": [
+        "fix: en 态大标题 MRR Peek 保持品牌暖色（em 高亮对齐 zh 态视觉身份）",
+        "fix: 大标题与 footer MSF 锚文本随语言切换",
+        "🔍 feat(seo): JSON-LD 三件套注入——AI 爬虫读数据的唯一通道",
+        "✨ feat(share): 分享按钮加 iOS 风格图标更显眼",
+        "✨ feat(valcard): 估值锚尾注带数据日期——快照属性显性化",
+        "✨ feat(share): 页面级分享入口回归——tabs 行右端「分享此视图」",
+        "✨ feat(share): 分享改语境内交互——面板内复制项目深链；修 favicon 透明角漏底色",
+        "✨ feat(share): 显式分享按钮——langbar 第三格 + toast 反馈",
+        "✨ feat(share): URL 状态同步 + story-gate 首屏文案重写",
+        "💄 fix(ui): 面板阶段标签色分——起步橙系/现在流量绿系（用户反馈：同款 pill 分不清阶段）"
+      ]
+    },
+    {
+      "repo": "click-bricks",
+      "count": 21,
+      "subjects": [
+        "feat: declare the project favicon for web entry points",
+        "🎨 fix: 删 cam 调试 HUD + 播放按钮 SVG 图标化 + 首屏三优化",
+        "🧹 chore: 删废弃 bike.pack.bin + 游戏页补 SEO meta",
+        "🔧 build(demo): 资源引用相对化，为造物站子路径挂载铺路",
+        "💄 fix(demo): sortbar 透明化 + 初始高亮修复 + 预览卡跟随收紧 + 徽章换 pack 体积",
+        "⚡ perf(demo): per-model pack 分片，首屏 244MB→0.2MB",
+        "🔥 refactor(demo): 删「精细渲染」设置项，距离 LOD 固定开启",
+        "✨ feat(demo): 模型列表三排序 + 预览卡跟随菜单行",
+        "✨ feat(bricks): 模型列表预览图就近跟随鼠标——hover 定位+pointermove 跟手+防出屏翻转",
+        "🧹 fix(bricks): 设置链接行去掉与右下角水印重复的两个域名，只留 LDraw 参考库"
+      ]
+    },
+    {
+      "repo": "wish-card",
+      "count": 18,
+      "subjects": [
+        "og 分享 meta + 分享图回灌 landing 源（对齐部署副本，防 sync --delete 抹掉）",
+        "Embed the Wish Card icon in both locales and exported cards",
+        "test: 覆盖英文制作与导出流程并补充中英文使用说明",
+        "feat: 提供英文落地页、试玩及候补登记，切换语言时保留场景",
+        "media: 加入英文宣传片、英文编辑器实录与双语渲染流程",
+        "feat: 增加英文编辑器与贺卡文案，保留独立的贺卡语言选择",
+        "style: 默认高亮宣传片按钮，强化悬停与键盘焦点反馈",
+        "media: 将 Anna 生日惊喜前的气球改为圣诞树并同步宣传片封面",
+        "feat: 新增产品演示落地页、全屏试玩、宣传片与候补邮箱登记",
+        "media: 制作 25 秒互动贺卡宣传片、原创配乐与候补邀请片尾"
+      ]
+    },
+    {
+      "repo": "lines-up",
+      "count": 16,
+      "subjects": [
+        "游戏页：结算卡 waitlist 排队入口（跳 linesup 子域）、og 分享 meta",
+        "landing 排队页：五步卖点 + 盲区本实拍 + waitlist 表单，og 分享图；子域站点形态（landings/lines-up）",
+        "宣传片制作工作目录：one-word 与 interview-wide 两版脚本、候选、评审记录",
+        "发布素材：88s 竖屏全流程录屏、17s promo 剪辑与海报（渠道分发用）",
+        "录屏工具：Playwright headless 全对通关录制（动画 DOM 信号轮询 + 布局级 zoom 全分辨率）",
+        "prelaunch 管线：立项卡、验证预注册线、验证记录表、landing story-gate 评分",
+        "梯子对称化：每句都爬「排→挖→写」，选词只留首句 warm-up",
+        "自评后一键换题：settle 加 autoNext 直推，去掉二次确认",
+        "自评 chips 语义配色：基本一致绿/说法不同黄/真差异红",
+        "梯子重构：每句爬到顶+合写，题目从台词自动生成"
+      ]
+    },
+    {
+      "repo": "word-beat",
+      "count": 15,
+      "subjects": [
+        "feat: declare the project favicon for web entry points",
+        "统计内嵌试玩首次无漏拍完成单词，验证消息来源并去重",
+        "fix(tools): wblic-gen 跟随 one-mac 仓库迁移改 cwd——Creation 移至 Sites",
+        "feat(license): Family License 兑换码激活链路——wblic: KV 白名单 + 游戏端激活/放行/同步全链",
+        "feat(en-layer): EN 教学层落地——lv1-3 释义 1390 条 + 词根 193 条英化，全渲染链路 EN 分支收口",
+        "feat(landing-seo): 子域自定义 robots.txt——Sitemap 自动发现 + GEO 爬虫对齐主域纪律（覆盖 CF 注入）",
+        "feat(landing-seo): SEO/GEO 补齐——JSON-LD×2、og:image、llms.txt、sitemap.xml",
+        "feat(en-gate): EN 免费版锁 lv1——landing 承诺的免费边界落地",
+        "feat(landing): canonical/og 切 wordbeat 子域；FAQ 标题移进卡片容器同左缘；demo iframe 指主域本体（iframe origin 跟 src，进度续写 onemac.fun）",
+        "fix(landing): FAQ/waitlist 区居中——原 max-width 无 auto 靠左挂，右侧缺口显得内容突然变窄"
+      ]
+    },
+    {
+      "repo": "deep-life",
+      "count": 12,
+      "subjects": [
+        "Revert \"新增模型资产登记 tab：本机大模型统一登记、注释与废纸篓删除\"",
+        "新增模型资产登记 tab：本机大模型统一登记、注释与废纸篓删除",
+        "fix: remove invalid double hyphen from SVG icon comment",
+        "调研默认归 Digest，知识索引跳过私人研究与日记",
+        "🐛 fix(jerry): 修正个人站文章路径并优先巡检工作区",
+        "✨ feat(jerry): 为 Personal OS 提供隔离的回复模拟回执",
+        "📝 docs(works): 登记 Reprompt 与 Wonderpage 工程和落地页",
+        "🐛 fix(sites): 迁移站点脚本和作品登记路径",
+        "feat(works): 登记 MRR Peek 钱景（8390）+ 作品名统一英文产品名",
+        "feat(works): 登记 math-bricks 铺砖师（8933，曾名 brick-math）"
+      ]
+    },
+    {
+      "repo": "school-adventure",
+      "count": 3,
+      "subjects": [
+        "feat: declare the project favicon for web entry points",
+        "perf: SWR Service Worker——五科 0 网络秒开+离线可玩",
+        "feat: 学习者模型 v1 五科下发——间隔复习+错题本+薄弱聚合+试玩模式"
+      ]
+    },
+    {
+      "repo": "wonderpage",
+      "count": 3,
+      "subjects": [
+        "docs: 归集项目调研资料",
+        "docs(wonderpage): 记录子域名切换并更新旧版页面统计路径",
+        "✍️ feat(wonderpage): 落地页改版+三示例扩写+promo 视频（3.1M，独立推广素材）"
+      ]
+    },
+    {
+      "repo": "anna-birthday",
+      "count": 2,
+      "subjects": [
+        "Embed a birthday cake favicon in the standalone card",
+        "🎂 feat: 保存 Anna 8 岁生日与圣诞节 3D 互动贺卡"
+      ]
+    },
+    {
+      "repo": "book-ladder",
+      "count": 2,
+      "subjects": [
+        "feat: declare the project favicon for web entry points",
+        "feat(book-ladder): 小学生英文书单站首次入库——三档年级/阅读卡弹窗/孟菲斯液态玻璃"
+      ]
+    },
+    {
+      "repo": "reprompt",
+      "count": 2,
+      "subjects": [
+        "记录通过校验后的 Reprompt 生成请求",
+        "docs(reprompt): 保存原始需求与历史落地页"
+      ]
+    },
+    {
+      "repo": "anna",
+      "count": 1,
+      "subjects": [
+        "📝 docs(anna): 更新工作区说明"
+      ]
+    },
+    {
+      "repo": "bead-string",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "colorfigures",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "coral-shallows",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "courses",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "craft-app-orbit",
+      "count": 1,
+      "subjects": [
+        "Use a high-contrast orbit favicon across generated pages"
+      ]
+    },
+    {
+      "repo": "craft-kibori",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "emoji-idioms",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "giggle-mon",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "image-studio",
+      "count": 1,
+      "subjects": [
+        "feat: use the studio mark in the header and favicon"
+      ]
+    },
+    {
+      "repo": "inkcharts",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "jerrybobai-profile",
+      "count": 1,
+      "subjects": [
+        "Add high-resolution JerryBob avatar for project listings"
+      ]
+    },
+    {
+      "repo": "kids-learn-hub",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "math-bricks",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "otherworld-photoreal",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "paper-books",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "pink-london",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "pov-ride-world",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "sprite-prw",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "sunset-coast-ride",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-cat-chores",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-frame",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-motor",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-photo-10-demos",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-tianchi",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "threejs-underwater",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "voice-gallery",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "wiki-cardflow",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "wildwood-life",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "word-peel",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    },
+    {
+      "repo": "xiaozhi-website",
+      "count": 1,
+      "subjects": [
+        "feat: declare the project favicon for web entry points"
+      ]
+    }
+  ],
+  "statusChanges": [
+    "| one-mac | One Mac 造物间——作品总站（works 档案页 + game/study/quiz/tools/world 分区，Astro + Cloudflare Workers） | 活跃 | localhost:8848 | **onemac.fun**（已上线） | 无 |",
+    "| word-beat | 单词节拍 Word Beat——单词音节下落式音游（banana 不是七个字母是三拍；打中音节即朗读，词库一年级到高考/CET） | 活跃 | localhost:8866 | **onemac.fun**（/study/word-beat） | 无 |",
+    "| click-bricks | 咔哒积木 Click Bricks——LDraw/LDD 积木 3D 逐步拼装（按压成捆、散件堆场、预览图库） | 活跃 | localhost:8861 | **onemac.fun**（/game/click-bricks） | 无 |",
+    "| school-adventure | 学习大冒险 School Adventure——语数英三科闯关（另有道法/科学版），答错不公布答案先提示再想一次，免构建 | 活跃 | localhost:8932 | **onemac.fun**（/study/school-adventure） | 无 |",
+    "| paper-books | 纸书绘本馆 Paper Books——黏土毛毡质感立体有声绘本（翻页即翻景、正文逐字高亮朗读、12fps 定格动效） | 活跃 | localhost:8772 | **onemac.fun**（/study/paper-book） | 无 |",
+    "| image-studio | Image Studio 本地生图工作台（封面/配图 am-image 链路） | 活跃 | localhost:8360 | 未发布(本地工具) | 无 |",
+    "| jerrybobai-profile | GitHub 个人 profile README（远端展示页，无本地运行时） | 活跃 | 即线上 profile | **github.com/jerrybobai** | 无 |",
+    "| llm-training-lab | LLM 训练实验室——courses 内子项目（训练/lora 实验讲解页） | 活跃 | localhost:8790 | 未发布(courses 线下) | 无 |",
+    "| math-bricks | 铺砖师——乘法表拼板修墙点灯(44 关 20 大关铺满 95 面墙,免构建单文件) | 活跃 | localhost:8933(serve.mjs) | 未发布 | 已登记 deep-life;曾名 brick-math,原 8932 撞 school-adventure 注册端口,2026-12-14 移 8933 并更名 math-bricks |"
+  ]
+}
