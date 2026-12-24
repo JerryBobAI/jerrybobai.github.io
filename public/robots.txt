@@ -31,4 +31,7 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Applebot-Extended
+Disallow: /
+
 Sitemap: https://jerrybob.com/sitemap-index.xml
