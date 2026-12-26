@@ -4,6 +4,8 @@
 
 **线上地址**：[jerrybob.com](https://jerrybob.com)（本仓库部署于 GitHub Pages：jerrybobai.github.io）
 
+![Jerry 个人网站首页，最新文章与造物档案](docs/screenshots/home.jpg)
+
 造物（游戏、教育、3D 世界与在线小测）都在造物站 [One Mac · 造物间](https://onemac.fun)。
 
 ## 网站栏目
